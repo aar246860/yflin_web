@@ -65,6 +65,27 @@ const retrospectivePublicationId = "2016-07-41";
       </div>
     </div>
     <div class="publication-archive" data-publication-archive>
+      <article class="publication-record" id="tidal-tomography">
+        <div class="publication-record__copy">
+          <div class="publication-record__eyebrow">
+            <time datetime="2026">2026</time>
+            <span>Available online</span>
+          </div>
+          <h3>Coastal aquifer heterogeneity revealed through tidal tomography</h3>
+          <p class="publication-record__authors">Ying-Fan Lin and Barret L. Kurylyk</p>
+          <p class="publication-record__venue"><em>Advances in Water Resources</em></p>
+          <p class="publication-record__meta">
+            <a href="https://authors.elsevier.com/sd/article/S0309-1708(26)00373-8)" target="_blank" rel="noreferrer">Read the article</a>
+            <a href={withBase("/collaborate/")}>Discuss a similar dataset</a>
+          </p>
+        </div>
+        <div class="publication-record__visual">
+          <div class="publication-film-placeholder">
+            <h4>How can tidal signals from several wells reveal where hydraulic conductivity varies?</h4>
+            <p>This study uses the way tidal signals weaken and arrive later at different monitoring wells to infer how hydraulic conductivity varies across a coastal aquifer.</p>
+          </div>
+        </div>
+      </article>
       {allPublications.map((pub) => (
         <article class="publication-record" id={`publication-${pub.id}`}>
           <div class="publication-record__copy">
