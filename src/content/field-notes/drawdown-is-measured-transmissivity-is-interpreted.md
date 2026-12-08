@@ -1,6 +1,6 @@
 ---
 title: "Estimating Transmissivity from Drawdown"
-subtitle: "How aquifer model choice affects estimates of transmissivity."
+subtitle: "How the choice of aquifer model affects estimates of transmissivity."
 lang: "en"
 translationKey: "note-drawdown-transmissivity"
 date: 2026-06-12

@@ -1,5 +1,4 @@
 ---
-import "./HomeResearchHero.css";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 const imageVariant = (path: string, width: number, extension: "avif" | "webp") =>
@@ -13,10 +12,11 @@ const heroImage = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
 
 <div class="home-hero-system">
 <section class="research-hero" aria-labelledby="home-title">
+  <canvas class="research-hero__field" aria-hidden="true"></canvas>
   <figure class="research-hero__media">
     <picture>
-      <source type="image/avif" srcset={imageSrcset(heroImage, "avif")} sizes="100vw" />
-      <source type="image/webp" srcset={imageSrcset(heroImage, "webp")} sizes="100vw" />
+      <source type="image/avif" srcset={imageSrcset(heroImage, "avif")} sizes="(max-width: 740px) 92vw, 43vw" />
+      <source type="image/webp" srcset={imageSrcset(heroImage, "webp")} sizes="(max-width: 740px) 92vw, 43vw" />
       <img
         class="research-hero__image"
         src={withBase(heroImage)}
@@ -33,7 +33,7 @@ const heroImage = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
   <div class="home-shell research-hero__content">
     <div class="research-hero__copy">
       <p class="research-hero__kicker">Groundwater research</p>
-      <h1 id="home-title">Lin Groundwater Hydraulics Group</h1>
+      <h1 id="home-title">Lin Groundwater <em>Hydraulics</em> Group</h1>
       <p class="research-hero__lede">
         We develop analytical solutions and use numerical models and field observations to study groundwater flow and heat transport.
       </p>
@@ -55,41 +55,37 @@ const heroImage = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
 
 <section class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
   <div class="home-shell hydraulic-trace-band__inner">
-    <aside class="hydraulic-trace" aria-labelledby="hydraulic-trace-title">
-      <div class="hydraulic-trace__heading">
-        <div>
-          <p>Aquifer response</p>
-          <h2 id="hydraulic-trace-title">Drawdown after a change in pumping rate</h2>
-        </div>
-      </div>
-      <svg viewBox="0 0 640 156" role="img" aria-labelledby="trace-svg-title trace-svg-description">
-        <title id="trace-svg-title">Conceptual pumping and drawdown time series</title>
-        <desc id="trace-svg-description">
-          Schematic diagram of pumping rate and drawdown as functions of time.
-        </desc>
-        <g class="hydraulic-trace__grid" aria-hidden="true">
-          <line x1="92" y1="26" x2="620" y2="26"></line>
-          <line x1="92" y1="76" x2="620" y2="76"></line>
-          <line x1="92" y1="126" x2="620" y2="126"></line>
-        </g>
-        <text x="0" y="32">Q(t)</text>
-        <text x="0" y="132">s(t)</text>
-        <path class="hydraulic-trace__forcing" data-trace-path d="M92 26 H218 V60 H620"></path>
-        <path
-          class="hydraulic-trace__response"
-          data-trace-path
-          d="M92 126 C148 126 184 125 218 120 C278 111 309 96 357 86 C426 72 501 68 620 66"
-        ></path>
-        <circle class="hydraulic-trace__point hydraulic-trace__point--forcing" cx="218" cy="60" r="4"></circle>
-        <circle class="hydraulic-trace__point hydraulic-trace__point--response" cx="357" cy="86" r="4"></circle>
-      </svg>
+    <div class="hydraulic-trace__heading">
+      <p>Aquifer response</p>
+      <h2 id="hydraulic-trace-title">Drawdown after a change in pumping rate</h2>
+    </div>
+    <div class="hydraulic-trace" data-aquifer-study>
       <ol class="hydraulic-trace__steps">
-        <li><span>01</span><strong>Pumping schedule</strong></li>
-        <li><span>02</span><strong>Drawdown</strong></li>
-        <li><span>03</span><strong>Aquifer model</strong></li>
-        <li><span>04</span><strong>Parameter estimation</strong></li>
+        {["Pumping schedule", "Drawdown", "Aquifer model", "Parameter estimation"].map((step, index) => (
+          <li data-aquifer-step><span>0{index + 1}</span><strong>{step}</strong></li>
+        ))}
       </ol>
-    </aside>
+      <figure class="aquifer-plot">
+        <svg viewBox="0 0 560 320" role="img" aria-labelledby="trace-svg-title trace-svg-description">
+          <title id="trace-svg-title">Conceptual pumping and drawdown time series</title>
+          <desc id="trace-svg-description">Schematic diagram of pumping rate and drawdown as functions of time.</desc>
+          {[104, 155, 206, 257].map((y) => <path class="plot-grid" d={`M60 ${y}H530`} />)}
+          <rect class="plot-frame" x="60" y="27" width="470" height="255" />
+          {[107, 154, 201, 248, 295, 342, 389, 436, 483].map((x) => <path class="plot-tick" d={`M${x} 27v8M${x} 282v-8`} />)}
+          {[78, 129, 180, 231].map((y) => <path class="plot-tick" d={`M60 ${y}h8M530 ${y}h-8`} />)}
+          <text x="16" y="81">Q(t)</text><text x="16" y="182">s(t)</text>
+          <g class="plot-layer" data-plot-layer><path class="plot-flow" d="M68 105H190V57H522" /></g>
+          <g class="plot-layer" data-plot-layer>
+            {[[82,146],[138,146],[198,148],[234,159],[272,181],[315,204],[364,224],[415,237],[475,246],[518,252]].map(([x,y]) => <circle cx={x} cy={y} r="4" />)}
+          </g>
+          <g class="plot-layer" data-plot-layer>
+            <path class="plot-model" d="M68 146H190C226 177 268 205 322 222S442 246 522 249" />
+            <path class="plot-lag" d="M68 146H185C226 146 244 167 267 179S352 233 522 252" />
+          </g>
+          <g class="plot-layer" data-plot-layer><path class="plot-band" d="M190 147C227 142 261 161 286 173S382 223 522 230V266C391 266 325 237 281 204S221 161 190 147Z" /></g>
+        </svg>
+      </figure>
+    </div>
   </div>
 </section>
 </div>

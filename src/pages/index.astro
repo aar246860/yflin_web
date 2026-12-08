@@ -1,5 +1,11 @@
 ---
 import { getCollection } from "astro:content";
+import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "../styles/tokens.css";
+import "../styles/editorial-home.css";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
@@ -76,8 +82,10 @@ const homeSchema = [
 >
   <HomeResearchHero />
 
-  <FeaturedResearchFilms />
-  <PapersRereviewedFeature />
+  <div class="home-cinema">
+    <FeaturedResearchFilms />
+    <PapersRereviewedFeature />
+  </div>
 
   <section class="home-section home-team" aria-labelledby="team-title">
     <div class="home-shell">
@@ -106,8 +114,8 @@ const homeSchema = [
           {activityPhotos.map((photo, index) => (
             <figure class={`team-photo team-photo--${index + 1}`}>
               <picture>
-                <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 640px) 100vw, 34vw" />
-                <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 640px) 100vw, 34vw" />
+                <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 740px) 44vw, 25vw" />
+                <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
                 <img src={withBase(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
               </picture>
               <figcaption>{photo.label}</figcaption>
@@ -130,10 +138,10 @@ const homeSchema = [
             <span class="home-program__number">{program.number}</span>
             <div class="home-program__body">
               <h3>{program.title}</h3>
-              <p>{program.description}</p>
-              <p class="home-program__evidence">{program.evidence}</p>
+              <div><p>{program.description}</p>
+              {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}</div>
             </div>
-            <a class="home-text-link" href={withBase(program.link)}>Open research line <span aria-hidden="true">→</span></a>
+            <a class="home-text-link" href={withBase(program.link)}>Explore theme <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -146,7 +154,7 @@ const homeSchema = [
         <h2 id="evidence-title">The group’s research</h2>
       </div>
       <div class="home-proof__numbers" aria-label="Research overview">
-        <div><strong>{publicRecords.length}</strong><span>publications in the archive</span></div>
+        <div><strong>{publicRecords.length}</strong><span>peer-reviewed publications</span></div>
         <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
         <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
       </div>
@@ -177,7 +185,7 @@ const homeSchema = [
               {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
               <p class="home-publication-list__links">
                 {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
-                <a href={withBase("/publications/")}>Publication archive</a>
+                <a href={withBase(`/publications/#publication-${publication?.id}`)}>View publication</a>
               </p>
             </div>
             {publication && (() => {
@@ -246,206 +254,7 @@ const homeSchema = [
 </BaseLayout>
 
 <script>
-  let homeRevealObserver: IntersectionObserver | undefined;
-  let homePosterObserver: IntersectionObserver | undefined;
-
-  const clearHomeReveals = () => {
-    homeRevealObserver?.disconnect();
-    homePosterObserver?.disconnect();
-    homeRevealObserver = undefined;
-    homePosterObserver = undefined;
-  };
-
-  const loadDeferredPoster = (video: HTMLVideoElement) => {
-    const poster = video.dataset.deferredPoster;
-    if (!poster) return;
-    video.poster = poster;
-    delete video.dataset.deferredPoster;
-  };
-
-  const mountHomeReveals = () => {
-    const page = document.querySelector<HTMLElement>(".research-home");
-    if (!page || page.dataset.revealsReady === "true") return;
-    page.dataset.revealsReady = "true";
-
-    clearHomeReveals();
-
-    const videos = Array.from(page.querySelectorAll<HTMLVideoElement>("video[data-deferred-poster]"));
-    if (!("IntersectionObserver" in window)) {
-      videos.forEach(loadDeferredPoster);
-      return;
-    }
-    homePosterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        loadDeferredPoster(entry.target as HTMLVideoElement);
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "500px 0px", threshold: 0.01 });
-    videos.forEach((video) => homePosterObserver?.observe(video));
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const motionStyles = getComputedStyle(document.documentElement);
-    const revealDuration = Number.parseFloat(motionStyles.getPropertyValue("--motion-reveal-ms")) || 520;
-    const revealDistance = motionStyles.getPropertyValue("--motion-reveal-distance").trim() || "14px";
-    const revealEase = motionStyles.getPropertyValue("--ease-emphasized").trim() || "cubic-bezier(0.16, 1, 0.3, 1)";
-    const targets = Array.from(page.querySelectorAll<HTMLElement>(
-      ".home-section-heading, .home-team__photos, .home-program-list, .home-proof__numbers, .home-proof__grid, .home-publication-list, .home-collaborate__grid",
-    ));
-
-    homeRevealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.animate(
-          [
-            { opacity: 0, transform: `translateY(${revealDistance})` },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: revealDuration, easing: revealEase },
-        );
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -8%", threshold: 0.08 });
-    targets.forEach((target) => homeRevealObserver?.observe(target));
-  };
-
-  mountHomeReveals();
-  document.addEventListener("astro:page-load", mountHomeReveals);
-  document.addEventListener("astro:before-swap", clearHomeReveals);
+  import { mountEditorialHome } from "../lib/editorial-home";
+  document.addEventListener("astro:page-load", mountEditorialHome);
+  mountEditorialHome();
 </script>
-
-<style is:global>
-  .research-home { --home-ink: #10252a; --home-muted: #52676c; --home-paper: #f6f8f5; --home-blue: #1f6f6d; --home-red: #a14a36; --home-ochre: #d1aa58; --home-rule: #c9d5d0; }
-  .home-shell { width: min(1180px, calc(100% - 3rem)); margin: 0 auto; }
-  .home-kicker { color: var(--home-blue); font-size: 0.76rem; font-weight: 750; letter-spacing: 0.08em; line-height: 1.4; margin: 0; text-transform: uppercase; }
-  .home-button { align-items: center; border: 1px solid var(--home-ink); display: inline-flex; font-size: 0.9rem; font-weight: 700; justify-content: center; min-height: 3rem; padding: 0.8rem 1.05rem; transition: transform 160ms ease, background 160ms ease, color 160ms ease; }
-  .home-button:hover, .home-button:focus-visible { transform: translateY(-2px); }
-  .home-button--dark { background: var(--home-ink); color: #fff; }
-  .home-section { padding: 7rem 0; }
-  .home-section:nth-of-type(even) { background: #fff; }
-  .home-section-heading { display: grid; gap: 0.8rem; max-width: 830px; }
-  .home-section-heading h2 { color: var(--home-ink); font-size: 3.8rem; letter-spacing: 0; line-height: 1.02; }
-  .home-section-heading p:not(.home-kicker) { color: var(--home-muted); font-size: 1.06rem; line-height: 1.75; max-width: 720px; }
-  .home-section-heading--split { align-items: end; display: flex; gap: 2rem; justify-content: space-between; max-width: none; }
-  .home-section-heading--split > div { max-width: 830px; }
-  .home-text-link { color: var(--home-ink); display: inline-flex; font-size: 0.88rem; font-weight: 750; gap: 0.55rem; width: fit-content; }
-  .home-text-link:hover, .home-text-link:focus-visible { color: var(--home-blue); }
-  .home-proof__numbers { border-bottom: 1px solid var(--home-rule); border-top: 1px solid var(--home-rule); display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; }
-  .home-proof__numbers div { display: grid; gap: 0.45rem; padding: 1.5rem 1.1rem 1.5rem 0; }
-  .home-proof__numbers div + div { border-left: 1px solid var(--home-rule); padding-left: 1.1rem; }
-  .home-proof { background: var(--home-ink) !important; color: #fff; }
-  .home-proof .home-kicker { color: #9ed7d1; }
-  .home-proof .home-section-heading h2, .home-proof .home-boundary-note h3, .home-proof .home-trajectory span { color: #fff; }
-  .home-proof .home-section-heading p:not(.home-kicker), .home-proof .home-proof__numbers span, .home-proof .home-trajectory small, .home-proof .home-boundary-note p:not(.home-kicker) { color: #c7d5d2; }
-  .home-proof .home-text-link, .home-proof .home-boundary-note a { color: #fff; }
-  .home-proof .home-proof__numbers, .home-proof .home-proof__numbers div + div, .home-proof .home-trajectory, .home-proof .home-trajectory li { border-color: rgb(255 255 255 / 0.24); }
-  .home-proof__numbers strong { color: var(--home-ochre); font-size: 4.5rem; font-weight: 650; letter-spacing: 0; line-height: 0.9; }
-  .home-proof__numbers span { color: var(--home-muted); font-size: 0.88rem; line-height: 1.45; max-width: 170px; }
-  .home-proof__grid { display: grid; gap: 5rem; grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr); margin-top: 4.5rem; }
-  .home-trajectory { border-top: 1px solid var(--home-rule); list-style: none; margin: 1.25rem 0 0; padding: 0; }
-  .home-trajectory li { border-bottom: 1px solid var(--home-rule); display: grid; gap: 0.25rem; grid-template-columns: minmax(180px, 0.45fr) 1fr; padding: 1rem 0; }
-  .home-trajectory span { color: var(--home-ink); font-weight: 700; }
-  .home-trajectory small { color: var(--home-muted); font-size: 0.9rem; line-height: 1.55; }
-  .home-boundary-note { border-left: 3px solid var(--home-ochre); padding: 0.2rem 0 0.2rem 1.35rem; }
-  .home-boundary-note h3 { color: var(--home-ink); font-size: 1.35rem; line-height: 1.35; margin: 0.7rem 0; }
-  .home-boundary-note p:not(.home-kicker) { color: var(--home-muted); line-height: 1.7; margin-bottom: 1.1rem; }
-  .home-team { background: var(--home-paper); }
-  .home-team__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; margin-top: 3.5rem; }
-  .home-team__people { display: grid; gap: 4rem; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .home-team__people > p { color: var(--home-muted); line-height: 1.7; }
-  .home-team__people ul { border-top: 1px solid var(--home-rule); list-style: none; margin: 0; padding: 0; }
-  .home-team__people li { border-bottom: 1px solid var(--home-rule); display: grid; gap: 0.22rem; padding: 0.8rem 0; }
-  .home-team__people strong { color: var(--home-ink); font-size: 0.98rem; }
-  .home-team__people span { color: var(--home-muted); font-size: 0.82rem; }
-  .home-team__photos { display: grid; gap: 0.8rem; grid-template-columns: 1.5fr repeat(3, 1fr); grid-template-rows: 310px; min-height: 0; }
-  .team-photo { margin: 0; min-height: 0; overflow: hidden; position: relative; }
-  .team-photo--1 { grid-row: auto; }
-  .team-photo picture { display: block; height: 100%; }
-  .team-photo img { display: block; height: 100%; object-fit: cover; transition: transform 360ms ease; width: 100%; }
-  .team-photo:hover img { transform: scale(1.035); }
-  .team-photo figcaption { background: linear-gradient(transparent, rgb(20 35 43 / 0.75)); bottom: 0; color: #fff; font-size: 0.76rem; left: 0; padding: 2rem 0.8rem 0.7rem; position: absolute; right: 0; }
-  .home-programs { background: #e8f0ed !important; }
-  .home-program-list { border-top: 1px solid var(--home-rule); margin-top: 3.8rem; }
-  .home-program { align-items: start; border-bottom: 1px solid var(--home-rule); display: grid; gap: 2rem; grid-template-columns: 4rem minmax(0, 1fr) auto; padding: 2rem 0; }
-  .home-program__number { color: var(--home-muted); font-variant-numeric: tabular-nums; font-weight: 700; }
-  .home-program__body { max-width: 680px; }
-  .home-program__body h3 { color: var(--home-ink); font-size: 2rem; line-height: 1.15; margin: 0 0 0.6rem; }
-  .home-program__body p { color: var(--home-muted); line-height: 1.68; margin: 0; }
-  .home-program__evidence { border-left: 2px solid var(--home-blue); font-size: 0.83rem; margin-top: 0.9rem !important; padding-left: 0.8rem; }
-  .home-program--lag .home-program__evidence { border-color: var(--home-red); }
-  .home-program--uncertainty .home-program__evidence { border-color: var(--home-ochre); }
-  .home-program--thermal .home-program__evidence { border-color: #8c5a51; }
-  .home-films { background: var(--home-ink); color: #fff; }
-  .home-films .home-section-heading h2, .home-films .home-section-heading p:not(.home-kicker), .home-films .home-text-link { color: #fff; }
-  .home-films .home-kicker { color: #9bc9c4; }
-  .home-film-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3.8rem; }
-  .home-film { border-top: 1px solid rgb(255 255 255 / 0.35); display: grid; gap: 0.8rem; padding-top: 1rem; }
-  .home-film__meta { color: #9bc9c4; display: flex; font-size: 0.73rem; font-weight: 750; justify-content: space-between; letter-spacing: 0.06em; text-transform: uppercase; }
-  .home-film video { background: #081116; display: block; height: auto; margin: 0; width: 100%; }
-  .home-film h3 { color: #fff; font-size: 1.25rem; line-height: 1.25; margin: 0; }
-  .home-film p { color: #c9d5d3; font-size: 0.92rem; line-height: 1.62; }
-  .home-film__scope { border-left: 2px solid #d0a95c; font-size: 0.8rem !important; padding-left: 0.7rem; }
-  .home-publication-list { border-top: 1px solid var(--home-rule); margin-top: 3.6rem; }
-  .home-publication-list article { align-items: center; border-bottom: 1px solid var(--home-rule); display: grid; gap: 4rem; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.85fr); padding: 2.3rem 0; }
-  .home-publication-list__copy { display: grid; gap: 0.8rem; }
-  .home-publication-list__meta { align-items: center; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .home-publication-list__meta span { border-left: 1px solid var(--home-rule); padding-left: 0.8rem; }
-  .home-publication-list time { color: var(--home-blue); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.05em; }
-  .home-publication-list h3 { color: var(--home-ink); font-size: 1.8rem; line-height: 1.2; margin: 0; }
-  .home-publication-list p, .home-publication-list span { color: var(--home-muted); font-size: 0.88rem; line-height: 1.55; margin: 0; }
-  .home-publication-list__plain { font-size: 1rem !important; line-height: 1.7 !important; max-width: 680px; }
-  .home-publication-list__citation { font-size: 0.78rem !important; line-height: 1.55 !important; }
-  .home-publication-list__links { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .home-publication-list__links a { color: var(--home-blue); font-size: 0.82rem; font-weight: 750; }
-  .home-publication-list__visual { margin: 0; min-width: 0; }
-  .home-publication-list__visual video { aspect-ratio: 16 / 9; background: #081116; display: block; height: auto; object-fit: cover; width: 100%; }
-  .home-publication-list__visual figcaption { color: var(--home-muted); font-size: 0.72rem; margin-top: 0.55rem; }
-  .home-student-note { color: var(--home-muted); font-size: 0.84rem; margin-top: 1.25rem; }
-  .home-collaborate { background: var(--home-ochre); }
-  .home-collaborate__grid { align-items: end; display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr); }
-  .home-collaborate h2 { color: var(--home-ink); font-size: 4rem; letter-spacing: 0; line-height: 1; }
-  .home-collaborate p { color: var(--home-ink); line-height: 1.7; margin-bottom: 1.5rem; }
-  .home-note-list { border-top: 1px solid var(--home-rule); margin-top: 3.5rem; }
-  .home-note-list a { align-items: start; border-bottom: 1px solid var(--home-rule); display: grid; gap: 1.2rem; grid-template-columns: 7rem minmax(0, 1fr) auto; padding: 1.2rem 0; }
-  .home-note-list a:hover strong, .home-note-list a:focus-visible strong { color: var(--home-blue); }
-  .home-note-list time { color: var(--home-muted); font-size: 0.8rem; }
-  .home-note-list span { color: var(--home-muted); display: grid; gap: 0.25rem; line-height: 1.55; }
-  .home-note-list strong { color: var(--home-ink); }
-  .home-concepts { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 2rem; }
-  .home-concepts a { border: 1px solid var(--home-rule); color: var(--home-muted); font-size: 0.8rem; padding: 0.55rem 0.7rem; }
-  .home-concepts a:hover, .home-concepts a:focus-visible { border-color: var(--home-blue); color: var(--home-blue); }
-  @media (max-width: 900px) {
-    .home-shell { width: min(720px, calc(100% - 2rem)); }
-    .home-proof__grid, .home-team__grid, .home-collaborate__grid, .home-publication-list article { grid-template-columns: 1fr; }
-    .home-proof__grid, .home-team__grid { gap: 3rem; }
-    .home-team__people { gap: 2.5rem; grid-template-columns: 1fr; }
-    .home-team__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 250px); }
-    .home-program { grid-template-columns: 3rem minmax(0, 1fr); }
-    .home-program > .home-text-link { grid-column: 2; }
-  }
-  @media (max-width: 640px) {
-    .home-section { padding: 5rem 0; }
-    .home-section-heading--split { align-items: start; flex-direction: column; }
-    .home-proof__numbers { grid-template-columns: 1fr; }
-    .home-proof__numbers div, .home-proof__numbers div + div { border-left: 0; padding: 1rem 0; }
-    .home-proof__numbers div + div { border-top: 1px solid var(--home-rule); }
-    .home-trajectory li { grid-template-columns: 1fr; }
-    .home-section-heading h2, .home-collaborate h2 { font-size: 2.45rem; }
-    .home-proof__numbers strong { font-size: 3.4rem; }
-    .home-team__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 170px); min-height: 0; }
-    .home-film-grid { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
-    .team-photo--1 { grid-row: auto; }
-    .team-photo { aspect-ratio: auto; }
-    .home-program { gap: 1rem; grid-template-columns: 2rem minmax(0, 1fr); }
-    .home-program > .home-text-link { grid-column: 2; }
-    .home-publication-list article, .home-note-list a { grid-template-columns: 1fr; gap: 1.2rem; }
-    .home-publication-list h3 { font-size: 1.45rem; }
-    .home-note-list a > span:last-child { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-button, .team-photo img { transition: none; }
-    .home-button:hover, .home-button:focus-visible { transform: none; }
-    .team-photo:hover img { transform: none; }
-  }
-</style>

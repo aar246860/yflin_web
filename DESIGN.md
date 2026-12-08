@@ -1,5 +1,13 @@
 # Lin Groundwater Hydraulics Group: Design Contract
 
+## Phase 1 homepage prototype
+
+The editorial homepage uses warm mineral paper, deep aquifer slate around video, and thin hydraulic blue rules. Newsreader sets the headings, Inter sets reading and interface text, and JetBrains Mono marks coordinates, indices, and publication metadata. The actual group photograph and original research media anchor the page. Typography and rules organize the research themes and publication list.
+
+The interactive head field is a visual schematic. The separate aquifer plot shows pumping, observations, model curves, and an uncertainty band in sequence. Native video controls remain available. The reduced motion preference shows a static field and every plot layer, and uses native scrolling.
+
+The tokens live in `src/styles/tokens.css`. Phase 1 applies them to the homepage, with the existing Astro router handling navigation.
+
 ## 0. Research Log
 
 - **Reference structure**: reviewed the public EARTHE Lab / EARTH Lab pattern of a clear mission, people, research areas, engagement, and outputs. The site borrows the sequence of ideas, not its code, copy, branding, or imagery.

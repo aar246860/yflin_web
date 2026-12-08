@@ -164,7 +164,7 @@ export const activityPhotos: ActivityPhoto[] = [
   {
     src: "/media/team-life/jpgu-2026/jpgu-2026-team-dinner.jpg",
     alt: "Research team dinner during the JpGU 2026 trip.",
-    label: "Working dinner",
+    label: "Group dinner",
   },
 ];
 

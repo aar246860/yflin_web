@@ -4,7 +4,7 @@ export type ResearchProgram = {
   title: string;
   shortTitle: string;
   description: string;
-  evidence: string;
+  evidence?: string;
   link: string;
   tone: "water" | "lag" | "uncertainty" | "thermal";
 };
@@ -16,9 +16,7 @@ export const researchPrograms: ResearchProgram[] = [
     title: "Analytical well hydraulics",
     shortTitle: "Well hydraulics",
     description:
-      "Exact and semi-analytical solutions for pumping, boundaries, islands, streams, faults, and near-well effects.",
-    evidence:
-      "Published solutions address radial flow, boundary effects, island aquifers, and wellbore conditions.",
+      "Exact and semi-analytical solutions for radial flow during pumping in aquifers with streams, faults, or coastal boundaries and near wells with storage or skin effects.",
     link: "/projects/",
     tone: "water",
   },
@@ -40,9 +38,9 @@ export const researchPrograms: ResearchProgram[] = [
     title: "Transformation uncertainty in inverse interpretation",
     shortTitle: "Transformation uncertainty",
     description:
-      "We compare estimates of hydraulic and thermal properties obtained by fitting different analytical models to the same observations.",
+      "We compare estimates of hydraulic and thermal properties obtained by applying different analytical models to the same field observations.",
     evidence:
-      "Case studies and numerical experiments quantify the effect of model choice.",
+      "Field case studies and synthetic numerical simulations quantify the effect of model choice.",
     link: "/concepts/transformation-uncertainty/",
     tone: "uncertainty",
   },
@@ -54,7 +52,7 @@ export const researchPrograms: ResearchProgram[] = [
     description:
       "We study how groundwater flow and heat storage in boreholes affect thermal response tests and shallow geothermal system design.",
     evidence:
-      "Recent work includes Wang et al. (2026), Case Studies in Thermal Engineering, DOI 10.1016/j.csite.2026.107695, together with analytical heat-transport studies.",
+      "Recent work includes Wang et al. (2026), Case Studies in Thermal Engineering, DOI 10.1016/j.csite.2026.107695, together with analytical studies of subsurface heat transport.",
     link: "/concepts/subsurface-energy-intelligence/",
     tone: "thermal",
   },

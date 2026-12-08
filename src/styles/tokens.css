@@ -1,0 +1,20 @@
+:root {
+  --editorial-paper: #f6f4ef;
+  --editorial-paper-raised: #efece4;
+  --editorial-rule: rgba(20, 28, 34, 0.12);
+  --editorial-slate: #0e171e;
+  --editorial-slate-raised: #15222c;
+  --editorial-dark-rule: rgba(246, 244, 239, 0.12);
+  --editorial-ink: #141c22;
+  --editorial-muted: #52606b;
+  --editorial-light-ink: #f4f2ec;
+  --editorial-light-muted: #9aa8b4;
+  --editorial-hydraulic: #1d5b79;
+  --editorial-thermal: #c85a32;
+  --editorial-display: "Newsreader Variable", Georgia, serif;
+  --editorial-sans: "Inter Variable", Arial, sans-serif;
+  --editorial-mono: "JetBrains Mono", monospace;
+  --editorial-radius: 3px;
+  --editorial-section: clamp(5rem, 10vw, 9rem);
+  --editorial-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
