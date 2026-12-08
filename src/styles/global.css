@@ -3572,6 +3572,15 @@ img {
   padding-left: 1.2rem;
 }
 
+.article-body ol {
+  list-style: decimal outside;
+  padding-inline-start: 1.6rem;
+}
+
+.article-body ol > li + li {
+  margin-block-start: .6rem;
+}
+
 .comments-panel {
   background: rgb(var(--surface-rgb) / 0.78);
   border: 1px solid var(--line);

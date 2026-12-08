@@ -25,9 +25,14 @@ import { canonicalAnswers } from "../data/canonicalAnswers";
 const concepts = (await getCollection("concepts", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const notes = (await getCollection("field-notes", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+const featuredNoteIds = new Set([
+  "toward-vericoding-in-groundwater-research",
+  "why-coding-agents-degrade-academic-prose",
+  "when-does-a-pumping-test-need-lagging-darcy-law",
+  "drawdown-is-measured-transmissivity-is-interpreted",
+]);
+const notes = (await getCollection("field-notes", ({ id, data }) => !data.draft && featuredNoteIds.has(id)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 const imageVariant = (path: string, width: number, extension: "avif" | "webp") => path.replace(/\.jpg$/i, `-${width}.${extension}`);
