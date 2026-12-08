@@ -192,10 +192,10 @@ for (const viewport of VIEWPORTS) {
     );
     await expect(
       page.locator('.nav-links a[href$="/xiaolin/"]'),
-    ).toHaveText(`AI 入侵中 · ${activeRoster.length}`);
+    ).toHaveText(`AI Arena · ${activeRoster.length}`);
     await expect(
       page.locator('.site-footer a[href$="/xiaolin/"]'),
-    ).toHaveText(`AI 入侵中 · ${activeRoster.length}`);
+    ).toHaveText(`AI Arena · ${activeRoster.length}`);
     await expect(page.locator(".xiaolin-kicker")).toContainText(
       "小林房間 / AI 天下武鬥大會",
     );
