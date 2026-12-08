@@ -1,7 +1,8 @@
 import * as T from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { flowPath, sparkTexture } from "./pr30/flow-path.js";
 import { beat, pauseAt, holdClock, lock, snap, unit } from "../utils/juice.js";
 import { crystalMap, mineral } from "./pr30/mineral.js";
+import { stageInView } from "./utils/stage-visibility";
 import { postFX } from "./pr30/post-fx";
 
 const start = 1.72;
@@ -10,7 +11,7 @@ const radius = 1.77;
 const bore = 0.16;
 
 // A sector with an open bore and two sawn vertical faces.
-function coreSlice(height: number) {
+function coreSlice(height: number, cap = false) {
   const vertices: number[] = [],
     indices: number[] = [];
   const point = (r: number, a: number, top: number) => {
@@ -20,7 +21,7 @@ function coreSlice(height: number) {
       0.054 * Math.sin(2.6 * x + 0.8 * z) +
       0.032 * Math.cos(3.4 * z - 0.85 * x) +
       0.012 * Math.cos(6 * x + 4 * z);
-    return [x, (top - 0.5) * height + fold, z];
+    return [x, (top - 0.5) * height + fold * (1 - (cap ? top : 0)), z];
   };
   const patch = (
     nx: number,
@@ -43,8 +44,8 @@ function coreSlice(height: number) {
   patch(84, 18, (u, v) => point(radial(1 - v), angle(u), 0));
   patch(84, 1, (u, v) => point(radius, angle(1 - u), v));
   patch(84, 1, (u, v) => point(bore, angle(u), v));
-  patch(24, 1, (u, v) => point(radial(u), start, v));
-  patch(24, 1, (u, v) => point(radial(1 - u), start + arc, v));
+  patch(24, 1, (u, v) => point(radial(1 - u), start, v));
+  patch(24, 1, (u, v) => point(radial(u), start + arc, v));
   const geometry = new T.BufferGeometry();
   geometry.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
   const uv = [];
@@ -59,59 +60,51 @@ function coreSlice(height: number) {
   return geometry;
 }
 
-function headSurface() {
-  const positions: number[] = [],
-    indices: number[] = [];
-  const columns = 88,
-    rows = 34;
-  for (let j = 0; j <= rows; j++) {
-    for (let i = 0; i <= columns; i++) {
-      const r = bore + ((radius - bore) * j) / rows,
-        a = start + (arc * i) / columns;
-      positions.push(r * Math.cos(a), 0, r * Math.sin(a));
-      if (i < columns && j < rows) {
-        const k = positions.length / 3 - 1;
-        indices.push(
-          k,
-          k + 1,
-          k + columns + 1,
-          k + 1,
-          k + columns + 2,
-          k + columns + 1,
-        );
-      }
-    }
-  }
-  const geometry = new T.BufferGeometry();
-  geometry.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
-  geometry.setIndex(indices);
-  const uniforms = { pulse: { value: 0 }, front: { value: -1 } };
-  const material = new T.ShaderMaterial({
-    side: T.DoubleSide,
-    uniforms,
-    transparent: true,
-    depthWrite: false,
-    vertexShader: `uniform float pulse,front; varying float elevation,r;
-    void main() {
-      r=length(position.xz);
-      float cone=exp(-r*r/.62);
-      float travel=smoothstep(-.22,.22,front-r);
-      elevation=.90-(.32+pulse*travel*.43)*cone;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,elevation,position.z,1.);
-    }`,
-    fragmentShader: `uniform float pulse,front; varying float elevation,r;
-    void main() {
-      float iso=elevation*49.;
-      float line=1.-smoothstep(0.,max(fwidth(iso),.024),abs(fract(iso+.5)-.5));
-      vec3 face=normalize(cross(dFdx(vec3(r,elevation,gl_FragCoord.z)),dFdy(vec3(r,elevation,gl_FragCoord.z))));
-      vec3 c=mix(vec3(.14,.23,.28),vec3(.52,.66,.70),smoothstep(.23,.90,elevation));
-      c+=line*vec3(.24,.27,.28)+.015*abs(face.z);
-      c=mix(c,vec3(.18,.49,.61),pulse*exp(-pow((r-front)*8.,2.)));
-      gl_FragColor=vec4(c,.59+line*.27);
-      #include <colorspace_fragment>
-    }`,
-  });
-  return { surface: new T.Mesh(geometry, material), uniforms };
+// Displace the mineral's own upper face. The bore and the two exposed cut
+// faces meet the same hydraulic head contours even during a pumping impulse.
+function drawdownCap(stone: T.MeshPhysicalMaterial, height: number) {
+  const pulse = { value: 0 },
+    front = { value: 0 };
+  const mineralShader = stone.onBeforeCompile;
+  stone.onBeforeCompile = function (shader, renderer) {
+    mineralShader.call(this, shader, renderer);
+    Object.assign(shader.uniforms, { pump: pulse, travel: front });
+    shader.vertexShader =
+      "uniform float pump,travel; varying vec3 capCoords;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+      float radius=length(position.xz);
+      float lid=smoothstep(-${height * 0.32},${height * 0.48},position.y);
+      float cone=exp(-radius*radius/.68);
+      transformed.y-=lid*cone*(.38+.22*pump*smoothstep(-.20,.20,travel-radius));
+      capCoords=vec3(position.xz,position.y);`,
+      );
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <beginnormal_vertex>",
+      `#include <beginnormal_vertex>
+      if(normal.y>.95 && position.y>${height * 0.46}) {
+        float r=length(position.xz);
+        float slope=exp(-r*r/.68)*(.38+.22*pump*smoothstep(-.20,.20,travel-r))*2./.68;
+        objectNormal=normalize(vec3(-slope*position.x,1.,-slope*position.z));
+      }`,
+    );
+    shader.fragmentShader =
+      "varying vec3 capCoords;\n" +
+      shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `
+      float r=length(capCoords.xy);
+      float phase=log(1.+2.1*r)*12.;
+      float edge=abs(fract(phase+.5)-.5);
+      float contour=1.-smoothstep(0.,max(.019,fwidth(phase)*.85),edge);
+      float lid=smoothstep(${height * 0.49},${height * 0.5},capCoords.z);
+      vec3 line=mix(vec3(.052,.10,1.0),vec3(.38,1.22,1.68),1.-smoothstep(.18,1.76,r));
+      outgoingLight+=lid*line*contour*1.65;
+      #include <opaque_fragment>`,
+      );
+  };
+  return { pulse, front };
 }
 
 // Bake the presentation's light cards once into a small reflection map.
@@ -161,7 +154,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   });
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 0.99;
   renderer.transmissionResolutionScale = 0.45;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
@@ -175,7 +168,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   scene.environmentIntensity = 0.29;
   const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 35);
   const film = postFX(renderer, scene, camera);
-  const key = new T.DirectionalLight(0xdceaff, 2.35);
+  const key = new T.DirectionalLight(0xdaf1ff, 0.87);
   key.position.set(-3, 6, 4);
   key.castShadow = true;
   key.shadow.mapSize.set(512, 512);
@@ -189,9 +182,9 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   });
   key.shadow.normalBias = 0.012;
   key.shadow.bias = -0.00035;
-  const edge = new T.DirectionalLight(0xe4efff, 2.1);
+  const edge = new T.DirectionalLight(0x74cfff, 1.97);
   edge.position.set(4, 4, -3);
-  scene.add(model, key, edge, new T.HemisphereLight(0xbedfff, 0x465173, 1.4));
+  scene.add(model, key, edge, new T.HemisphereLight(0xe2f5ff, 0x486582, 0.18));
 
   function mesh(
     geometry: T.BufferGeometry,
@@ -208,40 +201,73 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   }
   const metal = (color: number, metalness = 0.26, roughness = 0.39) =>
     new T.MeshStandardMaterial({ color, metalness, roughness });
-  const pedestal = metal(0x566888);
-  mesh(new RoundedBoxGeometry(4.36, 0.17, 4.05, 3, 0.027), pedestal, -1.42);
-  mesh(
-    new RoundedBoxGeometry(4.15, 0.09, 3.85, 2, 0.02),
-    metal(0x111e28),
-    -1.54,
-  );
-  mesh(
-    new RoundedBoxGeometry(4.43, 0.045, 4.12, 2, 0.015),
-    metal(0x80919d),
-    -1.61,
-  );
-  const marks: number[] = [];
-  const corners = [
-    [-2.12, -1.97],
-    [2.12, -1.97],
-    [2.12, 1.97],
-    [-2.12, 1.97],
+  const plinthY = -1.31,
+    side = 1.83,
+    corner = 0.95;
+  const outline = [
+    [-corner, -side],
+    [corner, -side],
+    [side, -corner],
+    [side, corner],
+    [corner, side],
+    [-corner, side],
+    [-side, corner],
+    [-side, -corner],
   ];
-  for (let edge = 0; edge < 4; edge++) {
-    const a = corners[edge],
-      b = corners[(edge + 1) % 4];
-    for (let tick = 0; tick < 32; tick++)
-      for (const u of [tick / 32, (tick + 1) / 32]) {
+  const plinthShape = new T.Shape(
+    outline.map(([x, z]) => new T.Vector2(x, -z)),
+  );
+  plinthShape.closePath();
+  function slab(depth: number, y: number, color: number, scale: number) {
+    const geometry = new T.ExtrudeGeometry(plinthShape, {
+      depth,
+      bevelEnabled: true,
+      bevelThickness: 0.014,
+      bevelSize: 0.014,
+      bevelSegments: 2,
+    });
+    geometry.rotateX(-Math.PI / 2);
+    const block = mesh(geometry, metal(color), y);
+    block.scale.set(scale, 1, scale);
+  }
+  slab(0.11, plinthY - 0.13, 0x566888, 1);
+  slab(0.07, plinthY - 0.214, 0x1b273d, 0.963);
+  const shadow = mesh(
+    new T.PlaneGeometry(5.9, 5.9),
+    new T.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader:
+        "varying vec2 p;void main(){p=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader:
+        "varying vec2 p;void main(){gl_FragColor=vec4(.001,.002,.005,.80*(1.-smoothstep(.15,.46,length(p))));}",
+    }),
+    plinthY - 0.25,
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.castShadow = false;
+  const marks: number[] = [];
+  for (let edge = 0; edge < outline.length; edge++) {
+    const a = outline[edge],
+      b = outline[(edge + 1) % outline.length];
+    for (let i = 0; i < 16; i++)
+      for (const t of [i / 16, (i + 1) / 16])
         marks.push(
-          T.MathUtils.lerp(a[0], b[0], u),
-          -1.329,
-          T.MathUtils.lerp(a[1], b[1], u),
+          0.994 * T.MathUtils.lerp(a[0], b[0], t),
+          plinthY + 0.002,
+          0.994 * T.MathUtils.lerp(a[1], b[1], t),
         );
-      }
   }
   for (let i = -7; i <= 7; i++) {
-    const x = (i * 2.12) / 8;
-    marks.push(x, -1.329, 1.97, x, -1.329, 1.97 - (i % 4 === 0 ? 0.14 : 0.065));
+    const x = (i * corner) / 8;
+    marks.push(
+      x,
+      plinthY + 0.002,
+      side * 0.994,
+      x,
+      plinthY + 0.002,
+      side * 0.994 - (i % 4 === 0 ? 0.115 : 0.055),
+    );
   }
   const rule = new T.BufferGeometry().setAttribute(
     "position",
@@ -253,98 +279,90 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
       new T.LineBasicMaterial({ color: 0x8eeaff, toneMapped: false }),
     ),
   );
-  let floor = -1.31;
-  for (const [h, tint, finish] of [
-    [0.28, 0x53616b, 2],
-    [0.1, 0xa6a398, 0],
-    [0.56, 0x74858a, 1],
-    [0.22, 0x354650, 2],
-    [0.18, 0xb6b6ad, 0],
-    [0.18, 0x77858a, 2],
-  ]) {
-    const stone = mineral(tint, finish, h, crystal, bore);
-    stone.side = T.DoubleSide;
-    mesh(coreSlice(h), stone, floor + h / 2);
-    floor += h + 0.006;
+
+  let floor = plinthY + 0.025;
+  const layers = [
+    { h: 0.39, tint: 0x283958, finish: 2 },
+    { h: 0.62, tint: 0x48618a, finish: 1 },
+    { h: 0.32, tint: 0x354b72, finish: 2 },
+    { h: 0.83, tint: 0x719fb9, finish: 0 },
+  ];
+  const top = layers[layers.length - 1];
+  let cap!: ReturnType<typeof drawdownCap>;
+  for (const layer of layers) {
+    const upper = layer === top;
+    const stone = mineral(
+      layer.tint,
+      layer.finish,
+      layer.h,
+      crystal,
+      bore - 0.002,
+    );
+    if (upper) cap = drawdownCap(stone, layer.h);
+    mesh(coreSlice(layer.h, upper), stone, floor + layer.h / 2);
+    floor += layer.h;
   }
-  const { surface, uniforms } = headSurface();
-  model.add(surface);
-  const steel = metal(0xbac6ca, 0.48, 0.22),
-    steelDark = metal(0x263642);
-  const pipe = (
-    r: number,
-    h: number,
-    y: number,
-    material: T.Material,
-    group = model,
-  ) => mesh(new T.CylinderGeometry(r, r, h, 48), material, y, group);
-  pipe(0.1, 2.48, 0.03, steel);
-  // Recessed screen openings across the aquifer interval.
-  for (let i = 0; i < 8; i++) pipe(0.102, 0.026, -0.93 + i * 0.061, steelDark);
+  const mouth = floor - 0.38 * Math.exp((-bore * bore) / 0.68) + 0.018;
+  const screenY = -0.69;
+  const steel = metal(0x60788e, 0.72, 0.19);
   const head = new T.Group();
   model.add(head);
-  head.position.y = 1.2;
-  pipe(0.18, 0.065, 0.025, steel, head);
-  pipe(0.115, 0.18, 0.14, steelDark, head);
-  pipe(0.16, 0.06, 0.25, steel, head);
-  for (let i = 0; i < 6; i++) {
-    const bolt = pipe(0.018, 0.025, 0.068, steelDark, head);
-    bolt.position.x = 0.144 * Math.cos((i * Math.PI) / 3);
-    bolt.position.z = 0.144 * Math.sin((i * Math.PI) / 3);
+  function torus(
+    r: number,
+    tube: number,
+    mat: T.Material,
+    y: number,
+    group = model,
+  ) {
+    const obj = mesh(new T.TorusGeometry(r, tube, 10, 80), mat, y, group);
+    obj.rotation.x = -Math.PI / 2;
+    return obj;
   }
-  // Horizontal discharge elbow, bolted outlet and pressure dial above the casing.
-  const elbow = new T.CurvePath<T.Vector3>();
-  const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
-  elbow.add(new T.LineCurve3(v(0, 0.25, 0), v(0, 0.46, 0)));
-  elbow.add(
-    new T.QuadraticBezierCurve3(
-      v(0, 0.46, 0),
-      v(0, 0.67, 0),
-      v(-0.23, 0.67, 0),
-    ),
-  );
-  elbow.add(new T.LineCurve3(v(-0.23, 0.67, 0), v(-0.62, 0.67, 0)));
-  mesh(new T.TubeGeometry(elbow, 32, 0.073, 20, false), steel, 0, head);
-  const flange = pipe(0.121, 0.06, 0.67, steel, head);
-  flange.rotation.z = Math.PI / 2;
-  flange.position.x = -0.61;
-  const outlet = pipe(0.058, 0.004, 0.67, steelDark, head);
-  outlet.rotation.z = Math.PI / 2;
-  outlet.position.x = -0.643;
-  const dial = pipe(0.105, 0.042, 0.49, steelDark, head);
-  dial.rotation.x = Math.PI / 2;
-  dial.position.z = 0.09;
-  const face = pipe(0.088, 0.044, 0.49, metal(0xd5d8d0, 0.1), head);
-  face.rotation.x = Math.PI / 2;
-  face.position.z = 0.094;
-  const needle = mesh(
-    new T.BoxGeometry(0.009, 0.07, 0.006),
-    steelDark,
-    0.51,
-    head,
-  );
-  needle.rotation.z = 0.7;
-  needle.position.set(-0.023, 0.51, 0.119);
+  function casing(r: number, h: number, y: number) {
+    return mesh(new T.CylinderGeometry(r, r, h, 48, 1, true), steel, y);
+  }
+  casing(0.112, mouth - screenY - 0.22, (mouth + screenY + 0.22) / 2);
+  casing(0.112, 0.31, screenY - 0.35);
+  // Open slots interrupt the cylinder around the screened interval.
+  for (let i = 0; i < 8; i++)
+    torus(0.105, 0.011, steel, screenY - 0.18 + i * 0.052);
+  for (let i = 0; i < 4; i++) {
+    const spine = mesh(
+      new T.BoxGeometry(0.015, 0.42, 0.015),
+      steel,
+      screenY + 0.002,
+    );
+    spine.position.x = 0.105 * Math.cos((i * Math.PI) / 2);
+    spine.position.z = 0.105 * Math.sin((i * Math.PI) / 2);
+  }
+  const light = new T.MeshBasicMaterial({
+    color: new T.Color(0x8eeaff).multiplyScalar(1.8),
+    toneMapped: false,
+  });
+  torus(bore, 0.033, steel, 0, head);
+  torus(bore, 0.009, light, 0.033, head);
   const rim = new T.MeshBasicMaterial({
     color: 0xffffff,
-    toneMapped: false,
     transparent: true,
-    opacity: 0,
     depthWrite: false,
-  });
-  const ring = mesh(new T.TorusGeometry(0.19, 0.012, 8, 64), rim, -0.71);
-  ring.rotation.x = -Math.PI / 2;
-
-  const fluxMaterial = new T.MeshBasicMaterial({
-    color: 0x8eeaff,
     toneMapped: false,
   });
-  const flux = mesh(
-    new T.TorusGeometry(0.112, 0.026, 8, 40),
-    fluxMaterial,
-    1.22,
-  );
-  flux.rotation.x = -Math.PI / 2;
+  const ring = torus(0.24, 0.009, rim, mouth + 0.04);
+  const flux = torus(0.113, 0.021, light, mouth);
+  const spark = sparkTexture();
+  const paths = Array.from({ length: 5 }, (_, i) => {
+    const theta = 0.12 + (i * 2 * Math.PI) / 5;
+    const point = (r: number, y: number, a: number) =>
+      new T.Vector3(r * Math.cos(a), y, r * Math.sin(a));
+    // From the exterior toward open slots, through the transmitting formation.
+    const path = new T.CubicBezierCurve3(
+      point(1.78, -0.07 + 0.27 * Math.sin(theta), theta),
+      point(1.34, -0.19 + 0.12 * Math.sin(theta), theta + 0.14),
+      point(0.59, screenY, theta + 0.07),
+      point(0.111, screenY + 0.06 * Math.sin(theta), theta),
+    );
+    return flowPath(model, path, spark, 0.01, 0.021);
+  });
   const clock = holdClock();
   const arrival = 200;
   let held = false;
@@ -360,7 +378,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   let lost = false;
   function draw(now: number) {
     frame = 0;
-    if (!visible || lost || signal.aborted || document.hidden) return;
+    if (!visible || lost || signal.aborted || !stageInView(stage)) return;
     const elapsed = now - started,
       age = elapsed - arrival,
       ms = pauseAt(elapsed, arrival);
@@ -372,34 +390,38 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     previous = now;
     px = T.MathUtils.damp(px, tx, 24, delta);
     py = T.MathUtils.damp(py, ty, 24, delta);
-    const pitch = 0.52 + py,
+    const pitch = 0.45 + py,
       distance = 7.72;
     camera.position.set(
       distance * Math.cos(pitch) * Math.sin(0.73 + px),
-      -0.55 + distance * Math.sin(pitch),
+      -0.31 + distance * Math.sin(pitch),
       distance * Math.cos(pitch) * Math.cos(0.73 + px),
     );
-    camera.lookAt(0, -0.55, 0);
+    camera.lookAt(0, -0.31, 0);
     const compression = ms <= 80 ? snap(ms / 80) : 1 - lock((ms - 80) / 460);
-    head.position.y = 1.2 - 0.18 * compression;
+    head.position.y = mouth - 0.036 * compression;
     head.scale.y = 1 - 0.26 * compression;
     const recovery = unit((ms - 580) / 900);
-    uniforms.pulse.value =
+    cap.pulse.value =
       ms < arrival ? 0 : lock((ms - arrival) / 470) * (1 - recovery) ** 2;
-    uniforms.front.value = ms < arrival ? -1 : 2.4 * unit((ms - arrival) / 560);
+    cap.front.value = ms < arrival ? -1 : 2.4 * unit((ms - arrival) / 560);
     rule.setDrawRange(
       0,
       2 * Math.floor((marks.length / 6) * unit(elapsed / 200)),
     );
     flux.visible = age < 0;
     flux.position.y = T.MathUtils.lerp(
-      1.22,
-      -0.71,
+      mouth,
+      screenY,
       unit(elapsed / arrival) ** 1.8,
     );
     rim.opacity = age < 0 ? 0 : 1 - unit(age / beat.ring);
     rim.color.setHex(age < beat.flash ? 0xffffff : 0x65dfff);
     ring.scale.setScalar(1 + 1.15 * snap(age / beat.ring));
+    const lagged = unit((ms - arrival - 95) / 820);
+    paths.forEach((path, i) =>
+      path.move((0.17 + i * 0.176 + lock(lagged) * 0.92) % 1),
+    );
     film.draw();
     stage.dataset.ready = "";
     if (elapsed < 1570 || Math.abs(px - tx) + Math.abs(py - ty) > 0.00015)
@@ -443,7 +465,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    const half = Math.max(2.57, (3.48 * h) / w);
+    const half = Math.max(1.93, (2.56 * h) / w);
     camera.top = half;
     camera.bottom = -half;
     camera.right = (half * w) / h;
@@ -472,7 +494,8 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     resize.disconnect();
     const materials = new Set<T.Material>();
     model.traverse((object) => {
-      if (object instanceof T.Mesh || object instanceof T.LineSegments) {
+      if (object instanceof T.Sprite) materials.add(object.material);
+      else if (object instanceof T.Mesh || object instanceof T.LineSegments) {
         object.geometry.dispose();
         materials.add(object.material);
       }
@@ -480,6 +503,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     materials.forEach((m) => m.dispose());
     film.dispose();
     crystal.dispose();
+    spark.dispose();
     key.shadow.dispose();
     reflections.dispose();
     renderer.dispose();

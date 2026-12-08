@@ -3,6 +3,8 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import vertexShader from "./campus.vert.glsl?raw";
 import photoShader from "./campus.frag.glsl?raw";
+import { stageInView } from "../utils/stage-visibility";
+import { flowPath, sparkTexture } from "./flow-path.js";
 import { beat, unit, snap } from "../../utils/juice.js";
 
 const V = T.Vector3;
@@ -45,20 +47,16 @@ function station(root, photo, sill, code, aspect, height, position) {
   node.position.copy(position);
   node.add(base);
   root.add(node);
-  const width = height * aspect,
-    isTower = code === "LSU";
+  const width = height * aspect;
   const uniforms = {
     photo: { value: photo },
     sill: { value: sill },
     opacity: { value: 1 },
     focus: { value: 1 },
-    exposure: { value: isTower ? 1.48 : 1.28 },
+    exposure: { value: 1.28 },
     drift: { value: new T.Vector2() },
     pixel: {
-      value: new T.Vector2(
-        1.7 / (isTower ? 573 : 285),
-        1.7 / (isTower ? 1000 : 559),
-      ),
+      value: new T.Vector2(1.7 / 285, 1.7 / 559),
     },
     ink: { value: new T.Color(0x050969) },
     paper: { value: new T.Color(0xf0f1fa) },
@@ -79,7 +77,7 @@ function station(root, photo, sill, code, aspect, height, position) {
     height / 2,
   );
   image.renderOrder = 3;
-  base.rotation.set(0.305, isTower ? -0.24 : -0.2, 0, "XYZ");
+  base.rotation.set(0.305, -0.2, 0, "XYZ");
   const w = width + 0.25,
     depth = 0.91;
   mesh(
@@ -157,11 +155,7 @@ function station(root, photo, sill, code, aspect, height, position) {
   shadow.rotation.x = -Math.PI / 2;
   shadow.renderOrder = 1;
   nameplate(node, code, -0.52);
-  const pin = new V(
-    (isTower ? -0.073 : -0.38) * width,
-    height + 0.12,
-    0.01,
-  ).add(position);
+  const pin = new V(-0.417 * width, height * 0.989, 0.01).add(position);
   return {
     pin,
     update(scan, pan, tilt) {
@@ -172,21 +166,7 @@ function station(root, photo, sill, code, aspect, height, position) {
   };
 }
 
-function sparkTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 128;
-  const ctx = canvas.getContext("2d"),
-    light = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  light.addColorStop(0, "#ffffff");
-  light.addColorStop(0.15, "#9aeaffc0");
-  light.addColorStop(0.5, "#275dff43");
-  light.addColorStop(1, "#1a2ffb00");
-  ctx.fillStyle = light;
-  ctx.fillRect(0, 0, 128, 128);
-  return new T.CanvasTexture(canvas);
-}
-
-function createCampusExchange(renderer, gate, tower) {
+function createCampusExchange(renderer, gate) {
   const scene = new T.Scene(),
     root = new T.Group();
   const camera = new T.OrthographicCamera(-9, 9, 5, -5, 0.1, 60);
@@ -195,141 +175,138 @@ function createCampusExchange(renderer, gate, tower) {
   const key = new T.DirectionalLight(0xdceaff, 2.35);
   key.position.set(-3, 6, 4);
   scene.add(root, key, new T.HemisphereLight(0xbedfff, 0x465173, 1.4));
-  tower.colorSpace = T.SRGBColorSpace;
-  tower.anisotropy = 4;
   const cy = station(
     root,
     gate.texture,
     gate.sill,
     "CYCU",
     285 / 559,
-    2.78,
-    new V(-0.89, -2.14, 0.55),
+    2.57,
+    new V(-1.63, -1.38, 0.8),
   );
-  const ls = station(
-    root,
-    tower,
-    [
-      0.002, 0.002, 0.003, 0.004, 0.005, 0.005, 0.006, 0.007, 0.008, 0.009,
-      0.01, 0.011, 0.012,
-    ],
-    "LSU",
-    573 / 1000,
-    3.12,
-    new V(0.99, -0.89, -0.51),
-  );
-  const a = cy.pin,
-    b = ls.pin;
-  const path = new T.CubicBezierCurve3(
-    a,
-    a.clone().add(new V(0.45, 1.95, 0.15)),
-    b.clone().add(new V(-0.71, 1.06, 0.1)),
-    b,
-  );
-  const segments = 144;
-  const arc = mesh(
-    root,
-    new T.TubeGeometry(path, segments, 0.012, 8, false),
-    plain(0xffffff, { vertexColors: true }),
-  );
-  const uv = arc.geometry.attributes.uv,
-    colors = [],
-    tint = new T.Color(),
-    ice = new T.Color(0x94eeff);
-  for (let j = 0; j < uv.count; j++)
-    colors.push(...tint.setHex(0x405aff).lerp(ice, uv.getX(j)).toArray());
-  arc.geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  const halo = mesh(
-    root,
-    new T.TubeGeometry(path, segments, 0.034, 8, false),
-    plain(0x1a2ffb, {
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-    }),
-  );
-  const ends = [a, b].map((point) => {
+  const spark = sparkTexture();
+  function target(point, index) {
     const anchor = new T.Group();
-    root.add(anchor);
     anchor.position.copy(point);
-    mesh(anchor, new T.SphereGeometry(0.044, 20, 12), plain(0xe6fcff));
-    mesh(anchor, new T.RingGeometry(0.077, 0.089, 64), plain(0x61cbff));
-    return anchor;
-  });
-  const hit = mesh(
-    ends[1],
-    new T.RingGeometry(0.157, 0.173, 72),
-    plain(0x88eeff, { transparent: true, depthWrite: false }),
-  );
-  const bead = mesh(root, new T.SphereGeometry(0.048, 24, 16), plain(0xffffff));
-  const glow = new T.Sprite(
-    new T.SpriteMaterial({
-      map: sparkTexture(),
+    root.add(anchor);
+    mesh(anchor, new T.SphereGeometry(0.049, 16, 12), plain(0xe6fcff));
+    mesh(anchor, new T.RingGeometry(0.103, 0.115, 56), plain(0x61cbff));
+    const hit = mesh(
+      anchor,
+      new T.RingGeometry(0.138, 0.15, 56),
+      plain(0xffffff, { transparent: true, depthWrite: false }),
+    );
+    const ticks = [];
+    for (let i = 0; i < 4; i++) {
+      const angle = (i * Math.PI) / 2;
+      for (const r of [0.15, 0.27])
+        ticks.push(new V(r * Math.cos(angle), r * Math.sin(angle), 0));
+    }
+    const wire = new T.LineBasicMaterial({
+      color: 0x8eeaff,
       transparent: true,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-      toneMapped: false,
-    }),
-  );
-  glow.scale.setScalar(0.59);
-  bead.add(glow);
+      opacity: 0.55,
+    });
+    anchor.add(
+      new T.LineSegments(new T.BufferGeometry().setFromPoints(ticks), wire),
+    );
+    const base = new T.Group();
+    base.position.y = -0.3;
+    base.rotation.x = -1.2;
+    anchor.add(base);
+    mesh(
+      base,
+      new T.RingGeometry(0.23, 0.241, 48),
+      plain(0x526888, { side: T.DoubleSide }),
+    );
+    mesh(
+      base,
+      new T.RingGeometry(0.32, 0.326, 48),
+      plain(0x405277, { side: T.DoubleSide }),
+    );
+    base.add(
+      new T.LineSegments(
+        new T.BufferGeometry().setFromPoints([
+          new V(-0.28, 0, 0),
+          new V(0.28, 0, 0),
+          new V(0, -0.28, 0),
+          new V(0, 0.28, 0),
+        ]),
+        wire,
+      ),
+    );
+    const path = new T.CubicBezierCurve3(
+      cy.pin,
+      cy.pin
+        .clone()
+        .add(
+          new V([0.46, 0.72, 0.85][index], [0.66, 1.56, 0.19][index], -0.22),
+        ),
+      point.clone().add(new V(-0.6, 0.54 + index * 0.12, 0.4)),
+      point,
+    );
+    const line = flowPath(root, path, spark);
+    return (ms) => {
+      const launch = scanMs + index * 90;
+      const age = ms - launch - shotMs;
+      const head = 1 - (1 - unit((ms - launch) / shotMs)) ** 1.8;
+      line.reveal(head);
+      anchor.visible = age >= 0;
+      hit.visible = age >= 0 && age < beat.ring;
+      if (hit.visible) {
+        hit.scale.setScalar(1 + 1.15 * snap(age / beat.ring));
+        hit.material.opacity = 1 - age / beat.ring;
+        hit.material.color.setHex(age < beat.flash ? 0xffffff : 0x65dfff);
+      }
+      const loop = Math.max(0, age - (index === 0 ? beat.hold : 0));
+      line.move(
+        age < 0
+          ? head
+          : 0.5 + 0.5 * Math.cos((loop * 2 * Math.PI) / (7500 + index * 610)),
+      );
+    };
+  }
+  const stations = [
+    new V(0.04, 0.68, -0.86),
+    new V(2.0, 1.48, -1.55),
+    new V(1.34, -0.56, -0.32),
+  ].map(target);
+  mesh(
+    root,
+    new T.SphereGeometry(0.045, 16, 10),
+    plain(0xe6fcff),
+  ).position.copy(cy.pin);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let lockedYaw = 0,
     lockedPitch = 0;
   function draw(state) {
     const aspect = renderer.domElement.width / renderer.domElement.height;
-    const h = Math.max(6.9, 5.5 / aspect),
+    const h = Math.max(4.54, 5.3 / aspect),
       width = h * aspect;
     camera.left = -width / 2;
     camera.right = width / 2;
     camera.top = h / 2;
     camera.bottom = -h / 2;
     camera.updateProjectionMatrix();
-    const ms = reduced.matches ? Infinity : state.motionMs;
+    const ms = reduced.matches ? 1600 : state.motionMs;
     const age = ms - arrival;
     if (age < 0 || age >= beat.hold || reduced.matches) {
       lockedYaw = T.MathUtils.clamp(state.pan || 0, -0.12, 0.12);
       lockedPitch = T.MathUtils.clamp(state.tilt || 0, -0.09, 0.09);
     }
     root.rotation.set(lockedPitch * 0.34, lockedYaw * 0.65, 0);
-    root.position.set(-0.12, -0.22, 0);
+    root.position.set(0.12, -0.06, 0);
 
     const scan = unit(ms / scanMs);
     cy.update(scan, lockedYaw, lockedPitch);
-    ls.update(scan, lockedYaw, lockedPitch);
-    const u = unit((ms - scanMs) / shotMs);
-    const head = 1 - (1 - u) ** 1.8;
-    const length = Math.floor(segments * head) * 8 * 6;
-    arc.geometry.setDrawRange(0, length);
-    halo.geometry.setDrawRange(0, length);
-    ends[0].visible = ms >= scanMs;
-    ends[1].visible = age >= 0;
-    hit.visible = age >= 0 && age < beat.ring;
-    if (hit.visible) {
-      hit.scale.setScalar(1 + 1.15 * snap(age / beat.ring));
-      hit.material.opacity = 1 - age / beat.ring;
-      hit.material.color.setHex(age < beat.flash ? 0xffffff : 0x65dfff);
-    }
-    const loop = Number.isFinite(age) ? Math.max(0, age - beat.hold) : 0;
-    const progress =
-      age < 0 ? head : 0.5 + 0.5 * Math.cos((loop * Math.PI) / 3750);
-    path.getPointAt(progress, bead.position);
-    bead.visible = ms >= scanMs;
-    bead.scale.setScalar(
-      age < 0
-        ? 1.1
-        : age < beat.hold
-          ? 1.5
-          : 0.82 + 0.12 * Math.cos(loop * 0.0025),
-    );
+    stations.forEach((update) => update(ms));
     renderer.render(scene, camera);
   }
   return {
     draw,
     dispose() {
       const materials = new Set(),
-        textures = new Set([gate.texture, tower]);
+        textures = new Set([gate.texture, spark]);
       scene.traverse((obj) => {
         obj.geometry?.dispose();
         if (obj.material) materials.add(obj.material);
@@ -345,22 +322,13 @@ function createCampusExchange(renderer, gate, tower) {
 
 export async function mountExchange(stage, signal) {
   const loader = new T.TextureLoader();
-  const settled = await Promise.allSettled(
-    [stage.dataset.gate, stage.dataset.tower].map((url) =>
-      loader.loadAsync(url),
-    ),
-  );
-  const photos = settled.flatMap((item) =>
-    item.status === "fulfilled" ? [item.value] : [],
-  );
-  if (signal.aborted || photos.length !== 2) {
-    photos.forEach((p) => p.dispose());
+  const photo = await loader.loadAsync(stage.dataset.gate);
+  if (signal.aborted) {
+    photo.dispose();
     return;
   }
-  photos.forEach((p) => {
-    p.colorSpace = T.SRGBColorSpace;
-    p.anisotropy = 4;
-  });
+  photo.colorSpace = T.SRGBColorSpace;
+  photo.anisotropy = 4;
   let renderer;
   try {
     renderer = new T.WebGLRenderer({
@@ -368,23 +336,19 @@ export async function mountExchange(stage, signal) {
       antialias: true,
     });
   } catch (error) {
-    photos.forEach((p) => p.dispose());
+    photo.dispose();
     throw error;
   }
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const exhibit = createCampusExchange(
-    renderer,
-    {
-      texture: photos[0],
-      sill: [
-        0, 0, 0.002, 0.022, 0.023, 0.024, 0.025, 0.025, 0.026, 0.026, 0.027,
-        0.029, 0.03,
-      ],
-    },
-    photos[1],
-  );
+  const exhibit = createCampusExchange(renderer, {
+    texture: photo,
+    sill: [
+      0, 0, 0.002, 0.022, 0.023, 0.024, 0.025, 0.025, 0.026, 0.026, 0.027,
+      0.029, 0.03,
+    ],
+  });
   let visible = false,
     frame = 0,
     last = 0,
@@ -395,7 +359,7 @@ export async function mountExchange(stage, signal) {
     my = 0;
   function step(now) {
     frame = 0;
-    if (!visible || document.hidden || signal.aborted) return;
+    if (!visible || signal.aborted || !stageInView(stage)) return;
     const dt = last ? Math.min(64, now - last) : 0;
     last = now;
     elapsed += dt;

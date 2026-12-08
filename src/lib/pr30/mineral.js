@@ -57,6 +57,7 @@ export function mineral(color, layer, height, crystal, radius) {
     bumpMap: crystal,
     bumpScale: 0.0015,
     transparent: true,
+    opacity: 0.74,
     depthWrite: true,
   });
   const bore = { value: radius };
@@ -101,9 +102,15 @@ const shaderDetail = `
   float depthTint=smoothstep(-halfHeight,halfHeight,vRock.y);
   float lip=1.-smoothstep(.012,.038,halfHeight-abs(vRock.y));
   outgoingLight *= mix(.95,.33+.08*grain+.29*depthTint+.18*abs(cutNormal.x),side);
+  // Fine subhorizontal bedding is visible in the sawn section.
+  float bedding=vRock.y*24.+1.2*sin(vRock.x*2.+vRock.z*1.4)+.38*sin(vRock.z*4.-vRock.x);
+  float lamina=pow(.5+.5*cos(bedding),10.) * (.42+.58*grain);
+  outgoingLight += side*lamina*vec3(.012,.025,.047);
   outgoingLight += vec3(.63,.81,1.)*strip*(.044+.20*side);
-  outgoingLight += vec3(.36,.54,.86)*side*pow(1.-depthTint,6.)*.33;
+  outgoingLight += vec3(.36,.54,.86)*side*pow(1.-depthTint,6.)*.045;
   outgoingLight += vec3(.44,.63,.86)*fresnel*.24;
-  outgoingLight += vec3(.42,.63,.97)*(bevel*.85+lip*side*.52);
+  outgoingLight += vec3(.42,.63,.97)*(bevel*.25+lip*side*.04);
+  vec3 smoke=mix(vec3(.12,.26,.48),vec3(.46,.64,.84),clamp(length(diffuse),0.,1.));
+  outgoingLight *= mix(vec3(1.),smoke,.83*side);
   outgoingLight = mix(outgoingLight, outgoingLight / (1. + 1.75 * outgoingLight), serviceTone);
 `;

@@ -7,7 +7,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 <section class="research-hero" aria-labelledby="home-title">
   <figure class="research-hero__media specimen" data-diorama>
     <img class="specimen__still" src={withBase("/media/home-cinema/aquifer-specimen.webp")} width="685" height="540" fetchpriority="high" alt="Cutaway of a pumping well, aquifer strata, and the piezometric surface above the well screen." />
-    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
+    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster={withBase("/media/home-cinema/aquifer-specimen.webp")} data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
     <canvas aria-hidden="true"></canvas>
     <button class="specimen__pulse" type="button" aria-label="Pulse Pumping"><i aria-hidden="true"></i>Pulse Pumping</button>
   </figure>

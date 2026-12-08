@@ -1,3 +1,4 @@
+import { stageInView } from "./utils/stage-visibility";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import {
@@ -232,13 +233,20 @@ export function mountEditorialHome() {
     },
     { signal },
   );
+  let requested = false;
   const loadStage = () => {
-    if (!inView || reduced.matches || scene || signal.aborted) return;
+    requested = true;
+    if (!inView || !stageInView(stage) || reduced.matches || scene || signal.aborted) return;
     const instance = new AbortController();
     scene = instance;
     void import("./aquifer-diorama")
       .then(({ mountDiorama }) => {
         if (instance.signal.aborted) return;
+        if (!stageInView(stage)) {
+          scene = undefined;
+          instance.abort();
+          return;
+        }
         mountDiorama(stage, instance.signal);
         intro.pause();
         delete stage.dataset.intro;
@@ -263,8 +271,10 @@ export function mountEditorialHome() {
     { signal },
   );
   const syncVisibility = () => {
-    if (inView && !document.hidden) startIntro();
-    else intro.pause();
+    if (inView && !document.hidden) {
+      startIntro();
+      if (requested) loadStage();
+    } else intro.pause();
   };
   const observer = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;

@@ -29,5 +29,10 @@
 .campus-credits {padding-block:1rem;border-top:1px solid var(--editorial-rule);font-size:.8rem;}
 .campus-credits summary {cursor:pointer;width:fit-content;}
 .campus-credits p {margin:.5rem 0;}
-@media(max-width:740px){.research-home .home-collaborate__grid {grid-template-columns:1fr;}.exchange-stage {aspect-ratio:1.26;}}
+@media(max-width:740px){
+  .research-home .home-collaborate__grid {grid-template-columns:1fr;}
+  .exchange-stage {aspect-ratio:1.42;}
+  .research-home .specimen {margin-bottom:1.8rem;}
+  .research-home .specimen__pulse {bottom:-1.6rem;}
+}
 @media(prefers-reduced-motion:reduce){.research-home .svc-photo {translate:none;}.research-home .svc-photo:hover img {transform:none;}}
