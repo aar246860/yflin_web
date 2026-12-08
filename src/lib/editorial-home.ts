@@ -1,176 +1,275 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { hitstop, snap, lock, impactGlint } from "./motion";
+import { mountCinema } from "./home-cinema";
+
+function mountStudy(
+  root: HTMLElement,
+  reduced: MediaQueryList,
+  signal: AbortSignal,
+) {
+  const steps = [...root.querySelectorAll<HTMLElement>("[data-aquifer-step]")];
+  const figure = root.querySelector<HTMLElement>(".aquifer-plot")!;
+  const layers = [...figure.querySelectorAll<SVGGElement>("[data-plot-layer]")];
+  const focus = figure.querySelector<SVGGElement>(".plot-focus")!;
+  const scan = figure.querySelector<SVGPathElement>(".plot-scan")!;
+  const crossSection = figure.querySelector<SVGPathElement>(".mini-head")!;
+  const targets = [
+    [190, 57],
+    [272, 181],
+    [368, 226],
+    [475, 254],
+  ];
+  let active = -1,
+    frame = 0,
+    scrollFrame = 0,
+    position = [...targets[0]],
+    depth = 0;
+
+  function activate(index: number, force = false) {
+    if (index === active && !force) return;
+    const initial = active === -1;
+    active = index;
+    steps.forEach((step, i) => {
+      step.toggleAttribute("data-active", i === index);
+      step
+        .querySelector("button")!
+        .setAttribute("aria-pressed", String(i === index));
+    });
+    figure.dataset.stage = String(index);
+    figure.querySelector("[data-step-index]")!.textContent =
+      "0" + (index + 1) + " / 04";
+    figure.querySelector("[data-step-name]")!.textContent =
+      steps[index].querySelector("strong")!.textContent;
+    cancelAnimationFrame(frame);
+    const from = [...position],
+      fromDepth = depth;
+    const began = performance.now();
+    function paint(now: number) {
+      const elapsed = now - began;
+      const staticPose = initial || reduced.matches;
+      const ms = staticPose ? 1000 : hitstop(elapsed, 48);
+      const u = lock((ms - 48) / 290);
+      position = from.map((n, i) => n + (targets[index][i] - n) * u);
+      depth = fromDepth + ([3, 22, 18, 20][index] - fromDepth) * u;
+      focus.setAttribute(
+        "transform",
+        `translate(${position[0]} ${position[1]})`,
+      );
+      crossSection.setAttribute(
+        "d",
+        `M60 13C246 13 259 13 295 ${13 + depth}C331 13 344 13 530 13`,
+      );
+      if (ms >= 48) {
+        layers.forEach((layer, i) =>
+          layer.toggleAttribute("data-visible", i <= index),
+        );
+        figure.style.setProperty(
+          "--reveal",
+          100 * (1 - snap((ms - 48) / 245)) + "%",
+        );
+      }
+      figure.style.setProperty(
+        "--glint",
+        String(staticPose ? 0 : impactGlint(elapsed - 48)),
+      );
+      scan.setAttribute(
+        "transform",
+        `translate(${468 * snap((ms - 48) / 270)} 0)`,
+      );
+      scan.style.opacity = String(
+        staticPose ? 0 : 1 - snap(Math.max(0, ms - 48) / 270),
+      );
+      if (!staticPose && elapsed < 405) frame = requestAnimationFrame(paint);
+    }
+    paint(began);
+  }
+  let manual = false;
+  const readScroll = () => {
+    scrollFrame = 0;
+    if (manual) return;
+    let index = 0;
+    steps.forEach((step, i) => {
+      if (step.getBoundingClientRect().top < innerHeight * 0.48) index = i;
+    });
+    activate(index);
+  };
+  const queue = () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(readScroll);
+  };
+  steps.forEach((step, i) =>
+    step.querySelector("button")!.addEventListener(
+      "click",
+      () => {
+        manual = true;
+        activate(i);
+      },
+      { signal },
+    ),
+  );
+  // Focus can scroll a button into view after keyboard activation. Keep that
+  // selection until the reader starts a separate scrolling gesture.
+  const resume = () => {
+    manual = false;
+  };
+  addEventListener("wheel", resume, { passive: true, signal });
+  addEventListener("touchmove", resume, { passive: true, signal });
+  addEventListener("pointerdown", resume, { passive: true, signal });
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (
+        [
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown",
+          "Home",
+          "End",
+          "Tab",
+        ].includes(e.key)
+      )
+        resume();
+    },
+    { signal },
+  );
+  addEventListener("scroll", queue, { passive: true, signal });
+  addEventListener("resize", queue, { signal });
+  reduced.addEventListener("change", () => activate(active, true), { signal });
+  signal.addEventListener(
+    "abort",
+    () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(scrollFrame);
+    },
+    { once: true },
+  );
+  readScroll();
+}
 
 let dispose: (() => void) | undefined;
-
 export function mountEditorialHome() {
   const root = document.querySelector<HTMLElement>(".research-home");
   if (!root || dispose) return;
-  const controller = new AbortController();
-  const { signal } = controller;
+  const controller = new AbortController(),
+    { signal } = controller;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const pointer = matchMedia("(hover: hover) and (pointer: fine)");
-  let lenis: Lenis | undefined;
-  const updateMotion = () => {
-    lenis?.destroy();
-    lenis = undefined;
-    if (!reduced.matches && pointer.matches) {
-      lenis = new Lenis({ autoRaf: true, lerp: 0.16, anchors: { offset: -24 } });
-    }
-  };
-  reduced.addEventListener("change", updateMotion, { signal });
-  pointer.addEventListener("change", updateMotion, { signal });
-  updateMotion();
-
-  const posters = root.querySelectorAll<HTMLVideoElement>("video[data-deferred-poster]");
-  const posterObserver = new IntersectionObserver((entries, observer) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      const video = target as HTMLVideoElement;
-      video.poster = video.dataset.deferredPoster ?? "";
-      observer.unobserve(video);
-    }
-  }, { rootMargin: "480px" });
-  posters.forEach((video) => posterObserver.observe(video));
-  root.querySelectorAll<HTMLVideoElement>(".home-cinema video").forEach((video) => {
-    const player = video.parentElement!;
-    video.addEventListener("play", () => player.classList.add("is-playing"), { signal });
-    video.addEventListener("pause", () => player.classList.remove("is-playing"), { signal });
-    player.addEventListener("pointermove", (event) => {
-      player.style.setProperty("--play-x", `${event.offsetX}px`);
-      player.style.setProperty("--play-y", `${event.offsetY}px`);
-    }, { passive: true, signal });
-  });
-
-  const study = root.querySelector<HTMLElement>("[data-aquifer-study]");
-  const steps = Array.from(study?.querySelectorAll<HTMLElement>("[data-aquifer-step]") ?? []);
-  const figure = study?.querySelector(".aquifer-plot");
-  let scrollFrame = 0;
-  const updateStudy = () => {
-    scrollFrame = 0;
-    const line = innerHeight * 0.48;
-    const active = Math.max(0, steps.findLastIndex((step) => step.getBoundingClientRect().top < line));
-    steps.forEach((step, index) => step.toggleAttribute("data-active", index === active));
-    figure?.setAttribute("data-stage", String(active));
-    figure?.querySelectorAll("[data-plot-layer]").forEach((layer, index) => {
-      layer.toggleAttribute("data-visible", index <= active);
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const stage = root.querySelector<HTMLElement>("[data-diorama]")!;
+  let inView = false;
+  let scene: AbortController | undefined, lenis: Lenis | undefined;
+  const intro = stage.querySelector<HTMLVideoElement>(".specimen__intro")!;
+  let played = false;
+  const startIntro = () => {
+    if (
+      !inView ||
+      reduced.matches ||
+      document.hidden ||
+      stage.hasAttribute("data-ready") ||
+      played
+    )
+      return;
+    if (!intro.canPlayType('video/webm; codecs="vp9"')) return;
+    intro.src ||= intro.dataset.src!;
+    void intro.play().catch(() => {
+      delete stage.dataset.intro;
     });
   };
-  const queueStudy = () => {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateStudy);
+  intro.addEventListener(
+    "playing",
+    () => {
+      stage.dataset.intro = "";
+    },
+    { signal },
+  );
+  intro.addEventListener(
+    "ended",
+    () => {
+      played = true;
+      delete stage.dataset.intro;
+    },
+    { signal },
+  );
+  const loadStage = () => {
+    if (!inView || reduced.matches || scene || signal.aborted) return;
+    const instance = new AbortController();
+    scene = instance;
+    void import("./aquifer-diorama")
+      .then(({ mountDiorama }) => {
+        if (instance.signal.aborted) return;
+        mountDiorama(stage, instance.signal);
+        intro.pause();
+        delete stage.dataset.intro;
+      })
+      .catch(() => {
+        instance.abort();
+      });
   };
-  addEventListener("scroll", queueStudy, { passive: true, signal });
-  addEventListener("resize", queueStudy, { signal });
-  updateStudy();
-
-  const stopField = mountHeadField(root, reduced, signal);
-  dispose = () => {
-    controller.abort();
-    posterObserver.disconnect();
+  const hero = stage.closest("section")!;
+  hero.addEventListener("pointermove", loadStage, { passive: true, signal });
+  hero.addEventListener("focusin", loadStage, { signal });
+  stage.querySelector("button")!.addEventListener(
+    "click",
+    () => {
+      if (!stage.hasAttribute("data-ready")) {
+        played = false;
+        intro.currentTime = 0;
+        startIntro();
+      }
+      loadStage();
+    },
+    { signal },
+  );
+  const syncVisibility = () => {
+    if (inView && !document.hidden) startIntro();
+    else intro.pause();
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncVisibility();
+  });
+  observer.observe(stage);
+  document.addEventListener("visibilitychange", syncVisibility, { signal });
+  const preferences = () => {
     lenis?.destroy();
-    cancelAnimationFrame(scrollFrame);
-    stopField();
+    lenis = undefined;
+    if (!reduced.matches && fine.matches)
+      lenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.16,
+        anchors: { offset: -24 },
+      });
+    if (reduced.matches) {
+      scene?.abort();
+      scene = undefined;
+      intro.pause();
+      delete stage.dataset.intro;
+      delete stage.dataset.interactive;
+    } else {
+      stage.dataset.interactive = "";
+      syncVisibility();
+    }
+  };
+  preferences();
+  reduced.addEventListener("change", preferences, { signal });
+  fine.addEventListener("change", preferences, { signal });
+  mountStudy(root, reduced, signal);
+  mountCinema(root, signal);
+  dispose = () => {
+    observer.disconnect();
+    intro.pause();
+    intro.removeAttribute("src");
+    intro.load();
+    scene?.abort();
+    controller.abort();
+    lenis?.destroy();
     dispose = undefined;
   };
 }
-
-document.addEventListener("astro:before-swap", () => dispose?.());
-
-function mountHeadField(root: HTMLElement, reduced: MediaQueryList, signal: AbortSignal) {
-  const canvas = root.querySelector<HTMLCanvasElement>(".research-hero__field");
-  const context = canvas?.getContext("2d");
-  const hero = canvas?.parentElement;
-  if (!canvas || !context || !hero) return () => {};
-
-  let width = 0;
-  let height = 0;
-  let targetX = 0;
-  let targetY = 0;
-  let displacementX = 0;
-  let displacementY = 0;
-  let frame = 0;
-  let previous = 0;
-  let visible = true;
-  const points = Array.from({ length: 81 }, (_, index) => {
-    const angle = (index / 80) * Math.PI * 2;
-    return [Math.cos(angle), Math.sin(angle), Math.cos(angle * 3), Math.sin(angle * 2)];
+document.addEventListener("astro:before-swap", (event) => {
+  // Rapid Back navigation may skip the visual transition after the DOM swap.
+  void event.viewTransition.ready?.catch((error: Error) => {
+    if (error.name !== "AbortError") console.error(error);
   });
-
-  function draw(time: number) {
-    if (!context) return;
-    const elapsed = Math.min(time - previous, 50);
-    previous = time;
-    const relaxation = 1 - Math.exp(-elapsed / 460);
-    displacementX += (targetX - displacementX) * relaxation;
-    displacementY += (targetY - displacementY) * relaxation;
-    const drift = reduced.matches ? 0 : Math.sin(time / 2400);
-    const x = width * 0.67 + displacementX;
-    const y = height * 0.51 + displacementY;
-    context.clearRect(0, 0, width, height);
-    context.lineWidth = 1;
-    context.strokeStyle = "rgba(29, 91, 121, .16)";
-    for (let ring = 1; ring <= 22; ring++) {
-      const radius = (ring * Math.max(width, height) / 28 + 13) * (1 + drift * 0.012);
-      context.beginPath();
-      points.forEach(([cos, sin, third, second], index) => {
-        const r = radius * (1 + 0.13 * third + 0.07 * second);
-        const px = x + r * cos + radius * .12;
-        const py = y + r * sin * .67 + radius * .12;
-        if (index === 0) context.moveTo(px, py);
-        else context.lineTo(px, py);
-      });
-      context.stroke();
-    }
-    context.strokeStyle = "rgba(29, 91, 121, .095)";
-    const reach = Math.max(width, height);
-    for (let ray = 0; ray < 12; ray++) {
-      const a = ray * Math.PI / 6;
-      context.beginPath();
-      context.moveTo(x + 13 * Math.cos(a), y + 9 * Math.sin(a));
-      context.quadraticCurveTo(x + reach * .47 * Math.cos(a + .13), y + reach * .37 * Math.sin(a + .13), x + reach * Math.cos(a), y + reach * Math.sin(a));
-      context.stroke();
-    }
-  }
-
-  const tick = (time: number) => {
-    draw(time);
-    frame = visible && !reduced.matches ? requestAnimationFrame(tick) : 0;
-  };
-  const sync = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    previous = performance.now();
-    if (visible) tick(previous);
-  };
-  const resize = new ResizeObserver(() => {
-    const ratio = Math.min(devicePixelRatio, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    sync();
-  });
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  });
-  resize.observe(canvas);
-  observer.observe(hero);
-  hero.addEventListener("pointermove", (event) => {
-    if (reduced.matches || event.pointerType === "touch") return;
-    const rect = hero.getBoundingClientRect();
-    targetX = (event.clientX - rect.left - width * .5) * .12;
-    targetY = (event.clientY - rect.top - height * .5) * .14;
-  }, { passive: true, signal });
-  hero.addEventListener("pointerleave", () => { targetX = targetY = 0; }, { signal });
-  reduced.addEventListener("change", () => {
-    if (reduced.matches) targetX = targetY = displacementX = displacementY = 0;
-    sync();
-  }, { signal });
-  return () => {
-    resize.disconnect();
-    observer.disconnect();
-    cancelAnimationFrame(frame);
-  };
-}
+  dispose?.();
+});

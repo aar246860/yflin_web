@@ -2,11 +2,11 @@
 
 ## Phase 1 homepage prototype
 
-The editorial homepage uses warm mineral paper, deep aquifer slate around video, and thin hydraulic blue rules. Newsreader sets the headings, Inter sets reading and interface text, and JetBrains Mono marks coordinates, indices, and publication metadata. The actual group photograph and original research media anchor the page. Typography and rules organize the research themes and publication list.
+The homepage combines cool mineral paper with a dark aquifer specimen stage. Newsreader sets headings, Inter sets reading text, and JetBrains Mono sets plot labels and publication metadata. The People section holds the conference photograph and its location caption.
 
-The interactive head field is a visual schematic. The separate aquifer plot shows pumping, observations, model curves, and an uncertainty band in sequence. Native video controls remain available. The reduced motion preference shows a static field and every plot layer, and uses native scrolling.
+The quarter-cutaway shows the well screen across the aquifer interval and the piezometric surface above the strata. The metallic finish, studio reflections, surveyed plinth, and launch and settle curves draw on CYCU_promotion PR #30 at `9335652`. Pumping and plot transitions use a 45 ms local hold. A silent 1.6-second render introduces the pumping impulse. Pointer or keyboard interaction loads the live scene. A still from the same camera serves readers who prefer reduced motion. The original films and captions open in a shared dialog with keyboard controls.
 
-The tokens live in `src/styles/tokens.css`. Phase 1 applies them to the homepage, with the existing Astro router handling navigation.
+The tokens live in `src/styles/tokens.css`. Astro handles page transitions. The homepage releases its renderer, observers, media, and input handlers on navigation.
 
 ## 0. Research Log
 

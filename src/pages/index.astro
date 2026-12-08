@@ -6,6 +6,8 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/tokens.css";
 import "../styles/editorial-home.css";
+import VideoTile from "../components/home/VideoTile.astro";
+import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
@@ -118,7 +120,7 @@ const homeSchema = [
                 <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
                 <img src={withBase(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
               </picture>
-              <figcaption>{photo.label}</figcaption>
+              <figcaption>{photo.label}{index === 0 && <span class="photo-location">JpGU 2026 · Chiba, Japan</span>}</figcaption>
             </figure>
           ))}
         </div>
@@ -192,18 +194,12 @@ const homeSchema = [
               const visual = getVisualStatus(publication);
               return visual.kind === "available" && visual.film ? (
                 <figure class="home-publication-list__visual">
-                  <video
-                    controls
-                    preload="none"
-                    data-deferred-poster={withMediaVersion(visual.film.poster)}
-                    width="1280"
-                    height="720"
-                    aria-label={`Visual explanation for ${publication.title.en}`}
-                  >
-                    <source src={withMediaVersion(visual.film.video)} type="video/mp4" />
-                    {visual.film.captions && <track kind="captions" src={withMediaVersion(visual.film.captions)} srclang="en" label="English captions" default={visual.film.id !== "2025-10-6"} />}
-                    Your browser does not support the video element.
-                  </video>
+                  <VideoTile src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
+                    artwork={publication.id === "2026-01-2" ? "grout" : publication.id === "2026-01-3" ? "lag-times" : "freshwater-lens"}
+                    duration={publication.id === "2026-01-2" ? "00:18" : publication.id === "2026-01-3" ? "01:39" : "01:35"}
+                    print default={visual.film.id !== "2025-10-6"}
+                    captions={visual.film.captions ? withMediaVersion(visual.film.captions) : undefined}
+                    label={`Visual explanation for ${publication.title.en}`} />
                 </figure>
               ) : null;
             })()}
@@ -251,6 +247,7 @@ const homeSchema = [
       </div>
     </div>
   </section>
+  <VideoDialog />
 </BaseLayout>
 
 <script>

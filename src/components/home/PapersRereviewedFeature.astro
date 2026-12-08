@@ -1,4 +1,5 @@
 ---
+import VideoTile from "./VideoTile.astro";
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -19,28 +20,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     </div>
 
     <div class="rereview-feature__player">
-      <video
-        controls
-        playsinline
-        preload="none"
-        data-deferred-poster={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.jpg")}
-        width="1080"
-        height="1920"
-        aria-label="Reviewer number three revisits the 2019 aquifer thermal energy storage model"
-      >
-        <source
-          src={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.mp4")}
-          type="video/mp4"
-        />
-        <track
-          kind="captions"
-          src={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.en.vtt")}
-          srclang="en"
-          label="English"
-          default
-        />
-        Your browser does not support the video element.
-      </video>
+      <VideoTile artwork="thermal-storage" duration="01:48" label="Reviewer number three revisits the 2019 aquifer thermal energy storage model"
+            poster={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.jpg")} src={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.mp4")}
+            captions={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.en.vtt")} default />
     </div>
   </div>
 </section>

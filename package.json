@@ -73,6 +73,7 @@
     "@astrojs/check": "^0.9.10",
     "@playwright/test": "^1.62.0",
     "@sparticuz/chromium": "149.0.0",
+    "@types/three": "^0.184.1",
     "fflate": "^0.8.3",
     "pagefind": "^1.4.0",
     "typescript": "^6.0.3",

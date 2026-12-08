@@ -1,0 +1,15 @@
+---
+interface Props {
+  src: string; poster: string; artwork: string; captions?: string; label: string;
+  duration: string; default?: boolean; print?: boolean;
+}
+const {src,poster,artwork,captions,label,duration,default: captionsOn,print} = Astro.props;
+---
+<a class:list={["cinema-tile", {"cinema-tile--print": print}]} href={src}
+  aria-label={`${label} · ${duration}`} aria-haspopup="dialog" data-video-tile data-poster={poster}
+  data-captions={captions} data-captions-on={captionsOn || undefined}>
+  <img src={import.meta.env.BASE_URL.replace(/\/$/,'') + "/media/home-cinema/" + artwork + ".webp"} loading="lazy" decoding="async" alt="" width="800" height="450"/>
+  <span class="cinema-tile__corners" aria-hidden="true"></span>
+  <span class="cinema-tile__play" aria-hidden="true"></span>
+  <time class="cinema-tile__duration" aria-hidden="true">{duration}</time>
+</a>

@@ -1,4 +1,5 @@
 ---
+import VideoTile from "./VideoTile.astro";
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -18,24 +19,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <div class="featured-films__grid">
       <article class="featured-film featured-film--wide featured-film--lead">
         <div class="featured-film__player">
-          <video
-            controls
-            playsinline
-            preload="none"
-            data-deferred-poster={withBase("/videos/featured/aquifer-memory-modes.webp")}
-            width="720"
-            height="1280"
-            aria-label="How many memories does an aquifer need research video"
-          >
-            <source src={withBase("/videos/featured/aquifer-memory-modes.mp4")} type="video/mp4" />
-            <track
-              kind="captions"
-              src={withBase("/videos/featured/aquifer-memory-modes.en.vtt")}
-              srclang="en"
-              label="English"
-            />
-            Your browser does not support the video element.
-          </video>
+          <VideoTile artwork="relaxation" duration="01:14" label="How many memories does an aquifer need research video"
+            poster={withBase("/videos/featured/aquifer-memory-modes.webp")} src={withBase("/videos/featured/aquifer-memory-modes.mp4")}
+            captions={withBase("/videos/featured/aquifer-memory-modes.en.vtt")} />
         </div>
         <div class="featured-film__copy">
           <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">01:14</time><span class="film-duration-text">1 min 14 sec</span><span>Aquifer relaxation</span></p>
@@ -52,24 +38,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
       <article class="featured-film featured-film--column-start">
         <div class="featured-film__player">
-          <video
-            controls
-            playsinline
-            preload="none"
-            data-deferred-poster={withBase("/videos/featured/why-lagging-theory.webp")}
-            width="720"
-            height="1280"
-            aria-label="Why Lagging Theory? research video"
-          >
-            <source src={withBase("/videos/featured/why-lagging-theory.mp4")} type="video/mp4" />
-            <track
-              kind="captions"
-              src={withBase("/videos/featured/why-lagging-theory.en.vtt")}
-              srclang="en"
-              label="English"
-            />
-            Your browser does not support the video element.
-          </video>
+          <VideoTile artwork="lagging-flow" duration="01:48" label="Why Lagging Theory? research video"
+            poster={withBase("/videos/featured/why-lagging-theory.webp")} src={withBase("/videos/featured/why-lagging-theory.mp4")}
+            captions={withBase("/videos/featured/why-lagging-theory.en.vtt")} />
         </div>
         <div class="featured-film__copy">
           <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">01:48</time><span class="film-duration-text">1 min 48 sec</span><span>Research story</span></p>
@@ -88,24 +59,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
       <article class="featured-film">
         <div class="featured-film__player">
-          <video
-            controls
-            playsinline
-            preload="none"
-            data-deferred-poster={withBase("/videos/featured/one-test-two-estimates.webp")}
-            width="720"
-            height="1280"
-            aria-label="One test, two storage estimates research video"
-          >
-            <source src={withBase("/videos/featured/one-test-two-estimates.mp4")} type="video/mp4" />
-            <track
-              kind="captions"
-              src={withBase("/videos/featured/one-test-two-estimates.en.vtt")}
-              srclang="en"
-              label="English"
-            />
-            Your browser does not support the video element.
-          </video>
+          <VideoTile artwork="observation-wells" duration="00:20" label="One test, two storage estimates research video"
+            poster={withBase("/videos/featured/one-test-two-estimates.webp")} src={withBase("/videos/featured/one-test-two-estimates.mp4")}
+            captions={withBase("/videos/featured/one-test-two-estimates.en.vtt")} />
         </div>
         <div class="featured-film__copy">
           <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:20</time><span class="film-duration-text">20 sec</span><span>Field case study</span></p>
@@ -124,24 +80,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
       <article class="featured-film featured-film--wide">
         <div class="featured-film__player">
-          <video
-            controls
-            playsinline
-            preload="none"
-            data-deferred-poster={withBase("/videos/featured/one-wave-two-answers.webp")}
-            width="720"
-            height="1280"
-            aria-label="Estimating hydraulic diffusivity from periodic hydraulic head observations research video"
-          >
-            <source src={withBase("/videos/featured/one-wave-two-answers.mp4")} type="video/mp4" />
-            <track
-              kind="captions"
-              src={withBase("/videos/featured/one-wave-two-answers.en.vtt")}
-              srclang="en"
-              label="English"
-            />
-            Your browser does not support the video element.
-          </video>
+          <VideoTile artwork="periodic-head" duration="00:56" label="Estimating hydraulic diffusivity from periodic hydraulic head observations research video"
+            poster={withBase("/videos/featured/one-wave-two-answers.webp")} src={withBase("/videos/featured/one-wave-two-answers.mp4")}
+            captions={withBase("/videos/featured/one-wave-two-answers.en.vtt")} />
         </div>
         <div class="featured-film__copy">
           <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:56</time><span class="film-duration-text">56 sec</span><span>Periodic groundwater memory</span></p>
@@ -164,24 +105,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
       <article class="featured-film featured-film--wide">
         <div class="featured-film__player">
-          <video
-            controls
-            playsinline
-            preload="none"
-            data-deferred-poster={withBase("/videos/featured/web-first-manuscript-workflow.webp")}
-            width="720"
-            height="1280"
-            aria-label="Web-first manuscript workflow research video"
-          >
-            <source src={withBase("/videos/featured/web-first-manuscript-workflow.mp4")} type="video/mp4" />
-            <track
-              kind="captions"
-              src={withBase("/videos/featured/web-first-manuscript-workflow.en.vtt")}
-              srclang="en"
-              label="English"
-            />
-            Your browser does not support the video element.
-          </video>
+          <VideoTile artwork="manuscript" duration="00:24" label="Web-first manuscript workflow research video"
+            poster={withBase("/videos/featured/web-first-manuscript-workflow.webp")} src={withBase("/videos/featured/web-first-manuscript-workflow.mp4")}
+            captions={withBase("/videos/featured/web-first-manuscript-workflow.en.vtt")} />
         </div>
         <div class="featured-film__copy">
           <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:24</time><span class="film-duration-text">24 sec</span><span>Research workflow</span></p>

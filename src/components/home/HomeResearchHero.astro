@@ -1,33 +1,15 @@
 ---
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
-const imageVariant = (path: string, width: number, extension: "avif" | "webp") =>
-  path.replace(/\.jpg$/i, `-${width}.${extension}`);
-const imageSrcset = (path: string, extension: "avif" | "webp") =>
-  [640, 960, 1440]
-    .map((width) => `${withBase(imageVariant(path, width, extension))} ${width}w`)
-    .join(", ");
-const heroImage = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
 ---
 
 <div class="home-hero-system">
 <section class="research-hero" aria-labelledby="home-title">
-  <canvas class="research-hero__field" aria-hidden="true"></canvas>
-  <figure class="research-hero__media">
-    <picture>
-      <source type="image/avif" srcset={imageSrcset(heroImage, "avif")} sizes="(max-width: 740px) 92vw, 43vw" />
-      <source type="image/webp" srcset={imageSrcset(heroImage, "webp")} sizes="(max-width: 740px) 92vw, 43vw" />
-      <img
-        class="research-hero__image"
-        src={withBase(heroImage)}
-        alt="Groundwater research team outside the JpGU 2026 venue."
-        width="1477"
-        height="1108"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <figcaption>JpGU 2026 · Chiba, Japan</figcaption>
+  <figure class="research-hero__media specimen" data-diorama>
+    <img class="specimen__still" src={withBase("/media/home-cinema/aquifer-specimen.webp")} width="685" height="540" fetchpriority="high" alt="Cutaway of a pumping well, aquifer strata, and the piezometric surface above the well screen." />
+    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
+    <canvas aria-hidden="true"></canvas>
+    <button class="specimen__pulse" type="button" aria-label="Pulse pump"><i aria-hidden="true"></i>Pulse pump</button>
   </figure>
 
   <div class="home-shell research-hero__content">
@@ -62,10 +44,11 @@ const heroImage = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
     <div class="hydraulic-trace" data-aquifer-study>
       <ol class="hydraulic-trace__steps">
         {["Pumping schedule", "Drawdown", "Aquifer model", "Parameter estimation"].map((step, index) => (
-          <li data-aquifer-step><span>0{index + 1}</span><strong>{step}</strong></li>
+          <li data-aquifer-step><button type="button" aria-controls="aquifer-display"><span>0{index + 1}</span><strong>{step}</strong></button></li>
         ))}
       </ol>
-      <figure class="aquifer-plot">
+      <figure class="aquifer-plot" id="aquifer-display">
+        <div class="plot-caption" aria-hidden="true"><span data-step-index>01 / 04</span><span data-step-name>Pumping schedule</span></div>
         <svg viewBox="0 0 560 320" role="img" aria-labelledby="trace-svg-title trace-svg-description">
           <title id="trace-svg-title">Conceptual pumping and drawdown time series</title>
           <desc id="trace-svg-description">Schematic diagram of pumping rate and drawdown as functions of time.</desc>
@@ -83,6 +66,13 @@ const heroImage = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
             <path class="plot-lag" d="M68 146H185C226 146 244 167 267 179S352 233 522 252" />
           </g>
           <g class="plot-layer" data-plot-layer><path class="plot-band" d="M190 147C227 142 261 161 286 173S382 223 522 230V266C391 266 325 237 281 204S221 161 190 147Z" /></g>
+          <g class="plot-focus" aria-hidden="true"><circle r="9" /><circle r="3" /></g>
+          <path class="plot-scan" d="M61 28v253" aria-hidden="true"/>
+        </svg>
+        <svg class="aquifer-section" viewBox="0 0 560 70" aria-hidden="true">
+          <path class="mini-bed" d="M60 26H530V57H60Z"/><path class="mini-seam" d="M60 45Q192 36 300 45T530 42V52Q413 57 300 50T60 53Z"/>
+          <path class="mini-head" d="M60 13C250 13 254 13 295 32C336 13 340 13 530 13"/>
+          <path class="mini-well" d="M292 4V48H298V4M290 4H300"/>
         </svg>
       </figure>
     </div>
