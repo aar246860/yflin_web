@@ -182,7 +182,12 @@ async function expectImmersiveCopy(page) {
 for (const viewport of VIEWPORTS) {
   test(`shared exchange is complete at ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto("xiaolin/");
+    await page.goto("xiaolin/", { waitUntil: "domcontentloaded" });
+    // Check the opening pose before scrolling through every image advances the animation.
+    const residentStage = page.locator("[data-resident-stage]");
+    await expect(
+      residentStage.locator('[data-behavior="rest"][data-state="sleep"]'),
+    ).toHaveCount(expectedRestCount);
 
     await expectHealthyPage(page);
     await expectImmersiveCopy(page);
@@ -216,7 +221,6 @@ for (const viewport of VIEWPORTS) {
       "alt",
       currentBatch.portraitAtlasAlt,
     );
-    const residentStage = page.locator("[data-resident-stage]");
     await expect(residentStage).toBeVisible();
     await expect(residentStage.locator("[data-resident-id]")).toHaveCount(
       activeRoster.length,
@@ -231,9 +235,6 @@ for (const viewport of VIEWPORTS) {
     await expect(
       residentStage.locator('[data-behavior="focus"]'),
     ).toHaveCount(arenaState.freeActionClock.lastActorIds.length);
-    await expect(
-      residentStage.locator('[data-behavior="rest"][data-state="sleep"]'),
-    ).toHaveCount(expectedRestCount);
     await expect(
       residentStage.locator(".arena-resident-head.is-atlas"),
     ).toHaveCount(atlasPortraitCount);
