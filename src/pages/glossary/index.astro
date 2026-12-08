@@ -38,10 +38,9 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
 >
   <section class="shell section visibility-hero">
     <span class="eyebrow">Technical glossary</span>
-    <h1>Definitions for aquifer response, model assumptions, and use in engineering decisions.</h1>
+    <h1>Groundwater hydraulics glossary</h1>
     <p class="lede">
-      These entries are written for researchers and engineering consultants who need precise language for
-      delayed hydraulic response, transformation uncertainty, and decision-relevant model assumptions.
+      Definitions of terms used in aquifer test interpretation, delayed hydraulic response, and uncertainty analysis.
     </p>
   </section>
 
@@ -49,7 +48,6 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
     {glossaryEntries.map((entry) => (
       <article class="glossary-entry" id={entry.slug}>
         <div class="glossary-entry__header">
-          <span class="eyebrow">{entry.proofStatus}</span>
           <h2>{entry.term}</h2>
         </div>
         <dl>
@@ -66,7 +64,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
             <dd>{entry.whenItMatters}</dd>
           </div>
           <div>
-            <dt>Common misunderstanding</dt>
+            <dt>Interpretation</dt>
             <dd>{entry.commonMisunderstanding}</dd>
           </div>
         </dl>

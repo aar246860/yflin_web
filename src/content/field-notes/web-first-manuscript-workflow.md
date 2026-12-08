@@ -8,17 +8,17 @@ updated: 2026-07-27
 concept: "Research workflow"
 tags: ["manuscript workflow", "LaTeX", "Overleaf", "GitHub"]
 evidenceLevel: "limited"
-sourceProjects: ["Web-first manuscript workflow prototype"]
+sourceProjects: ["Web-first manuscript workflow"]
 relatedPublications: []
 audience: ["researchers", "coauthors", "scientific software developers"]
-collaborationRelevance: "A prototype for research teams that want faster manuscript iteration without giving up equation quality, version history, or final human review."
-summaryZh: "這是一套仍在開發中的論文工作流程：日常編修先在可直接閱讀與修改的網頁稿進行，待內容穩定後再輸出 LaTeX 與 PDF。目的不是取代 Word 或 Overleaf，而是減少不同工具之間反覆搬移、編譯與同步的摩擦。"
-metaDescription: "A prototype web-first manuscript workflow that keeps daily editing direct and produces LaTeX when a paper reaches a submission checkpoint."
+collaborationRelevance: "A workflow for research teams that edit manuscripts on the web and use LaTeX for submission."
+summaryZh: "在網頁上編修論文草稿，並以 LaTeX 準備投稿稿件。"
+metaDescription: "A workflow for editing manuscript drafts on the web and preparing a LaTeX submission."
 draft: false
 noteType: "method-note"
 ---
 
-Word makes tracked review familiar. Overleaf makes equation-heavy collaboration practical. GitHub preserves version history and supports reproducible checks. Each solves a real part of manuscript development.
+Word makes tracked review familiar. Overleaf makes equation-heavy collaboration practical. GitHub preserves version history and supports reproducible steps. Each solves a real part of manuscript development.
 
 The friction appears when the same draft repeatedly moves among them.
 
@@ -38,6 +38,6 @@ The narrower question is whether a web-first draft can reduce the repeated editi
 
 ## Current status
 
-This is a working prototype, not a released manuscript platform. The next tests concern citation round-tripping, equation fidelity, reviewer-style diffs, reproducible LaTeX export, and coauthor usability.
+The next tests concern citation round-tripping, equation fidelity, reviewer-style diffs, reproducible LaTeX export, and coauthor usability.
 
 The short film introducing the idea is available in the featured-film section on the homepage and in the [original X post](https://x.com/AquiferMemory/status/2081312688182116613).

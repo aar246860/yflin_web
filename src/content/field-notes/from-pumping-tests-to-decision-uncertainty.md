@@ -29,4 +29,4 @@ The parameter estimate from an aquifer test commonly informs a decision:
 
 Transformation uncertainty becomes operational when it is propagated to the decision variable. Without that step, its practical consequence remains unspecified.
 
-Future studies should show where a flux-gradient mismatch, analytical-model choice, or fitted difference changes a decision variable, as well as where it changes the fitted response.
+Future studies should show where a flux-gradient mismatch, choice of analytical model, or fitted difference changes a decision variable, as well as where it changes the fitted response.

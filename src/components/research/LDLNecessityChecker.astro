@@ -10,11 +10,9 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
 <section class="necessity-checker" id="ldl-necessity-checker" aria-labelledby="necessity-checker-title" data-necessity-checker>
   <div class="necessity-checker__intro">
     <span class="eyebrow">Screening tool</span>
-    <h2 id="necessity-checker-title">Lagging Darcy Law Necessity Checker</h2>
+    <h2 id="necessity-checker-title">Pumping test interpretation</h2>
     <p>
-      This screening tool asks whether a conventional pumping-test interpretation is likely
-      sufficient, or whether a lag-aware interpretation should be evaluated before the
-      result is used in a decision.
+      Set the test conditions to explore when a conventional flow model and a model with delayed response may give different interpretations.
     </p>
   </div>
 
@@ -75,25 +73,23 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
       </div>
       <dl>
         <div>
-          <dt>Decision variable most exposed</dt>
+          <dt>Quantity to assess</dt>
           <dd data-result="endpoint">Parameter transfer and recovery interpretation</dd>
         </div>
         <div>
-          <dt>Evidence to check next</dt>
+          <dt>Observations and model assumptions</dt>
           <dd data-result="evidence">Compare early-time residuals, recovery shape, and boundary assumptions against a lag-aware analytical model.</dd>
         </div>
         <div>
-          <dt>Engineer-facing interpretation</dt>
-          <dd data-result="explanation">The lag or drainage time scale is not negligible relative to the test window, so conventional interpretation may be adequate for a first fit but should not be the only basis for a decision variable.</dd>
+          <dt>Interpretation</dt>
+          <dd data-result="explanation">The lag or drainage time can be comparable to the test or recovery duration. Compare parameter estimates from conventional and delayed response models.</dd>
         </div>
       </dl>
       <p class="necessity-checker__disclaimer">
-        This is a transparent qualitative screening tool, not a site-specific engineering
-        analysis. Field decisions still require calibrated data review, uncertainty propagation,
-        and professional judgment.
+        The assessment is qualitative and uses the conditions entered above.
       </p>
       <div class="action-row">
-        <Button href={withBase("/services/groundwater-decision-reliability-audit/")}>Request a model-assumption audit</Button>
+        <Button href={withBase("/services/groundwater-decision-reliability-audit/")}>Discuss a groundwater analysis</Button>
         <Button href={withBase("/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/")} variant="outline">Read the validation note</Button>
       </div>
     </div>
@@ -135,7 +131,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
         status: "Conventional interpretation is likely sufficient as a first screen",
         score: "low screening concern",
         evidence:
-          "Document assumptions and check whether residuals remain random across early, late, and recovery windows.",
+          "Document the model assumptions and examine residuals during early pumping, late pumping, and recovery.",
         explanation:
           "The assumed lag or drainage time scale is small relative to the observation window and the decision exposure is limited. A conventional interpretation can be a reasonable starting point if validation residuals remain unstructured.",
       };
@@ -148,17 +144,17 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
         evidence:
           "Compare early-time residuals, recovery shape, and boundary assumptions against a lag-aware analytical model.",
         explanation:
-          "The lag or drainage time scale is material relative to the test or recovery window. A classical fit may still be useful, but the interpretation should be evaluated before parameters are transferred into a decision variable.",
+          "The lag or drainage time can be comparable to the test or recovery duration. Compare parameter estimates from conventional and delayed response models.",
       };
     }
     return {
       tone: "audit",
-      status: "Model-assumption audit recommended",
-      score: "decision exposed",
+      status: "Compare alternative flow models",
+      score: "detailed comparison",
       evidence:
-        "Run a model-choice sensitivity check, validation with independent observations, and decision propagation for the exposed decision variable.",
+        "Compare estimates from alternative models and evaluate predictions against independent observations.",
       explanation:
-        "The time-scale mismatch, boundary uncertainty, or residual structure is large enough that curve fit alone is not a defensible decision basis. The next step is to test how the interpretation changes the decision variable.",
+        "Compare how the assumed response times and boundary conditions affect the estimated quantities and their uncertainty.",
     };
   }
 

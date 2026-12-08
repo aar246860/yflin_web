@@ -49,7 +49,7 @@ export const researchPrograms: ResearchProgram[] = [
   {
     id: "subsurface-energy",
     number: "04",
-    title: "Subsurface Thermal Systems and Shallow Geothermal Energy",
+    title: "Subsurface thermal systems and shallow geothermal energy",
     shortTitle: "Subsurface energy",
     description:
       "We study how groundwater flow and heat storage in boreholes affect thermal response tests and shallow geothermal system design.",

@@ -18,7 +18,7 @@ collaborationRelevance: "Use when non-instantaneous response, recovery, periodic
 summaryZh: "地下水記憶指的是現在的水力訊號仍保留過去抽水、補注、邊界或介質交換的影響，重點是辨識非瞬時反應是否會改變解釋與決策。"
 draft: false
 order: 2
-researchQuestion: "When is a residual pattern a trace of past forcing, drainage, or boundary response rather than noise?"
+researchQuestion: "Can earlier pumping, drainage, or boundary changes explain the observed residuals?"
 decisionUse: "Improve response prediction, recovery interpretation, and monitoring design when timing matters."
 ---
 

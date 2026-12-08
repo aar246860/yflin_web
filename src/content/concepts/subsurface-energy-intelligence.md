@@ -1,11 +1,11 @@
 ---
-title: "Subsurface Thermal Systems and Shallow Geothermal Energy"
+title: "Subsurface thermal systems and shallow geothermal energy"
 subtitle: "TRT and shallow geothermal decisions can change when groundwater is active."
 lang: "en"
 translationKey: "concept-subsurface-energy-intelligence"
 date: 2026-06-12
 updated: 2026-06-12
-concept: "Subsurface Thermal Systems and Shallow Geothermal Energy"
+concept: "Subsurface thermal systems and shallow geothermal energy"
 tags: ["TRT", "shallow geothermal", "water-energy"]
 evidenceLevel: "diagnostic"
 sourceProjects: ["TRUST_TC", "TRUST_paddy", "MLS_GPOT", "Lag_TRT"]
@@ -18,7 +18,7 @@ collaborationRelevance: "Use when a thermal project depends on groundwater condi
 summaryZh: "淺層地熱與熱反應試驗不只是熱傳問題；地下水流、邊界、儲熱、異質性與非同步水力反應都可能改變參數解釋與設計裕度。"
 draft: false
 order: 4
-researchQuestion: "What groundwater checks should come before a shallow geothermal design scales up?"
+researchQuestion: "How do site hydrogeology and groundwater flow affect shallow geothermal design?"
 decisionUse: "Support TRT interpretation, pilot-site design, and water-energy risk communication."
 ---
 

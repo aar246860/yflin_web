@@ -20,7 +20,7 @@ export const researchNetwork: readonly ResearchNetworkNode[] = [
     sharedTopics: [
       "Aquifer test interpretation",
       "Transformation uncertainty",
-      "Subsurface Thermal Systems and Shallow Geothermal Energy",
+      "Subsurface thermal systems and shallow geothermal energy",
     ],
     site: {
       label: "Current site",

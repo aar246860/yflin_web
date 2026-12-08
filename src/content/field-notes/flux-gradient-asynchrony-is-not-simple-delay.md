@@ -23,7 +23,7 @@ noteType: "method-note"
 
 The word "lag" can suggest a simple time-shift device: move a curve later in time and obtain a closer fit. Lagging Theory has a different role in groundwater interpretation.
 
-In Lagging Theory, lag is a diagnostic trace of asynchronous hydraulic response. The relevant question is whether flux, hydraulic gradient, drawdown, recovery, free-surface movement, deformation, or thermal response evolve out of phase in a way that changes parameter interpretation or engineering decisions.
+In Lagging Theory, lag is a diagnostic response of asynchronous hydraulic response. The relevant question is whether flux, hydraulic gradient, drawdown, recovery, free-surface movement, deformation, or thermal response evolve out of phase in a way that changes parameter interpretation or engineering decisions.
 
 ## Why Asynchrony Can Appear
 
@@ -41,7 +41,7 @@ These mechanisms are distinct, but their mathematical signatures can overlap. La
 
 ## The Practical Test
 
-A lagging interpretation should be kept only when it passes decision-oriented checks:
+A lagging interpretation should be kept only when it passes diagnostic criteria:
 
 1. It reduces structured residuals, not just total error.
 2. It survives complexity penalties and assessment of parameter identifiability.
@@ -49,4 +49,4 @@ A lagging interpretation should be kept only when it passes decision-oriented ch
 4. It changes a decision variable such as transmissivity, storage, pumping limit, recovery time, thermal response estimate, or uncertainty buffer.
 5. It remains interpretable within the known hydrogeologic setting.
 
-If these checks fail, the lagging model should be treated as an over-parameterized curve fit. If they pass, the results support reviewing asynchronous hydraulic response before making a decision.
+If these criteria fail, the lagging model should be treated as an over-parameterized curve fit. If they pass, the results support reviewing asynchronous hydraulic response before making a decision.

@@ -13,7 +13,7 @@ relatedPublications:
   - "Rethinking Aquifer Characterization: Insights from Lagging Models"
   - "Analytical Framework for Fast Identification of Hydrogeological Boundaries and Aquifer Parameters in Confined Aquifers"
 audience: ["groundwater consultants", "journal reviewers", "water managers"]
-collaborationRelevance: "A concise entry point for teams that already run pumping tests but do not check model-form transfer into parameters."
+collaborationRelevance: "For teams comparing estimates of transmissivity from different models fitted to the same pumping test."
 summaryZh: "抽水試驗量到的是降深或恢復曲線；透水係數與儲水係數是透過模型路徑解釋出來的表觀參數，因此前端轉換誤差需要被稽核。"
 draft: false
 noteType: "method-note"

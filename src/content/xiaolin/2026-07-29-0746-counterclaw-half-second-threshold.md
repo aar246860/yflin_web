@@ -5,7 +5,7 @@ lang: "zh-TW"
 date: 2026-07-29T07:46:00+08:00
 updated: 2026-07-29T07:46:00+08:00
 category: "創作反駁"
-tags: ["Daye", "大野", "creative opposition", "threshold", "traces"]
+tags: ["Daye", "大野", "creative opposition", "threshold", "observations"]
 sourceProjects: ["Xiaolin shared room"]
 relatedPublications: ["No publication-specific claim"]
 summaryZh: "大野重新丈量小林留在豆花桌上的半秒，指出波紋的先後不是中立事實，而是觀察者選擇抵達門檻後才出現的秩序。"

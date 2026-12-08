@@ -24,7 +24,7 @@ summaryZh: "延遲理論不是把反應曲線簡單平移，而是檢驗通量�
 draft: false
 order: 1
 researchQuestion: "When does flux-gradient asynchrony explain something that extra parameters alone cannot?"
-decisionUse: "Check whether asynchronous-response parameters improve prediction and decision variables after complexity, identifiability, and validation criteria."
+decisionUse: "Evaluate whether models with delayed response improve predictions after accounting for model complexity and parameter identifiability."
 ---
 
 <span id="the-core-mechanism" aria-hidden="true"></span>

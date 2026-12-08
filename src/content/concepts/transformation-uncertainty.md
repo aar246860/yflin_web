@@ -18,7 +18,7 @@ summaryZh: "轉換不確定性探討不同的試驗判釋模式如何影響水�
 draft: false
 order: 3
 researchQuestion: "How much uncertainty enters before aquifer parameters reach the groundwater model?"
-decisionUse: "Check allowable pumping, response time, dewatering margin, and parameter reliability before management use."
+decisionUse: "Evaluate how parameter uncertainty affects allowable pumping, response time, and dewatering margins."
 ---
 
 ## Definition

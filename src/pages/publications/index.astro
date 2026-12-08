@@ -38,7 +38,7 @@ const retrospectivePublicationId = "2016-07-41";
     <a
       class="publications-rereview__episode"
       href={withBase("/papers-re-reviewed/")}
-      aria-label="Open episode 1, A general solution to a very specific aquifer"
+      aria-label="View the retrospective on groundwater flow in a coastal aquifer"
     >
       <img
         src={withBase("/videos/re-reviewed/2016-general-model/reviewer-3-2016.webp")}
@@ -48,7 +48,7 @@ const retrospectivePublicationId = "2016-07-41";
         loading="lazy"
         decoding="async"
       />
-      <span><strong>Episode 01</strong> A general solution to a very specific aquifer.</span>
+      <span><strong>Groundwater flow in a coastal aquifer</strong></span>
     </a>
   </section>
   <section class="shell section publications-archive__header" aria-labelledby="archive-title">
@@ -92,7 +92,7 @@ const retrospectivePublicationId = "2016-07-41";
             <div class="publication-record__eyebrow">
               <time datetime={String(pub.year)}>{pub.year}</time>
               <span>{pub.primaryTheme.replaceAll("-", " ")}</span>
-              {isStudentInvolved(pub.id) && <span>student-involved work</span>}
+              {isStudentInvolved(pub.id) && <span>co-authored by graduate students</span>}
             </div>
             <h3>
               {getPublicationFeature(pub) ? <a href={withBase(`/publications/${getPublicationFeature(pub)?.id}/`)}>{pub.title.en}</a> : pub.title.en}

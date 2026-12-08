@@ -15,17 +15,17 @@ const requiredQuestions = [
   "How is flux-gradient asynchrony different from simple delay?",
   "When does a pumping test need Lagging Darcy Law?",
   "Ying-Fan Lin’s research",
-  "What is groundwater decision reliability audit?",
+  "Groundwater model review",
   "How does transformation uncertainty relate to pumping-test interpretation?",
 ];
 
 const requiredPhrases = [
   "Canonical Answer Blocks",
-  "Lagging Darcy Law is a generalized Darcy-law formulation",
+  "Lagging Darcy Law is a generalization of Darcy's law",
   "can affect phase, amplitude, recovery",
-  "Use Lagging Darcy Law when asynchronous response changes",
+  "Evaluate delayed response when model assumptions affect estimates of aquifer properties",
   "Ying-Fan Lin studies groundwater response",
-  "Groundwater Decision Reliability Audit is a technical review",
+  "The review examines field observations, model assumptions",
   "Pumping tests measure drawdown and recovery",
   "model-to-parameter",
   "model-to-decision",

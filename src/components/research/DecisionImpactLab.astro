@@ -94,7 +94,7 @@ const labId = "decision-impact-lab";
       lagBar.style.setProperty("--width", `${width}%`);
 
       if (strength < 0.2) {
-        note.textContent = "In this conceptual regime, a classical interpretation may be adequate, but the parameter should not enter a design calculation until the team checks the residual pattern.";
+        note.textContent = "A classical model may be adequate under these conditions. Examine the residuals before using the fitted parameter in a design calculation.";
       } else if (strength < 0.58) {
         note.textContent = "In this conceptual regime, the residual structure is large enough to review before assigning transmissivity, storage, recovery time, or a thermal design margin.";
       } else {

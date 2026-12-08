@@ -125,7 +125,7 @@ export const trainingModules: TrainingModule[] = [
   {
     title: "Transformation-Uncertainty Practice",
     audience: "Students working on pumping tests, TRT, or decision propagation",
-    outcome: "Separate measured response, analytical-model choice, inferred parameters, and decision variables.",
+    outcome: "Separate measured response, choice of analytical model, inferred parameters, and decision variables.",
     format: "Decision checklist and reproducible mini-cases",
     link: "/concepts/transformation-uncertainty/",
   },

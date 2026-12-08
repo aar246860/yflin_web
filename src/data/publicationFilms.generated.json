@@ -314,7 +314,7 @@
     "doi": "10.1029/2020WR029186",
     "label": "Manim visual abstract",
     "note": "Source-backed animation with captions and frame-level visual review.",
-    "plainLanguage": "For the two tested pumping records, the generalized model fits empirical interior weights of 0.31 and 0.77 and has lower reported fit and information-criterion values than the fixed endpoints.",
+    "plainLanguage": "For the two pumping tests, the generalized model fits empirical interior weights of 0.31 and 0.77 and has lower reported fit and information-criterion values than the fixed endpoints.",
     "video": "/videos/publications/2021-07-33/2021-07-33.mp4",
     "poster": "/videos/publications/2021-07-33/2021-07-33_poster.png",
     "captions": "/videos/publications/2021-07-33/2021-07-33_en.vtt"

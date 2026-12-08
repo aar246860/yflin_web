@@ -1,6 +1,6 @@
 ---
 title: "When Does a Pumping Test Need Lagging Darcy Law?"
-subtitle: "Use Lagging Darcy Law when asynchronous response changes interpretation or decisions."
+subtitle: "When asynchronous flux and hydraulic gradient responses affect parameter estimation and aquifer interpretation."
 metaDescription: "A field note on when pumping-test interpretation needs Lagging Darcy Law, how it differs from simple delay, and which validation criteria make the claim defensible."
 lang: "en"
 translationKey: "field-note-pumping-test-lagging-darcy-law"
@@ -39,7 +39,7 @@ That assumption is often reasonable. Lagging Theory should be evaluated alongsid
 
 ## What Lagging Darcy Law Tests
 
-Lin and Yeh (2017) introduced a generalized Darcy-law formulation for constant-rate pumping in a leaky confined aquifer. The key idea is not a generic time shift. The formulation allows water flux and drawdown gradient to adjust out of phase.
+Lin and Yeh (2017) introduced a generalization of Darcy's law for constant-rate pumping in a leaky confined aquifer. The key idea is not a generic time shift. The formulation allows water flux and drawdown gradient to adjust out of phase.
 
 That distinction matters because different mechanisms can produce similar non-instantaneous signatures:
 
@@ -66,15 +66,15 @@ One sign alone is not enough. A lagging model with extra parameters can always l
 
 ## Minimum Validation criteria
 
-For a defensible study, the lagging interpretation should pass five checks:
+For a defensible study, the lagging interpretation should pass five criteria:
 
 1. Null synthetic test: when the true system is classical, the analysis should not invent lag.
 2. Lag synthetic test: when the true system is asynchronous, the classical model should show a measurable parameter or decision bias.
-3. Complexity check: the gain should survive AIC, BIC, cross-validation, or another penalty suitable for the dataset.
+3. Model complexity assessment: the gain should survive AIC, BIC, cross-validation, or another penalty suitable for the dataset.
 4. Field block validation: the same residual pattern should appear outside the calibration window, well, or event.
 5. Decision propagation: the difference should reach inferred parameters or operating criteria, not stop at curve appearance.
 
-These checks distinguish a testable lagging interpretation from an over-parameterized curve fit.
+These criteria distinguish a testable lagging interpretation from an over-parameterized curve fit.
 
 ## When Not To Use It
 

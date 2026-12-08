@@ -14,13 +14,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "lagging-darcy-law",
     term: "Lagging Darcy Law",
     shortDefinition:
-      "Lagging Darcy Law is a generalized Darcy-law formulation in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales.",
+      "Lagging Darcy Law is a generalization of Darcy's law in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales.",
     whyItMatters:
       "It provides a test for whether a fitted pumping-test curve contains out-of-step hydraulic behavior that affects inferred parameters or decisions.",
     whenItMatters:
       "It matters when early drawdown, recovery, boundary response, or residual structure changes after the assumed instantaneous flux-gradient relation is relaxed.",
     commonMisunderstanding:
-      "It is not a simple time shift or a universal replacement for Theis, Neuman, leakage, delayed-yield, dual-porosity, or numerical models.",
+      "Distinct response times can affect both phase and amplitude. Compare the formulation with models that represent the aquifer setting, including leakage and delayed yield.",
     proofStatus: "published concept",
     relatedPages: [
       { label: "Lagging Theory", href: "/concepts/lagging-theory/" },
@@ -32,13 +32,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "hydrologic-memory",
     term: "hydrologic memory",
     shortDefinition:
-      "Hydrologic memory is the persistence of past forcing, boundary movement, storage exchange, or flow-path history in present groundwater response.",
+      "Hydrologic memory is the persistence of earlier pumping, recharge, boundary changes, or storage exchange in the current groundwater response.",
     whyItMatters:
-      "A present head, flux, recovery, or temperature record can retain information from previous stress periods, so a snapshot interpretation may misstate system readiness.",
+      "Earlier pumping or recharge can affect head, flux, recovery, and temperature measured later.",
     whenItMatters:
-      "It matters when recovery is slow, cyclic hydraulic head time series retain phase structure, or a management decision depends on how quickly a system forgets previous pumping or recharge.",
+      "The effect is relevant during prolonged recovery or when periodic head observations show a phase lag.",
     commonMisunderstanding:
-      "Hydrologic memory is not a single mechanism. It may come from aquitard drainage, heterogeneous flow paths, domain exchange, capillary effects, or coupled deformation.",
+      "Hydrologic memory can arise from aquitard drainage, heterogeneous flow paths, domain exchange, capillary effects, or coupled deformation.",
     proofStatus: "diagnostic use",
     relatedPages: [
       { label: "Delayed hydraulic response", href: "/concepts/groundwater-memory/" },
@@ -55,7 +55,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     whenItMatters:
       "It matters when a curve can be fitted, yet amplitude, phase, early-time response, or recovery timing remains inconsistent with the assumed hydraulic response mechanism.",
     commonMisunderstanding:
-      "It tests whether instantaneous Darcy response is adequate for a specific data window and decision. It does not imply that Darcy's law is always inadequate.",
+      "Compare phase, amplitude, and recovery predictions under instantaneous and delayed response assumptions.",
     proofStatus: "published concept",
     relatedPages: [
       { label: "Lagging Theory", href: "/concepts/lagging-theory/" },
@@ -72,7 +72,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     whenItMatters:
       "It matters when the decision depends on parameters inferred through simplified analytical, numerical, or empirical models rather than directly measured quantities.",
     commonMisunderstanding:
-      "It is broader than parameter confidence intervals because it includes analytical-model choice and model-to-decision propagation.",
+      "It is broader than parameter confidence intervals because it includes choice of analytical model and model-to-decision propagation.",
     proofStatus: "diagnostic use",
     relatedPages: [
       { label: "Transformation Uncertainty", href: "/concepts/transformation-uncertainty/" },
@@ -85,11 +85,11 @@ export const glossaryEntries: GlossaryEntry[] = [
     shortDefinition:
       "Model equivalence occurs when different hydrogeologic models or mechanisms produce practically similar observable responses over the available data window.",
     whyItMatters:
-      "It defines a knowledge boundary for a pumping test: a good fit may not identify the mechanism that caused the response.",
+      "Different physical mechanisms can produce similar drawdown during the observed interval.",
     whenItMatters:
       "It matters when delayed yield, leakage, dual-domain exchange, skin, delayed response, or boundary movement can explain similar drawdown curves.",
     commonMisunderstanding:
-      "Similar fit does not establish the same physical interpretation. The same residual score can support different parameter meanings and future decisions.",
+      "Independent observations can help distinguish models with similar residuals.",
     proofStatus: "research agenda",
     relatedPages: [
       { label: "Decision Lab", href: "/decision-lab/" },
@@ -102,15 +102,15 @@ export const glossaryEntries: GlossaryEntry[] = [
     shortDefinition:
       "Decision non-equivalence occurs when models that fit observations similarly imply different pumping limits, recovery times, thermal design margins, or failure probabilities.",
     whyItMatters:
-      "It focuses attention on consequences: whether the interpretation changes a decision variable.",
+      "The comparison quantifies how model choice affects predicted recovery times, operating limits, or thermal design margins.",
     whenItMatters:
       "It matters when a project must set an operating limit, accept a recovery criterion, size a thermal system, or defend a design risk threshold.",
     commonMisunderstanding:
-      "A model difference matters when a defensible decision variable changes by a material amount.",
+      "Compare the spread in predictions with the tolerance for the quantity being estimated.",
     proofStatus: "research agenda",
     relatedPages: [
       { label: "Decision Lab", href: "/decision-lab/" },
-      { label: "Groundwater Model-Assumption and Decision Audit", href: "/services/groundwater-decision-reliability-audit/" },
+      { label: "Groundwater model review", href: "/services/groundwater-decision-reliability-audit/" },
     ],
   },
   {
@@ -123,24 +123,24 @@ export const glossaryEntries: GlossaryEntry[] = [
     whenItMatters:
       "It matters when the cost of a wrong interpretation is high, the site data are sparse, or the model is being used beyond the conditions where it was tested.",
     commonMisunderstanding:
-      "It reviews evidence, assumptions, and decision sensitivity; it does not replace engineering judgment.",
+      "The review compares estimates and predictions across plausible models and evaluates their sensitivity to the available observations.",
     proofStatus: "application framing",
     relatedPages: [
       { label: "Decision Lab", href: "/decision-lab/" },
-      { label: "Groundwater Model-Assumption and Decision Audit", href: "/services/groundwater-decision-reliability-audit/" },
+      { label: "Groundwater model review", href: "/services/groundwater-decision-reliability-audit/" },
     ],
   },
   {
     slug: "lag-aware-pumping-test-interpretation",
-    term: "memory-aware pumping-test interpretation",
+    term: "pumping test interpretation with delayed response",
     shortDefinition:
-      "Lag-aware pumping-test model assessment whether drawdown and recovery data retain non-instantaneous response structure that changes inferred parameters or decisions.",
+      "Interpretation with delayed response models examines whether drawdown and recovery data yield different estimates of aquifer properties when flux and hydraulic gradient adjust on different time scales.",
     whyItMatters:
       "It examines whether the response history contains model-choice information beyond a single best-fit transmissivity.",
     whenItMatters:
       "It matters when early-time response, recovery mismatch, or boundary effects control the decision more than the late-time fit alone.",
     commonMisunderstanding:
-      "It does not require a more complex model in every case. The first step is to test whether lagging-response evidence survives validation and decision propagation.",
+      "Compare residuals and parameter estimates, and evaluate predictions against observations excluded from parameter estimation.",
     proofStatus: "diagnostic use",
     relatedPages: [
       { label: "Pumping-test necessity note", href: "/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/" },
@@ -149,15 +149,15 @@ export const glossaryEntries: GlossaryEntry[] = [
   },
   {
     slug: "groundwater-influenced-shallow-geothermal-assessment",
-    term: "shallow-geothermal groundwater intelligence",
+    term: "groundwater-informed shallow geothermal analysis",
     shortDefinition:
-      "A groundwater-influenced shallow-geothermal assessment uses local groundwater flow, thermal response, and uncertainty evidence to judge whether a shallow geothermal or TRT design is transferable.",
+      "Groundwater-informed shallow geothermal analysis uses site hydrogeology and thermal response test data to evaluate heat transport and system performance.",
     whyItMatters:
       "Thermal design margins can change when groundwater flow, heat transport, and interpretation uncertainty are included in the decision analysis.",
     whenItMatters:
       "It matters for thermal response tests, industrial heat planning, semiconductor water-energy projects, and scale-up decisions where local groundwater conditions matter.",
     commonMisunderstanding:
-      "It is a screening frame for cases in which groundwater dynamics affect thermal interpretation or design margins. It does not imply that every TRT requires Lagging Darcy Law.",
+      "Groundwater advection can change the temperature response used to estimate ground thermal conductivity.",
     proofStatus: "application framing",
     relatedPages: [
       { label: "Groundwater-influenced energy", href: "/concepts/subsurface-energy-intelligence/" },

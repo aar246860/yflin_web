@@ -42,7 +42,7 @@ Single-well impulse response function
 
 11
 00:00:40.000 --> 00:00:43.000
-Single-well drawdown for arbitrary pumping histories
+Single-well drawdown for variable pumping schedules
 
 12
 00:00:44.000 --> 00:00:47.000
@@ -90,7 +90,7 @@ A one-at-a-time perturbed parameter vector
 
 23
 00:01:28.000 --> 00:01:31.000
-One time-dependent elementary-effect trace
+One time-dependent elementary-effect time series
 
 24
 00:01:32.000 --> 00:01:35.000

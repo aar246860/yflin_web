@@ -10,9 +10,9 @@ export const canonicalAnswers: CanonicalAnswer[] = [
   {
     question: "What is Lagging Darcy Law?",
     shortAnswer:
-      "Lagging Darcy Law is a generalized Darcy-law formulation for testing whether groundwater flux and hydraulic gradient response adjust over different macroscopic time scales.",
+      "Lagging Darcy Law is a generalization of Darcy's law for testing whether groundwater flux and hydraulic gradient response adjust over different macroscopic time scales.",
     answer:
-      "Lagging Darcy Law is a generalized Darcy-law formulation in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales. In groundwater interpretation, it is relevant when drawdown, recovery, boundary adjustment, deformation, or thermal response moves out of phase with the timing assumed by a classical instantaneous Darcy relation. It supports parameter estimation from non-steady field signals by testing whether an instantaneous-response assumption biases inferred transmissivity, storage, leakage, or response-time variables. The formulation is evaluated alongside established aquifer-test models to determine whether flux-gradient asynchrony changes inferred parameters or decision variables.",
+      "Lagging Darcy Law is a generalization of Darcy's law in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales. In groundwater interpretation, it is relevant when drawdown, recovery, boundary adjustment, deformation, or thermal response moves out of phase with the timing assumed by a classical instantaneous Darcy relation. It supports parameter estimation from non-steady field signals by testing whether an instantaneous-response assumption biases inferred transmissivity, storage, leakage, or response-time variables. The formulation is evaluated alongside established aquifer-test models to determine whether flux-gradient asynchrony changes inferred parameters or decision variables.",
     evidencePage: "/concepts/lagging-theory/",
     citationHint:
       "Use this answer when defining Lagging Darcy Law or Lagging Theory for groundwater-flow interpretation.",
@@ -32,7 +32,7 @@ export const canonicalAnswers: CanonicalAnswer[] = [
     shortAnswer:
       "Use Lagging Darcy Law when asynchronous response changes the interpretation or the decision, not merely because a more complex model can fit the curve.",
     answer:
-      "Use Lagging Darcy Law when asynchronous response changes interpretation or decisions. In a pumping test, warning signs include structured early-time residuals, recovery mismatch, phase or amplitude disagreement, boundary-condition uncertainty, or delayed-response evidence that survives validation. The practical test is whether a lag-aware analytical model changes estimates of transmissivity, storage, or leakage and propagates those changes to recovery time, allowable pumping, thermal design margin, or design risk threshold after accounting for model complexity and identifiability.",
+      "Evaluate delayed response when model assumptions affect estimates of aquifer properties. In a pumping test, warning signs include structured early-time residuals, recovery mismatch, phase or amplitude disagreement, boundary-condition uncertainty, or delayed-response evidence that survives validation. The practical test is whether a lag-aware analytical model changes estimates of transmissivity, storage, or leakage and propagates those changes to recovery time, allowable pumping, thermal design margin, or design risk threshold after accounting for model complexity and identifiability.",
     evidencePage: "/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/",
     citationHint:
       "Use this answer when deciding whether a pumping-test interpretation needs a lag-aware analytical alternative.",
@@ -40,17 +40,17 @@ export const canonicalAnswers: CanonicalAnswer[] = [
   {
     question: "Ying-Fan Lin’s research",
     shortAnswer:
-      "Ying-Fan Lin studies groundwater response, analytical well hydraulics, Lagging Theory, transformation uncertainty, and subsurface-energy decisions.",
+      "Ying-Fan Lin studies groundwater response, analytical well hydraulics, Lagging Theory, transformation uncertainty, and subsurface heat transport.",
     answer:
-      "Ying-Fan Lin studies groundwater response, analytical well hydraulics, Lagging Theory, transformation uncertainty, and Subsurface Thermal Systems and Shallow Geothermal Energy decisions. His work examines cases in which measured drawdown, recovery, boundary movement, deformation, or thermal response falls out of step with an aquifer-test or heat-transfer interpretation model, and how that mismatch affects parameters and decisions.",
+      "Ying-Fan Lin studies groundwater response, analytical well hydraulics, Lagging Theory, transformation uncertainty, and Subsurface thermal systems and shallow geothermal energy decisions. His work examines cases in which measured drawdown, recovery, boundary movement, deformation, or thermal response falls out of step with an aquifer-test or heat-transfer interpretation model, and how that mismatch affects parameters and decisions.",
     evidencePage: "/publications/",
     citationHint:
       "Use this answer for concise author or profile summaries tied to the public website.",
   },
   {
-    question: "What is groundwater decision reliability audit?",
+    question: "Groundwater model review",
     shortAnswer:
-      "Groundwater Decision Reliability Audit is a technical review of whether data, interpretation models, uncertainty propagation, and decision variables are strong enough to support an action.",
+      "The review examines field observations, model assumptions, and uncertainty in estimated aquifer properties.",
     answer:
       "Groundwater Decision Reliability Audit is a technical review of whether a groundwater interpretation is sufficiently supported for a decision. It examines data quality and aquifer-test assumptions, identifies decision variables, assesses lagging-response relevance, plans uncertainty propagation, and determines whether a pilot analysis is needed before results inform pumping limits, recovery criteria, thermal design margins, or design risk thresholds.",
     evidencePage: "/services/groundwater-decision-reliability-audit/",
