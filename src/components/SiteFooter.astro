@@ -1,6 +1,7 @@
 ---
 import arenaState from "../data/arenaState.json";
 
+const {campusCredits = false} = Astro.props;
 const activeArenaResidents = arenaState.roster.filter(
   (resident) => resident.status === "active",
 ).length;
@@ -31,4 +32,10 @@ const activeArenaResidents = arenaState.roster.filter(
       <p><a href="/yflin_web/collaborate/">Collaborate</a></p>
     </section>
   </div>
+  {campusCredits && <details class="shell campus-credits">
+    <summary>Campus image credits</summary>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Chung_Yuan_Christian_University_entrance_20150813.jpg">CYCU entrance</a> by 綠魚 · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Louisiana_State_University%27s_Memorial_Tower-2007.jpg">LSU Memorial Tower</a> by Kkmurray · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+    <p>The exhibit uses cropped, masked images with silver toning. Each adapted image retains its original license.</p>
+  </details>}
 </footer>

@@ -6,6 +6,7 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/tokens.css";
 import "../styles/editorial-home.css";
+import "../styles/juice.css";
 import VideoTile from "../components/home/VideoTile.astro";
 import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
@@ -114,7 +115,7 @@ const homeSchema = [
         </div>
         <div class="home-team__photos">
           {activityPhotos.map((photo, index) => (
-            <figure class={`team-photo team-photo--${index + 1}`}>
+            <figure class={`team-photo svc-photo team-photo--${index + 1}`} style={`--i:${index / activityPhotos.length}`}>
               <picture>
                 <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 740px) 44vw, 25vw" />
                 <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
@@ -187,7 +188,7 @@ const homeSchema = [
               {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
               <p class="home-publication-list__links">
                 {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
-                <a href={withBase(`/publications/#publication-${publication?.id}`)}>View publication</a>
+                <a href={withBase(`/publications/#publication-${publication?.id}`)}>Paper details</a>
               </p>
             </div>
             {publication && (() => {
@@ -214,13 +215,15 @@ const homeSchema = [
       <div>
         <p class="home-kicker">Collaboration</p>
         <h2 id="collaborate-title">Collaborate with us</h2>
-      </div>
-      <div>
         <p>
           We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
         </p>
         <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
       </div>
+      <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")} data-tower={withBase("/media/campus/lsu.webp")}>
+        <img src={withBase("/media/campus/exchange.webp")} alt="The CYCU gate and LSU Memorial Tower on two plinths connected by an arc." width="860" height="560" loading="lazy" />
+        <canvas aria-hidden="true"></canvas>
+      </figure>
     </div>
   </section>
 

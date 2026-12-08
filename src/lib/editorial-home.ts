@@ -1,6 +1,14 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { hitstop, snap, lock, impactGlint } from "./motion";
+import {
+  beat,
+  pauseAt,
+  snap,
+  lock,
+  ring,
+  createTransport,
+} from "../utils/juice.js";
+import { mountTactileUI } from "./tactile-ui";
 import { mountCinema } from "./home-cinema";
 
 function mountStudy(
@@ -14,12 +22,17 @@ function mountStudy(
   const focus = figure.querySelector<SVGGElement>(".plot-focus")!;
   const scan = figure.querySelector<SVGPathElement>(".plot-scan")!;
   const crossSection = figure.querySelector<SVGPathElement>(".mini-head")!;
+  const shock = focus.querySelector(".plot-shock");
+  const transport = createTransport();
+  let handover = 0,
+    switchTime = -Infinity;
   const targets = [
     [190, 57],
     [272, 181],
     [368, 226],
     [475, 254],
   ];
+  let plotVisible = false;
   let active = -1,
     frame = 0,
     scrollFrame = 0,
@@ -45,10 +58,11 @@ function mountStudy(
     const from = [...position],
       fromDepth = depth;
     const began = performance.now();
+    switchTime = began;
     function paint(now: number) {
       const elapsed = now - began;
-      const staticPose = initial || reduced.matches;
-      const ms = staticPose ? 1000 : hitstop(elapsed, 48);
+      const staticPose = initial || !plotVisible || reduced.matches;
+      const ms = staticPose ? 1000 : pauseAt(elapsed, 48);
       const u = lock((ms - 48) / 290);
       position = from.map((n, i) => n + (targets[index][i] - n) * u);
       depth = fromDepth + ([3, 22, 18, 20][index] - fromDepth) * u;
@@ -60,6 +74,7 @@ function mountStudy(
         "d",
         `M60 13C246 13 259 13 295 ${13 + depth}C331 13 344 13 530 13`,
       );
+      ring(shock, staticPose ? -1 : elapsed - 48, 8);
       if (ms >= 48) {
         layers.forEach((layer, i) =>
           layer.toggleAttribute("data-visible", i <= index),
@@ -71,7 +86,13 @@ function mountStudy(
       }
       figure.style.setProperty(
         "--glint",
-        String(staticPose ? 0 : impactGlint(elapsed - 48)),
+        String(
+          staticPose
+            ? 0
+            : elapsed < 48
+              ? 0
+              : 1 - snap((elapsed - 48) / beat.flash),
+        ),
       );
       scan.setAttribute(
         "transform",
@@ -80,10 +101,28 @@ function mountStudy(
       scan.style.opacity = String(
         staticPose ? 0 : 1 - snap(Math.max(0, ms - 48) / 270),
       );
-      if (!staticPose && elapsed < 405) frame = requestAnimationFrame(paint);
+      if (!staticPose && elapsed < 48 + beat.hold + 300)
+        frame = requestAnimationFrame(paint);
     }
     paint(began);
   }
+  function select(index: number) {
+    if (index === active && !handover) return;
+    transport.move(
+      reduced.matches ? 0 : switchTime + beat.formation - performance.now(),
+      () => activate(index),
+    );
+    cancelAnimationFrame(handover);
+    handover = requestAnimationFrame(() => {
+      handover = 0;
+      transport.flush();
+    });
+  }
+  const plotObserver = new IntersectionObserver(([entry]) => {
+    plotVisible = entry.isIntersecting;
+    if (!plotVisible && active >= 0) activate(active, true);
+  });
+  plotObserver.observe(figure);
   let manual = false;
   const readScroll = () => {
     scrollFrame = 0;
@@ -92,7 +131,7 @@ function mountStudy(
     steps.forEach((step, i) => {
       if (step.getBoundingClientRect().top < innerHeight * 0.48) index = i;
     });
-    activate(index);
+    select(index);
   };
   const queue = () => {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(readScroll);
@@ -102,7 +141,7 @@ function mountStudy(
       "click",
       () => {
         manual = true;
-        activate(i);
+        select(i);
       },
       { signal },
     ),
@@ -140,7 +179,10 @@ function mountStudy(
     "abort",
     () => {
       cancelAnimationFrame(frame);
+      plotObserver.disconnect();
       cancelAnimationFrame(scrollFrame);
+      cancelAnimationFrame(handover);
+      transport.cancel();
     },
     { once: true },
   );
@@ -255,8 +297,35 @@ export function mountEditorialHome() {
   fine.addEventListener("change", preferences, { signal });
   mountStudy(root, reduced, signal);
   mountCinema(root, signal);
+  mountTactileUI(root, reduced, signal);
+  const exchange = root.querySelector<HTMLElement>("[data-exchange]")!;
+  let gallery: AbortController | undefined,
+    near = false;
+  const syncExchange = () => {
+    if (reduced.matches) {
+      gallery?.abort();
+      gallery = undefined;
+      return;
+    }
+    if (!near || gallery) return;
+    const job = new AbortController();
+    gallery = job;
+    void import("./pr30/campus-exchange.js")
+      .then(({ mountExchange }) => {
+        if (!job.signal.aborted) return mountExchange(exchange, job.signal);
+      })
+      .catch(() => job.abort());
+  };
+  const exchangeObserver = new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    syncExchange();
+  });
+  exchangeObserver.observe(exchange);
+  reduced.addEventListener("change", syncExchange, { signal });
   dispose = () => {
     observer.disconnect();
+    exchangeObserver.disconnect();
+    gallery?.abort();
     intro.pause();
     intro.removeAttribute("src");
     intro.load();

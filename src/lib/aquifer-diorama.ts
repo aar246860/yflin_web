@@ -1,6 +1,8 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { beat, hitstop, impactGlint, lock, snap, unit } from "./motion";
+import { beat, pauseAt, holdClock, lock, snap, unit } from "../utils/juice.js";
+import { crystalMap, mineral } from "./pr30/mineral.js";
+import { postFX } from "./pr30/post-fx";
 
 const start = 1.72;
 const arc = 2 * Math.PI - 1.66;
@@ -45,60 +47,16 @@ function coreSlice(height: number) {
   patch(24, 1, (u, v) => point(radial(1 - u), start + arc, v));
   const geometry = new T.BufferGeometry();
   geometry.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  const uv = [];
+  for (let i = 0; i < vertices.length; i += 3)
+    uv.push(
+      vertices[i] + vertices[i + 2],
+      vertices[i + 1] + vertices[i + 2] * 0.15,
+    );
+  geometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return geometry;
-}
-
-// The two traveling studio reflections and cubic Fresnel term come from
-// CYCU_promotion/slide_promote/src/three/mineral.js (9335652).
-function strata(
-  color: number,
-  roughness: number,
-  height: number,
-  frequency: number,
-) {
-  const material = new T.MeshPhysicalMaterial({
-    side: T.DoubleSide,
-    color,
-    roughness,
-    metalness: 0.035,
-    clearcoat: 0.55,
-    clearcoatRoughness: 0.115,
-    ior: 1.46,
-  });
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.halfHeight = { value: height / 2 };
-    shader.uniforms.beds = { value: frequency };
-    shader.vertexShader =
-      "varying vec3 rock;\n" +
-      shader.vertexShader.replace(
-        "#include <begin_vertex>",
-        "#include <begin_vertex>\nrock=position;",
-      );
-    shader.fragmentShader =
-      "varying vec3 rock; uniform float halfHeight, beds;\n" +
-      shader.fragmentShader.replace(
-        "#include <opaque_fragment>",
-        `
-      vec3 cut = normalize(cross(dFdx(rock),dFdy(rock)));
-      float side = 1.0 - smoothstep(.04,.95,abs(cut.y));
-      float level=rock.y-.054*sin(2.6*rock.x+.8*rock.z)-.032*cos(3.4*rock.z-.85*rock.x)-.012*cos(6.*rock.x+4.*rock.z);
-      float depth = smoothstep(-halfHeight, halfHeight, level);
-      float bed = level*beds + 1.65*sin(rock.x*2.2 + rock.z*1.6) + .48*sin(rock.z*5.7-rock.x);
-      float grain = fract(sin(dot(floor(rock.xz*150.+rock.y*300.),vec2(12.9898,78.233)))*43758.5453);
-      outgoingLight *= mix(.93,.58+.16*sin(bed)+.08*sin(2.72*bed)+.28*depth,side) * (.88+.16*grain);
-      vec3 V = normalize(vViewPosition);
-      float fresnel = pow(1.-clamp(abs(dot(V,normal)),0.,1.),3.);
-      float across = dot(rock,vec3(.73,.27,-.46))+2.*(V.x-V.z);
-      float strip = exp(-pow(abs(across+2.9)*1.3,2.))+.46*exp(-pow(abs(across-1.9)*3.,2.));
-      outgoingLight += vec3(.63,.81,1.)*strip*(.044+.20*side);
-      outgoingLight += vec3(.44,.63,.86)*fresnel*.24;
-      outgoingLight += vec3(.42,.63,.97)*side*(1.-smoothstep(.004,.021,halfHeight-abs(level)))*.45;
-      #include <opaque_fragment>`,
-      );
-  };
-  return material;
 }
 
 function headSurface() {
@@ -201,15 +159,22 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     alpha: true,
     powerPreference: "low-power",
   });
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.transmissionResolutionScale = 0.45;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new T.Scene(),
     model = new T.Group();
+  scene.background = new T.Color("#0f1119");
+  const crystal = crystalMap();
   const reflections = studioReflections(renderer);
   scene.environment = reflections.texture;
   scene.environmentIntensity = 0.29;
   const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 35);
+  const film = postFX(renderer, scene, camera);
   const key = new T.DirectionalLight(0xdceaff, 2.35);
   key.position.set(-3, 6, 4);
   key.castShadow = true;
@@ -256,29 +221,50 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     -1.61,
   );
   const marks: number[] = [];
-  for (let i = -18; i <= 18; i++) {
-    const x = i * 0.11,
-      d = i % 5 === 0 ? 0.14 : 0.065;
-    marks.push(x, -1.329, 1.97, x, -1.329, 1.97 - d);
-    marks.push(2.12, -1.329, x * 0.91, 2.12 - d, -1.329, x * 0.91);
+  const corners = [
+    [-2.12, -1.97],
+    [2.12, -1.97],
+    [2.12, 1.97],
+    [-2.12, 1.97],
+  ];
+  for (let edge = 0; edge < 4; edge++) {
+    const a = corners[edge],
+      b = corners[(edge + 1) % 4];
+    for (let tick = 0; tick < 32; tick++)
+      for (const u of [tick / 32, (tick + 1) / 32]) {
+        marks.push(
+          T.MathUtils.lerp(a[0], b[0], u),
+          -1.329,
+          T.MathUtils.lerp(a[1], b[1], u),
+        );
+      }
+  }
+  for (let i = -7; i <= 7; i++) {
+    const x = (i * 2.12) / 8;
+    marks.push(x, -1.329, 1.97, x, -1.329, 1.97 - (i % 4 === 0 ? 0.14 : 0.065));
   }
   const rule = new T.BufferGeometry().setAttribute(
     "position",
     new T.Float32BufferAttribute(marks, 3),
   );
   model.add(
-    new T.LineSegments(rule, new T.LineBasicMaterial({ color: 0xafc2ce })),
+    new T.LineSegments(
+      rule,
+      new T.LineBasicMaterial({ color: 0x8eeaff, toneMapped: false }),
+    ),
   );
   let floor = -1.31;
-  for (const [h, tint, rough, frequency] of [
-    [0.28, 0x53616b, 0.26, 82],
-    [0.1, 0xa6a398, 0.21, 140],
-    [0.56, 0x74858a, 0.15, 52],
-    [0.22, 0x354650, 0.26, 102],
-    [0.18, 0xb6b6ad, 0.21, 93],
-    [0.18, 0x77858a, 0.26, 140],
+  for (const [h, tint, finish] of [
+    [0.28, 0x53616b, 2],
+    [0.1, 0xa6a398, 0],
+    [0.56, 0x74858a, 1],
+    [0.22, 0x354650, 2],
+    [0.18, 0xb6b6ad, 0],
+    [0.18, 0x77858a, 2],
   ]) {
-    mesh(coreSlice(h), strata(tint, rough, h, frequency), floor + h / 2);
+    const stone = mineral(tint, finish, h, crystal, bore);
+    stone.side = T.DoubleSide;
+    mesh(coreSlice(h), stone, floor + h / 2);
     floor += h + 0.006;
   }
   const { surface, uniforms } = headSurface();
@@ -340,14 +326,28 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   needle.rotation.z = 0.7;
   needle.position.set(-0.023, 0.51, 0.119);
   const rim = new T.MeshBasicMaterial({
-    color: 0xc85a32,
+    color: 0xffffff,
+    toneMapped: false,
     transparent: true,
     opacity: 0,
     depthWrite: false,
   });
-  const ring = mesh(new T.TorusGeometry(0.19, 0.012, 8, 64), rim, 1.23);
+  const ring = mesh(new T.TorusGeometry(0.19, 0.012, 8, 64), rim, -0.71);
   ring.rotation.x = -Math.PI / 2;
 
+  const fluxMaterial = new T.MeshBasicMaterial({
+    color: 0x8eeaff,
+    toneMapped: false,
+  });
+  const flux = mesh(
+    new T.TorusGeometry(0.112, 0.026, 8, 40),
+    fluxMaterial,
+    1.22,
+  );
+  flux.rotation.x = -Math.PI / 2;
+  const clock = holdClock();
+  const arrival = 200;
+  let held = false;
   const button = stage.querySelector<HTMLButtonElement>("button")!;
   let frame = 0,
     visible = false,
@@ -362,17 +362,22 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     frame = 0;
     if (!visible || lost || signal.aborted || document.hidden) return;
     const elapsed = now - started,
-      ms = hitstop(elapsed, 80),
-      age = elapsed - 80;
-    const hold = age >= 0 && age < beat.hold;
-    const relax = hold ? 0 : 1 - Math.exp(-Math.min(64, now - previous) / 140);
+      age = elapsed - arrival,
+      ms = pauseAt(elapsed, arrival);
+    if (!held && age >= 0) {
+      clock.hit(started + arrival, beat.hold, started);
+      held = true;
+    }
+    const delta = Math.min(0.064, clock.delta(now, previous, started) / 1000);
     previous = now;
-    px += (tx - px) * relax;
-    py += (ty - py) * relax;
+    px = T.MathUtils.damp(px, tx, 24, delta);
+    py = T.MathUtils.damp(py, ty, 24, delta);
+    const pitch = 0.52 + py,
+      distance = 7.72;
     camera.position.set(
-      6.1 * Math.sin(0.73 + px),
-      3.5 + py,
-      6.1 * Math.cos(0.73 + px),
+      distance * Math.cos(pitch) * Math.sin(0.73 + px),
+      -0.55 + distance * Math.sin(pitch),
+      distance * Math.cos(pitch) * Math.cos(0.73 + px),
     );
     camera.lookAt(0, -0.55, 0);
     const compression = ms <= 80 ? snap(ms / 80) : 1 - lock((ms - 80) / 460);
@@ -380,14 +385,22 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     head.scale.y = 1 - 0.26 * compression;
     const recovery = unit((ms - 580) / 900);
     uniforms.pulse.value =
-      ms < 80 ? 0 : lock((ms - 80) / 470) * (1 - recovery) ** 2;
-    uniforms.front.value = ms < 80 ? -1 : 2.4 * unit((ms - 80) / 560);
-    rim.opacity =
-      age < 0
-        ? 0
-        : 0.46 * (1 - unit(age / beat.ring)) + 0.52 * impactGlint(age);
-    ring.scale.setScalar(1 + 0.55 * snap(age / beat.ring));
-    renderer.render(scene, camera);
+      ms < arrival ? 0 : lock((ms - arrival) / 470) * (1 - recovery) ** 2;
+    uniforms.front.value = ms < arrival ? -1 : 2.4 * unit((ms - arrival) / 560);
+    rule.setDrawRange(
+      0,
+      2 * Math.floor((marks.length / 6) * unit(elapsed / 200)),
+    );
+    flux.visible = age < 0;
+    flux.position.y = T.MathUtils.lerp(
+      1.22,
+      -0.71,
+      unit(elapsed / arrival) ** 1.8,
+    );
+    rim.opacity = age < 0 ? 0 : 1 - unit(age / beat.ring);
+    rim.color.setHex(age < beat.flash ? 0xffffff : 0x65dfff);
+    ring.scale.setScalar(1 + 1.15 * snap(age / beat.ring));
+    film.draw();
     stage.dataset.ready = "";
     if (elapsed < 1570 || Math.abs(px - tx) + Math.abs(py - ty) > 0.00015)
       wake();
@@ -397,6 +410,8 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
       frame = requestAnimationFrame(draw);
   }
   function pulse() {
+    held = false;
+    clock.clear();
     started = performance.now();
     wake();
   }
@@ -406,8 +421,8 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     (e) => {
       if (e.pointerType === "touch") return;
       const box = hero.getBoundingClientRect();
-      tx = ((e.clientX - box.left) / box.width - 0.5) * 0.44;
-      ty = (0.5 - (e.clientY - box.top) / box.height) * 0.72;
+      tx = ((e.clientX - box.left) / box.width - 0.5) * 0.0628;
+      ty = (0.5 - (e.clientY - box.top) / box.height) * 0.0628;
       wake();
     },
     { passive: true, signal },
@@ -435,6 +450,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     camera.left = -camera.right;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    film.resize(w, h);
     wake();
   });
   resize.observe(canvas);
@@ -462,6 +478,9 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
       }
     });
     materials.forEach((m) => m.dispose());
+    film.dispose();
+    crystal.dispose();
+    key.shadow.dispose();
     reflections.dispose();
     renderer.dispose();
     delete stage.dataset.ready;

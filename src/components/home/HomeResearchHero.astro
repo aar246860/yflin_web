@@ -9,7 +9,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <img class="specimen__still" src={withBase("/media/home-cinema/aquifer-specimen.webp")} width="685" height="540" fetchpriority="high" alt="Cutaway of a pumping well, aquifer strata, and the piezometric surface above the well screen." />
     <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
     <canvas aria-hidden="true"></canvas>
-    <button class="specimen__pulse" type="button" aria-label="Pulse pump"><i aria-hidden="true"></i>Pulse pump</button>
+    <button class="specimen__pulse" type="button" aria-label="Pulse Pumping"><i aria-hidden="true"></i>Pulse Pumping</button>
   </figure>
 
   <div class="home-shell research-hero__content">
@@ -66,7 +66,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
             <path class="plot-lag" d="M68 146H185C226 146 244 167 267 179S352 233 522 252" />
           </g>
           <g class="plot-layer" data-plot-layer><path class="plot-band" d="M190 147C227 142 261 161 286 173S382 223 522 230V266C391 266 325 237 281 204S221 161 190 147Z" /></g>
-          <g class="plot-focus" aria-hidden="true"><circle r="9" /><circle r="3" /></g>
+          <g class="plot-focus" aria-hidden="true"><circle class="plot-shock" fill="none" opacity="0" r="8"/><circle r="3" /></g>
           <path class="plot-scan" d="M61 28v253" aria-hidden="true"/>
         </svg>
         <svg class="aquifer-section" viewBox="0 0 560 70" aria-hidden="true">

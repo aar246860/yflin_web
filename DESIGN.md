@@ -4,7 +4,9 @@
 
 The homepage combines cool mineral paper with a dark aquifer specimen stage. Newsreader sets headings, Inter sets reading text, and JetBrains Mono sets plot labels and publication metadata. The People section holds the conference photograph and its location caption.
 
-The quarter-cutaway shows the well screen across the aquifer interval and the piezometric surface above the strata. The metallic finish, studio reflections, surveyed plinth, and launch and settle curves draw on CYCU_promotion PR #30 at `9335652`. Pumping and plot transitions use a 45 ms local hold. A silent 1.6-second render introduces the pumping impulse. Pointer or keyboard interaction loads the live scene. A still from the same camera serves readers who prefer reduced motion. The original films and captions open in a shared dialog with keyboard controls.
+The quarter-cutaway shows the well screen across the aquifer interval and the piezometric surface above the strata. The metallic finish, studio reflections, surveyed plinth, and launch and settle curves draw on CYCU_promotion PR #30 at `fbc51ab`. Pumping and plot transitions use a 110 ms local hold and a 260 ms shock ring. A silent render introduces the pumping impulse. Pointer or keyboard interaction loads the live scene. A still from the same camera serves readers who prefer reduced motion. The original films and captions open in a shared dialog with keyboard controls.
+
+The collaboration exhibit uses the CYCU and LSU cutouts with the original night shader. Both photographers and share-alike licenses are credited in the homepage footer.
 
 The tokens live in `src/styles/tokens.css`. Astro handles page transitions. The homepage releases its renderer, observers, media, and input handlers on navigation.
 
