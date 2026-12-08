@@ -1,0 +1,32 @@
+---
+import members from "../../data/members.generated.json";
+
+interface Props { bilingual?: boolean }
+const { bilingual = false } = Astro.props;
+const labels: Record<string, string> = {
+  team_role_pi: "Faculty",
+  "research-assistant": "Research Assistant",
+  team_role_master: "Graduate Student",
+  team_role_ra: "Research Assistant",
+};
+---
+
+<div class="current-roster">
+  <h3 id="current-members-title">Current members</h3>
+  <ul aria-labelledby="current-members-title">
+    {members.currentMembers.map(({ name, roleKey }) => (
+      <li>
+        <strong>{name.en}{bilingual && <> <small lang="zh-Hant">{name["zh-TW"]}</small></>}</strong>
+        <span>{labels[roleKey]}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  h3 { font: inherit; font-weight: 650; margin: 0 0 .6rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: .65rem 0; border-top: 1px solid var(--rule, #c8cbd1); }
+  small { display: inline-block; font-size: .88em; font-weight: 400; margin-inline-start: .25em; }
+  li span { color: var(--text-soft, #52606b); font-size: .87rem; }
+</style>

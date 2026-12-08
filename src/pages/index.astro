@@ -14,6 +14,7 @@ import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { absoluteUrl, siteRoot } from "../lib/seo";
+import CurrentMemberRoster from "../components/team/CurrentMemberRoster.astro";
 import members from "../data/members.generated.json";
 import publications from "../data/publications.generated.json";
 import { getPlainLanguage, getVisualStatus } from "../data/publicationPresentation";
@@ -40,16 +41,6 @@ const selectedPublications = selectedPublicationIds
 const publicRecords = publications.filter((publication) => ["published", "accepted"].includes(publication.status));
 const publicationMediaVersion = "20260721";
 const withMediaVersion = (path: string) => `${withBase(path)}?v=${publicationMediaVersion}`;
-const roleLabel: Record<string, string> = {
-  team_role_pi: "Faculty",
-  team_role_master: "Graduate Student",
-  team_role_ra: "Research assistant",
-};
-const visibleMembers = [...members.currentMembers, ...members.alumniMembers];
-const memberRole = (member: (typeof visibleMembers)[number] & { status?: { en: string } }) =>
-  member.status?.en === "Graduated"
-    ? "Former Graduate Student"
-    : roleLabel[member.roleKey] ?? "Research member";
 const homeSchema = [
   {
     "@type": "Organization",
@@ -104,11 +95,13 @@ const homeSchema = [
           <p>
             Students develop analytical solutions, compare models with observations, and present their results at research meetings.
           </p>
-          <ul>
-            {visibleMembers.map((member) => (
+          <CurrentMemberRoster />
+          <h3 class="home-alumni-title">Alumni</h3>
+          <ul aria-label="Alumni">
+            {members.alumniMembers.map((member) => (
               <li>
                 <strong>{member.name.en}</strong>
-                <span>{memberRole(member)}</span>
+                <span>Former Graduate Student</span>
               </li>
             ))}
           </ul>

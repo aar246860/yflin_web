@@ -1,4 +1,5 @@
 ---
+import CurrentMemberRoster from "../../components/team/CurrentMemberRoster.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { activityPhotos } from "../../data/groupSite";
 import { researchPrograms } from "../../data/researchPrograms";
@@ -56,6 +57,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <div class="zh-shell">
       <h2 id="zh-team-title">Research group</h2>
       <p class="zh-lede zh-lede--small">Group members derive analytical solutions, compare models with test data, and present their findings at research meetings.</p>
+      <CurrentMemberRoster bilingual />
       <div class="zh-photos">
         {activityPhotos.map((photo) => (
           <figure><img src={withBase(photo.src)} alt={photo.alt} loading="lazy" /><figcaption>{photo.label}</figcaption></figure>

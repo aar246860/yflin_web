@@ -1,4 +1,5 @@
 ---
+import CurrentMemberRoster from "../../components/team/CurrentMemberRoster.astro";
 import TeamActivity from "../../components/team/TeamActivity.astro";
 import TeamClosing from "../../components/team/TeamClosing.astro";
 import TeamDirection from "../../components/team/TeamDirection.astro";
@@ -34,7 +35,7 @@ const groupSchema = {
     "@type": "Person",
     name: principalInvestigator.name.en,
   },
-  member: [...members.currentMembers, ...graduates].map((member) => ({
+  member: members.currentMembers.map((member) => ({
     "@type": "Person",
     name: member.name.en,
   })),
@@ -51,6 +52,9 @@ const groupSchema = {
   pageClass="team-showcase-page"
 >
   <TeamHero graduatesCount={graduates.length} publicationCount={teamPublicationHighlights.length} />
+  <section class="shell team-section" aria-labelledby="current-members-title">
+    <CurrentMemberRoster bilingual />
+  </section>
   <TeamDirection {principalInvestigator} />
   <TeamGraduates {thesisGraduates} {researchContributors} />
   <TeamPublications publications={teamPublicationHighlights} />

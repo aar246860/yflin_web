@@ -32,7 +32,9 @@
 @media(max-width:740px){
   .research-home .home-collaborate__grid {grid-template-columns:1fr;}
   .exchange-stage {aspect-ratio:1.42;}
-  .research-home .specimen {margin-bottom:1.8rem;}
-  .research-home .specimen__pulse {bottom:-1.6rem;}
+}
+@media (width < 768px) {
+  .research-home .specimen {margin-bottom:3.25rem;}
+  .research-home .specimen__pulse {top:calc(100% + .25rem);bottom:auto;right:0;}
 }
 @media(prefers-reduced-motion:reduce){.research-home .svc-photo {translate:none;}.research-home .svc-photo:hover img {transform:none;}}
