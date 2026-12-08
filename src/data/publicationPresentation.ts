@@ -49,7 +49,7 @@ const featurePlainLanguage = new Map<string, string>([
   ["10.1016/j.advwatres.2025.104977", "This analytical solution uses image wells to represent pumping, recharge, and coastline geometry in island aquifers."],
   ["10.1016/j.jhydrol.2022.127920", "Temperature profiles provide time-varying estimates of vertical groundwater flux instead of imposing a constant-flux condition."],
   ["10.1029/2024WR038724", "The water-table condition keeps a time scale for gravity drainage, which helps avoid treating unsaturated flow as instantaneous by default."],
-  ["10.1016/j.csite.2026.107695", "The analysis keeps grout heat storage in a thermal response test and separates early-time grout effects from later-time ground-conductivity information."],
+  ["10.1016/j.csite.2026.107695", "The analysis accounts for heat storage in grout at early times and uses the later thermal response to estimate ground thermal conductivity."],
 ].map(([doi, summary]) => [normalizeDoi(doi), summary] as const));
 
 const filmPlainLanguageById = new Map<string, string>([

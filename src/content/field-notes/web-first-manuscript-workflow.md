@@ -1,6 +1,6 @@
 ---
-title: "What If LaTeX Were the Output?"
-subtitle: "A working experiment in keeping the everyday manuscript directly editable while reserving LaTeX for final production."
+title: "Editing Manuscripts on the Web and Exporting to LaTeX"
+subtitle: "A workflow for editing drafts on the web and preparing the final manuscript in LaTeX."
 lang: "en"
 translationKey: "note-web-first-manuscript-workflow"
 date: 2026-07-27

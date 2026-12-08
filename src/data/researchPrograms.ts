@@ -28,7 +28,7 @@ export const researchPrograms: ResearchProgram[] = [
     title: "Lagging Theory and groundwater memory",
     shortTitle: "Lagging Theory",
     description:
-      "We test when flux and hydraulic-gradient responses evolve on different time scales, and when that distinction matters for aquifer interpretation.",
+      "We test when flux and hydraulic gradient responses evolve on different time scales, and when that distinction matters for aquifer interpretation.",
     evidence:
       "Lin and Yeh (2017) introduced a lagging formulation for drawdown in a leaky confined aquifer; later work extends the question to periodic signals and related systems.",
     link: "/concepts/lagging-theory/",
@@ -52,7 +52,7 @@ export const researchPrograms: ResearchProgram[] = [
     title: "Subsurface Thermal Systems and Shallow Geothermal Energy",
     shortTitle: "Subsurface energy",
     description:
-      "Thermal response tests, aquifer heat transport, borehole storage, and shallow geothermal design examined with groundwater context included.",
+      "We study how groundwater flow and heat storage in boreholes affect thermal response tests and shallow geothermal system design.",
     evidence:
       "Recent work includes Wang et al. (2026), Case Studies in Thermal Engineering, DOI 10.1016/j.csite.2026.107695, together with analytical heat-transport studies.",
     link: "/concepts/subsurface-energy-intelligence/",
