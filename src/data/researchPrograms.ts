@@ -35,7 +35,7 @@ export const researchPrograms: ResearchProgram[] = [
   {
     id: "transformation-uncertainty",
     number: "03",
-    title: "Transformation uncertainty in inverse interpretation",
+    title: "Transformation uncertainty in aquifer test interpretation",
     shortTitle: "Transformation uncertainty",
     description:
       "We compare estimates of hydraulic and thermal properties obtained by applying different analytical models to the same field observations.",
