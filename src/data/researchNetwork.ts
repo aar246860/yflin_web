@@ -18,9 +18,9 @@ export const researchNetwork: readonly ResearchNetworkNode[] = [
     groupName: "Lin Groundwater Hydraulics Group",
     institution: "Chung Yuan Christian University",
     sharedTopics: [
-      "Aquifer-test interpretation",
+      "Aquifer test interpretation",
       "Transformation uncertainty",
-      "Groundwater-influenced subsurface energy",
+      "Subsurface Thermal Systems and Shallow Geothermal Energy",
     ],
     site: {
       label: "Current site",

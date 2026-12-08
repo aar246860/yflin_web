@@ -75,7 +75,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
               {publication.captions && <track kind="captions" src={withBase(publication.captions)} srclang="en" label="English captions" default />}
               Your browser does not support the video element.
             </video>
-            <p class="media-scope">The animation explains the paper's physical and mathematical logic. Conceptual curves are not presented as new field observations.</p>
+            <p class="media-scope">Schematic diagrams of the study setting and modeled response.</p>
           </section>
         ) : (
           <section aria-labelledby="video-heading">
@@ -87,14 +87,13 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       </div>
       <aside aria-label="Publication evidence and citation">
         <section>
-          <span class="section-label">Evidence boundary</span>
+          <span class="section-label">Study methods</span>
           <p>{publication.evidence}</p>
-          <p>{publication.interpretationBoundary}</p>
         </section>
         <section>
           <span class="section-label">Citation</span>
           <p>{publication.citation}</p>
-          <a href={doiUrl} rel="external">Open the DOI record</a>
+          <a href={doiUrl} rel="external">View the published article</a>
         </section>
       </aside>
     </div>

@@ -99,7 +99,7 @@ export const openTools: OpenTool[] = [
         kind: "docs",
       },
     ],
-    tags: ["pumping test", "early residual", "model-form check"],
+    tags: ["pumping test", "early residual", "assessment of model structure"],
   },
   {
     id: "ldl-necessity-checker",
@@ -107,7 +107,7 @@ export const openTools: OpenTool[] = [
     tier: "Public demonstrator",
     maturity: "teaching demo",
     summary:
-      "A qualitative screening tool for deciding whether lag-aware aquifer-test interpretation should be evaluated before informing engineering decisions.",
+      "A qualitative screening tool for deciding whether lag-aware aquifer test interpretation should be evaluated before informing engineering decisions.",
     problem:
       "Turns pumping duration, observation window, recovery duration, lag or drainage scale, boundary response, residual-structure severity, and decision type into a screening result.",
     useWhen:
@@ -214,7 +214,7 @@ export const openTools: OpenTool[] = [
     tier: "Collaboration route",
     maturity: "service route",
     summary:
-      "A structured review of whether data, aquifer-test interpretation models, uncertainty propagation, and decision variables support a groundwater action.",
+      "A structured review of whether data, aquifer test interpretation models, uncertainty propagation, and decision variables support a groundwater action.",
     problem:
       "Connects analysis tools to project decisions while preserving the confidentiality of project datasets and the stated scope of public demonstrations.",
     useWhen:

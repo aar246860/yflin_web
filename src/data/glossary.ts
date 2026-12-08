@@ -14,7 +14,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "lagging-darcy-law",
     term: "Lagging Darcy Law",
     shortDefinition:
-      "Lagging Darcy Law is a generalized Darcy-law formulation in which groundwater flux and hydraulic-gradient response can adjust over different macroscopic time scales.",
+      "Lagging Darcy Law is a generalized Darcy-law formulation in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales.",
     whyItMatters:
       "It provides a test for whether a fitted pumping-test curve contains out-of-step hydraulic behavior that affects inferred parameters or decisions.",
     whenItMatters:
@@ -36,7 +36,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     whyItMatters:
       "A present head, flux, recovery, or temperature record can retain information from previous stress periods, so a snapshot interpretation may misstate system readiness.",
     whenItMatters:
-      "It matters when recovery is slow, cyclic hydraulic-head records retain phase structure, or a management decision depends on how quickly a system forgets previous pumping or recharge.",
+      "It matters when recovery is slow, cyclic hydraulic head time series retain phase structure, or a management decision depends on how quickly a system forgets previous pumping or recharge.",
     commonMisunderstanding:
       "Hydrologic memory is not a single mechanism. It may come from aquitard drainage, heterogeneous flow paths, domain exchange, capillary effects, or coupled deformation.",
     proofStatus: "diagnostic use",
@@ -134,7 +134,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "lag-aware-pumping-test-interpretation",
     term: "memory-aware pumping-test interpretation",
     shortDefinition:
-      "Lag-aware pumping-test interpretation checks whether drawdown and recovery data retain non-instantaneous response structure that changes inferred parameters or decisions.",
+      "Lag-aware pumping-test model assessment whether drawdown and recovery data retain non-instantaneous response structure that changes inferred parameters or decisions.",
     whyItMatters:
       "It examines whether the response history contains model-choice information beyond a single best-fit transmissivity.",
     whenItMatters:

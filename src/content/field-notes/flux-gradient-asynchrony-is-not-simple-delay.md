@@ -1,6 +1,6 @@
 ---
-title: "Flux-Gradient Asynchrony Is Not Simple Delay"
-subtitle: "Lagging Theory is about asynchronous hydraulic response, not a generic time shift."
+title: "Phase and Amplitude in Flux–Gradient Asynchrony"
+subtitle: "Phase and amplitude can both vary when flux and hydraulic gradient respond on different time scales."
 lang: "en"
 translationKey: "field-note-flux-gradient-asynchrony-not-simple-delay"
 date: 2026-06-12
@@ -44,8 +44,8 @@ These mechanisms are distinct, but their mathematical signatures can overlap. La
 A lagging interpretation should be kept only when it passes decision-oriented checks:
 
 1. It reduces structured residuals, not just total error.
-2. It survives complexity penalties and identifiability checks.
-3. It improves held-out prediction, recovery, or independent observation.
+2. It survives complexity penalties and assessment of parameter identifiability.
+3. It improves prediction with data excluded from calibration, recovery, or independent observation.
 4. It changes a decision variable such as transmissivity, storage, pumping limit, recovery time, thermal response estimate, or uncertainty buffer.
 5. It remains interpretable within the known hydrogeologic setting.
 

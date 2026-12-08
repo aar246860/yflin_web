@@ -62,7 +62,7 @@ Regular-grid spatial attribution map
 
 16
 00:01:00.000 --> 00:01:03.000
-One held-out mean absolute error for each of the six models
+One mean absolute error on data excluded from calibration for each of the six models
 
 17
 00:01:04.000 --> 00:01:07.000

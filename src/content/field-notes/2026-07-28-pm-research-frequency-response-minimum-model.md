@@ -9,11 +9,11 @@ concept: "Lagging theory"
 tags: ["research incubator", "frequency response", "identifiability", "model comparison"]
 evidenceLevel: "diagnostic"
 sourceProjects: ["research-lab/runs/2026-07-28-pm-frequency-response-minimum-model"]
-relatedPublications: ["Public Lagging Theory programme materials"]
+relatedPublications: ["Lagging Theory program materials"]
 audience: ["research collaborators", "groundwater modelers", "method developers"]
 collaborationRelevance: "A bounded starting point for deciding whether a second response time is identifiable before more mechanisms are added."
-summaryZh: "Private proposal draft for a controlled frequency-response benchmark."
-metaDescription: "Private proposal draft for a frequency-response identifiability benchmark."
+summaryZh: "Private proposal draft for a controlled frequency response experiment."
+metaDescription: "Private proposal draft for a study of parameter identifiability from frequency response."
 draft: true
 noteType: "method-note"
 ---
@@ -23,7 +23,7 @@ This is a private proposal draft, not a public research result.
 The proposed study asks a narrow question: can a controlled frequency-response
 experiment distinguish classical instantaneous diffusion from a single-memory
 lagging response before additional mechanisms are added? The answer should be
-judged by held-out prediction, amplitude and phase diagnostics, identifiability,
+judged by prediction with data excluded from calibration, amplitude and phase diagnostics, identifiability,
 interval coverage, and a declared decision quantity rather than by calibration
 error alone.
 

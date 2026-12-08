@@ -156,7 +156,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
       status: "Model-assumption audit recommended",
       score: "decision exposed",
       evidence:
-        "Run a model-choice sensitivity check, held-out validation, and decision propagation for the exposed decision variable.",
+        "Run a model-choice sensitivity check, validation with independent observations, and decision propagation for the exposed decision variable.",
       explanation:
         "The time-scale mismatch, boundary uncertainty, or residual structure is large enough that curve fit alone is not a defensible decision basis. The next step is to test how the interpretation changes the decision variable.",
     };

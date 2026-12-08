@@ -28,7 +28,7 @@ Delayed hydraulic response describes a hydraulic-head, drawdown, recovery, or te
 
 Mechanisms can include asynchronous Darcy flux, capillary-fringe drainage, delayed yield, fracture-matrix exchange, aquitard leakage, wellbore or boundary storage, hydro-mechanical coupling, and effective averaging over heterogeneous flow paths.
 
-The term provides a common way to examine non-instantaneous response across models and applications. The central question is whether a field record contains recoverable information about a specific lagging mechanism or analytical representation.
+The term provides a common way to examine non-instantaneous response across models and applications. The central question is whether a field observations contains recoverable information about a specific lagging mechanism or analytical representation.
 
 ## Relation to Lagging Theory
 

@@ -18,7 +18,7 @@ export const researchPrograms: ResearchProgram[] = [
     description:
       "Exact and semi-analytical solutions for pumping, boundaries, islands, streams, faults, and near-well effects.",
     evidence:
-      "A publication record spanning radial pumping solutions, boundary effects, island aquifers, and wellbore conditions.",
+      "Published solutions address radial flow, boundary effects, island aquifers, and wellbore conditions.",
     link: "/projects/",
     tone: "water",
   },
@@ -40,21 +40,21 @@ export const researchPrograms: ResearchProgram[] = [
     title: "Transformation uncertainty in inverse interpretation",
     shortTitle: "Transformation uncertainty",
     description:
-      "A measured drawdown or thermal response is not the parameter itself. We examine how analytical-model choice changes the inferred parameter and the decision built on it.",
+      "We compare estimates of hydraulic and thermal properties obtained by fitting different analytical models to the same observations.",
     evidence:
-      "The current line is a developing framework and a set of bounded demonstrations, not a claim that one model is universally correct.",
+      "Case studies and numerical experiments quantify the effect of model choice.",
     link: "/concepts/transformation-uncertainty/",
     tone: "uncertainty",
   },
   {
     id: "subsurface-energy",
     number: "04",
-    title: "Groundwater-informed subsurface energy",
+    title: "Subsurface Thermal Systems and Shallow Geothermal Energy",
     shortTitle: "Subsurface energy",
     description:
       "Thermal response tests, aquifer heat transport, borehole storage, and shallow geothermal design examined with groundwater context included.",
     evidence:
-      "Recent work includes Wang et al. (2026), Case Studies in Thermal Engineering, DOI 10.1016/j.csite.2026.107695, together with analytical heat-transport studies. Site-specific design remains conditioned on groundwater, lithology, and test data.",
+      "Recent work includes Wang et al. (2026), Case Studies in Thermal Engineering, DOI 10.1016/j.csite.2026.107695, together with analytical heat-transport studies.",
     link: "/concepts/subsurface-energy-intelligence/",
     tone: "thermal",
   },

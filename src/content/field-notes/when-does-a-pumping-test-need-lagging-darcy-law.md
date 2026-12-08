@@ -1,7 +1,7 @@
 ---
 title: "When Does a Pumping Test Need Lagging Darcy Law?"
 subtitle: "Use Lagging Darcy Law when asynchronous response changes interpretation or decisions."
-metaDescription: "A field note on when pumping-test interpretation needs Lagging Darcy Law, how it differs from simple delay, and which validation checks make the claim defensible."
+metaDescription: "A field note on when pumping-test interpretation needs Lagging Darcy Law, how it differs from simple delay, and which validation criteria make the claim defensible."
 lang: "en"
 translationKey: "field-note-pumping-test-lagging-darcy-law"
 date: 2026-06-13
@@ -59,12 +59,12 @@ A pumping test becomes a candidate for lagging interpretation when several signs
 1. Early-time or recovery residuals keep the same shape across wells, repeats, or time windows.
 2. A classical model can match the middle curve but misses timing, amplitude, or recovery structure.
 3. The inferred transmissivity or storage changes when the interpretation window changes.
-4. A lagging model improves held-out response beyond the calibration interval.
+4. A lagging model improves predictions beyond the calibration interval.
 5. The parameter change propagates to a decision variable such as allowable pumping, recovery time, dewatering criterion, or design risk threshold.
 
 One sign alone is not enough. A lagging model with extra parameters can always look attractive if it is judged by fit alone.
 
-## Minimum Validation Checks
+## Minimum Validation criteria
 
 For a defensible study, the lagging interpretation should pass five checks:
 
@@ -78,7 +78,7 @@ These checks distinguish a testable lagging interpretation from an over-paramete
 
 ## When Not To Use It
 
-Do not use Lagging Darcy Law when the apparent mismatch is better explained by known wellbore storage, skin, rate change, boundary mis-specification, barometric correction, water-level noise, or missing pumping history.
+Do not use Lagging Darcy Law when the apparent mismatch is better explained by known wellbore storage, skin, rate change, boundary mis-specification, barometric correction, water-level noise, or missing pumping schedule.
 
 Also do not use it when the lag parameters are not identifiable enough for the intended decision. A model can be mathematically interesting and still too weak for an engineering recommendation.
 
@@ -90,4 +90,4 @@ Lagging Darcy Law earns its place when it does three things at once:
 2. improves prediction or transfer beyond a classical model;
 3. changes a decision variable after uncertainty and identifiability are checked.
 
-This is the appropriate claim for this research line: Lagging Darcy Law is relevant when it explains structured asynchronous response, improves prediction or transfer, and changes a decision variable after uncertainty and identifiability checks.
+This is the appropriate claim for this research line: Lagging Darcy Law is relevant when it explains structured asynchronous response, improves prediction or transfer, and changes a decision variable after uncertainty and assessment of parameter identifiability.

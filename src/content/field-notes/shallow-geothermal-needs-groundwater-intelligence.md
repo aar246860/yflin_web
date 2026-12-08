@@ -5,7 +5,7 @@ lang: "en"
 translationKey: "note-geothermal-groundwater-intelligence"
 date: 2026-06-12
 updated: 2026-06-12
-concept: "Groundwater-influenced subsurface energy"
+concept: "Subsurface Thermal Systems and Shallow Geothermal Energy"
 tags: ["TRT", "geothermal", "industrial energy"]
 evidenceLevel: "diagnostic"
 sourceProjects: ["TRUST_TC", "TRUST_paddy", "MLS_GPOT", "Lag_TRT"]

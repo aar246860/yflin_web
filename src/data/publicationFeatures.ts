@@ -58,7 +58,7 @@ export const publicationFeatures = [
     methodSummary: "A new analytical freshwater-lens solution is combined with image wells so repeated pumping and recharge scenarios can account for coastline geometry without a full numerical model for each trial.",
     resultHeading: "Head and interface depth become fast constraints for scenario testing",
     result: "Convergence tests and comparisons with an established solution support the formulation, and an island example based loosely on Kinmen demonstrates multi-well pumping optimization subject to an interface-depth limit.",
-    evidence: "The paper uses analytical and numerical checks plus an illustrative optimization example. No observational field data were used in the published study.",
+    evidence: "The paper uses analytical and numerical verification and an illustrative optimization example.",
     interpretationBoundary: "The solution is conditioned on its sharp-interface, aquifer-property, boundary, and superposition assumptions. The demonstration is not a site-specific safe-yield estimate for Kinmen.",
   },
   {
@@ -75,7 +75,7 @@ export const publicationFeatures = [
     methodSummary: "The analytical solution predicts temperature through depth and time, allowing candidate flux histories to be evaluated efficiently against observed profiles.",
     resultHeading: "The inverse target becomes a flux history",
     result: "The analytical solution agrees closely with a finite-element reference, the numerical experiment recovers the prescribed transient flux, and the field estimate is reported to be close to measured flux.",
-    evidence: "Support comes from numerical verification, a synthetic inversion experiment, sensitivity analysis, and a field application. The website animation is conceptual rather than a digitization of the field record.",
+    evidence: "Support comes from numerical verification, a synthetic inversion experiment, sensitivity analysis, and a field application. The animation illustrates the heat transport model.",
     interpretationBoundary: "Flux estimates remain conditioned on the heat-transfer model, thermal properties, boundary temperature history, profile sampling, and inversion setup.",
   },
   {

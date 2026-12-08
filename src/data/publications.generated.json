@@ -7,7 +7,7 @@
       "en": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution",
       "zh-TW": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution"
     },
-    "authors": "Zi-Yan Chou; Jui-Pin Tsai; Bo-Tsen Wang; Chia-Hao Chang; Ying-Fan Lin; Tian-Chyi Jim Yeh",
+    "authors": "Zi-Yan Chou, Jui-Pin Tsai, Bo-Tsen Wang, Chia-Hao Chang, Ying-Fan Lin, Tian-Chyi Jim Yeh",
     "doi": "10.1016/j.jhydrol.2026.136291",
     "status": "published",
     "publicationType": "journal-article",
@@ -56,7 +56,7 @@
       "en": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods",
       "zh-TW": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods"
     },
-    "authors": "Hwa-Lung Yu; Ting-An Lin; Hua-Ting Tseng; Ying-Fan Lin",
+    "authors": "Hwa-Lung Yu, Ting-An Lin, Hua-Ting Tseng, Ying-Fan Lin",
     "doi": "10.1007/s00477-026-03356-2",
     "status": "published",
     "publicationType": "journal-article",
@@ -111,7 +111,7 @@
       "zh-TW": "Transient spherical thermal cloak with imperfect interfaces",
       "en": "Transient spherical thermal cloak with imperfect interfaces"
     },
-    "authors": "Jun-Hong Lin; Tungyang Chen*; Pei-Yu Lo; Ying-Fan Lin",
+    "authors": "Jun-Hong Lin, Tungyang Chen*, Pei-Yu Lo, Ying-Fan Lin",
     "doi": "10.1093/jom/ufag030",
     "status": "published",
     "publicationType": "journal-article",
@@ -156,7 +156,7 @@
       "en": "Diagnosing apparent hydraulic memory in pressurized slug tests with a lagging theory framework",
       "zh-TW": "Diagnosing apparent hydraulic memory in pressurized slug tests with a lagging theory framework"
     },
-    "authors": "Ying-Fan Lin; Li-Chen Cheng",
+    "authors": "Ying-Fan Lin, Li-Chen Cheng",
     "doi": "10.1016/j.advwatres.2026.105381",
     "status": "published",
     "publicationType": "journal-article",
@@ -203,7 +203,7 @@
       "en": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework",
       "zh-TW": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework"
     },
-    "authors": "Ying-Fan Lin; Jun-Hong Lin",
+    "authors": "Ying-Fan Lin, Jun-Hong Lin",
     "doi": "10.1016/j.ijheatmasstransfer.2026.128817",
     "status": "published",
     "publicationType": "journal-article",
@@ -249,7 +249,7 @@
       "en": "A general analytical model for the vertical heat transfer in subsurface porous media",
       "zh-TW": "A general analytical model for the vertical heat transfer in subsurface porous media"
     },
-    "authors": "Chia-Hao Chang; Ying-Fan Lin; Jui-Pin Tsai",
+    "authors": "Chia-Hao Chang, Ying-Fan Lin, Jui-Pin Tsai",
     "doi": "10.1016/j.icheatmasstransfer.2026.111572",
     "status": "published",
     "publicationType": "journal-article",
@@ -295,7 +295,7 @@
       "en": "Non-integer dimension modeling and sensitivity diagnostics for thermal response tests",
       "zh-TW": "Non-integer dimension modeling and sensitivity diagnostics for thermal response tests"
     },
-    "authors": "Hao-Chu Chen; Ting-Hsuan Chang; Yueh-Chie Lee; Li-Chen Cheng; Hsiang-Wen Wang; Jui-Pin Tsai; Ying-Fan Lin",
+    "authors": "Hao-Chu Chen, Ting-Hsuan Chang, Yueh-Chie Lee, Li-Chen Cheng, Hsiang-Wen Wang, Jui-Pin Tsai, Ying-Fan Lin",
     "doi": "10.1016/j.applthermaleng.2026.130490",
     "status": "published",
     "publicationType": "journal-article",
@@ -342,7 +342,7 @@
       "zh-TW": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts",
       "en": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts"
     },
-    "authors": "Ying-Fan Lin* and Shiu-Shin Lin*",
+    "authors": "Ying-Fan Lin*, Shiu-Shin Lin*",
     "doi": "10.1007/s00477-026-03194-2",
     "status": "published",
     "publicationType": "journal-article",
@@ -377,7 +377,7 @@
       "zh-TW": "Analytical Modeling of Grout Heat Storage Effects in Thermal Response Tests: Toward Faster and More Reliable Parameter Estimation",
       "en": "Analytical Modeling of Grout Heat Storage Effects in Thermal Response Tests: Toward Faster and More Reliable Parameter Estimation"
     },
-    "authors": "Hsiang-Wen Wang; Ying-Fan Lin*; Chia-Hao Chang; Bo-Tsen Wang; Hikari Fujii; Yu-Feng Forrest Lin; Kuo-Hsin Yang; Jui-Pin Tsai*",
+    "authors": "Hsiang-Wen Wang, Ying-Fan Lin*, Chia-Hao Chang, Bo-Tsen Wang, Hikari Fujii, Yu-Feng Forrest Lin, Kuo-Hsin Yang, Jui-Pin Tsai*",
     "doi": "10.1016/j.csite.2026.107695",
     "status": "published",
     "publicationType": "journal-article",
@@ -413,7 +413,7 @@
       "zh-TW": "Lagging Theory for Periodic Hydraulic Head Signals in Aquifers",
       "en": "Lagging Theory for Periodic Hydraulic Head Signals in Aquifers"
     },
-    "authors": "Ying-Fan Lin*; Barret L. Kurylyk",
+    "authors": "Ying-Fan Lin*, Barret L. Kurylyk",
     "doi": "10.1016/j.jhydrol.2026.134913",
     "status": "published",
     "publicationType": "journal-article",
@@ -594,7 +594,7 @@
       "zh-TW": "Image-Well Solution for Island Aquifers with Pumping, Recharge, and Complex Coastlines",
       "en": "Image-Well Solution for Island Aquifers with Pumping, Recharge, and Complex Coastlines"
     },
-    "authors": "Ying-Fan Lin∗, Barret L. Kurylyk∗, Adrian D. Werner, Chih-Yu Liu, Cristina Solórzano-Rivas, Jun-Hong Lin",
+    "authors": "Ying-Fan Lin*, Barret L. Kurylyk*, Adrian D. Werner, Chih-Yu Liu, Cristina Solórzano-Rivas, Jun-Hong Lin",
     "doi": "10.1016/j.advwatres.2025.104977",
     "status": "published",
     "publicationType": "journal-article",
@@ -806,7 +806,7 @@
       "zh-TW": "Reply to the discussion by Lv and Qian of “A simple analytical solution for organic contaminant diffusion through a geomembrane to unsaturated soil liner: Considering the sorption effect and Robin-type boundary” by Lin and Yeh (2020)",
       "en": "Reply to the discussion by Lv and Qian of “A simple analytical solution for organic contaminant diffusion through a geomembrane to unsaturated soil liner: Considering the sorption effect and Robin-type boundary” by Lin and Yeh (2020)"
     },
-    "authors": "Ying-Fan Lin; Hund-Der Yeh*",
+    "authors": "Ying-Fan Lin, Hund-Der Yeh*",
     "doi": "10.1016/j.jhydrol.2025.132955",
     "status": "published",
     "publicationType": "journal-article",

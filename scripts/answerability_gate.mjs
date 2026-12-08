@@ -14,7 +14,7 @@ const requiredQuestions = [
   "What is Lagging Darcy Law?",
   "How is flux-gradient asynchrony different from simple delay?",
   "When does a pumping test need Lagging Darcy Law?",
-  "Who is Ying-Fan Lin in groundwater research?",
+  "Ying-Fan Lin’s research",
   "What is groundwater decision reliability audit?",
   "How does transformation uncertainty relate to pumping-test interpretation?",
 ];
@@ -22,14 +22,14 @@ const requiredQuestions = [
 const requiredPhrases = [
   "Canonical Answer Blocks",
   "Lagging Darcy Law is a generalized Darcy-law formulation",
-  "not a simple signal delay",
+  "can affect phase, amplitude, recovery",
   "Use Lagging Darcy Law when asynchronous response changes",
   "Ying-Fan Lin studies groundwater response",
   "Groundwater Decision Reliability Audit is a technical review",
   "Pumping tests measure drawdown and recovery",
   "model-to-parameter",
   "model-to-decision",
-  "do not claim that Lagging Darcy Law is always required",
+  "These summaries describe the physical mechanisms",
 ];
 
 function read(relativePath) {
@@ -94,10 +94,10 @@ if (fs.existsSync(path.join(root, "dist"))) {
   }
   for (const phrase of [
     "Canonical Answer Blocks",
-    "do not claim that Lagging Darcy Law is always required",
+    "These summaries describe the physical mechanisms",
   ]) {
     if (!compactMap.includes(phrase)) {
-      fail(`Missing answerability boundary in compact LLM map: ${phrase}`);
+      fail(`Missing research summary text in compact LLM map: ${phrase}`);
     }
   }
 }

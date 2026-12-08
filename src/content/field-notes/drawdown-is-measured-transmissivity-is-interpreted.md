@@ -1,6 +1,6 @@
 ---
-title: "Drawdown Is Measured; Transmissivity Is Interpreted"
-subtitle: "The most useful sentence for explaining transformation uncertainty to groundwater engineers."
+title: "Estimating Transmissivity from Drawdown"
+subtitle: "How aquifer model choice affects estimates of transmissivity."
 lang: "en"
 translationKey: "note-drawdown-transmissivity"
 date: 2026-06-12

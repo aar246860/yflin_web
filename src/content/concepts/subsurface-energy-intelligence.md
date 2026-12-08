@@ -1,11 +1,11 @@
 ---
-title: "Groundwater-Influenced Subsurface Energy"
+title: "Subsurface Thermal Systems and Shallow Geothermal Energy"
 subtitle: "TRT and shallow geothermal decisions can change when groundwater is active."
 lang: "en"
 translationKey: "concept-subsurface-energy-intelligence"
 date: 2026-06-12
 updated: 2026-06-12
-concept: "Groundwater-influenced subsurface energy"
+concept: "Subsurface Thermal Systems and Shallow Geothermal Energy"
 tags: ["TRT", "shallow geothermal", "water-energy"]
 evidenceLevel: "diagnostic"
 sourceProjects: ["TRUST_TC", "TRUST_paddy", "MLS_GPOT", "Lag_TRT"]
@@ -31,7 +31,7 @@ TRT and shallow geothermal designs can be biased when groundwater movement, grou
 The resulting interpretation chain is:
 
 ```text
-field record
+field observations
 -> interpretation model
 -> apparent thermal or hydraulic parameter
 -> uncertainty class

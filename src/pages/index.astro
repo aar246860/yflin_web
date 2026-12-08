@@ -8,7 +8,7 @@ import { absoluteUrl, siteRoot } from "../lib/seo";
 import members from "../data/members.generated.json";
 import publications from "../data/publications.generated.json";
 import { getPlainLanguage, getVisualStatus } from "../data/publicationPresentation";
-import { activityPhotos, studentPublicationIds } from "../data/groupSite";
+import { activityPhotos } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import { canonicalAnswers } from "../data/canonicalAnswers";
 
@@ -29,19 +29,17 @@ const selectedPublications = selectedPublicationIds
   .map((id) => publications.find((publication) => publication.id === id))
   .filter(Boolean);
 const publicRecords = publications.filter((publication) => ["published", "accepted"].includes(publication.status));
-const studentPublications = publications.filter((publication) => studentPublicationIds.includes(publication.id));
-const featuredAnswers = [canonicalAnswers[0], canonicalAnswers[1], canonicalAnswers[3]];
 const publicationMediaVersion = "20260721";
 const withMediaVersion = (path: string) => `${withBase(path)}?v=${publicationMediaVersion}`;
 const roleLabel: Record<string, string> = {
   team_role_pi: "Faculty",
-  team_role_master: "Graduate student",
+  team_role_master: "Graduate Student",
   team_role_ra: "Research assistant",
 };
 const visibleMembers = [...members.currentMembers, ...members.alumniMembers];
 const memberRole = (member: (typeof visibleMembers)[number] & { status?: { en: string } }) =>
   member.status?.en === "Graduated"
-    ? "Graduate research contributor"
+    ? "Former Graduate Student"
     : roleLabel[member.roleKey] ?? "Research member";
 const homeSchema = [
   {
@@ -69,39 +67,14 @@ const homeSchema = [
 
 <BaseLayout
   title="Lin Groundwater Hydraulics Group"
-  description="Research by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer-test interpretation, transformation uncertainty, and subsurface energy."
+  description="Research by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer test interpretation, transformation uncertainty, and subsurface energy."
   current="home"
   canonicalPath="/"
   image="/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg"
   schema={homeSchema}
-  translatedPath="/zh/"
   pageClass="research-home"
 >
   <HomeResearchHero />
-
-  <section class="home-section home-answers" aria-labelledby="home-answers-title">
-    <div class="home-shell">
-      <div class="home-section-heading">
-        <p class="home-kicker">Start with a research question</p>
-        <h2 id="home-answers-title">Three direct routes into the research programme.</h2>
-        <p>Each short answer links to the public evidence, interpretation scope, and stated boundary behind it.</p>
-      </div>
-      <div class="canonical-answer-blocks">
-        <div class="answer-grid">
-          {featuredAnswers.map((answer) => (
-            <article class="canonical-answer-card">
-              <h3>{answer.question}</h3>
-              <p>{answer.shortAnswer}</p>
-              <p class="muted"><strong>Boundary:</strong> {answer.avoid}</p>
-              <a class="home-text-link" href={withBase(answer.evidencePage)}>
-                Evidence and scope <span aria-hidden="true">→</span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
 
   <FeaturedResearchFilms />
   <PapersRereviewedFeature />
@@ -111,15 +84,14 @@ const homeSchema = [
       <div class="home-section-heading home-section-heading--split">
         <div>
           <p class="home-kicker">People and practice</p>
-          <h2 id="team-title">Research grows through shared technical work.</h2>
+          <h2 id="team-title">People</h2>
         </div>
         <a class="home-text-link" href={withBase("/team/")}>Meet the people <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-team__grid">
         <div class="home-team__people">
           <p>
-            Conference exchange, student-led presentations, derivation, model comparison, and figure checking are part
-            of how the group develops research questions.
+            Students develop analytical solutions, compare models with observations, and present their results at research meetings.
           </p>
           <ul>
             {visibleMembers.map((member) => (
@@ -149,9 +121,8 @@ const homeSchema = [
   <section class="home-section home-programs" aria-labelledby="programs-title">
     <div class="home-shell">
       <div class="home-section-heading">
-        <p class="home-kicker">One physical question · four research lines</p>
-        <h2 id="programs-title">When does the subsurface fail to respond instantaneously?</h2>
-        <p>The programme moves from analytical structure to field interpretation, then carries model disagreement into engineering decisions.</p>
+        <p class="home-kicker">Groundwater hydraulics</p>
+        <h2 id="programs-title">Research themes</h2>
       </div>
       <div class="home-program-list">
         {researchPrograms.map((program) => (
@@ -160,7 +131,7 @@ const homeSchema = [
             <div class="home-program__body">
               <h3>{program.title}</h3>
               <p>{program.description}</p>
-              <p class="home-program__evidence"><strong>Public record:</strong> {program.evidence}</p>
+              <p class="home-program__evidence">{program.evidence}</p>
             </div>
             <a class="home-text-link" href={withBase(program.link)}>Open research line <span aria-hidden="true">→</span></a>
           </article>
@@ -172,38 +143,14 @@ const homeSchema = [
   <section class="home-section home-proof" aria-labelledby="evidence-title">
     <div class="home-shell">
       <div class="home-section-heading">
-        <p class="home-kicker">Research leadership</p>
-        <h2 id="evidence-title">A research programme built from equations, records, and decisions.</h2>
-        <p>
-          The group’s work moves from analytical well hydraulics to non-instantaneous responses and model-conditioned
-          uncertainty. The claims below are deliberately tied to the public research record.
-        </p>
+        <h2 id="evidence-title">The group’s research</h2>
       </div>
-      <div class="home-proof__numbers" aria-label="Public research record">
-        <div><strong>{publicRecords.length}</strong><span>records indexed in the public publication archive</span></div>
+      <div class="home-proof__numbers" aria-label="Research overview">
+        <div><strong>{publicRecords.length}</strong><span>publications in the archive</span></div>
         <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
         <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
       </div>
-      <div class="home-proof__grid">
-        <div>
-          <p class="home-kicker">Research trajectory</p>
-          <ol class="home-trajectory">
-            <li><span>Analytical solutions</span><small>Radial flow, boundaries, islands, streams, faults, and near-well effects.</small></li>
-            <li><span>Lagging Theory</span><small>Flux and hydraulic-gradient responses that may not evolve on one time scale.</small></li>
-            <li><span>Transformation uncertainty</span><small>How model choice changes inferred parameters and the decisions that use them.</small></li>
-            <li><span>Subsurface energy</span><small>Thermal response and groundwater context before a system is scaled up.</small></li>
-          </ol>
-        </div>
-        <aside class="home-boundary-note">
-          <p class="home-kicker">Evidence boundary</p>
-          <h3>The website distinguishes a published result from a research question in development.</h3>
-          <p>
-            Publication pages identify the physical system, method, result, and interpretation limits. Concept pages are
-            used for frameworks that are still being tested. This distinction is part of the group’s research practice.
-          </p>
-          <a href={withBase("/about/")}>Read the academic trajectory <span aria-hidden="true">→</span></a>
-        </aside>
-      </div>
+      <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -212,8 +159,8 @@ const homeSchema = [
       <div class="home-section-heading home-section-heading--split">
         <div>
           <p class="home-kicker">Papers with visual explanations</p>
-          <h2 id="outputs-title">Read the result. Watch the mechanism.</h2>
-          <p>Each selected paper pairs a plain-language account with its source-bounded visual explanation.</p>
+          <h2 id="outputs-title">Selected publications</h2>
+          <p>Several papers include a short video on the study methods and results.</p>
         </div>
         <a class="home-text-link" href={withBase("/publications/")}>Browse all publications <span aria-hidden="true">→</span></a>
       </div>
@@ -249,18 +196,12 @@ const homeSchema = [
                     {visual.film.captions && <track kind="captions" src={withMediaVersion(visual.film.captions)} srclang="en" label="English captions" default={visual.film.id !== "2025-10-6"} />}
                     Your browser does not support the video element.
                   </video>
-                  <figcaption>Visual explanation based on the published study · use full screen for figure labels · captions included</figcaption>
                 </figure>
               ) : null;
             })()}
           </article>
         ))}
       </div>
-      {studentPublications.length > 0 && (
-        <p class="home-student-note">
-          Student-involved work is marked in the publication archive. The public index currently includes {studentPublications.length} explicitly linked student publication record{studentPublications.length === 1 ? "" : "s"}.
-        </p>
-      )}
     </div>
   </section>
 
@@ -268,14 +209,13 @@ const homeSchema = [
     <div class="home-shell home-collaborate__grid">
       <div>
         <p class="home-kicker">Collaboration</p>
-        <h2 id="collaborate-title">Bring the forcing history, the observed response, and the decision at risk.</h2>
+        <h2 id="collaborate-title">Collaborate with us</h2>
       </div>
       <div>
         <p>
-          We work with groundwater, geotechnical, and subsurface-energy teams when interpretation changes what should
-          be built, operated, or monitored.
+          We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
         </p>
-        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Send a technical brief <span aria-hidden="true">→</span></a>
+        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -285,7 +225,7 @@ const homeSchema = [
       <div class="home-section-heading home-section-heading--split">
         <div>
           <p class="home-kicker">Updates</p>
-          <h2 id="notes-title">Short notes from the research line.</h2>
+          <h2 id="notes-title">Research notes</h2>
         </div>
         <a class="home-text-link" href={withBase("/field-notes/")}>Read all notes <span aria-hidden="true">→</span></a>
       </div>

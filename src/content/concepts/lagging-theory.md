@@ -24,7 +24,7 @@ summaryZh: "延遲理論不是把反應曲線簡單平移，而是檢驗通量�
 draft: false
 order: 1
 researchQuestion: "When does flux-gradient asynchrony explain something that extra parameters alone cannot?"
-decisionUse: "Check whether asynchronous-response parameters improve prediction and decision variables after complexity, identifiability, and validation checks."
+decisionUse: "Check whether asynchronous-response parameters improve prediction and decision variables after complexity, identifiability, and validation criteria."
 ---
 
 <span id="the-core-mechanism" aria-hidden="true"></span>
@@ -40,14 +40,14 @@ The two lag times in the 2017 formulation have distinct roles, using the same no
 - flux-response lag, τ<sub>q</sub>, belongs to the water-flux side of the relation;
 - drawdown-gradient lag, τ<sub>s</sub>, belongs to the drawdown-gradient side.
 
-For the initial conditions used in this demo, equal lags cancel in the transfer relation; setting both to zero gives the classical Darcy limit directly. Try the [Classical Darcy preset in the pumping demo](#lagging-pumping-demo), then separate the lags to see how the early response changes. This is a teaching calculation, not a calibrated field test; it omits wellbore storage and finite well radius.
+For the initial conditions used in this demo, equal lags cancel in the transfer relation; setting both to zero gives the classical Darcy limit directly. Try the [Classical Darcy preset in the pumping demo](#lagging-pumping-demo), then separate the lags to see how the early response changes. The calculation assumes a line source and neglects wellbore storage.
 
 ## Published Cases
 
-- **Constant-rate pumping, 2017.** [Lin, Y.-C., and Yeh, H.-D., Water Resources Research](https://doi.org/10.1002/2017WR021115) formulated lagging flow in a leaky confined aquifer and compared its solution with a fractured-aquifer pumping record from South Dakota. The reported fit was particularly good at early pumping time, and fitted lag behavior varied with observation distance. The [NYCU publication record](https://scholar.nycu.edu.tw/en/publications/a-lagging-model-for-describing-drawdown-induced-by-a-constant-rat/) provides the abstract and published citation.
-- **Periodic hydraulic head, 2026.** [Lin and Kurylyk, Journal of Hydrology](https://doi.org/10.1016/j.jhydrol.2026.134913) examined why diffusivity inferred from amplitude damping can disagree with diffusivity inferred from phase lag. Their two-lag formulation reconciled these signatures in reanalyses of existing Tuolumne Meadows and Meghna River records. See the [publisher record](https://www.sciencedirect.com/science/article/pii/S0022169426000107) for the study and its assumptions.
+- **Constant-rate pumping, 2017.** [Lin, Y.-C., and Yeh, H.-D., Water Resources Research](https://doi.org/10.1002/2017WR021115) formulated lagging flow in a leaky confined aquifer and compared its solution with a pumping test data from a fractured aquifer in South Dakota, United States. The reported fit was particularly good at early pumping time, and fitted lag behavior varied with observation distance. The [NYCU publication record](https://scholar.nycu.edu.tw/en/publications/a-lagging-model-for-describing-drawdown-induced-by-a-constant-rat/) provides the abstract and published citation.
+- **Periodic hydraulic head, 2026.** [Lin and Kurylyk, Journal of Hydrology](https://doi.org/10.1016/j.jhydrol.2026.134913) examined why diffusivity inferred from amplitude damping can disagree with diffusivity inferred from phase lag. Their two-lag formulation reconciled these signatures in reanalyses of hydraulic head observations from Tuolumne Meadows, United States, and the Meghna River, Bangladesh. See the [publisher record](https://www.sciencedirect.com/science/article/pii/S0022169426000107) for the study and its assumptions.
 
-- **Pressurized slug tests, 2026.** [Lin and Cheng, Advances in Water Resources](https://doi.org/10.1016/j.advwatres.2026.105381) analyzed tabulated Minnelusa aquifer records from three wells near Spearfish, South Dakota. Classical and lagging formulations were compared using residual and Bayesian posterior diagnostics. For repeated pressure-amplitude tests in one well, pressure-block validation withheld a pressure condition: the pressure-trend formulation improved mean prediction error relative to the classical and shared-lag formulations. This is evidence for pressure-dependent *apparent* memory under those test conditions, not a universal aquifer constant or validation at a new site. Material interpretation still requires independent constraints on wellbore response, support scale, and pressure-dependent behavior. The [publisher record](https://www.sciencedirect.com/science/article/pii/S0309170826001764) states that data are available on request; this case is not an open reproduction package.
+- **Pressurized slug tests, 2026.** [Lin and Cheng, Advances in Water Resources](https://doi.org/10.1016/j.advwatres.2026.105381) analyzed tabulated data from three wells in the Minnelusa aquifer near Spearfish, South Dakota, United States. Classical and lagging formulations were compared using residual and Bayesian posterior diagnostics. For repeated pressure-amplitude tests in one well, pressure-block validation withheld a pressure condition: the pressure-trend formulation improved mean prediction error relative to the classical and shared-lag formulations. The estimated apparent memory varied with pressure under the reported test conditions. Material interpretation still requires independent constraints on wellbore response, support scale, and pressure-dependent behavior. The [publisher record](https://www.sciencedirect.com/science/article/pii/S0309170826001764) states that data are available on request.
 
 These comparisons support the model's ability to describe the reported responses under the stated assumptions. Improved calibration fit alone does not establish prediction at a new well, frequency, or site, nor prove which physical mechanism caused a fitted lag. Flow-path adjustment, domain exchange, drainage, leakage, storage, and unresolved heterogeneity remain possible interpretations to distinguish with additional evidence. The [minimum tests below](#minimum-tests) describe validation goals, rather than results established for every application.
 
@@ -55,7 +55,7 @@ These comparisons support the model's ability to describe the reported responses
 
 Lagging Theory tests whether asynchronous hydraulic response changes interpretation. Boundary movement and thermal response are explored as extensions; each requires its own model assumptions and validation.
 
-The testable claim is narrow. If asynchronous response matters, a lagging formulation should improve residual structure, parameter transfer, held-out prediction, and at least one engineering decision variable after complexity and identifiability checks.
+The testable claim is narrow. If asynchronous response matters, a lagging formulation should improve residual structure, parameter transfer, prediction with data excluded from calibration, and at least one engineering decision variable after complexity and assessment of parameter identifiability.
 
 ## Extensions
 
@@ -75,10 +75,10 @@ A lagging model should pass more than calibration fit:
 2. Complexity penalties do not erase the gain.
 3. Parameters are identifiable enough for the intended decision.
 4. Synthetic known-truth coverage is acceptable.
-5. Field prediction improves on held-out time, recovery, or wells.
+5. Field prediction improves on time intervals, recovery data, or wells excluded from parameter estimation.
 6. The difference propagates to an engineering decision variable.
 
-The [pressurized slug-test case above](#published-cases) illustrates residual and posterior checks together with held-out pressure-block prediction. It does not establish all six tests for every lagging model.
+The [pressurized slug-test case above](#published-cases) illustrates residual analysis and posterior diagnostics together with prediction for pressure data excluded from parameter estimation. It does not establish all six tests for every lagging model.
 
 For pumping-test applications, see [When Does a Pumping Test Need Lagging Darcy Law?](../../field-notes/when-does-a-pumping-test-need-lagging-darcy-law/).
 
@@ -88,4 +88,4 @@ Mathematical overlap with dual-porosity, delayed-yield, and other non-equilibriu
 
 ## Discuss a Research Question
 
-For an academic discussion, use the [research collaboration route](../../collaborate/#academic-research). A useful starting point is a specific question about transfer across frequencies or sites, comparison with a dual-domain model, or reanalysis of pumping and recovery records. Describe the forcing, the observed mismatch, the competing explanations, and what would count as a successful test. Contact [Ying-Fan Lin at yflin1110@cycu.edu.tw](mailto:yflin1110@cycu.edu.tw?subject=Lagging%20Theory%20research%20discussion).
+For an academic discussion, use the [research collaboration route](../../collaborate/#academic-research). A useful starting point is a specific question about transfer across frequencies or sites, comparison with a dual-domain model, or reanalysis of pumping and recovery data. Describe the forcing, the observed mismatch, the competing explanations, and what would count as a successful test. Contact [Ying-Fan Lin at yflin1110@cycu.edu.tw](mailto:yflin1110@cycu.edu.tw?subject=Lagging%20Theory%20research%20discussion).

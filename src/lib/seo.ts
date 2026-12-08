@@ -13,7 +13,7 @@ export const researchKeywords = [
   "delayed hydraulic response",
   "transformation uncertainty",
   "well hydraulics",
-  "groundwater-influenced subsurface energy",
+  "Subsurface Thermal Systems and Shallow Geothermal Energy",
   "thermal response tests",
 ];
 

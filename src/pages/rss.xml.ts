@@ -21,7 +21,7 @@ export async function GET({ site }) {
   <channel>
     <title>Ying-Fan Lin Field Notes</title>
     <link>${base}/field-notes/</link>
-    <description>Delayed hydraulic response, transformation uncertainty, and groundwater-influenced subsurface energy interpretation.</description>
+    <description>Delayed hydraulic response, transformation uncertainty, and Subsurface Thermal Systems and Shallow Geothermal Energy interpretation.</description>
 ${notes.map((entry) => `    <item>
       <title>${escapeXml(entry.data.title)}</title>
       <link>${base}/field-notes/${entry.id}/</link>
