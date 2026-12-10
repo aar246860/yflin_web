@@ -13,11 +13,12 @@ import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astr
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { absoluteUrl, siteRoot } from "../lib/seo";
+import { absoluteUrl, siteRoot, facultyUrl } from "../lib/seo";
 import CurrentMemberRoster from "../components/team/CurrentMemberRoster.astro";
 import members from "../data/members.generated.json";
 import publications from "../data/publications.generated.json";
 import { getPlainLanguage, getVisualStatus } from "../data/publicationPresentation";
+import { publicationTally } from "../data/publicationTally";
 import { activityPhotos } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import { canonicalAnswers } from "../data/canonicalAnswers";
@@ -43,7 +44,7 @@ const selectedPublicationIds = ["2026-01-2", "2026-01-3", "2025-07-8"];
 const selectedPublications = selectedPublicationIds
   .map((id) => publications.find((publication) => publication.id === id))
   .filter(Boolean);
-const publicRecords = publications.filter((publication) => ["published", "accepted"].includes(publication.status));
+
 const publicationMediaVersion = "20260721";
 const withMediaVersion = (path: string) => `${withBase(path)}?v=${publicationMediaVersion}`;
 const homeSchema = [
@@ -155,10 +156,11 @@ const homeSchema = [
         <h2 id="evidence-title">The group’s research</h2>
       </div>
       <div class="home-proof__numbers" aria-label="Research overview">
-        <div><strong>{publicRecords.length}</strong><span>peer-reviewed publications</span></div>
+        <div><strong>{publicationTally.published + publicationTally.accepted}</strong><span>peer-reviewed papers · {publicationTally.published} published and {publicationTally.accepted} accepted, {publicationTally.asOf}</span></div>
         <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
         <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
       </div>
+      <p class="home-ranking">In its August 2026 SciVal lookup, CYCU’s Department of Civil Engineering reported that Ying-Fan Lin ranked second among authors by publication output in “Groundwater Resource Management” (topic T.9485). <a class="home-text-link" href={facultyUrl}>Department profile</a></p>
       <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin <span aria-hidden="true">→</span></a>
     </div>
   </section>

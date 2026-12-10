@@ -26,9 +26,9 @@ export const publicationFeatures = [
   {
     id: "lin-yeh-2017",
     title: "A Lagging Model for Describing Drawdown Induced by a Constant-Rate Pumping in a Leaky Confined Aquifer",
-    authors: ["Ying-Fan Lin", "Hund-Der Yeh"], year: 2017, venue: "Water Resources Research",
+    authors: ["Ye-Chen Lin", "Hund-Der Yeh"], year: 2017, venue: "Water Resources Research",
     doi: "10.1002/2017WR021115",
-    citation: "Lin, Y.-F., & Yeh, H.-D. (2017). Water Resources Research, 53, 8500-8511.",
+    citation: "Lin, Y.-C., & Yeh, H.-D. (2017). Water Resources Research, 53, 8500-8511.",
     questionHeading: "What changes when flux and gradient need not respond at the same instant?",
     researchQuestion: "Can a pumping-test model represent a delayed relation between radial water flux and the drawdown gradient while retaining finite-well effects?",
     systemHeading: "A finite pumping well in a leaky confined aquifer",

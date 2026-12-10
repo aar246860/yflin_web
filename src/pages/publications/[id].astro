@@ -1,38 +1,51 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { publicationFeatures, type PublicationFeature } from "../../data/publicationFeatures";
+import papers from "../../data/publications.generated.json";
+import { getPublicationFeature, getPlainLanguage, getPublicationDateLabels, getPublicationVenue } from "../../data/publicationPresentation";
 
 export function getStaticPaths() {
-  return publicationFeatures.map((publication) => ({
-    params: { id: publication.id },
-    props: { publication },
-  }));
+  return papers.filter((paper) => ["published", "accepted"].includes(paper.status)).map((paper) => {
+    const publication = getPublicationFeature(paper);
+    return { params: { id: publication?.id ?? paper.id }, props: { paper, publication } };
+  });
 }
 
-interface Props { publication: PublicationFeature; }
-const { publication } = Astro.props;
-const doiUrl = `https://doi.org/${publication.doi}`;
+const { paper, publication } = Astro.props;
+const authors = paper.authors.split(",").map((name) => name.trim().replace(/[*∗]+$/u, "").trim());
+const doiUrl = paper.publicRecord;
+const summary = getPlainLanguage(paper);
+const dates = getPublicationDateLabels(paper);
+const citationDate = (dates[0]?.dateTime ?? String(paper.year)).replaceAll("-", "/");
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <BaseLayout
-  title={publication.title}
-  description={`${publication.authors.join(", ")} (${publication.year}): ${publication.researchQuestion}`}
+  title={paper.title.en}
+  description={summary ?? `${paper.title.en}. ${authors.join(", ")}. ${paper.venue} (${paper.year}).`}
   current="publications"
-  canonicalPath={`/publications/${publication.id}/`}
+  canonicalPath={`/publications/${Astro.params.id}/`}
   type="article"
 >
+  <Fragment slot="head">
+    <meta name="citation_title" content={paper.title.en} />
+    {authors.map((author) => <meta name="citation_author" content={author} />)}
+    <meta name="citation_publication_date" content={citationDate} />
+    <meta name="citation_journal_title" content={paper.venue} />
+    <meta name="citation_doi" content={paper.doi} />
+    {paper.volume && <meta name="citation_volume" content={String(paper.volume)} />}
+    {paper.issue && <meta name="citation_issue" content={String(paper.issue)} />}
+  </Fragment>
   <article class="publication-feature">
     <header class="shell feature-header">
       <a class="back-link" href={withBase("/publications/")}>Publications</a>
-      <span class="eyebrow">Representative publication</span>
-      <h1>{publication.title}</h1>
-      <p class="lede">{publication.authors.join(", ")} · {publication.venue} · {publication.year}</p>
-      <a class="doi-link" href={doiUrl} rel="external">DOI {publication.doi}</a>
+      <span class="eyebrow">{publication ? "Representative publication" : "Journal article"}</span>
+      <h1>{paper.title.en}</h1>
+      <p class="lede">{authors.join(", ")} · {paper.venue} · {paper.year}</p>
+      <a class="doi-link" href={doiUrl} rel="external">DOI {paper.doi}</a>
     </header>
 
-    <div class="shell feature-grid">
+    {publication ? <div class="shell feature-grid">
       <div class="feature-main">
         <section aria-labelledby="question-heading">
           <span class="section-label">Research question</span>
@@ -96,7 +109,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <a href={doiUrl} rel="external">View the published article</a>
         </section>
       </aside>
-    </div>
+    </div> : <div class="shell section">
+      {summary && <p class="lede">{summary}</p>}
+      <p>{getPublicationVenue(paper)}</p>
+      {dates.map((date) => <p>{date.label}: <time datetime={date.dateTime}>{date.value}</time></p>)}
+    </div>}
   </article>
 </BaseLayout>
 

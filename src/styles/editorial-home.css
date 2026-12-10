@@ -134,6 +134,7 @@
 .research-home .home-program__body p { color: var(--editorial-muted); }
 .research-home .home-program__evidence { font-size: .84rem; margin-top: .4rem; }
 .research-home .home-proof { padding-block: clamp(3rem, 7vw, 6rem); }
+.research-home .home-ranking { margin-block: 1rem; }
 .research-home .home-proof__numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-block: 1px solid var(--editorial-rule); padding-block: 1rem; margin-bottom: 1rem; }
 .research-home .home-proof__numbers div { display: grid; align-content: start; gap: .2rem; }
 .research-home .home-proof__numbers strong { color: var(--editorial-hydraulic); font: 400 clamp(2.5rem,5vw,4.6rem)/1 var(--editorial-display); }

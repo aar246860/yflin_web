@@ -1,4 +1,5 @@
 ---
+import { orcidUrl, scopusUrl } from "../lib/seo";
 import arenaState from "../data/arenaState.json";
 
 const {campusCredits = false} = Astro.props;
@@ -16,6 +17,7 @@ const activeArenaResidents = arenaState.roster.filter(
     <section class="stack">
       <strong>Contact</strong>
       <p><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></p>
+      <p><a href={orcidUrl}>ORCID</a> · <a href={scopusUrl}>Scopus</a></p>
       <p><a href="https://www.researchgate.net/profile/Ying-Fan-Lin" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
       <p><a href="https://scholar.google.com/citations?user=PW0RFf0AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a></p>
       <p><a href="https://github.com/aar246860" target="_blank" rel="noopener noreferrer">GitHub</a></p>

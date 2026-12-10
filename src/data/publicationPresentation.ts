@@ -104,6 +104,7 @@ export function getPublicationFeature(publication: PublicationRecordLike): Publi
 }
 
 export function getPlainLanguage(publication: PublicationRecordLike): string | undefined {
+  if (publication.id === "tidal-tomography") return "This study uses the way tidal signals weaken and arrive later at different monitoring wells to infer how hydraulic conductivity varies across a coastal aquifer.";
   const doi = normalizeDoi(publication.doi);
   const film = filmByDoi.get(doi);
   return featurePlainLanguage.get(doi) ?? (film ? filmPlainLanguageById.get(film.id) ?? film.plainLanguage : undefined);

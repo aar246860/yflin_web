@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ResearchLineage from "../../components/ResearchLineage.astro";
-import { absoluteUrl, siteRoot } from "../../lib/seo";
+import { absoluteUrl, siteRoot, orcidUrl, scopusUrl, facultyUrl } from "../../lib/seo";
 
 const rootUrl = siteRoot(Astro.site);
 const profileUrl = absoluteUrl("/about/", Astro.site);
@@ -27,8 +27,14 @@ const profileSchema = {
     <p class="lede">
       Dr. Ying-Fan Lin develops analytical, numerical, and data-supported methods to estimate parameters from non-steady field signals and interpret non-instantaneous hydraulic response. His work begins with analytical well hydraulics and examines cases in which classical interpretations leave timing, amplitude, or residual patterns unresolved. It asks when model choice changes the decision supported by the analysis.
     </p>
+    <p class="profile-links"><a href={orcidUrl}>ORCID 0000-0002-4853-3944</a> · <a href={scopusUrl}>Scopus author profile</a> · <a href={facultyUrl}>CYCU faculty profile</a></p>
   </section>
   <section class="shell section">
     <ResearchLineage />
   </section>
 </BaseLayout>
+
+<style>
+  .profile-links { margin-block-start: 1rem; }
+  .profile-links a { text-decoration: underline; text-underline-offset: .18em; }
+</style>

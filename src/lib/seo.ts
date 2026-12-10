@@ -17,7 +17,12 @@ export const researchKeywords = [
   "thermal response tests",
 ];
 
+export const orcidUrl = "https://orcid.org/0000-0002-4853-3944";
+export const scopusUrl = "https://www.scopus.com/authid/detail.uri?authorId=57555145100";
+export const facultyUrl = "https://www.cecycu.org.tw/member-detail/YingFanLin/";
+
 export const authorityLinks = [
+  orcidUrl, scopusUrl, facultyUrl,
   "https://scholar.google.com/citations?user=PW0RFf0AAAAJ&hl=en&oi=ao",
   "https://github.com/aar246860",
   "https://www.researchgate.net/profile/Ying-Fan-Lin",

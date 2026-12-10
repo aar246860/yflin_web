@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import publications from "../../data/publications.generated.json";
+import { publicationTally } from "../../data/publicationTally";
+import { publicationFeatures } from "../../data/publicationFeatures";
 import { studentPublicationIds } from "../../data/groupSite";
 import { getPlainLanguage, getPublicationDateLabels, getPublicationFeature, getPublicationVenue, getVisualStatus } from "../../data/publicationPresentation";
 
@@ -21,6 +23,13 @@ const retrospectivePublicationId = "2016-07-41";
     <span class="eyebrow">Publication map</span>
     <h1>Publications</h1>
     <p class="lede">Browse papers on analytical well hydraulics, delayed hydraulic response, transformation uncertainty, and heat transport in the subsurface.</p>
+    <p>As of {publicationTally.asOf}, Ying-Fan Lin reports {publicationTally.published} published papers and {publicationTally.accepted} additional papers accepted for publication.</p>
+  </section>
+  <section class="shell section" aria-labelledby="representative-papers">
+    <h2 id="representative-papers">Representative papers</h2>
+    <ul class="representative-list">
+      {publicationFeatures.map((paper) => <li><a href={withBase(`/publications/${paper.id}/`)}>{paper.title}</a> · <em>{paper.venue}</em> ({paper.year})</li>)}
+    </ul>
   </section>
   <section class="shell section publications-rereview" aria-labelledby="rereview-title">
     <div class="publications-rereview__copy">
@@ -65,29 +74,8 @@ const retrospectivePublicationId = "2016-07-41";
       </div>
     </div>
     <div class="publication-archive" data-publication-archive>
-      <article class="publication-record" id="tidal-tomography">
-        <div class="publication-record__copy">
-          <div class="publication-record__eyebrow">
-            <time datetime="2026">2026</time>
-            <span>Available online</span>
-          </div>
-          <h3>Coastal aquifer heterogeneity revealed through tidal tomography</h3>
-          <p class="publication-record__authors">Ying-Fan Lin, Barret L. Kurylyk</p>
-          <p class="publication-record__venue"><em>Advances in Water Resources</em></p>
-          <p class="publication-record__meta">
-            <a href="https://authors.elsevier.com/sd/article/S0309-1708(26)00373-8" target="_blank" rel="noreferrer">Read the article</a>
-            <a href={withBase("/collaborate/")}>Discuss a similar dataset</a>
-          </p>
-        </div>
-        <div class="publication-record__visual">
-          <div class="publication-film-placeholder">
-            <h4>How can tidal signals from several wells reveal where hydraulic conductivity varies?</h4>
-            <p>This study uses the way tidal signals weaken and arrive later at different monitoring wells to infer how hydraulic conductivity varies across a coastal aquifer.</p>
-          </div>
-        </div>
-      </article>
       {allPublications.map((pub) => (
-        <article class="publication-record" id={`publication-${pub.id}`}>
+        <article class="publication-record" id={pub.id === "tidal-tomography" ? pub.id : `publication-${pub.id}`}>
           <div class="publication-record__copy">
             <div class="publication-record__eyebrow">
               <time datetime={String(pub.year)}>{pub.year}</time>
@@ -95,7 +83,7 @@ const retrospectivePublicationId = "2016-07-41";
               {isStudentInvolved(pub.id) && <span>co-authored by graduate students</span>}
             </div>
             <h3>
-              {getPublicationFeature(pub) ? <a href={withBase(`/publications/${getPublicationFeature(pub)?.id}/`)}>{pub.title.en}</a> : pub.title.en}
+              <a href={withBase(`/publications/${getPublicationFeature(pub)?.id ?? pub.id}/`)}>{pub.title.en}</a>
             </h3>
             <p class="publication-record__authors">{pub.authors}</p>
             {getPlainLanguage(pub) && <div class="publication-record__plain">
@@ -111,6 +99,10 @@ const retrospectivePublicationId = "2016-07-41";
               </p>
             )}
             <p class="publication-record__meta">
+              {pub.id === "tidal-tomography" && <>
+                <a href={pub.provenance.url} target="_blank" rel="noreferrer">Read the article</a>
+                <a href={withBase("/collaborate/")}>Discuss a similar dataset</a>
+              </>}
               {pub.publicRecord && <a href={pub.publicRecord} target="_blank" rel="noreferrer">Open DOI record</a>}
               {getPublicationFeature(pub) && <a href={withBase(`/publications/${getPublicationFeature(pub)?.id}/`)}>Read the research note</a>}
               {pub.id === retrospectivePublicationId && (
@@ -161,6 +153,9 @@ const retrospectivePublicationId = "2016-07-41";
 </BaseLayout>
 
 <style>
+  .representative-list { margin-block: 1rem; list-style: disc; padding-inline-start: 1.3rem; }
+  .representative-list li + li { margin-top: .65rem; }
+  .representative-list a { color: var(--action-ink); text-decoration: underline; }
   .publications-rereview {
     --publications-rereview-gap: clamp(var(--space-8), 6vw, var(--space-20));
     --publications-rereview-columns: minmax(0, 1fr) minmax(180px, 280px);

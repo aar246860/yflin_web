@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
-import { publicationFeatures } from "../data/publicationFeatures";
+import papers from "../data/publications.generated.json";
+import { getPublicationFeature } from "../data/publicationPresentation";
 
 const staticPages = [
   "/",
@@ -51,7 +52,7 @@ export async function GET({ site }) {
     ...staticPages.map((path) => ({ path })),
     ...concepts.map((entry) => ({ path: `/concepts/${entry.id}/`, updated: entry.data.updated })),
     ...notes.map((entry) => ({ path: `/field-notes/${entry.id}/`, updated: entry.data.updated })),
-    ...publicationFeatures.map((entry) => ({ path: `/publications/${entry.id}/` })),
+    ...papers.filter((p) => ["published", "accepted"].includes(p.status)).map((p) => ({ path: `/publications/${getPublicationFeature(p)?.id ?? p.id}/` })),
     ...xiaolinEntries.map((entry) => ({ path: `/xiaolin/${entry.id}/`, updated: entry.data.updated })),
     ...journalEntries.map((entry) => ({
       path: `/xiaolin/journal/${entry.id}/`,

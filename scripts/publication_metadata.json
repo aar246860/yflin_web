@@ -814,5 +814,24 @@
         "https://academic.oup.com/jom/article/doi/10.1093/jom/ufag030/9002207"
       ]
     }
+  },
+  "10.1016/j.advwatres.2026.105579": {
+    "id": "tidal-tomography",
+    "primaryTheme": "well-hydraulics",
+    "secondaryTags": [
+      "coastal aquifers",
+      "tidal tomography"
+    ],
+    "concepts": [
+      "well-hydraulics"
+    ],
+    "review": {
+      "status": "approved",
+      "basis": "verified-bibliographic-addition",
+      "sources": [
+        "https://api.crossref.org/works/10.1016/j.advwatres.2026.105579",
+        "https://authors.elsevier.com/sd/article/S0309-1708(26)00373-8"
+      ]
+    }
   }
 }

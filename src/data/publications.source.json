@@ -469,7 +469,7 @@
         "zh-TW": "Analytical Methodology for Determining the Extent of Pumped Freshwater Lenses in Recharge-Limited, Circular Islands",
         "en": "Analytical Methodology for Determining the Extent of Pumped Freshwater Lenses in Recharge-Limited, Circular Islands"
       },
-      "authors": "Barret L. Kurylyk*, Yin-Fang Lin, Cristina Solórzano-Riva, Adrian D. Werner",
+      "authors": "Barret L. Kurylyk*, Yin-Fang Lin, S. Cristina Solórzano-Rivas, Adrian D. Werner",
       "doi": "10.1016/j.advwatres.2024.104692",
       "status": "published",
       "publicationType": "journal-article",
@@ -699,7 +699,7 @@
         "zh-TW": "Analytical Solution for Estimating Transient Vertical Groundwater Flux from Temperature-Depth Profiles",
         "en": "Analytical Solution for Estimating Transient Vertical Groundwater Flux from Temperature-Depth Profiles"
       },
-      "authors": "Ying-Fan Lin, Chia-Hao Chang, Jui-PinTsai*",
+      "authors": "Ying-Fan Lin, Chia-Hao Chang, Jui-Pin Tsai*",
       "doi": "10.1016/j.jhydrol.2022.127920",
       "status": "published",
       "publicationType": "journal-article",
@@ -745,7 +745,7 @@
         "zh-TW": "An Analytical Model With a Generalized Nonlinear Water Transfer Term for the Flow in Dual-Porosity Media Induced by Constant-Rate Pumping in a Leaky Fractured Aquifer",
         "en": "An Analytical Model With a Generalized Nonlinear Water Transfer Term for the Flow in Dual-Porosity Media Induced by Constant-Rate Pumping in a Leaky Fractured Aquifer"
       },
-      "authors": "Ying-Fan Lin, Hund-Der Yeh*",
+      "authors": "Ye-Chen Lin, Hund-Der Yeh*",
       "doi": "10.1029/2020WR029186",
       "status": "published",
       "publicationType": "journal-article",
@@ -883,7 +883,7 @@
         "zh-TW": "A Lagging Model for Describing Drawdown Induced by a Constant-Rate Pumping in a Leaky Confined Aquifer",
         "en": "A Lagging Model for Describing Drawdown Induced by a Constant-Rate Pumping in a Leaky Confined Aquifer"
       },
-      "authors": "Ying-Fan Lin, Hund-Der Yeh*",
+      "authors": "Ye-Chen Lin, Hund-Der Yeh*",
       "doi": "10.1002/2017WR021115",
       "status": "published",
       "publicationType": "journal-article",
@@ -1195,6 +1195,41 @@
         "source": "publisher",
         "url": "https://academic.oup.com/jom/article/doi/10.1093/jom/ufag030/9002207",
         "dateNote": "Publisher record verified 2026-11-02; published 26 October 2026. Tungyang Chen is the corresponding author."
+      }
+    },
+    "10.1016/j.advwatres.2026.105579": {
+      "year": 2027,
+      "venue": "Advances in Water Resources",
+      "title": {
+        "en": "Coastal aquifer heterogeneity revealed through tidal tomography",
+        "zh-TW": "Coastal aquifer heterogeneity revealed through tidal tomography"
+      },
+      "authors": "Ying-Fan Lin, Barret L. Kurylyk",
+      "doi": "10.1016/j.advwatres.2026.105579",
+      "status": "published",
+      "publicationType": "journal-article",
+      "version": "version-of-record",
+      "month": 1,
+      "volume": "219",
+      "articleNumber": "105579",
+      "dates": {
+        "online": null,
+        "issue": {
+          "value": "2027-01",
+          "precision": "month",
+          "source": "crossref",
+          "sourceUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105579"
+        }
+      },
+      "provenance": {
+        "source": "crossref-and-publisher",
+        "url": "https://authors.elsevier.com/sd/article/S0309-1708(26)00373-8",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105579",
+        "verifiedOn": "2026-12-10",
+        "identity": {
+          "method": "exact-orcid",
+          "orcid": "0000-0002-4853-3944"
+        }
       }
     }
   }

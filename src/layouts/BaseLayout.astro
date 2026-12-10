@@ -99,6 +99,7 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <slot name="head" />
     <TrackingHead />
     <ClientRouter fallback="swap" />
     <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
