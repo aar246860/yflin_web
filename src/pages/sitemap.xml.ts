@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content";
+import { summaryPaths } from "../lib/seo";
 import papers from "../data/publications.generated.json";
 import { getPublicationFeature } from "../data/publicationPresentation";
 
@@ -19,7 +20,7 @@ const staticPages = [
   "/services/groundwater-decision-reliability-audit/",
   "/about/",
   "/team/",
-  "/zh/",
+  ...Object.values(summaryPaths),
   "/games/wbwwb/",
   "/xiaolin/",
   "/xiaolin/game-room/",
@@ -64,13 +65,17 @@ export async function GET({ site }) {
   );
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${uniqueEntries
   .map(({ path, updated }) => {
     const lastModified = updated
       ? `<lastmod>${updated.toISOString().slice(0, 10)}</lastmod>`
       : "";
-    return `  <url><loc>${xmlEscape(`${base}${path}`)}</loc>${lastModified}</url>`;
+    const alternates = path === summaryPaths.en || path === summaryPaths["zh-Hant"]
+      ? Object.entries({ ...summaryPaths, "x-default": summaryPaths.en })
+        .map(([lang, route]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(base + route)}"/>`).join("")
+      : "";
+    return `  <url><loc>${xmlEscape(`${base}${path}`)}</loc>${lastModified}${alternates}</url>`;
   })
   .join("\n")}
 </urlset>`;

@@ -2,20 +2,20 @@
 import { orcidUrl, scopusUrl } from "../lib/seo";
 import arenaState from "../data/arenaState.json";
 
-const {campusCredits = false} = Astro.props;
+const { campusCredits = false, zh = false } = Astro.props;
 const activeArenaResidents = arenaState.roster.filter(
   (resident) => resident.status === "active",
 ).length;
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" lang={zh ? "zh-Hant" : "en"}>
   <div class="shell footer-grid">
     <section class="stack">
-      <strong>Lin Groundwater Hydraulics Group</strong>
-      <p>Analytical well hydraulics, aquifer test interpretation, and subsurface heat transport.</p>
+      <strong>{zh ? "林穎凡地下水水力學研究團隊" : "Lin Groundwater Hydraulics Group"}</strong>
+      <p>{zh ? "解析井水力學、含水層試驗判釋與地下熱傳。" : "Analytical well hydraulics, aquifer test interpretation, and subsurface heat transport."}</p>
     </section>
     <section class="stack">
-      <strong>Contact</strong>
+      <strong>{zh ? "聯絡方式" : "Contact"}</strong>
       <p><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></p>
       <p><a href={orcidUrl}>ORCID</a> · <a href={scopusUrl}>Scopus</a></p>
       <p><a href="https://www.researchgate.net/profile/Ying-Fan-Lin" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
@@ -23,15 +23,15 @@ const activeArenaResidents = arenaState.roster.filter(
       <p><a href="https://github.com/aar246860" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </section>
     <section class="stack">
-      <strong>Research resources</strong>
-      <p><a href="/yflin_web/projects/">Research</a></p>
-      <p><a href="/yflin_web/team/">People</a></p>
-      <p><a href="/yflin_web/publications/">Publications</a></p>
-      <p><a href="/yflin_web/xiaolin/">AI Arena · {activeArenaResidents}</a></p>
-      <p><a href="/yflin_web/network/">Network</a></p>
-      <p><a href="/yflin_web/training/">Training</a></p>
-      <p><a href="/yflin_web/tools/">Open tools</a></p>
-      <p><a href="/yflin_web/collaborate/">Collaborate</a></p>
+      <strong>{zh ? "研究資源" : "Research resources"}</strong>
+      <p><a href="/yflin_web/projects/">{zh ? "研究計畫" : "Research"}</a></p>
+      <p><a href="/yflin_web/team/">{zh ? "團隊成員" : "People"}</a></p>
+      <p><a href="/yflin_web/publications/">{zh ? "學術論文" : "Publications"}</a></p>
+      <p><a href="/yflin_web/xiaolin/">{zh ? "AI 競技場" : "AI Arena"} · {activeArenaResidents}</a></p>
+      <p><a href="/yflin_web/network/">{zh ? "合作網絡" : "Network"}</a></p>
+      <p><a href="/yflin_web/training/">{zh ? "研究訓練" : "Training"}</a></p>
+      <p><a href="/yflin_web/tools/">{zh ? "研究工具" : "Open tools"}</a></p>
+      <p><a href="/yflin_web/collaborate/">{zh ? "合作洽詢" : "Collaborate"}</a></p>
     </section>
   </div>
   {campusCredits && <details class="shell campus-credits">

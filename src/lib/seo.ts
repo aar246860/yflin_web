@@ -3,6 +3,7 @@ export type JsonLdNode = Record<string, unknown>;
 export const siteName = "Ying-Fan Lin - Lagging Theory";
 export const authorName = "Ying-Fan Lin";
 export const defaultOrigin = "https://aar246860.github.io";
+export const summaryPaths = { en: "/research-summary/", "zh-Hant": "/zh/" } as const;
 export const defaultBasePath = "/yflin_web";
 
 export const researchKeywords = [

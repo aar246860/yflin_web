@@ -46,6 +46,7 @@ const {
   lang = "en",
   translatedPath,
 } = Astro.props;
+const chineseSummary = current === "summary" && lang === "zh-Hant";
 const pageTitle = `${title} | Ying-Fan Lin`;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -106,10 +107,10 @@ const jsonLd = {
     <title>{pageTitle}</title>
   </head>
   <body class={pageClass}>
-    <SiteHeader current={current} />
+    <SiteHeader current={current} zh={chineseSummary} />
     <main data-pagefind-body>
       <slot />
     </main>
-    <SiteFooter campusCredits={pageClass === "research-home"} />
+    <SiteFooter zh={chineseSummary} campusCredits={pageClass === "research-home"} />
   </body>
 </html>

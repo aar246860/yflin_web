@@ -1,0 +1,122 @@
+---
+import CurrentMemberRoster from "./team/CurrentMemberRoster.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { activityPhotos } from "../data/groupSite";
+import { researchPrograms } from "../data/researchPrograms";
+
+import { summaryPaths } from "../lib/seo";
+
+interface Props { lang: keyof typeof summaryPaths }
+const { lang } = Astro.props;
+const zh = lang === "zh-Hant";
+const otherLang = zh ? "en" : "zh-Hant";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+---
+
+<BaseLayout
+  title={zh ? "研究概覽" : "Research Summary"}
+  description={zh ? "林穎凡地下水水力學研究團隊的研究方向、成員與合作聯絡方式。" : "An overview of the Lin Groundwater Hydraulics Group, its research themes, and opportunities for collaboration."}
+  current="summary"
+  canonicalPath={summaryPaths[lang]}
+  translatedPath={summaryPaths[otherLang]}
+  lang={lang}
+  pageClass="zh-summary"
+>
+  <section class="zh-hero">
+    <div class="zh-shell zh-hero__grid">
+      <div>
+        <a class="summary-language" href={withBase(summaryPaths[otherLang])} hreflang={otherLang} lang={otherLang}>{zh ? "English" : "繁體中文"}</a>
+        <h1>{zh ? "林穎凡地下水水力學研究團隊" : "Lin Groundwater Hydraulics Group"}</h1>
+        <p class="zh-lede">
+          {zh ? "我們結合解析解、數值模擬與現地觀測，研究抽水造成的水位降深、含水層的延遲反應，以及含水層中的熱傳。" : "We combine analytical solutions, numerical simulations, and field observations to study pumping-induced drawdown, delayed hydraulic response, and heat transport in aquifers."}
+        </p>
+        <div class="zh-actions">
+          <a class="zh-button zh-button--dark" href={withBase("/projects/")}>{zh ? "研究方向" : "Research themes"}</a>
+          <a class="zh-button" href={withBase("/collaborate/")}>{zh ? "研究合作" : "Collaborate"}</a>
+        </div>
+      </div>
+      <figure>
+        <img src={withBase("/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg")} alt={zh ? "團隊成員在年會會場外合影。" : "Group members outside the JpGU 2026 venue."} width="1200" height="900" fetchpriority="high" />
+        <figcaption>{zh ? "團隊成員在日本千葉參加 2026 年日本地球行星科學聯合會年會。" : "Group members at JpGU 2026 in Chiba, Japan."}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="zh-section" aria-labelledby="zh-programs-title">
+    <div class="zh-shell">
+      <h2 id="zh-programs-title">{zh ? "研究方向" : "Research themes"}</h2>
+      <div class="zh-programs">
+        {researchPrograms.map((program) => (
+          <article>
+            <span>{program.number}</span>
+            <div>
+              <h3>{zh ? program.zh.title : program.title}</h3>
+              <p>{zh ? program.zh.description : program.description}</p>
+              <a href={withBase(program.link)}>{zh ? "深入了解" : "Explore this topic"} <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="zh-section zh-section--tint" aria-labelledby="zh-team-title">
+    <div class="zh-shell">
+      <h2 id="zh-team-title">{zh ? "研究團隊" : "Research group"}</h2>
+      <p class="zh-lede zh-lede--small">{zh ? "團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
+      <CurrentMemberRoster bilingual lang={lang} />
+      <div class="zh-photos">
+        {activityPhotos.map((photo) => (
+          <figure><img src={withBase(photo.src)} alt={zh ? photo.zh.alt : photo.alt} loading="lazy" /><figcaption>{zh ? photo.zh.label : photo.label}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="zh-section">
+    <div class="zh-shell zh-cta">
+      <div>
+        <p class="zh-kicker">{zh ? "研究合作" : "Collaboration"}</p>
+        <h2>{zh ? "歡迎就抽水試驗、熱響應試驗及地下水流動研究與我們合作。" : "We welcome collaborations on pumping tests, thermal response tests, and groundwater flow."}</h2>
+      </div>
+      <a class="zh-button zh-button--dark" href={withBase("/collaborate/")}>{zh ? "聯絡研究團隊" : "Contact the group"}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .zh-summary { --zh-ink: #14232b; --zh-muted: #52636a; --zh-paper: #f7f8f5; --zh-blue: #0e6670; --zh-rule: #d5dfdc; }
+  .summary-language { display: inline-block; margin-block-end: 1rem; color: var(--action-ink); text-decoration: underline; text-underline-offset: .18em; }
+  html[lang="zh-Hant"] .zh-summary :is(h1,h2,h3) { line-height: 1.3; letter-spacing: normal; }
+  .zh-shell { margin: 0 auto; width: min(1180px, calc(100% - 3rem)); }
+  .zh-hero { background: var(--zh-paper); border-bottom: 1px solid var(--zh-rule); padding: 5rem 0; }
+  .zh-hero__grid { align-items: center; display: grid; gap: 4rem; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .zh-kicker { color: var(--zh-blue); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; margin: 0 0 1rem; }
+  .zh-summary h1 { color: var(--zh-ink); font-size: clamp(3rem, 6vw, 6rem); letter-spacing: -0.05em; line-height: 1; }
+  .zh-summary h2 { color: var(--zh-ink); font-size: clamp(2.3rem, 4vw, 4.2rem); letter-spacing: -0.04em; line-height: 1.03; }
+  .zh-summary h3 { color: var(--zh-ink); font-size: 1.35rem; line-height: 1.35; }
+  .zh-lede { color: var(--zh-muted); font-size: 1.1rem; line-height: 1.8; margin: 1.3rem 0 0; max-width: 660px; }
+  .zh-lede--small { font-size: 1rem; }
+  .zh-hero figure { margin: 0; }
+  .zh-hero img { display: block; height: auto; width: 100%; }
+  .zh-hero figcaption, .zh-photos figcaption { color: var(--zh-muted); font-size: 0.8rem; line-height: 1.5; margin-top: 0.55rem; }
+  .zh-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.7rem; }
+  .zh-button { border: 1px solid var(--zh-ink); color: var(--zh-ink); display: inline-flex; font-weight: 750; padding: 0.85rem 1.1rem; }
+  .zh-button--dark { background: var(--zh-ink); color: #fff; }
+  .zh-section { padding: 6rem 0; }
+  .zh-section--tint { background: #eef2ef; }
+  .zh-programs { border-top: 1px solid var(--zh-rule); margin-top: 3rem; }
+  .zh-programs article { border-bottom: 1px solid var(--zh-rule); display: grid; gap: 1.4rem; grid-template-columns: 3rem 1fr; padding: 1.4rem 0; }
+  .zh-programs article > span { color: var(--zh-muted); font-weight: 750; }
+  .zh-programs h3 { margin: 0 0 0.3rem; }
+  .zh-programs p { color: var(--zh-muted); line-height: 1.7; margin: 0 0 0.65rem; }
+  .zh-programs a { color: var(--zh-blue); font-size: 0.88rem; font-weight: 750; }
+  .zh-photos { display: grid; gap: 0.8rem; grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; }
+  .zh-photos figure { margin: 0; }
+  .zh-photos img { aspect-ratio: 1 / 1; display: block; object-fit: cover; width: 100%; }
+  .zh-cta { align-items: end; display: grid; gap: 2rem; grid-template-columns: 1fr auto; }
+  .zh-cta h2 { max-width: 780px; }
+  @media (max-width: 800px) { .zh-shell { width: min(100% - 2rem, 720px); } .zh-hero__grid, .zh-cta { grid-template-columns: 1fr; } .zh-photos { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .zh-section { padding: 4.5rem 0; } .zh-photos { grid-template-columns: 1fr; } }
+</style>

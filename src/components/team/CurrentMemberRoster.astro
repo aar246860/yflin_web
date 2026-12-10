@@ -1,22 +1,23 @@
 ---
 import members from "../../data/members.generated.json";
 
-interface Props { bilingual?: boolean }
-const { bilingual = false } = Astro.props;
+interface Props { bilingual?: boolean; lang?: "en" | "zh-Hant" }
+const { bilingual = false, lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
 const labels: Record<string, string> = {
-  team_role_pi: "Faculty",
-  "research-assistant": "Research Assistant",
-  team_role_master: "Graduate Student",
-  team_role_ra: "Research Assistant",
+  team_role_pi: zh ? "主持人" : "Faculty",
+  "research-assistant": zh ? "研究助理" : "Research Assistant",
+  team_role_master: zh ? "研究生" : "Graduate Student",
+  team_role_ra: zh ? "研究助理" : "Research Assistant",
 };
 ---
 
 <div class="current-roster">
-  <h3 id="current-members-title">Current members</h3>
+  <h3 id="current-members-title">{zh ? "現任成員" : "Current members"}</h3>
   <ul aria-labelledby="current-members-title">
     {members.currentMembers.map(({ name, roleKey }) => (
       <li>
-        <strong>{name.en}{bilingual && <> <small lang="zh-Hant">{name["zh-TW"]}</small></>}</strong>
+        <strong>{zh ? name["zh-TW"] : name.en}{bilingual && <> <small lang={zh ? "en" : "zh-Hant"}>{zh ? name.en : name["zh-TW"]}</small></>}</strong>
         <span>{labels[roleKey]}</span>
       </li>
     ))}

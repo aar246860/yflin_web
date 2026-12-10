@@ -4,6 +4,7 @@ export type ResearchProgram = {
   title: string;
   shortTitle: string;
   description: string;
+  zh: { title: string; description: string };
   evidence?: string;
   link: string;
   tone: "water" | "lag" | "uncertainty" | "thermal";
@@ -12,6 +13,7 @@ export type ResearchProgram = {
 export const researchPrograms: ResearchProgram[] = [
   {
     id: "analytical-well-hydraulics",
+    zh: { title: "解析井水力學", description: "我們推導解析解與半解析解，探討河川、斷層、海岸邊界、井筒儲水與井壁表層對抽水時徑向流動的影響。" },
     number: "01",
     title: "Analytical well hydraulics",
     shortTitle: "Well hydraulics",
@@ -22,6 +24,7 @@ export const researchPrograms: ResearchProgram[] = [
   },
   {
     id: "lagging-theory",
+    zh: { title: "延遲理論與地下水記憶效應", description: "我們探討地下水通量與水力梯度在什麼條件下會以不同的速率調整，以及這項差異如何影響含水層試驗的判釋。" },
     number: "02",
     title: "Lagging Theory and groundwater memory",
     shortTitle: "Lagging Theory",
@@ -34,6 +37,7 @@ export const researchPrograms: ResearchProgram[] = [
   },
   {
     id: "transformation-uncertainty",
+    zh: { title: "模型選擇對含水層試驗判釋的影響", description: "將不同解析模型應用於同一組現地觀測資料，比較估算出的水力與熱傳參數。" },
     number: "03",
     title: "Transformation uncertainty in aquifer test interpretation",
     shortTitle: "Transformation uncertainty",
@@ -46,6 +50,7 @@ export const researchPrograms: ResearchProgram[] = [
   },
   {
     id: "subsurface-energy",
+    zh: { title: "地下熱傳與淺層地熱", description: "我們研究地下水流動與鑽孔蓄熱如何影響熱響應試驗的判釋與淺層地熱系統的設計。" },
     number: "04",
     title: "Subsurface thermal systems and shallow geothermal energy",
     shortTitle: "Subsurface energy",
