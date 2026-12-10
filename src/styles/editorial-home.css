@@ -5,7 +5,7 @@
   --home-width: min(1280px, 91vw);
 }
 .research-home ::selection { background: #c9dde5; color: var(--editorial-ink); }
-.research-home :focus-visible { outline: 2px solid var(--editorial-hydraulic); outline-offset: 5px; }
+.research-home :focus-visible { outline: 2px solid var(--editorial-focus, var(--focus)); outline-offset: 5px; }
 .research-home .home-shell,
 .research-home .featured-films__shell,
 .research-home .rereview-feature__shell { width: var(--home-width); margin-inline: auto; }
@@ -70,6 +70,7 @@
 .research-home .hydraulic-trace__steps { list-style: none; margin: 0; padding: 0; }
 .research-home .hydraulic-trace__steps li { display: flex; align-items: center; gap: 1.25rem; min-height: clamp(5.5rem, 18vh, 10rem); border-top: 1px solid var(--editorial-rule); color: var(--editorial-muted); }
 .research-home .hydraulic-trace__steps li[data-active] { color: var(--editorial-hydraulic); border-color: var(--editorial-hydraulic); }
+.research-home .hydraulic-trace__steps [aria-pressed="true"] span { border-bottom: 2px solid currentColor; }
 .research-home .hydraulic-trace__steps strong { font: 400 clamp(1.5rem, 3vw, 2.8rem)/1 var(--editorial-display); }
 .research-home .aquifer-plot { position: sticky; top: 20vh; margin: 0; padding: 1rem; background: var(--editorial-paper); border: 1px solid var(--editorial-rule); }
 .research-home .aquifer-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -85,7 +86,7 @@
 .research-home .aquifer-plot[data-stage] .plot-layer:not([data-visible]) { opacity: 0; clip-path: inset(0 100% 0 0); }
 
 .research-home .home-cinema { background: var(--editorial-slate); color: var(--editorial-light-ink); padding-block: var(--editorial-section); }
-.research-home .home-cinema :focus-visible { outline-color: var(--editorial-light-ink); }
+.research-home :is(.research-hero, .home-cinema, .home-collaborate, .cinema-dialog) { --editorial-focus: var(--frost); }
 .research-home .featured-films__heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1rem 3rem; margin-bottom: 2.75rem; }
 .research-home .featured-films__heading p { color: var(--editorial-light-muted); max-width: 50ch; }
 .research-home .featured-films__grid { border-top: 1px solid var(--editorial-dark-rule); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 3%; }
@@ -93,7 +94,7 @@
 .research-home .featured-film--lead { grid-column: 1/-1; grid-template-columns: 1.55fr 1fr; align-items: center; gap: clamp(1.5rem,5vw,5rem); padding-block: 1.5rem; border-bottom: 1px solid var(--editorial-dark-rule); }
 .research-home .featured-film__copy h3 { margin: .45rem 0 .65rem; }
 .research-home .featured-film__copy > p:not(.featured-film__meta),
-.research-home .rereview-feature__copy > p:not(.rereview-feature__kicker) { color: var(--editorial-light-muted); font-size: .94rem; }
+.research-home .rereview-feature__copy > p:not(.rereview-feature__kicker) { color: var(--editorial-light-muted); font-size: 1rem; line-height: 1.6; }
 .research-home .featured-film__meta { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; color: var(--editorial-light-muted); }
 .research-home .film-duration { padding: .12rem .45rem; border: 1px solid var(--editorial-dark-rule); color: var(--editorial-light-ink); }
 .research-home .film-duration-text { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -123,7 +124,7 @@
 .research-home .home-team__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .research-home .team-photo { margin: 0; min-width: 0; }
 .research-home .team-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border-radius: var(--editorial-radius); }
-.research-home .team-photo figcaption { padding-top: .5rem; color: var(--editorial-muted); }
+.research-home .team-photo figcaption { padding-top: .5rem; color: var(--editorial-muted); font: 400 .875rem/1.5 var(--editorial-sans); letter-spacing: normal; text-transform: none; }
 .research-home .home-programs { background: var(--editorial-paper-raised); }
 .research-home .home-program { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.35rem; padding-block: 1.5rem; border-top: 1px solid var(--editorial-rule); align-items: start; }
 .research-home .home-program:last-child { border-bottom: 1px solid var(--editorial-rule); }
@@ -144,7 +145,7 @@
 .research-home .home-publication-list__meta { grid-area: 1/1/span 2; display: grid; gap: .45rem; color: var(--editorial-hydraulic); }
 .research-home .home-publication-list__copy h3 { grid-area: 1/2; font-size: clamp(1.55rem,2.35vw,2.45rem); }
 .research-home .home-publication-list__citation { grid-area: 2/2; color: var(--editorial-muted); font-size: .84rem; margin-top: .55rem; }
-.research-home .home-publication-list__plain { grid-area: 1/3; color: var(--editorial-muted); font-size: .88rem; }
+.research-home .home-publication-list__plain { grid-area: 1/3; color: var(--editorial-muted); font-size: 1rem; line-height: 1.6; }
 .research-home .home-publication-list__links { grid-area: 2/3; display: grid; gap: .22rem; margin-top: .75rem; overflow-wrap: anywhere; }
 .research-home .home-publication-list__links a { min-height: 24px; color: var(--editorial-hydraulic); text-decoration: underline; }
 .research-home .home-publication-list__visual { margin: 0; }
@@ -154,6 +155,8 @@
 .research-home .home-collaborate h2 { margin-top: .65rem; }
 .research-home .home-collaborate .home-button { margin-top: 1rem; }
 .research-home .home-note-list a { display: grid; grid-template-columns: 8rem 1fr 1.5rem; gap: .5rem; align-items: start; padding-block: 1rem; border-top: 1px solid var(--editorial-rule); }
+.research-home .home-note-list time { font-variant-numeric: tabular-nums; }
+.research-home .home-note-list a:is(:hover, :focus-visible) strong { text-decoration: underline; text-decoration-thickness: 1px; }
 .research-home .home-note-list a:hover { border-top-color: var(--editorial-hydraulic); }
 .research-home .home-note-list strong { display: block; font: 400 1.65rem/1.1 var(--editorial-display); color: var(--editorial-ink); margin-bottom: .25rem; }
 .research-home .home-note-list a > span, .research-home .home-note-list time { color: var(--editorial-muted); }

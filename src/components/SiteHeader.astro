@@ -36,7 +36,7 @@ const links = [
           {link.label}
         </a>
       ))}
-      <a class="nav-language" href={withBase("/zh/")}>Research Summary</a>
+      <a class="nav-language" href={withBase("/zh/")} aria-current={current === "summary" ? "page" : undefined}>Research Summary</a>
     </div>
   </nav>
 </header>

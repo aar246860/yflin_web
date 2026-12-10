@@ -73,7 +73,8 @@
   --energy-flow: var(--palette-warm);
   --energy-flow-rgb: var(--palette-warm-rgb);
   --safe-zone: var(--palette-recharge);
-  --focus: var(--palette-water-deep);
+  --action-ink: var(--palette-water-deep);
+  --focus: var(--action-ink);
   --shadow-rgb: 24 24 20;
   --shadow: 0 0 0 1px rgb(var(--shadow-rgb) / 0.08), 0 20px 50px rgb(var(--shadow-rgb) / 0.06);
   --radius: 8px;
@@ -133,7 +134,7 @@
   --card-foreground: var(--text);
   --popover: var(--surface);
   --popover-foreground: var(--text);
-  --primary: var(--signal-measured);
+  --primary: var(--action-ink);
   --primary-foreground: var(--surface);
   --primary-accent: var(--signal-measured-strong);
   --secondary: var(--surface-muted);
@@ -322,8 +323,18 @@ img {
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
   background: var(--paper);
   color: var(--ink);
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible,
+.article-body a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .button {
@@ -1761,11 +1772,15 @@ img {
   text-transform: uppercase;
 }
 
+.method-card__meta {
+  font-variant-numeric: tabular-nums;
+}
+
 .knowledge-panel p,
 .method-card p,
 .collaboration-mode-card p {
-  font-size: 0.93rem;
-  line-height: 1.66;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .collaboration-modes {
@@ -3489,13 +3504,12 @@ img {
 
 .badge.diagnostic {
   border-color: rgb(var(--uncertainty-band-rgb) / 0.45);
-  color: var(--uncertainty-band);
+  color: var(--text-muted);
 }
 
 .badge.limited,
 .badge.conceptual {
   border-color: rgb(var(--risk-boundary-rgb) / 0.34);
-  color: var(--risk-boundary);
 }
 
 .lineage {
@@ -3558,6 +3572,37 @@ img {
 .article-body {
   display: grid;
   gap: 1.2rem;
+}
+
+.article header h1 {
+  text-wrap: balance;
+  line-height: 1.1;
+}
+
+.article .article-body > :is(p, ul, ol, blockquote) {
+  max-inline-size: 58ch;
+  font-size: clamp(1rem, .95rem + .24vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.article .article-body :is(li, blockquote) p {
+  line-height: inherit;
+}
+
+.article .article-body :is(p, li) a,
+.site-footer p a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.article .article-body :is(p, li) a {
+  color: var(--action-ink);
+}
+
+.article .article-body a:hover,
+.site-footer p a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .article-body h2 {
@@ -4436,7 +4481,7 @@ body.stanford-group-site main {
 .stanford-group-site .nav-links a:hover,
 .stanford-group-site .nav-links a[aria-current="page"] {
   background: transparent;
-  color: var(--group-red);
+  color: var(--action-ink);
 }
 
 .stanford-group-site h1,
