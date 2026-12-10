@@ -1,82 +1,5 @@
 :root {
   color-scheme: light;
-  --page: #f8faf8;
-  --page-rgb: 248 250 248;
-  --page-depth: #edf4f1;
-  --surface: #fffefa;
-  --surface-rgb: 255 254 250;
-  --surface-strong: #ffffff;
-  --surface-strong-rgb: 255 255 255;
-  --surface-muted: #e6ece9;
-  --surface-signal: #e8f8f6;
-  --surface-warning: #f6ecd5;
-  --surface-error: #f6e7e3;
-  --palette-water-deep: #1e3f62;
-  --palette-water-deep-rgb: 30 63 98;
-  --palette-water-mid: #3d8ea9;
-  --palette-water-mid-rgb: 61 142 169;
-  --palette-water-bright: #67b9c6;
-  --palette-water-bright-rgb: 103 185 198;
-  --palette-water-light: #adece7;
-  --palette-water-light-rgb: 173 236 231;
-  --palette-recharge: #49937e;
-  --palette-recharge-rgb: 73 147 126;
-  --palette-recharge-light: #dbe5aa;
-  --palette-recharge-light-rgb: 219 229 170;
-  --palette-earth: #f1d7aa;
-  --palette-earth-rgb: 241 215 170;
-  --palette-storage: #beac86;
-  --palette-storage-rgb: 190 172 134;
-  --palette-warm: #ab4d26;
-  --palette-warm-rgb: 171 77 38;
-  --palette-boundary: #6d6c99;
-  --palette-boundary-rgb: 109 108 153;
-  --palette-uncertain: #7b8883;
-  --palette-uncertain-rgb: 123 136 131;
-  --palette-uncertain-light: #e3decf;
-  --palette-uncertain-light-rgb: 227 222 207;
-  --palette-model: #323940;
-  --palette-model-rgb: 50 57 64;
-  --palette-lag: #9e5f3e;
-  --palette-lag-rgb: 158 95 62;
-  --palette-numerical: #007275;
-  --palette-numerical-rgb: 0 114 117;
-  --group-page: #ffffff;
-  --group-red: var(--palette-water-mid);
-  --group-red-dark: var(--palette-water-deep);
-  --group-gray: #f0f4f1;
-  --group-text: #263033;
-  --group-muted: #4f5b5e;
-  --group-soft: #657174;
-  --group-border: #cbd8d4;
-  --group-wax: #fbf6ea;
-  --group-glow: var(--palette-recharge-light);
-  --text: #171717;
-  --text-rgb: 23 23 23;
-  --text-soft: #2f2e2a;
-  --text-muted: #4f514a;
-  --text-muted-rgb: 79 81 74;
-  --rule: #d7dfdc;
-  --rule-rgb: 215 223 220;
-  --rule-strong: #9faaa6;
-  --signal-measured: var(--palette-water-mid);
-  --signal-measured-rgb: var(--palette-water-mid-rgb);
-  --signal-measured-strong: var(--palette-water-deep);
-  --signal-model: var(--palette-model);
-  --signal-model-rgb: var(--palette-model-rgb);
-  --signal-lag: var(--palette-lag);
-  --signal-lag-rgb: var(--palette-lag-rgb);
-  --risk-boundary: var(--palette-boundary);
-  --risk-boundary-rgb: var(--palette-boundary-rgb);
-  --uncertainty-band: var(--palette-uncertain);
-  --uncertainty-band-rgb: var(--palette-uncertain-rgb);
-  --energy-flow: var(--palette-warm);
-  --energy-flow-rgb: var(--palette-warm-rgb);
-  --safe-zone: var(--palette-recharge);
-  --action-ink: var(--palette-water-deep);
-  --focus: var(--action-ink);
-  --shadow-rgb: 24 24 20;
-  --shadow: 0 0 0 1px rgb(var(--shadow-rgb) / 0.08), 0 20px 50px rgb(var(--shadow-rgb) / 0.06);
   --radius: 8px;
   --motion-fast: 160ms;
   --motion-base: 260ms;
@@ -85,7 +8,6 @@
   --motion-reveal-distance: 14px;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-serif: Merriweather, Georgia, serif;
   --type-label: 0.72rem;
   --type-caption: 0.82rem;
   --type-body-large: 1.04rem;
@@ -155,7 +77,7 @@
   --border: var(--rule);
   --input: var(--rule);
   --outline: var(--focus);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
 }
 
 * {
@@ -225,7 +147,7 @@ h3 {
 }
 
 h1 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 3.65rem;
   font-weight: 760;
   line-height: 1.02;
@@ -240,7 +162,7 @@ h1 {
 }
 
 h2 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 2.45rem;
   line-height: 1.08;
 }
@@ -451,7 +373,7 @@ img {
 
 .metric b {
   display: block;
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.65rem;
 }
 
@@ -821,7 +743,7 @@ img {
 .concept-ledger__item > span,
 .concept-ledger__item em {
   color: var(--signal-measured);
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-style: normal;
   font-weight: 700;
@@ -830,7 +752,7 @@ img {
 }
 
 .proof-row h3 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.32rem;
   line-height: 1.24;
 }
@@ -862,7 +784,7 @@ img {
 }
 
 .question-ledger h3 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.18rem;
   line-height: 1.22;
   margin-bottom: 0.35rem;
@@ -884,7 +806,7 @@ img {
 
 .concept-ledger__item strong {
   display: block;
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.38rem;
   font-weight: 700;
   line-height: 1.18;
@@ -1214,7 +1136,7 @@ img {
 
 .ldl-xray__panel-head strong {
   color: var(--text-soft);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.02rem;
 }
 
@@ -1475,7 +1397,7 @@ img {
 
 .scientific-scroll__step h3 {
   color: var(--text);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.2rem;
 }
 
@@ -1670,7 +1592,7 @@ img {
 
 .rive-asynchrony__controls output {
   color: var(--signal-measured-strong);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.35rem;
 }
 
@@ -1722,7 +1644,7 @@ img {
 
 .research-metric strong {
   display: block;
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   line-height: 1.15;
   overflow-wrap: anywhere;
@@ -1870,7 +1792,7 @@ img {
 }
 
 .decision-lab__readout strong {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.9rem;
   line-height: 1.05;
 }
@@ -2050,7 +1972,7 @@ img {
 
 .ldl-demo__controls output {
   color: var(--signal-measured-strong);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.18rem;
   line-height: 1.15;
 }
@@ -2207,7 +2129,7 @@ img {
 }
 
 .ldl-demo__readouts strong {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.62rem;
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -2439,7 +2361,7 @@ img {
 }
 
 .tu-demo__pathway h3 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.02rem;
 }
 
@@ -2533,7 +2455,7 @@ img {
 
 .tu-demo__readouts strong {
   color: var(--text);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.78rem;
   line-height: 1.08;
   overflow-wrap: anywhere;
@@ -2670,7 +2592,7 @@ img {
 
 .tu-story__narration h3 {
   color: var(--text);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 4vw, 4.5rem);
   letter-spacing: 0;
   line-height: 1.02;
@@ -3094,7 +3016,7 @@ img {
 }
 
 .tu-story__card h3 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.15;
 }
@@ -3279,7 +3201,7 @@ img {
 }
 
 .diagnostic-path__step h3 {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.24rem;
 }
 
@@ -3844,7 +3766,7 @@ img {
 }
 
 .necessity-checker__status strong {
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.8rem;
   line-height: 1.08;
 }
@@ -3915,7 +3837,7 @@ img {
 
 .service-levels span {
   color: var(--signal-measured);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.6rem;
   font-weight: 800;
 }
@@ -3977,7 +3899,7 @@ img {
 
 .tools-hero__panel strong {
   color: var(--text);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 2rem;
   line-height: 1;
 }
@@ -4224,7 +4146,7 @@ img {
 .group-project__index,
 .training-entry > span {
   color: var(--signal-measured);
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.92rem;
   font-weight: 760;
 }
@@ -4342,7 +4264,7 @@ img {
   border-radius: 50%;
   color: var(--signal-measured-strong);
   display: grid;
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 800;
   height: 3rem;
@@ -4424,7 +4346,7 @@ img {
 body.stanford-group-site {
   background: var(--group-page);
   color: var(--group-text);
-  font-family: "Aptos", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
 }
 
@@ -4487,7 +4409,7 @@ body.stanford-group-site main {
 .stanford-group-site h1,
 .stanford-group-site h2,
 .stanford-group-site h3 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-weight: 400;
 }
 
@@ -4525,7 +4447,7 @@ body.stanford-group-site main {
 
 .stanford-hero h2 {
   color: #ffffff;
-  font-family: "Aptos", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.35rem, 2vw, 1.75rem);
   font-weight: 580;
   line-height: 1.18;
@@ -4784,7 +4706,7 @@ body.stanford-group-site main {
 
 .stanford-publication-list h2 {
   color: var(--group-text);
-  font-family: "Aptos", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.16rem;
   font-weight: 650;
   line-height: 1.32;
@@ -4804,7 +4726,7 @@ body.stanford-group-site main {
 
 .stanford-work h2 {
   color: var(--group-text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: 28px;
   line-height: 1.15;
   margin: 20px 0 10px;
@@ -4836,7 +4758,7 @@ body.stanford-group-site main {
 
 .stanford-contact h2 {
   color: var(--group-red);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: 30px;
   font-weight: 600;
 }

@@ -21,7 +21,7 @@
   color: var(--xiaolin-accent);
   display: flex;
   flex-wrap: wrap;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 800;
   gap: 0.65rem;
@@ -61,7 +61,7 @@
 .xiaolin-hero h1,
 .xiaolin-entry-head h1 {
   color: var(--xiaolin-ink);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 4.7rem;
   letter-spacing: 0;
   line-height: 0.98;
@@ -162,7 +162,7 @@
 
 .xiaolin-featured h3 {
   color: var(--xiaolin-ink);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 3rem;
   line-height: 1.05;
   margin: 1.2rem 0;
@@ -226,7 +226,7 @@
 
 .xiaolin-note-list time {
   color: var(--xiaolin-accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
@@ -273,7 +273,7 @@
 .xiaolin-entry-date {
   color: var(--xiaolin-muted);
   display: flex;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   gap: 1rem;
   margin-top: 1.5rem;

@@ -3,12 +3,14 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import vertexShader from "./campus.vert.glsl?raw";
 import photoShader from "./campus.frag.glsl?raw";
+import { stagePixelRatioCap } from "../utils/stage-quality";
 import { stageInView } from "../utils/stage-visibility";
 import { flowPath, sparkTexture } from "./flow-path.js";
 import { beat, unit, snap } from "../../utils/juice.js";
 
 const V = T.Vector3;
 const scanMs = 200,
+  staggerMs = 90,
   shotMs = 310,
   arrival = scanMs + shotMs;
 const plain = (color, params = {}) =>
@@ -247,7 +249,7 @@ function createCampusExchange(renderer, gate) {
     );
     const line = flowPath(root, path, spark);
     return (ms) => {
-      const launch = scanMs + index * 90;
+      const launch = scanMs + index * staggerMs;
       const age = ms - launch - shotMs;
       const head = 1 - (1 - unit((ms - launch) / shotMs)) ** 1.8;
       line.reveal(head);
@@ -341,7 +343,6 @@ export async function mountExchange(stage, signal) {
   }
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const exhibit = createCampusExchange(renderer, {
     texture: photo,
     sill: [
@@ -357,6 +358,12 @@ export async function mountExchange(stage, signal) {
     tilt = 0,
     mx = 0,
     my = 0;
+  // Finish the last arrival ring before the exhibit goes to sleep.
+  const settledAt = arrival + 2 * staggerMs + beat.ring;
+  function wake() {
+    if (visible && !frame && !signal.aborted && !document.hidden)
+      frame = requestAnimationFrame(step);
+  }
   function step(now) {
     frame = 0;
     if (!visible || signal.aborted || !stageInView(stage)) return;
@@ -367,13 +374,15 @@ export async function mountExchange(stage, signal) {
     tilt = T.MathUtils.damp(tilt, my, 24, dt / 1000);
     exhibit.draw({ pan, tilt, motionMs: elapsed });
     stage.dataset.ready = "";
-    frame = requestAnimationFrame(step);
+    if (elapsed < settledAt || Math.abs(pan - mx) + Math.abs(tilt - my) > 0.00015)
+      wake();
+    else last = 0;
   }
   function sync() {
     cancelAnimationFrame(frame);
     frame = 0;
     last = 0;
-    if (visible && !document.hidden) frame = requestAnimationFrame(step);
+    wake();
   }
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -381,7 +390,10 @@ export async function mountExchange(stage, signal) {
   });
   observer.observe(stage);
   const resize = new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio, stagePixelRatioCap());
+    if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    wake();
   });
   resize.observe(stage);
   stage.addEventListener(
@@ -390,6 +402,7 @@ export async function mountExchange(stage, signal) {
       const box = stage.getBoundingClientRect();
       mx = ((e.clientX - box.left) / box.width - 0.5) * 0.24;
       my = (0.5 - (e.clientY - box.top) / box.height) * 0.18;
+      wake();
     },
     { signal, passive: true },
   );
@@ -397,6 +410,7 @@ export async function mountExchange(stage, signal) {
     "pointerleave",
     () => {
       mx = my = 0;
+      wake();
     },
     { signal },
   );

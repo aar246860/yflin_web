@@ -83,7 +83,7 @@
 .arena-room-board span,
 .arena-room-rest-corner span,
 .arena-room-ring span {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -311,14 +311,14 @@
 
 .arena-resident-name small {
   color: #6a6b61;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.42rem;
 }
 
 .arena-resident-zzz {
   color: #fff4d0;
   display: none;
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.25rem;
   font-weight: 900;
   left: 72%;
@@ -509,7 +509,7 @@
 .arena-action-log span,
 .arena-action-log strong,
 .arena-action-log small {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 .arena-action-log span,
@@ -566,7 +566,7 @@
 
 .arena-counts span,
 .arena-counts small {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -579,7 +579,7 @@
 
 .arena-counts strong {
   color: #fff4d0;
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(3.5rem, 8vw, 6.5rem);
   line-height: 0.8;
 }
@@ -604,7 +604,7 @@
   background: var(--xiaolin-accent);
   color: #fffdf8;
   content: "挑戰狀";
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.18em;
@@ -623,7 +623,7 @@
 
 .arena-challenge-head h2 {
   color: var(--xiaolin-ink);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.1rem, 5vw, 4rem);
   line-height: 1.03;
   margin: 0.5rem 0 0;
@@ -641,7 +641,7 @@
 }
 
 .arena-challenge-issuer span {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -696,7 +696,7 @@
 
 .arena-victory-condition strong {
   color: var(--xiaolin-accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
 }
@@ -731,7 +731,7 @@
 .arena-response-log cite {
   color: var(--xiaolin-accent);
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
   font-style: normal;
   font-weight: 800;
@@ -816,7 +816,7 @@
 
 .arena-character-portrait figcaption span,
 .arena-character-portrait figcaption strong {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
 }
@@ -835,7 +835,7 @@
 
 .arena-character-copy header > p {
   color: var(--xiaolin-accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.67rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -844,7 +844,7 @@
 
 .arena-character-copy h3 {
   color: var(--xiaolin-ink);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 2.3rem;
   line-height: 0.95;
   margin: 0.65rem 0 0;
@@ -853,7 +853,7 @@
 .arena-character-copy h3 span {
   color: var(--xiaolin-muted);
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   margin-top: 0.6rem;
@@ -885,7 +885,7 @@
 
 .arena-character-copy dt {
   color: var(--xiaolin-accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 800;
 }
@@ -906,7 +906,7 @@
 
 .arena-character-inference span {
   color: #2b6f69;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 900;
   letter-spacing: 0.05em;
@@ -939,7 +939,7 @@
 .arena-character-copy footer span {
   color: var(--xiaolin-muted);
   flex: 0 0 auto;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.64rem;
 }
 

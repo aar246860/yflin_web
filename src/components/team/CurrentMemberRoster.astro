@@ -1,8 +1,8 @@
 ---
 import members from "../../data/members.generated.json";
 
-interface Props { bilingual?: boolean; lang?: "en" | "zh-Hant" }
-const { bilingual = false, lang = "en" } = Astro.props;
+interface Props { heading?: "h2" | "h3"; bilingual?: boolean; lang?: "en" | "zh-Hant" }
+const { heading: Heading = "h3", bilingual = false, lang = "en" } = Astro.props;
 const zh = lang === "zh-Hant";
 const labels: Record<string, string> = {
   team_role_pi: zh ? "主持人" : "Faculty",
@@ -13,7 +13,7 @@ const labels: Record<string, string> = {
 ---
 
 <div class="current-roster">
-  <h3 id="current-members-title">{zh ? "現任成員" : "Current members"}</h3>
+  <Heading id="current-members-title">{zh ? "現任成員" : "Current members"}</Heading>
   <ul aria-labelledby="current-members-title">
     {members.currentMembers.map(({ name, roleKey }) => (
       <li>
@@ -25,7 +25,7 @@ const labels: Record<string, string> = {
 </div>
 
 <style>
-  h3 { font: inherit; font-weight: 650; margin: 0 0 .6rem; }
+  #current-members-title { font: inherit; font-weight: 650; margin: 0 0 .6rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: .65rem 0; border-top: 1px solid var(--rule, #c8cbd1); }
   small { display: inline-block; font-size: .88em; font-weight: 400; margin-inline-start: .25em; }

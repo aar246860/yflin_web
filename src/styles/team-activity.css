@@ -59,7 +59,7 @@
 
 .team-life-showcase__photo figcaption span {
   color: var(--palette-water-light);
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono);
   margin-right: 0.55rem;
 }
 

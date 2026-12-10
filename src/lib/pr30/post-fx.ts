@@ -11,6 +11,7 @@ export function postFX(
   camera: T.Camera,
 ) {
   const composer = new EffectComposer(renderer);
+  let pixelRatio = renderer.getPixelRatio();
   const base = new RenderPass(scene, camera);
   const glow = new UnrealBloomPass(new T.Vector2(360, 200), 0.25, 0.36, 0.85);
   const highPass = glow.materialHighPassFilter;
@@ -44,6 +45,10 @@ export function postFX(
   return {
     draw: () => composer.render(),
     resize(w: number, h: number) {
+      if (pixelRatio !== renderer.getPixelRatio()) {
+        pixelRatio = renderer.getPixelRatio();
+        composer.setPixelRatio(pixelRatio);
+      }
       composer.setSize(w, h);
       glow.setSize(Math.ceil(w * 0.55), Math.ceil(h * 0.55));
     },

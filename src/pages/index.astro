@@ -1,10 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import "@fontsource-variable/newsreader/wght.css";
-import "@fontsource-variable/newsreader/wght-italic.css";
-import "@fontsource-variable/inter/wght.css";
-import "@fontsource/jetbrains-mono/latin-400.css";
-import "../styles/tokens.css";
 import "../styles/editorial-home.css";
 import "../styles/juice.css";
 import VideoTile from "../components/home/VideoTile.astro";
@@ -118,7 +113,7 @@ const homeSchema = [
               <picture>
                 <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 740px) 44vw, 25vw" />
                 <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
-                <img src={withBase(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
+                <img src={withBase(photo.src)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
               </picture>
               <figcaption>{photo.label}{index === 0 && <span class="photo-location">JpGU 2026 · Chiba, Japan</span>}</figcaption>
             </figure>

@@ -19,7 +19,7 @@
 
 .thesis-entry__number {
   color: var(--signal-measured);
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 800;
 }

@@ -27,7 +27,7 @@
 
 .game-room-hero h1 {
   color: #fff;
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(3rem, 7vw, 6.5rem);
   line-height: 0.95;
   margin: 1rem 0;
@@ -64,13 +64,13 @@
 .official-scoreboard span,
 .official-scoreboard small {
   color: #9cb1b5;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
 }
 
 .official-scoreboard strong {
   color: var(--game-signal);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: clamp(3rem, 7vw, 5.5rem);
 }
 
@@ -219,7 +219,7 @@
 
 .game-stats strong {
   color: #fff;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 1.4rem;
 }
 
@@ -244,7 +244,7 @@
   border: 1px solid var(--game-line);
   color: #8ca0a4;
   cursor: pointer;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 1rem;
   position: relative;
   transition:

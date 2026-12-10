@@ -43,7 +43,7 @@ const chromiumExecutablePath = await resolveChromiumExecutablePath();
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "counterclaw-pages.test.mjs",
+  testMatch: ["counterclaw-pages.test.mjs", "built-accessibility.test.mjs"],
   fullyParallel: false,
   workers: 1,
   reporter: "line",
