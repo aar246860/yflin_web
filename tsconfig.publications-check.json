@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "include": [".astro/types.d.ts", "src/env.d.ts", "src/pages/index.astro", "src/pages/publications/**/*.astro", "src/data/publicationPresentation.ts"],
+  "include": [".astro/types.d.ts", "src/env.d.ts", "src/pages/index.astro", "src/pages/publications/**/*.astro", "src/data/publicationPresentation.ts", "src/lib/bibtex.ts", "src/components/BibTeX.astro", "src/components/PublicationFilters.astro"],
   "exclude": ["_astro", "dist", "node_modules", "pagefind", "src/components/research"]
 }

@@ -77,57 +77,14 @@ const homeSchema = [
 >
   <HomeResearchHero />
 
-  <div class="home-cinema">
-    <FeaturedResearchFilms />
-    <PapersRereviewedFeature />
-  </div>
-
-  <section class="home-section home-team" aria-labelledby="team-title">
+  <section class="home-section home-programs" aria-labelledby="programs-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <p class="home-kicker">People and practice</p>
-          <h2 id="team-title">People</h2>
+          <p class="home-kicker">Groundwater hydraulics</p>
+          <h2 id="programs-title">Research themes</h2>
         </div>
-        <a class="home-text-link" href={withBase("/team/")}>Meet the people <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="home-team__grid">
-        <div class="home-team__people">
-          <p>
-            Students develop analytical solutions, compare models with observations, and present their results at research meetings.
-          </p>
-          <CurrentMemberRoster />
-          <h3 class="home-alumni-title">Alumni</h3>
-          <ul aria-label="Alumni">
-            {members.alumniMembers.map((member) => (
-              <li>
-                <strong>{member.name.en}</strong>
-                <span>Former Graduate Student</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="home-team__photos">
-          {activityPhotos.map((photo, index) => (
-            <figure class={`team-photo svc-photo team-photo--${index + 1}`} style={`--i:${index / activityPhotos.length}`}>
-              <picture>
-                <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 740px) 44vw, 25vw" />
-                <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
-                <img src={withBase(photo.src)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
-              </picture>
-              <figcaption>{photo.label}{index === 0 && <span class="photo-location">JpGU 2026 · Chiba, Japan</span>}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section home-programs" aria-labelledby="programs-title">
-    <div class="home-shell">
-      <div class="home-section-heading">
-        <p class="home-kicker">Groundwater hydraulics</p>
-        <h2 id="programs-title">Research themes</h2>
+        <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-program-list">
         {researchPrograms.map((program) => (
@@ -135,8 +92,13 @@ const homeSchema = [
             <span class="home-program__number">{program.number}</span>
             <div class="home-program__body">
               <h3>{program.title}</h3>
-              <div><p>{program.description}</p>
-              {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}</div>
+              <div>
+                <p>{program.description}</p>
+                {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}
+                {program.id === "lagging-theory" && (
+                  <a class="home-text-link" href={withBase("/decision-lab/")}>Interactive pumping test</a>
+                )}
+              </div>
             </div>
             <a class="home-text-link" href={withBase(program.link)}>Explore theme <span aria-hidden="true">→</span></a>
           </article>
@@ -205,20 +167,49 @@ const homeSchema = [
     </div>
   </section>
 
-  <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
-    <div class="home-shell home-collaborate__grid">
-      <div>
-        <p class="home-kicker">Collaboration</p>
-        <h2 id="collaborate-title">Collaborate with us</h2>
-        <p>
-          We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
-        </p>
-        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
+  <div class="home-cinema">
+    <FeaturedResearchFilms />
+    <PapersRereviewedFeature />
+  </div>
+
+  <section class="home-section home-team" aria-labelledby="team-title">
+    <div class="home-shell">
+      <div class="home-section-heading home-section-heading--split">
+        <div>
+          <p class="home-kicker">People and practice</p>
+          <h2 id="team-title">People</h2>
+        </div>
+        <a class="home-text-link" href={withBase("/team/")}>Meet the people <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
-        <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
-        <canvas aria-hidden="true"></canvas>
-      </figure>
+      <div class="home-team__grid">
+        <div class="home-team__people">
+          <p>
+            Students develop analytical solutions, compare models with observations, and present their results at research meetings.
+          </p>
+          <CurrentMemberRoster />
+          <h3 class="home-alumni-title">Alumni</h3>
+          <ul aria-label="Alumni">
+            {members.alumniMembers.map((member) => (
+              <li>
+                <strong>{member.name.en}</strong>
+                <span>Former Graduate Student</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="home-team__photos">
+          {activityPhotos.map((photo, index) => (
+            <figure class={`team-photo svc-photo team-photo--${index + 1}`} style={`--i:${index / activityPhotos.length}`}>
+              <picture>
+                <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 740px) 44vw, 25vw" />
+                <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
+                <img src={withBase(photo.src)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>{photo.label}{index === 0 && <span class="photo-location">JpGU 2026 · Chiba, Japan</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -243,6 +234,23 @@ const homeSchema = [
       <div class="home-concepts">
         {concepts.slice(0, 4).map((concept) => <a href={withBase(`/concepts/${concept.id}/`)}>{concept.data.title}</a>)}
       </div>
+    </div>
+  </section>
+
+  <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
+    <div class="home-shell home-collaborate__grid">
+      <div>
+        <p class="home-kicker">Collaboration</p>
+        <h2 id="collaborate-title">Collaborate with us</h2>
+        <p>
+          We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
+        </p>
+        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
+        <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
+        <canvas aria-hidden="true"></canvas>
+      </figure>
     </div>
   </section>
   <VideoDialog />

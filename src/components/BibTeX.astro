@@ -1,0 +1,95 @@
+---
+import { toBibTeX } from "../lib/bibtex";
+
+interface Props {
+  paper: Parameters<typeof toBibTeX>[0];
+}
+const { paper } = Astro.props;
+---
+
+<bibtex-citation data-pagefind-ignore>
+  <button type="button" hidden>Copy BibTeX</button>
+  <details>
+    <summary>View BibTeX</summary>
+    <pre tabindex="0">{toBibTeX(paper)}</pre>
+  </details>
+  <span role="status" aria-live="polite"></span>
+</bibtex-citation>
+
+<script>
+  class BibTeXCitation extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button")!;
+      const details = this.querySelector("details")!;
+      const code = this.querySelector("pre")!;
+      const status = this.querySelector("span")!;
+      let timer: number;
+      button.hidden = false;
+      button.onclick = async () => {
+        clearTimeout(timer);
+        button.disabled = true;
+        status.textContent = "";
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = "Copied";
+          status.textContent = "BibTeX copied.";
+          timer = window.setTimeout(() => {
+            button.textContent = "Copy BibTeX";
+            status.textContent = "";
+          }, 2000);
+        } catch {
+          button.textContent = "Copy BibTeX";
+          details.open = true;
+          code.focus();
+          window.getSelection()?.selectAllChildren(code);
+          status.textContent = "Use your device’s Copy command to copy the selected citation.";
+        } finally {
+          button.disabled = false;
+        }
+      };
+    }
+  }
+  customElements.define("bibtex-citation", BibTeXCitation);
+</script>
+
+<style>
+  bibtex-citation {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0 1rem;
+    margin-top: .8rem;
+    font-size: .85rem;
+    color: var(--action-ink);
+    min-width: 0;
+  }
+  button, summary {
+    min-height: 44px;
+    padding-block: .6rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  button {
+    border: 1px solid var(--action-ink);
+    border-radius: 99px;
+    min-width: 8.2rem;
+  }
+  button:hover { color: var(--surface); background: var(--action-ink); }
+  details { min-width: 0; }
+  details[open] { grid-column: 1 / -1; }
+  summary { width: fit-content; }
+  summary:hover { text-decoration: underline; }
+  pre {
+    background: var(--page-depth);
+    color: var(--text);
+    border-left: 2px solid var(--action-ink);
+    padding: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: .8125rem/1.65 var(--font-mono);
+    user-select: all;
+  }
+  span { grid-column: 1 / -1; }
+  details:not([open]) + span { position: absolute; clip-path: inset(50%); }
+  :is(button, summary, pre):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+</style>

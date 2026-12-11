@@ -89,7 +89,7 @@
 .research-home :is(.research-hero, .home-cinema, .home-collaborate, .cinema-dialog) { --editorial-focus: var(--on-stage); }
 .research-home .featured-films__heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1rem 3rem; margin-bottom: 2.75rem; }
 .research-home .featured-films__heading p { color: var(--on-stage-muted); max-width: 50ch; }
-.research-home .featured-films__grid { border-top: 1px solid var(--stage-rule); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 3%; }
+.research-home .featured-films__grid { border-top: 1px solid var(--stage-rule); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(2.5rem, 5vw, 4rem) 4%; }
 .research-home .featured-film { display: grid; align-content: start; gap: 1rem; min-width: 0; }
 .research-home .featured-film--lead { grid-column: 1/-1; grid-template-columns: 1.55fr 1fr; align-items: center; gap: clamp(1.5rem,5vw,5rem); padding-block: 1.5rem; border-bottom: 1px solid var(--stage-rule); }
 .research-home .featured-film__copy h3 { margin: .45rem 0 .65rem; }
@@ -125,7 +125,9 @@
 .research-home .team-photo { margin: 0; min-width: 0; }
 .research-home .team-photo img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; border-radius: var(--editorial-radius); }
 .research-home .team-photo figcaption { padding-top: .5rem; color: var(--text-muted); font: 400 .875rem/1.5 var(--font-sans); letter-spacing: normal; text-transform: none; }
-.research-home .home-programs { background: var(--page-depth); }
+.research-home .home-programs { background: var(--page); }
+.research-home .home-program__body a { display: inline-block; margin-top: .65rem; }
+.research-home .home-notes { background: var(--page-depth); border-top: 1px solid var(--rule); }
 .research-home .home-program { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.35rem; padding-block: 1.5rem; border-top: 1px solid var(--rule); align-items: start; }
 .research-home .home-program:last-child { border-bottom: 1px solid var(--rule); }
 .research-home .home-program:hover { border-top-color: var(--action-ink); }
@@ -133,13 +135,13 @@
 .research-home .home-program__body { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: 2rem; }
 .research-home .home-program__body p { color: var(--text-muted); }
 .research-home .home-program__evidence { font-size: .84rem; margin-top: .4rem; }
-.research-home .home-proof { padding-block: clamp(3rem, 7vw, 6rem); }
+.research-home .home-proof { background: var(--page-depth); border-top: 1px solid var(--rule); padding-block: clamp(3rem, 7vw, 6rem); }
 .research-home .home-ranking { margin-block: 1rem; }
 .research-home .home-proof__numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-block: 1px solid var(--rule); padding-block: 1rem; margin-bottom: 1rem; }
 .research-home .home-proof__numbers div { display: grid; align-content: start; gap: .2rem; }
 .research-home .home-proof__numbers strong { color: var(--action-ink); font: 400 clamp(2.5rem,5vw,4.6rem)/1 var(--font-serif); }
 .research-home .home-proof__numbers span { font-size: .85rem; color: var(--text-muted); }
-.research-home .home-publications { border-top: 1px solid var(--rule); }
+.research-home .home-publications { padding-top: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--rule); }
 .research-home .home-publication-list article { display: grid; grid-template-columns: 1fr minmax(10rem, 22%); align-items: start; gap: 2rem; border-top: 1px solid var(--rule); padding-block: 1.5rem; }
 .research-home .home-publication-list article:last-child { border-bottom: 1px solid var(--rule); }
 .research-home .home-publication-list__copy { display: grid; grid-template-columns: .64fr 1.3fr 1fr; column-gap: 1.65rem; align-items: start; }
@@ -191,6 +193,7 @@
   .research-home .home-team__grid,
   .research-home .home-collaborate__grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .research-home .featured-film { padding-top: 1rem; }
+  .research-home .featured-films__grid { row-gap: 2rem; }
   .research-home .home-section-heading--split { display: block; }
   .research-home .home-section-heading--split > a { display: inline-block; margin-top: .45rem; }
   .research-home .home-program { grid-template-columns: 2rem 1fr; gap: .7rem; }

@@ -1,4 +1,6 @@
 ---
+import BibTeX from "../../components/BibTeX.astro";
+import { citationAuthors } from "../../lib/bibtex";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import papers from "../../data/publications.generated.json";
 import { getPublicationFeature, getPlainLanguage, getPublicationDateLabels, getPublicationVenue } from "../../data/publicationPresentation";
@@ -11,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const { paper, publication } = Astro.props;
-const authors = paper.authors.split(",").map((name) => name.trim().replace(/[*∗]+$/u, "").trim());
+const authors = citationAuthors(paper.authors);
 const doiUrl = paper.publicRecord;
 const summary = getPlainLanguage(paper);
 const dates = getPublicationDateLabels(paper);
@@ -43,6 +45,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <h1>{paper.title.en}</h1>
       <p class="lede">{authors.join(", ")} · {paper.venue} · {paper.year}</p>
       <a class="doi-link" href={doiUrl} rel="external">DOI {paper.doi}</a>
+      <BibTeX {paper} />
     </header>
 
     {publication ? <div class="shell feature-grid">
@@ -119,9 +122,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
 <style>
   .publication-feature { padding-bottom: var(--space-20); }
-  .feature-header { display: grid; gap: var(--space-4); padding: var(--space-16) 0; }
+  .feature-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-12); }
   .feature-header h1 { max-width: 960px; }
-  .back-link, .doi-link { width: fit-content; }
+  .back-link, .doi-link { width: fit-content; overflow-wrap: anywhere; }
   .back-link::before { content: "← "; }
   .feature-grid { display: grid; gap: var(--space-12); grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
   .feature-main, aside { align-content: start; display: grid; gap: var(--space-12); }
@@ -136,7 +139,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   video { aspect-ratio: 16 / 9; background: var(--text); display: block; height: auto; margin-top: var(--space-6); max-width: 100%; width: 100%; }
   .media-scope { font-size: 0.875rem; }
   @media (max-width: 800px) {
-    .feature-header { padding: var(--space-12) 0; }
     .feature-grid { grid-template-columns: 1fr; }
   }
 </style>
