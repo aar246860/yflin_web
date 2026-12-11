@@ -24,6 +24,8 @@ export type TrainingModule = {
 };
 
 export type ActivityPhoto = {
+  width: number;
+  height: number;
   zh: { label: string; alt: string };
   src: string;
   alt: string;
@@ -146,27 +148,37 @@ export const trainingModules: TrainingModule[] = [
   },
 ];
 
+export const conferenceTeamPhoto: ActivityPhoto = {
+  src: "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg",
+  width: 1477,
+  height: 1108,
+  alt: "Groundwater research team selfie outside the JpGU 2026 venue.",
+  label: "Conference team",
+  zh: { label: "團隊合影", alt: "研究團隊在日本地球行星科學聯合會年會會場外自拍。" },
+};
+
 export const activityPhotos: ActivityPhoto[] = [
-  {
-    src: "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg",
-    alt: "Groundwater research team selfie outside the JpGU 2026 venue.",
-    label: "Conference team",
-    zh: { label: "團隊合影", alt: "研究團隊在日本地球行星科學聯合會年會會場外自拍。" },
-  },
+  conferenceTeamPhoto,
   {
     src: "/media/team-life/jpgu-2026/jpgu-2026-poster-presentation.jpg",
+    width: 961,
+    height: 1280,
     alt: "Poster discussion at JpGU 2026.",
     label: "Poster exchange",
     zh: { label: "海報交流", alt: "與會者在年會海報前討論研究。" },
   },
   {
     src: "/media/team-life/jpgu-2026/jpgu-2026-poster-group.jpg",
+    width: 961,
+    height: 1280,
     alt: "Research poster group at JpGU 2026.",
     label: "Student presentations",
     zh: { label: "學生海報發表", alt: "學生與研究海報合影。" },
   },
   {
     src: "/media/team-life/jpgu-2026/jpgu-2026-team-dinner.jpg",
+    width: 1477,
+    height: 1108,
     alt: "Research team dinner during the JpGU 2026 trip.",
     label: "Group dinner",
     zh: { label: "團隊聚餐", alt: "研究團隊在年會期間聚餐。" },

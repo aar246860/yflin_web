@@ -64,7 +64,7 @@
 
 .xiaolin-resident-label {
   color: var(--daye-field);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -102,7 +102,7 @@
 
 .xiaolin-exchange-side h3 {
   color: var(--xiaolin-ink);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.9rem, 3vw, 3rem);
   line-height: 1.05;
   margin: 1.1rem 0;
@@ -173,7 +173,7 @@
 }
 
 .xiaolin-tension strong {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -207,7 +207,7 @@
 
 .xiaolin-list-resident {
   color: var(--daye-field);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -271,7 +271,7 @@
 
 .xiaolin-room-actions span {
   color: var(--xiaolin-muted);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
 }
 
@@ -306,7 +306,7 @@
 
 .room-signal-card > p:not(.xiaolin-resident-label) {
   color: var(--xiaolin-ink);
-  font-family: Merriweather, Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.35rem, 2.5vw, 2rem);
   line-height: 1.45;
   margin: 0;
@@ -340,7 +340,7 @@
 
 .room-score-card strong {
   color: var(--xiaolin-ink);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: clamp(2.5rem, 5vw, 4.5rem);
 }
 
@@ -366,7 +366,7 @@
   color: var(--xiaolin-muted);
   display: flex;
   flex-wrap: wrap;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   gap: 1rem;
   margin-top: 2rem;

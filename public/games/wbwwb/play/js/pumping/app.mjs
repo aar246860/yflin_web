@@ -264,7 +264,6 @@ async function beginRun(mode) {
   let gameplay = createGameplay(mode);
   let board = null;
   let surface = null;
-  let clock = null;
   let simulationCarry = 0;
   let activeWellId = "OW-1";
   let renderedAnimationSequence = null;
@@ -925,7 +924,7 @@ async function beginRun(mode) {
     renderScene();
   };
 
-  clock = createFixedStepClock({
+  const clock = createFixedStepClock({
     onStep: (seconds) => {
       board?.step(seconds);
       if (!canTickPumping(gameplay)) return;
@@ -939,7 +938,12 @@ async function beginRun(mode) {
     onRender: () => board?.render(),
   });
   bag.add(() => clock.dispose());
-  clock.start();
+  const syncClock = () => {
+    if (document.hidden) clock.stop();
+    else clock.start();
+  };
+  bag.add(listen(document, "visibilitychange", syncClock));
+  syncClock();
 
   bag.add(listen(window, "keydown", (event) => {
     if (event.key !== "Escape") return;

@@ -3,6 +3,7 @@ import { flowPath, sparkTexture } from "./pr30/flow-path.js";
 import { beat, pauseAt, holdClock, lock, snap, unit } from "../utils/juice.js";
 import { crystalMap, mineral } from "./pr30/mineral.js";
 import { stageInView } from "./utils/stage-visibility";
+import { stagePixelRatioCap } from "./utils/stage-quality";
 import { postFX } from "./pr30/post-fx";
 
 const start = 1.72;
@@ -156,9 +157,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.99;
   renderer.transmissionResolutionScale = 0.45;
-  renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new T.Scene(),
     model = new T.Group();
   scene.background = new T.Color("#0f1119");
@@ -167,10 +166,9 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   scene.environment = reflections.texture;
   scene.environmentIntensity = 0.29;
   const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 35);
-  const film = postFX(renderer, scene, camera);
+  let film: ReturnType<typeof postFX> | undefined;
   const key = new T.DirectionalLight(0xdaf1ff, 0.87);
   key.position.set(-3, 6, 4);
-  key.castShadow = true;
   key.shadow.mapSize.set(512, 512);
   Object.assign(key.shadow.camera, {
     left: -3.2,
@@ -422,7 +420,8 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     paths.forEach((path, i) =>
       path.move((0.17 + i * 0.176 + lock(lagged) * 0.92) % 1),
     );
-    film.draw();
+    if (film) film.draw();
+    else renderer.render(scene, camera);
     stage.dataset.ready = "";
     if (elapsed < 1570 || Math.abs(px - tx) + Math.abs(py - ty) > 0.00015)
       wake();
@@ -471,8 +470,20 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     camera.right = (half * w) / h;
     camera.left = -camera.right;
     camera.updateProjectionMatrix();
+    const cap = stagePixelRatioCap();
+    const ratio = Math.min(devicePixelRatio, cap);
+    const fullEffects = cap === 2;
+    renderer.shadowMap.enabled = fullEffects;
+    key.castShadow = fullEffects;
+    if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
-    film.resize(w, h);
+    if (fullEffects) {
+      film ??= postFX(renderer, scene, camera);
+      film.resize(w, h);
+    } else if (film) {
+      film.dispose();
+      film = undefined;
+    }
     wake();
   });
   resize.observe(canvas);
@@ -501,7 +512,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
       }
     });
     materials.forEach((m) => m.dispose());
-    film.dispose();
+    film?.dispose();
     crystal.dispose();
     spark.dispose();
     key.shadow.dispose();

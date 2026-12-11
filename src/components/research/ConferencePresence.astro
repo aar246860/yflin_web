@@ -8,24 +8,32 @@ const mainPhotos = [
   {
     id: "J041",
     src: withBase("/media/conference/jpgu-2026/j041-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
     alt: "Poster discussion at JpGU 2026.",
     caption: "Poster discussion",
   },
   {
     id: "J090",
     src: withBase("/media/conference/jpgu-2026/j090-jpgu-2026.jpg"),
+    width: 1108,
+    height: 1477,
     alt: "Team presence at the JpGU 2026 venue.",
     caption: "Conference identity",
   },
   {
     id: "J040",
     src: withBase("/media/conference/jpgu-2026/j040-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
     alt: "Research group standing in front of a JpGU 2026 conference poster.",
     caption: "Team presentation",
   },
   {
     id: "J075",
     src: withBase("/media/conference/jpgu-2026/j075-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
     alt: "Researchers discussing posters at JpGU 2026.",
     caption: "Research exchange",
   },
@@ -35,16 +43,22 @@ const stripPhotos = [
   {
     id: "J012",
     src: withBase("/media/conference/jpgu-2026/j012-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
     alt: "Conference identity photo at JpGU 2026.",
   },
   {
     id: "J029",
     src: withBase("/media/conference/jpgu-2026/j029-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
     alt: "Team presence photo at JpGU 2026.",
   },
   {
     id: "J049",
     src: withBase("/media/conference/jpgu-2026/j049-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
     alt: "Poster presentation at JpGU 2026.",
   },
 ];
@@ -71,7 +85,7 @@ const stripPhotos = [
       {
         mainPhotos.map((photo) => (
           <figure class="conference-presence__photo">
-            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+            <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
             <figcaption>
               <span>{photo.id}</span>
               {photo.caption}
@@ -85,7 +99,7 @@ const stripPhotos = [
   <div class="conference-presence__strip" aria-label="Additional approved JpGU 2026 photos">
     {
       stripPhotos.map((photo) => (
-        <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+        <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
       ))
     }
   </div>

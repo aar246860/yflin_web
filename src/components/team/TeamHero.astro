@@ -1,4 +1,6 @@
 ---
+import { conferenceTeamPhoto } from "../../data/groupSite";
+
 interface Props {
   graduatesCount: number;
   publicationCount: number;
@@ -9,9 +11,8 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
-const heroPath = "/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg";
 const imageVariant = (width: number, extension: "avif" | "webp") =>
-  heroPath.replace(/\.jpg$/i, `-${width}.${extension}`);
+  conferenceTeamPhoto.src.replace(/\.jpg$/i, `-${width}.${extension}`);
 const imageSrcset = (extension: "avif" | "webp") =>
   [640, 960, 1440]
     .map((width) => `${withBase(imageVariant(width, extension))} ${width}w`)
@@ -23,10 +24,10 @@ const imageSrcset = (extension: "avif" | "webp") =>
     <source type="image/avif" srcset={imageSrcset("avif")} sizes="100vw" />
     <source type="image/webp" srcset={imageSrcset("webp")} sizes="100vw" />
     <img
-      src={withBase(heroPath)}
+      src={withBase(conferenceTeamPhoto.src)}
       alt="Members of the groundwater research group outside the JpGU 2026 conference venue."
-      width="1200"
-      height="900"
+      width={conferenceTeamPhoto.width}
+      height={conferenceTeamPhoto.height}
       fetchpriority="high"
     />
   </picture>

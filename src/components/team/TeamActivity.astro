@@ -45,6 +45,8 @@ const imageSrcset = (path: string, extension: "avif" | "webp") =>
             />
             <img
               src={withBase(photo.src)}
+              width={photo.width}
+              height={photo.height}
               alt={photo.alt}
               loading="lazy"
               decoding="async"

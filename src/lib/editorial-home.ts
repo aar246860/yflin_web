@@ -203,10 +203,12 @@ export function mountEditorialHome() {
   let scene: AbortController | undefined, lenis: Lenis | undefined;
   const intro = stage.querySelector<HTMLVideoElement>(".specimen__intro")!;
   let played = false;
+  let staticOnly = false;
   const startIntro = () => {
     if (
       !inView ||
       reduced.matches ||
+      staticOnly ||
       document.hidden ||
       stage.hasAttribute("data-ready") ||
       played
@@ -221,7 +223,7 @@ export function mountEditorialHome() {
   intro.addEventListener(
     "playing",
     () => {
-      stage.dataset.intro = "";
+      if (!staticOnly) stage.dataset.intro = "";
     },
     { signal },
   );
@@ -236,7 +238,7 @@ export function mountEditorialHome() {
   let requested = false;
   const loadStage = () => {
     requested = true;
-    if (!inView || !stageInView(stage) || reduced.matches || scene || signal.aborted) return;
+    if (!inView || !stageInView(stage) || reduced.matches || staticOnly || scene || signal.aborted) return;
     const instance = new AbortController();
     scene = instance;
     void import("./aquifer-diorama")
@@ -252,6 +254,12 @@ export function mountEditorialHome() {
         delete stage.dataset.intro;
       })
       .catch(() => {
+        if (instance.signal.aborted) return;
+        staticOnly = true;
+        intro.pause();
+        delete stage.dataset.ready;
+        delete stage.dataset.intro;
+        delete stage.dataset.interactive;
         instance.abort();
       });
   };
@@ -297,7 +305,7 @@ export function mountEditorialHome() {
       intro.pause();
       delete stage.dataset.intro;
       delete stage.dataset.interactive;
-    } else {
+    } else if (!staticOnly) {
       stage.dataset.interactive = "";
       syncVisibility();
     }
