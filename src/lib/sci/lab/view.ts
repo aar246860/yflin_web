@@ -63,6 +63,12 @@ function plate(s:Study){
         line("M219 14V170Q219 187 240 187T261 170V14","#f9ede0",5)+
         label(140,29,"Grout","middle")+line("M162 22L206 72")+label(360,125,"Formation","middle","halo")+
         label(240,245,"Heat exchange loop","middle","axis"));
+    case "inverse":return s.id==="2023-07-25"?
+      circle(227,125,104,"none")+dot(227,125)+line("M227 125L320 75H360")+label(366,80,"Probe")+
+      label(227,250,"Uniform withdrawal","middle","axis"):
+      label(24,27,s.id==="2024-06-19"?"Pumping schedule":"Model difference","start","key")+
+      label(24,143,"Head response")+line("M24 106H456M24 198H456",muted,1,dashed)+
+      label(240,247,"Common time axis","middle","axis");
     default:return wellPlate(s);
   }
 }
@@ -172,6 +178,26 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     g.addColorStop(0,"#bd7335");g.addColorStop(.34,"#d8a05a");g.addColorStop(1,"#f7d6a000");
     c.globalAlpha=v/span;c.fillStyle=g;c.fillRect(-240,-180,480,360);c.restore();
     return "M32 206V"+(206-141*v/span)+"H46V206Z";
+  }
+  if(shape==="inverse"){
+    if(s.id==="2023-07-25"){
+      c.fillStyle="#ccdee4";c.beginPath();c.arc(227,125,104,0,7);c.fill();
+      const g=c.createRadialGradient(227,125,0,227,125,104);
+      g.addColorStop(0,"#397e96");g.addColorStop(1,"#a2c6d4");
+      c.fillStyle=g;c.globalAlpha=.2+.8*v;c.beginPath();c.arc(227,125,104,0,7);c.fill();
+      c.globalAlpha=1;c.strokeStyle=blue;c.setLineDash([3,4]);c.beginPath();c.arc(227,125,104/Math.sqrt(2),0,7);c.stroke();c.setLineDash([]);
+      return "M227 125h"+(104*t);
+    }
+    const pulse=s.id==="2024-06-19";
+    c.fillStyle="#ccdee4";c.fillRect(24,43,432,63);
+    c.strokeStyle=muted;c.beginPath();
+    for(let i=0;i<=216;i++){
+      const [a,b]=m.pair(i/216);
+      c.lineTo(24+i*2,pulse?106-48*Number(i/216<m.aspect!):75-29*(a-b)/span);
+    }
+    c.stroke();
+    c.strokeStyle="#7195a3";c.beginPath();c.moveTo(24+432*t,39);c.lineTo(24+432*t,221);c.stroke();
+    return trace(216,i=>24+i*2,i=>198-36*m.pair(i/216)[0]/span);
   }
   const y=96+66*v/span;
   c.fillStyle="#d4e5e9";c.fillRect(22,96,436,119);
