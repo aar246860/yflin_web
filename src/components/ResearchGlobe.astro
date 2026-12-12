@@ -1,0 +1,193 @@
+---
+import { getImage } from "astro:assets";
+import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
+import island from "../assets/publications/island.jpg";
+import grout from "../assets/publications/grout.jpg";
+import lens from "../assets/publications/lens.jpg";
+import slug from "../assets/publications/slug.jpg";
+import tomography from "../assets/publications/tomography.jpg";
+import wave from "../assets/publications/wave.png";
+
+interface Props { papers: PublicationRecordLike[] }
+const { papers } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const thumbs = new Set(Object.keys(import.meta.glob("/public/animations/publications/*.webp")));
+const cdn = "https://ars.els-cdn.com/content/image/1-s2.0-";
+// Source order sets the opening view. Each entry links to the unmodified figure.
+const figures = [
+  ["2025-07-8", island, "island", "Lin et al.", "1b", cdn + "S0309170825000910-gr1_lrg.jpg", "Island aquifer with pumping wells, recharge and offshore boundary nodes"],
+  ["2026-01-2", grout, "grout", "Wang et al.", "1", cdn + "S2214157X26000572-gr1_lrg.jpg", "Borehole heat exchanger and grout surrounding the pipe"],
+  ["2024-05-21", lens, "lens", "Kurylyk et al.", "3", cdn + "S0309170824000794-gr3.jpg", "Three maps of the circular island with their color scales"],
+  ["2026-hydraulic-tomography", tomography, "tomography", "Chou et al.", "6", cdn + "S0022169426013880-gr6.jpg", "Four pairs of spatial distributions and well locations"],
+  ["2026-pressurized-slug-memory", slug, "slug", "Lin & Cheng", "3", cdn + "S0309170826001764-gr3.jpg", "Dimensionless time and sensitivity plots for slug tests"],
+  ["2025-02-15", wave, "wave", "Liu et al.", "2", "https://mdpi-res.com/d_attachment/mathematics/mathematics-13-00725/article_deploy/html/images/mathematics-13-00725-g002.png", "Two views of boundary and source points"],
+] as const;
+const topics: Record<string,string> = {
+  hydraulics: "Well hydraulics", "lagging-theory": "Lagging theory",
+  "transformation-uncertainty": "Transformation uncertainty", "subsurface-energy": "Subsurface energy", "data-ai": "Data and AI"
+};
+const entries = await Promise.all(papers.map(async paper => {
+  const figure = figures.find(([id]) => id === paper.id);
+  const { film } = getVisualStatus(paper);
+  const topic = ["well-hydraulics", "analytical-well-hydraulics"].includes(paper.primaryTheme) ? "hydraulics" : paper.primaryTheme;
+  const poster = film && "/animations/publications/" + film.id + ".webp";
+  const image = figure ? (await getImage({src: figure[1], width: Math.min(figure[1].width, 1650), format: "webp", quality: 91})).src
+    : film && base + (poster && thumbs.has("/public" + poster) ? poster : film.poster);
+  return {
+    id: paper.id, topic, label: topics[topic] ?? topic, year: paper.year, title: paper.title.en,
+    venue: paper.venue, tag: paper.secondaryTags[0] ?? topics[topic], image,
+    url: base + "/publications/" + (getPublicationFeature(paper)?.id ?? paper.id) + "/",
+    video: film && {src: base + film.video, poster: base + film.poster, captions: film.captions && base + film.captions, cc: film.id !== "2025-10-6"},
+    figure: figure && {kind: figure[2], credit: figure[3], number: figure[4], src: figure[5], alt: figure[6],
+      license: figure[2] === "tomography" ? "BY-NC" : "BY", ratio: figure[1].width / figure[1].height},
+  };
+}));
+const priority = entries.map(p => figures.findIndex(([key]) => key === p.id));
+const items = entries.map((entry,i) => ({entry, order: priority[i] < 0 ? figures.length + i : priority[i]}))
+  .sort((a,b) => a.order-b.order).map(item => item.entry);
+const first = items[0];
+const groups = Object.entries({all: "All papers", ...topics}).map(([key, name]) => ({
+  key, name, count: items.filter(paper => key === "all" || paper.topic === key).length,
+})).filter(group => group.count);
+---
+<section id="research-wall" class="wall" aria-label="Research globe" data-pagefind-ignore data-globe={JSON.stringify(items)} hidden>
+  <div class="shell">
+    <div class="topics" role="group" aria-label="Highlight a research topic">
+      {groups.map(({ key: topic, name, count }) => (
+        <button type="button" data-topic={topic} aria-pressed={topic==="all"?"true":"false"}>
+          {name} <small>{count}</small>
+        </button>
+      ))}
+    </div>
+    <label class="choose">Research topic
+      <select>{groups.map(({key,name,count}) => <option value={key}>{name} ({count})</option>)}</select>
+    </label>
+    <div class="explorer">
+      <div class="orbit">
+        <div class="sphere" role="group" tabindex="0" aria-label="Research globe. Drag or use the arrow keys to select a paper.">
+          <div class="ball" aria-hidden="true">
+            {items.map(item => <div class="tile" data-kind={item.figure?.kind ?? (item.image ? "poster" : "text")}>
+              {item.image ? <img src={item.image} width="320" height="180" alt="" draggable="false" decoding="async" /> :
+                <span>{item.year}<strong>{item.tag}</strong></span>}
+            </div>)}
+          </div>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Previous paper">←</button>
+          <span class="count"></span>
+          <button type="button" data-step="1" aria-label="Next paper">→</button>
+          <span class="hint">Drag to rotate</span>
+        </div>
+      </div>
+      <article class="selection">
+        <div class="art">
+          <div class="sheet"></div>
+          <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="false">Flat view</button>
+        </div>
+        <div class="credit"></div>
+        <p class="sr-only">Paper figures are cropped or layered for the globe. Follow each figure link for the original.</p>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="journal"></p>
+          <h2>{first.title}</h2>
+        </div>
+        <div class="actions">
+          <a class="detail" href={first.url}>Paper details</a>
+          <a data-video-tile aria-haspopup="dialog" hidden>Play video</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wall { background:var(--stage); color:var(--on-stage); scroll-margin-top:var(--sticky-header-anchor-offset); }
+  .wall [hidden], .wall[hidden] { display:none; }
+  .topics, .stepper, .actions { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }
+  .topics { padding-block:1rem; border-bottom:1px solid var(--stage-rule); gap:.4rem; }
+  .wall button,.wall a { cursor:pointer; color:inherit; }
+  .topics button,.actions a,.view,.stepper button {
+    border:1px solid var(--stage-rule); border-radius:99px; font:500 .84rem/1.35 var(--font-sans);
+    padding:.6rem .95rem; min-height:42px; display:inline-flex; align-items:center; justify-content:center;
+    text-decoration:none;
+  }
+  .topics small { margin-left:.6em; font:400 .75rem var(--font-mono); }
+  .topics [aria-pressed=true], .actions .detail { color:var(--stage); background:var(--on-stage-accent); border-color:transparent; }
+  .wall :is(a,button):hover { border-color:var(--on-stage-accent); text-decoration:underline; text-underline-offset:.2rem; }
+  .wall :is(a,button,[tabindex]):focus-visible { outline:2px solid var(--on-stage-accent); outline-offset:3px; }
+  .explorer { display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); align-items:center; gap:4%; padding-block:1rem 1.4rem; }
+  .orbit { min-width:0; }
+  .sphere {
+    width:min(100%, 55vw, 490px); margin:auto; position:relative; aspect-ratio:1; perspective:1850px;
+    user-select:none; touch-action:pan-y; cursor:grab; background:radial-gradient(circle,var(--stage-raised) 22%,transparent 70%);
+  }
+  .sphere:active { cursor:grabbing; }
+  .ball { position:absolute; top:50%; left:50%; transform-style:preserve-3d; }
+  .tile {
+    position:absolute; backface-visibility:hidden; overflow:hidden; border-radius:5%;
+    background:var(--surface-strong); color:var(--stage); display:grid; place-items:center;
+  }
+  .tile img { position:absolute; width:100%; height:100%; max-width:none; object-fit:contain; pointer-events:none; }
+
+  .tile[data-kind=poster] img { width:203%; height:203%; left:-27%; top:-49%; }
+  .tile:is([data-kind=grout],[data-kind=tomography]) img { object-fit:cover; object-position:50% 30%; }
+  .tile[data-kind=text] { background:var(--palette-water-deep); color:var(--surface); }
+  .tile span { width:85%; font:400 clamp(8px, .8vw, 12px)/1.2 var(--font-mono); }
+  .tile strong { display:block; font:500 clamp(10px, 1.25vw, 18px)/1.05 var(--font-serif); margin-top:.3rem; }
+  .tile[data-selected] { box-shadow:0 0 0 2px var(--stage),0 0 0 5px var(--on-stage-accent); }
+  .tile:hover { outline:2px solid var(--on-stage); }
+  .choose { display:none; }
+  .actions [data-video-tile]::before { content:""; border-left:.52rem solid currentColor; border-block:.32rem solid transparent; margin-right:.55rem; }
+  .stepper { margin-top:.75rem; justify-content:center; }
+  .stepper button { width:44px; height:44px; font-size:1.25rem; }
+  .stepper span,.journal,.credit,.view { font:400 .73rem/1.5 var(--font-mono); }
+  .hint { color:var(--on-stage-muted); margin-left:.5rem; }
+  .selection { max-width:510px; min-width:0; }
+  .art { container-type:size; height:clamp(185px,18vw,247px); position:relative; display:grid; place-items:center; perspective:1050px; }
+  .sheet { position:relative; flex:none; align-self:center; transform-style:preserve-3d; width:100%; height:100%; }
+  .sheet :global(.plane) { position:absolute; inset:0; filter:drop-shadow(0 6px 6px rgb(var(--text-rgb)/.22)); }
+  .sheet :global(img) { width:100%; max-width:none; height:100%; object-fit:fill; }
+  .sheet :global(.crop) { overflow:hidden; position:absolute; inset:0; }
+  .sheet[data-kind=island] :global(img) { width:190.59%; margin-left:-90.59%; }
+
+  .sheet[data-kind=text] { display:none; }
+  .art:has([data-kind=text]) { display:none; }
+  .view { position:absolute; right:0; bottom:-.8rem; min-height:36px; padding:.4rem .7rem; background:var(--stage-raised); }
+  .credit { min-height:1.5em; color:var(--on-stage-muted); margin-block:.85rem; text-align:center; }
+  .credit :global(a) { text-decoration:underline; color:inherit; text-underline-offset:.18em; }
+  .journal { color:var(--on-stage-accent); letter-spacing:.05em; text-transform:uppercase; }
+  .wall h2 { color:var(--on-stage); font:450 clamp(1.55rem,2.28vw,2rem)/1.09 var(--font-serif); margin:.65rem 0 1.3rem; letter-spacing:-.015em; text-wrap:pretty; }
+  @media(max-width:900px) {
+    .topics button { font-size:.78rem; padding:.45rem .7rem; }
+    .explorer { gap:2%; }
+    .hint { display:none; }
+  }
+  @media(max-width:720px) {
+    .explorer { grid-template-columns:1fr; gap:1.3rem; padding-block:.55rem 2rem; }
+    .topics { display:none; }
+    .choose { display:flex; align-items:center; justify-content:space-between; gap:.5rem; font:500 .78rem var(--font-sans); padding:.65rem 0; }
+    .choose select { color:var(--on-stage); background-color:var(--stage-raised); border:1px solid var(--stage-edge); border-radius:var(--editorial-radius); font:inherit; width:65%; padding:.6rem .5rem; min-height:42px; }
+    .sphere { width:min(92%,38svh,360px); }
+    .orbit { position:relative; }
+    .stepper { margin-top:.25rem; }
+    .hint { display:block; }
+    .selection { max-width:none; display:flex; flex-direction:column; }
+    .art { order:1; margin-top:1.15rem; height:190px; }
+    .credit { order:2; margin-bottom:0; }
+    .wall h2 { font-size:1.45rem; margin:.45rem 0 .85rem; }
+  }
+  .sheet[data-kind=island].raised { background:var(--surface-strong); }
+  .sheet[data-kind=island].raised :global(.plane:first-child .crop) {
+    clip-path:polygon(0 0,100% 0,100% 100%,31% 100%,31% 83%,19.5% 83%,19.5% 55%,0 55%);
+  }
+  .sheet[data-kind=island].raised :global(.plane:first-child .crop)::before,
+  .sheet[data-kind=island].raised :global(.plane:first-child .crop)::after {
+    content:""; position:absolute; z-index:1; background:var(--page-image) 84% 48% / 6800% auto;
+  }
+  .sheet[data-kind=island].raised :global(.plane:first-child .crop)::before {
+    left:27.6%; top:30.48%; width:8.03%; height:21.65%;
+  }
+  .sheet[data-kind=island].raised :global(.plane:first-child .crop)::after {
+    left:39.23%; top:64.5%; width:12.12%; height:13.18%;
+  }
+  .sheet:not(.raised) :global(.plane) { filter:none; }
+</style>

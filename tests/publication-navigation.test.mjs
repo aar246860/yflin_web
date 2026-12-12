@@ -289,3 +289,70 @@ test("an unavailable preview leaves the poster and full film link usable", async
   await card.locator("[data-video-tile]").click();
   await expect(page.locator(".cinema-dialog video")).toHaveAttribute("src", /\.mp4$/);
 });
+
+test("the research globe selects real papers, figures and matching videos", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(directory);
+  const wall = page.locator("#research-wall");
+  const sphere = wall.locator(".sphere");
+  await expect(wall.locator(".tile")).toHaveCount(papers.length);
+  const data = await wall.evaluate(el => JSON.parse(el.dataset.globe));
+  expect(data.map(item => item.id).sort()).toEqual(papers.map(p => p.id).sort());
+  await expect(wall.locator(".view")).toHaveAttribute("aria-pressed", "true");
+  await expect(wall.locator(".sheet .plane:visible")).toHaveCount(1);
+  await wall.locator(".view").click();
+  await expect(wall.locator(".sheet .plane:visible")).toHaveCount(5);
+  await wall.locator(".view").click();
+  await expect(wall.locator(".credit a").first()).toHaveAttribute("href", /S0309170825000910-gr1_lrg.jpg$/);
+  await wall.locator("[data-video-tile]").click();
+  const dialog = page.locator(".cinema-dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("h2")).toHaveText(data[0].title);
+  await expect(dialog.locator("video")).toHaveAttribute("src", new URL(data[0].video.src, page.url()).href);
+  await dialog.locator("[data-close]").click();
+  await sphere.press("ArrowRight");
+  await expect(wall.locator("h2")).toHaveText(data[1].title);
+  await sphere.press("ArrowLeft");
+  await sphere.scrollIntoViewIfNeeded();
+  const box = await sphere.boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x-box.width*.24,y,{steps:8});
+  await page.mouse.up();
+  await expect(wall).not.toHaveAttribute("data-selected",data[0].id);
+  for (const button of await wall.locator("button[data-topic]").all()) {
+    const topic = await button.getAttribute("data-topic");
+    const matches = data.filter(p => topic === "all" || p.topic === topic);
+    await button.click();
+    await expect(wall.locator(".count")).toHaveText("1 / "+matches.length);
+    await expect(wall.locator(".detail")).toHaveAttribute("href", matches[0].url);
+    await wall.locator("[data-step='-1']").click();
+    await expect(wall.locator("h2")).toHaveText(matches.at(-1).title);
+  }
+  await expect(page.locator(rows+":visible")).toHaveCount(papers.length);
+});
+
+test("mobile globe selection and returning from a paper work with Astro navigation", async ({browser,baseURL}) => {
+  const page = await browser.newPage({baseURL, viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  await page.goto("./");
+  await page.locator('a[href$="/publications/#research-wall"]').click();
+  const wall = page.locator("#research-wall");
+  const topics = wall.locator("select");
+  await expect(topics).toBeVisible();
+  await topics.selectOption("lagging-theory");
+  const count = papers.filter(p=>p.primaryTheme==="lagging-theory").length;
+  await expect(wall.locator(".count")).toHaveText("1 / "+count);
+  await wall.locator("[data-step='1']").tap();
+  await expect(wall.locator(".count")).toHaveText("2 / "+count);
+  const title = await wall.locator("h2").textContent();
+  await wall.locator(".detail").tap();
+  await expect(page.locator("h1")).toHaveText(title);
+  await page.goBack();
+  await expect(topics).toBeVisible();
+  await topics.selectOption("all");
+  await wall.locator("[data-step='1']").tap();
+  await expect(wall.locator(".count")).toHaveText("2 / "+papers.length);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.close();
+});

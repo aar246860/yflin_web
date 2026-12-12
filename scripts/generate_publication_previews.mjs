@@ -47,3 +47,24 @@ for (const film of films.filter(film => featured.has(film.doi.toLowerCase()))) {
   writeFileSync(stamp, signature(target));
   console.log("Generated preview", film.id, format.size, "bytes");
 }
+
+// Keep the globe independent of the full-size posters and video payloads.
+const posters = [...films, ...publicationFeatures.filter(p => p.poster)];
+for (const { id, poster } of posters) {
+  const source = join(root, "public", poster);
+  const target = join(output, id + ".webp");
+  const stamp = join(cache, id + ".poster.sha256");
+  const args = ["-v", "error", "-nostdin", "-y", "-i", source, "-frames:v", "1",
+    "-vf", "scale=480:-2", "-c:v", "libwebp", "-quality", "86"];
+  const key = createHash("sha256").update(JSON.stringify(args)).update(readFileSync(source)).digest("hex");
+  if (existsSync(target) && existsSync(stamp) && readFileSync(stamp, "utf8") === key) continue;
+  const temp = target + ".tmp.webp";
+  if (spawnSync("ffmpeg", [...args, temp]).status !== 0) {
+    rmSync(temp, { force: true });
+    rmSync(target, { force: true });
+    console.warn("Using full poster for", id);
+    continue;
+  }
+  renameSync(temp, target);
+  writeFileSync(stamp, key);
+}

@@ -1,0 +1,445 @@
+interface Paper {
+  id: string;
+  topic: string;
+  label: string;
+  title: string;
+  venue: string;
+  year: number;
+  image?: string;
+  url: string;
+  video?: { src: string; poster: string; captions?: string; cc: boolean };
+  figure?: {
+    kind: string;
+    credit: string;
+    number: string;
+    src: string;
+    alt: string;
+    license: string;
+    ratio: number;
+  };
+}
+
+// Latitude bands with more seats at the equator, following the C++ 3D Styles
+// gallery (petergpt/cpp-3d-styles). Each publication has exactly one seat.
+function seats(count: number) {
+  const bands = Math.max(1, 2 * Math.round(Math.sqrt(count * 1.4) / 2) + 1);
+  const step = Math.PI / bands;
+  const weights = Array.from({ length: bands }, (_, i) =>
+    Math.sin((i + 0.5) * step),
+  );
+  const total = weights.reduce((sum, n) => sum + n, 0);
+  let sum = 0;
+  const spots = [];
+  for (let row = 0; row < bands; row++) {
+    sum += weights[row];
+    const n = Math.round((sum * count) / total) - spots.length;
+    const offset = row - (bands - 1) / 2;
+    const lat = offset * step;
+    const arc = (Math.PI * 2) / n;
+    for (let col = 0; col < n; col++) {
+      const lon = (col + (offset % 2) * 0.46) * arc;
+      const width = Math.min(
+        0.68,
+        Math.cos(lat) * arc * 0.88,
+        (Math.PI / 2 - Math.abs(lat)) * 0.92,
+      );
+      spots.push({
+        lat,
+        lon,
+        width,
+        height: step * 0.9,
+        z: Math.cos(lat) * Math.cos(lon),
+      });
+    }
+  }
+  // Place the first six original figures along the central rows.
+  return spots.sort(
+    (a, b) => b.z - Math.abs(b.lat) * 0.18 - (a.z - Math.abs(a.lat) * 0.18),
+  );
+}
+
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+const clamp = (a: number) => Math.max(-Math.PI / 2, Math.min(Math.PI / 2, a));
+
+// Clip only at panel margins. Coordinates in the island figure are relative
+// to the right-hand panel of the original 2714 × 1066 JPEG (x = 1290).
+function makeCover(sheet: HTMLElement, paper: Paper) {
+  sheet.replaceChildren();
+  const kind = paper.figure?.kind ?? (paper.image ? "poster" : "text");
+  sheet.dataset.kind = kind;
+  if (!paper.image) return;
+  const ratio =
+    kind === "island" ? 1424 / 1066 : (paper.figure?.ratio ?? 16 / 9);
+  sheet.style.aspectRatio = String(ratio);
+  sheet.style.width = "min(92%, " + ratio * 89 + "cqh)";
+  sheet.style.height = "auto";
+  function plane(clip: string, height: number) {
+    const layer = document.createElement("div");
+    layer.className = "plane";
+    layer.dataset.depth = String(height);
+    const crop = document.createElement("div");
+    crop.className = "crop";
+    if (clip !== "none") crop.style.clipPath = clip;
+    const img = new Image();
+    img.width = Math.round(480 * ratio);
+    img.height = 480;
+    img.alt = sheet.childElementCount
+      ? ""
+      : (paper.figure?.alt ?? "Video poster for " + paper.title);
+    img.src = paper.image!;
+    crop.append(img);
+    layer.append(crop);
+    sheet.append(layer);
+  }
+  if (kind === "island") {
+    plane("none", 0);
+    // The original lower-left key and axes sit on blank paper. Reveal that
+    // paper behind their raised copies so the lettering never doubles.
+    sheet.style.setProperty("--page-image", 'url("' + paper.image + '")');
+    plane("inset(30.35% 64.18% 47.75% 27.5%)", 1);
+    plane("inset(64.35% 48.5% 22.1% 39.15%)", 1);
+    plane("inset(55% 80.5% 17.1% 0)", 0.65);
+    plane("inset(83% 69% 0 0)", 0.8);
+  } else if (kind === "wave" || kind === "tomography") {
+    const split = kind === "wave" ? 47 : 44;
+    plane("inset(0 " + (100 - split) + "% 0 0)", 0);
+    plane("inset(0 0 0 " + split + "%)", 0.75);
+  } else if (kind === "lens") {
+    plane("inset(0 67% 0 0)", 0.15);
+    plane("inset(0 33% 0 33%)", 0.9);
+    plane("inset(0 0 0 67%)", 0.35);
+  } else if (kind === "slug") {
+    plane("inset(0 0 13% 0)", 0);
+    plane("inset(87% 0 0 0)", 0.9);
+  } else plane("none", 0);
+}
+
+export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
+  const wall = root.querySelector<HTMLElement>("[data-globe]");
+  if (!wall) return;
+  const items: Paper[] = JSON.parse(wall.dataset.globe!);
+  if (!items.length) return;
+  const get = <T extends HTMLElement = HTMLElement>(s: string) =>
+    wall.querySelector<T>(s)!;
+  const sphere = get(".sphere"),
+    ball = get(".ball"),
+    sheet = get(".sheet");
+  const art = get(".art"),
+    view = get<HTMLButtonElement>(".view");
+  const tiles = [...wall.querySelectorAll<HTMLElement>(".tile")];
+  const seatsByDepth = seats(items.length);
+  let slots = seatsByDepth;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const picker = get<HTMLSelectElement>(".choose select");
+  const topics = [
+    ...wall.querySelectorAll<HTMLButtonElement>("button[data-topic]"),
+  ];
+  const dialog = root.querySelector("dialog")!;
+  let pool = items.slice(),
+    current = items[0],
+    topic = "all";
+  let yaw = 0,
+    pitch = 0,
+    goalYaw = 0,
+    goalPitch = 0;
+  let flat = motion.matches,
+    seen = false,
+    frame = 0,
+    last = 0,
+    clock = 0;
+  let drag:
+    | {
+        x: number;
+        y: number;
+        startYaw: number;
+        startPitch: number;
+        id: number;
+        moved: boolean;
+      }
+    | undefined;
+  let pointerX = 0,
+    pointerY = 0;
+
+  function relief() {
+    const enabled = !flat && current.figure;
+    const x = enabled ? -0.55 + pointerX + Math.sin(clock) * 0.42 : 0;
+    const y = enabled ? 0.4 + pointerY + Math.cos(clock) * 0.28 : 0;
+    const size = sheet.offsetWidth;
+    sheet.classList.toggle("raised", Boolean(enabled));
+    sheet.style.transform =
+      "rotateX(" +
+      y * 9 +
+      "deg) rotateY(" +
+      x * 12 +
+      "deg) rotateZ(" +
+      x * 2 +
+      "deg)";
+    [...sheet.children].forEach((el, i) => {
+      const layer = el as HTMLElement;
+      const z = enabled ? Number(layer.dataset.depth) : 0;
+      if (sheet.dataset.kind === "island" && i > 0 && i < 3) {
+        layer.hidden = !z;
+        layer.style.transformOrigin = i === 1 ? "35.8% 41%" : "45% 64.5%";
+        layer.style.transform =
+          i === 1
+            ? "translateZ(2px) rotateY(" + (16 + x * 3) + "deg) scaleX(1.1)"
+            : "translateZ(4px) rotateX(" + (15 + y * 4) + "deg) scaleY(1.1)";
+      } else {
+        layer.hidden = !z && i > 0 && sheet.dataset.kind === "island";
+        layer.style.transform = "translateZ(" + size * 0.052 * z + "px)";
+      }
+    });
+  }
+
+  function updateDetail() {
+    get(".count").textContent = pool.indexOf(current) + 1 + " / " + pool.length;
+    get("h2").textContent = current.title;
+    get(".journal").textContent = current.venue + " · " + current.year;
+    get<HTMLAnchorElement>(".detail").href = current.url;
+    const video = get<HTMLAnchorElement>("[data-video-tile]");
+    video.hidden = !current.video;
+    if (current.video) {
+      video.href = current.video.src;
+      video.dataset.poster = current.video.poster;
+      if (current.video.captions)
+        video.dataset.captions = current.video.captions;
+      else delete video.dataset.captions;
+      video.toggleAttribute("data-captions-on", current.video.cc);
+    } else video.removeAttribute("href");
+    makeCover(sheet, current);
+    const f = current.figure,
+      credit = get(".credit");
+    view.hidden = !f;
+    credit.replaceChildren();
+    if (f) {
+      const source = document.createElement("a"),
+        license = document.createElement("a");
+      source.href = f.src;
+      source.textContent = "Fig. " + f.number;
+      license.href =
+        "https://creativecommons.org/licenses/" +
+        f.license.toLowerCase() +
+        "/4.0/";
+      license.textContent = "CC " + f.license + " 4.0";
+      credit.append(source, " · " + f.credit + " · Adapted · ", license);
+    } else {
+      credit.textContent = current.image ? "Video poster" : current.label;
+    }
+    wall.dataset.selected = current.id;
+    view.textContent = flat ? "2.5D view" : "Flat view";
+    view.setAttribute("aria-pressed", String(flat));
+    relief();
+  }
+
+  function layout() {
+    const radius = sphere.clientWidth * 0.459;
+    slots.forEach(({ width, height, lon, lat }, i) => {
+      const el = tiles[i];
+      el.style.width = width * radius + "px";
+      el.style.height = height * radius + "px";
+      el.style.transform =
+        "translate(-50%,-50%) rotateY(" +
+        lon +
+        "rad) rotateX(" +
+        lat +
+        "rad) translateZ(" +
+        radius +
+        "px)";
+    });
+    draw();
+    relief();
+  }
+  function facing(i: number) {
+    const s = slots[i];
+    return (
+      Math.cos(s.lat) * Math.cos(yaw + s.lon) * Math.cos(pitch) -
+      Math.sin(pitch) * Math.sin(s.lat)
+    );
+  }
+  function draw() {
+    ball.style.transform = "rotateX(" + pitch + "rad) rotateY(" + yaw + "rad)";
+    tiles.forEach((tile, i) => {
+      const z = Math.max(0, facing(i));
+      const match = topic === "all" || items[i].topic === topic;
+      tile.style.opacity = String((0.24 + 0.76 * z) * (match ? 1 : 0.36));
+      tile.toggleAttribute("data-selected", items[i] === current);
+    });
+  }
+  function wake() {
+    if (seen && !signal.aborted && !document.hidden && !dialog.open && !frame)
+      frame = requestAnimationFrame(tick);
+  }
+  function tick(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    frame = 0;
+    last = now;
+    if (signal.aborted || document.hidden || !seen || dialog.open) return;
+    const moving =
+      !drag && Math.abs(goalYaw - yaw) + Math.abs(goalPitch - pitch) > 0.0005;
+    if (moving) {
+      const mix = motion.matches ? 1 : 1 - Math.exp(-14 * dt);
+      yaw += (goalYaw - yaw) * mix;
+      pitch += (goalPitch - pitch) * mix;
+      draw();
+    }
+    if (!flat && current.figure && !motion.matches) {
+      clock += dt * 0.75;
+      relief();
+      wake();
+    } else if (moving) wake();
+  }
+  function choose(paper: Paper) {
+    const s = slots[items.indexOf(paper)];
+    goalYaw = yaw + wrap(-s.lon - yaw);
+    goalPitch = -s.lat;
+    if (motion.matches) {
+      yaw = goalYaw;
+      pitch = goalPitch;
+    }
+    current = paper;
+    updateDetail();
+    draw();
+    wake();
+  }
+  function filter(key: string, paper?: Paper) {
+    topic = key;
+    pool = items.filter((p) => topic === "all" || p.topic === topic);
+    picker.value = key;
+    const order = [...pool, ...items.filter((p) => !pool.includes(p))];
+    slots = items.map((p) => seatsByDepth[order.indexOf(p)]);
+    layout();
+    for (const b of topics)
+      b.setAttribute("aria-pressed", String(b.dataset.topic === key));
+    choose(paper ?? pool[0]);
+  }
+  function step(delta: number) {
+    choose(pool[(pool.indexOf(current) + delta + pool.length) % pool.length]);
+  }
+  picker.addEventListener("change", () => filter(picker.value), { signal });
+  for (const b of topics)
+    b.addEventListener("click", () => filter(b.dataset.topic!), { signal });
+  for (const b of wall.querySelectorAll<HTMLElement>("[data-step]"))
+    b.addEventListener("click", () => step(Number(b.dataset.step)), { signal });
+  sphere.addEventListener(
+    "keydown",
+    (e) => {
+      if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(e.key))
+        return;
+      e.preventDefault();
+      step(e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
+    },
+    { signal },
+  );
+  sphere.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      drag = {
+        x: e.clientX,
+        y: e.clientY,
+        startYaw: yaw,
+        startPitch: pitch,
+        id: e.pointerId,
+        moved: false,
+      };
+      sphere.setPointerCapture(e.pointerId);
+    },
+    { signal },
+  );
+  sphere.addEventListener(
+    "pointermove",
+    (e) => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x,
+        dy = e.clientY - drag.y;
+      if (Math.hypot(dx, dy) < 5 && !drag.moved) return;
+      drag.moved = true;
+      yaw = drag.startYaw + (dx * 3.5) / sphere.clientWidth;
+      pitch = clamp(drag.startPitch - (dy * 3.5) / sphere.clientHeight);
+      draw();
+    },
+    { signal },
+  );
+  sphere.addEventListener(
+    "pointerup",
+    (e) => {
+      if (drag?.id !== e.pointerId) return;
+      const tile = document
+        .elementFromPoint(e.clientX, e.clientY)
+        ?.closest<HTMLElement>(".tile");
+      const pick = !drag.moved && tile && items[tiles.indexOf(tile)];
+      drag = undefined;
+      if (pick) return pool.includes(pick) ? choose(pick) : filter("all", pick);
+      const nearest = pool.reduce((a, b) =>
+        facing(items.indexOf(a)) > facing(items.indexOf(b)) ? a : b,
+      );
+      choose(nearest);
+    },
+    { signal },
+  );
+  sphere.addEventListener(
+    "lostpointercapture",
+    () => {
+      if (drag) {
+        drag = undefined;
+        choose(current);
+      }
+    },
+    { signal },
+  );
+  art.addEventListener(
+    "pointermove",
+    (e) => {
+      if (motion.matches || e.pointerType === "touch") return;
+      const r = art.getBoundingClientRect();
+      pointerX = (e.clientX - r.left) / r.width - 0.5;
+      pointerY = 0.5 - (e.clientY - r.top) / r.height;
+    },
+    { signal },
+  );
+  art.addEventListener(
+    "pointerleave",
+    () => {
+      pointerX = pointerY = 0;
+    },
+    { signal },
+  );
+  view.addEventListener(
+    "click",
+    () => {
+      flat = !flat;
+      updateDetail();
+      wake();
+    },
+    { signal },
+  );
+  motion.addEventListener(
+    "change",
+    () => {
+      flat = motion.matches;
+      choose(current);
+    },
+    { signal },
+  );
+  document.addEventListener("visibilitychange", wake, { signal });
+  dialog.addEventListener("close", wake, { signal });
+  const resize = new ResizeObserver(layout);
+  const visibility = new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    wake();
+  });
+  signal.addEventListener(
+    "abort",
+    () => {
+      resize.disconnect();
+      visibility.disconnect();
+      cancelAnimationFrame(frame);
+    },
+    { once: true },
+  );
+  wall.hidden = false;
+  resize.observe(sphere);
+  visibility.observe(wall);
+  layout();
+  choose(current);
+}
