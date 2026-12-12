@@ -369,9 +369,9 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       const z = Math.max(0, facing(i));
       const match =
         topic === "figures" || topic === "all" || items[i].topic === topic;
-      const attenuation = z * z * (3 - 2 * z);
-      tile.style.opacity = String((.09 + .91 * attenuation) * (match ? 1 : .32));
-      tile.style.setProperty("--rim", String(.16 + .7 * (1 - z) ** 3));
+      const attenuation = Math.pow(z * z * (3 - 2 * z), 1.3);
+      tile.style.opacity = String((.052 + .948 * attenuation) * (match ? 1 : .32));
+      tile.style.setProperty("--rim", String(.08 + .86 * (1 - z) ** 5));
       tile.toggleAttribute("data-selected", items[i] === current);
     });
   }

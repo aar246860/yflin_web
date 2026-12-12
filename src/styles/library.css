@@ -4,16 +4,18 @@ body.publications-archive [data-publication-hub] > .intro {padding-block:2.2rem 
 .publications-archive .intro :is(.index-label,nav a) {color:var(--on-stage-muted)}
 .publications-archive .intro nav a {font-weight:450;text-decoration-color:var(--stage-edge);display:flex;align-items:center;min-height:40px}
 .publications-archive .intro nav a:hover {color:var(--on-stage-accent)}
-#research-wall {position:relative;isolation:isolate;background:radial-gradient(ellipse at 31% 48%,#102c3e,transparent 54%),var(--stage);scroll-margin-top:0}
+#research-wall {--on-stage-accent:#c3dde5;position:relative;isolation:isolate;background:radial-gradient(ellipse at 31% 48%,#152c39,transparent 54%),linear-gradient(var(--stage),#040c12 40%,var(--stage));scroll-margin-top:0}
 #research-wall .topics {border-block:var(--keyline);padding-block:.85rem;gap:.38rem}
 #research-wall :is(.topics button,.actions a,.view,.stepper button,.expand) {border-radius:4px;min-height:44px;transition:background-color .27s var(--ease),color .24s var(--ease),border-color .28s var(--ease)}
 #research-wall .topics button {font-size:.82rem;padding-inline:.8rem}
+#research-wall .sphere::before {background:radial-gradient(ellipse,#7ea3b437,transparent 66%);border-color:#8aabb577}
+#research-wall .globe-credit {color:#c6d8df}
 #research-wall .stepper button {border-radius:50%}
 #research-wall .explorer {padding-block:1.75rem 2.5rem}
 #research-wall .selection {width:100%;align-self:center}
 #research-wall .art {
   position:relative;isolation:isolate;border:1px solid #66869b85;border-radius:4px;
-  background:radial-gradient(ellipse at 50% 25%,#304f63 0%,#172f42 65%,#112737 100%);
+  background:radial-gradient(ellipse at 50% 25%,#223a46 0%,#0c1d28 65%,#09131b 100%);
   box-shadow:inset 0 1px #97bdcc59,0 4px 0 #172d40,0 5px 0 #536979,0 18px 32px -18px #02090f;
 }
 #research-wall .art::before {content:"";position:absolute;inset:7px;z-index:-1;
@@ -30,7 +32,7 @@ body.publications-archive [data-publication-hub] > .intro {padding-block:2.2rem 
 #research-wall .reader {border-radius:4px}
 #research-wall .reader img {filter:none;mix-blend-mode:normal;opacity:1}
 .publications-archive #main-content .gallery {position:relative;isolation:isolate;padding-block:2rem 5rem}
-.publications-archive .gallery::before {content:"";position:absolute;z-index:-1;inset:-1px 0 auto;height:clamp(14rem,18vw,17rem);background:var(--stage);box-shadow:0 0 0 100vmax var(--stage);clip-path:inset(0 -100vmax)}
+.publications-archive .gallery::before {content:"";position:absolute;z-index:-1;inset:-1px auto auto 50%;transform:translateX(-50%);width:100vw;height:clamp(19rem,30vw,26rem);background:linear-gradient(var(--stage) 0 51%,#1d3543 67%,#78919d 79%,#dce7eb 93%,var(--page))}
 .publications-archive .gallery header {color:var(--on-stage);padding-block:1.5rem;border-top:var(--keyline);margin-bottom:0}
 .publications-archive .gallery header button {color:var(--on-stage-accent)}
 .publications-archive .gallery [data-film-card] .screen {background:#fff;padding:.38rem;box-shadow:0 12px 26px -12px #11263559;border-radius:4px}

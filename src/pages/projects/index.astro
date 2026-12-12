@@ -1,4 +1,5 @@
 ---
+import CinemaPlate from "../../components/CinemaPlate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Button } from "@/components/starwind/button";
 import { groupProjects } from "../../data/groupSite";
@@ -22,12 +23,12 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   current="projects"
   canonicalPath="/projects/"
 >
-  <section class="shell section group-page-hero">
+  <CinemaPlate scene="projects">
     <h1>Research projects</h1>
     <p class="lede">
       We use analytical solutions, numerical simulations, and field observations to investigate groundwater flow and subsurface heat transport.
     </p>
-  </section>
+  </CinemaPlate>
 
   <section class="shell section group-project-list" aria-label="Research project catalogue">
     {groupProjects.map((project, index) => (

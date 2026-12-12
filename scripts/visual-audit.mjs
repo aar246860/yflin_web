@@ -109,8 +109,12 @@ async function sweep() {
         await page.locator("[data-game-start]").click();
         selector=".signal-cell";
       } else if (url==="/") {
-        if(await page.locator(".specimen__pulse").isVisible()) await page.locator(".specimen__pulse").click();
-        selector=".specimen";await page.waitForTimeout(580);
+        // The full-bleed film's centre is intentionally covered by the
+        // mobile CTAs. Hover the actual control after testing the pulse.
+        selector=".specimen__pulse";
+        await page.locator(selector).click();
+        await page.locator(".specimen[data-ready]").waitFor();
+        await page.waitForTimeout(580);
       } else if (url==="/tools/"){
         await page.locator("[data-tool-filter]").nth(1).click();
         selector="[data-tool-filter]:nth-child(2)";
@@ -128,7 +132,7 @@ async function sweep() {
       else selector="main a:visible,main button:visible,main summary:visible,main input:visible";
       const el=page.locator(selector).first();
       if(await el.count()){
-        await el.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
+        if(url!=="/")await el.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
         await el.hover();
         record.active=selector;
       } else record.active="no target";

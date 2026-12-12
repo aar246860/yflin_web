@@ -8,11 +8,13 @@ uniform int phase, focus;
 out vec2 uv;
 flat out vec2 halfSize;
 flat out float facing, chosen;
+flat out vec3 direction;
 void main(){
   vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1)*2.-1.;
   uv=corner;
   facing=1.;
   chosen=0.;
+  direction=vec3(0.,0.,1.);
   halfSize=vec2(1.);
   gl_Position=vec4(corner,0.,1.);
   if (phase==0) return;
@@ -21,7 +23,8 @@ void main(){
   vec3 u=vec3(cos(a),0.,-sin(a));
   vec3 v=vec3(sin(a)*sin(b),cos(b),cos(a)*sin(b));
   mat2 tilt=mat2(cos(p),sin(p),-sin(p),cos(p));
-  facing=(tilt*n.yz).y;
+  direction=vec3(n.x,tilt*n.yz);
+  facing=direction.z;
   chosen=gl_InstanceID==focus?1.:0.;
   if(facing<=0.||seat.z==0.) { gl_Position=vec4(3.,3.,0.,1.);return; }
   halfSize=seat.zw*.5;

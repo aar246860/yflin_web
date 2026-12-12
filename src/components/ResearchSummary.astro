@@ -1,5 +1,6 @@
 ---
 import CurrentMemberRoster from "./team/CurrentMemberRoster.astro";
+import CinemaPlate from "./CinemaPlate.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { activityPhotos, conferenceTeamPhoto } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
@@ -26,9 +27,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   lang={lang}
   pageClass="zh-summary"
 >
-  <section class="zh-hero">
-    <div class="zh-shell zh-hero__grid">
-      <div>
+  <CinemaPlate scene="summary" {zh}>
         <a class="summary-language" href={withBase(summaryPaths[otherLang])} hreflang={otherLang} lang={otherLang}>{zh ? "English" : "繁體中文"}</a>
         <h1>{zh ? "林穎凡地下水水力學研究團隊" : "Lin Groundwater Hydraulics Group"}</h1>
         <p class="zh-lede">
@@ -38,13 +37,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <a class="zh-button zh-button--dark" href={withBase("/projects/")}>{zh ? "研究方向" : "Research themes"}</a>
           <a class="zh-button" href={withBase("/collaborate/")}>{zh ? "研究合作" : "Collaborate"}</a>
         </div>
-      </div>
-      <figure>
-        <img src={withBase(conferenceTeamPhoto.src)} alt={zh ? "團隊成員在年會會場外合影。" : "Group members outside the JpGU 2026 venue."} width={conferenceTeamPhoto.width} height={conferenceTeamPhoto.height} fetchpriority="high" />
-        <figcaption>{zh ? "團隊成員在日本千葉參加 2026 年日本地球行星科學聯合會年會。" : "Group members at JpGU 2026 in Chiba, Japan."}</figcaption>
-      </figure>
-    </div>
-  </section>
+</CinemaPlate>
 
   <section class="zh-section" aria-labelledby="zh-programs-title">
     <div class="zh-shell">
@@ -71,6 +64,10 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <p class="zh-lede zh-lede--small">{zh ? "團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
       <CurrentMemberRoster bilingual lang={lang} />
       <div class="zh-photos">
+        <figure>
+        <img src={withBase(conferenceTeamPhoto.src)} alt={zh ? "團隊成員在年會會場外合影。" : "Group members outside the JpGU 2026 venue."} width={conferenceTeamPhoto.width} height={conferenceTeamPhoto.height} loading="lazy" />
+        <figcaption>{zh ? "團隊成員在日本千葉參加 2026 年日本地球行星科學聯合會年會。" : "Group members at JpGU 2026 in Chiba, Japan."}</figcaption>
+      </figure>
         {activityPhotos.map((photo) => (
           <figure><img src={withBase(photo.src)} width={photo.width} height={photo.height} alt={zh ? photo.zh.alt : photo.alt} loading="lazy" /><figcaption>{zh ? photo.zh.label : photo.label}</figcaption></figure>
         ))}

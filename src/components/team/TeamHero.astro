@@ -1,4 +1,5 @@
 ---
+import CinemaPlate from "../CinemaPlate.astro";
 import { conferenceTeamPhoto } from "../../data/groupSite";
 
 interface Props {
@@ -19,31 +20,29 @@ const imageSrcset = (extension: "avif" | "webp") =>
     .join(", ");
 ---
 
-<section class="team-hero" aria-labelledby="team-page-title">
-  <picture class="team-hero__media">
-    <source type="image/avif" srcset={imageSrcset("avif")} sizes="100vw" />
-    <source type="image/webp" srcset={imageSrcset("webp")} sizes="100vw" />
+<CinemaPlate scene="people">
+    <p class="team-kicker">Lin Groundwater Hydraulics Group</p>
+    <h1 id="team-page-title">People</h1>
+    <p>
+      Student projects have advanced analytical well hydraulics, Lagging Theory, thermal-response
+      interpretation, and transformation uncertainty.
+    </p>
+</CinemaPlate>
+
+<section class="team-proof" aria-label="Group overview">
+  <div class="shell team-evidence">
+  <picture class="team-portrait">
+    <source type="image/avif" srcset={imageSrcset("avif")} sizes="(min-width: 720px) 38vw,100vw" />
+    <source type="image/webp" srcset={imageSrcset("webp")} sizes="(min-width: 720px) 38vw,100vw" />
     <img
       src={withBase(conferenceTeamPhoto.src)}
       alt="Members of the groundwater research group outside the JpGU 2026 conference venue."
       width={conferenceTeamPhoto.width}
       height={conferenceTeamPhoto.height}
-      fetchpriority="high"
+      loading="lazy"
     />
   </picture>
-  <div class="team-hero__shade" aria-hidden="true"></div>
-  <div class="shell team-hero__content">
-    <h1 id="team-page-title">People</h1>
-    <p class="team-kicker">Lin Groundwater Hydraulics Group</p>
-    <p>
-      Student projects have advanced analytical well hydraulics, Lagging Theory, thermal-response
-      interpretation, and transformation uncertainty.
-    </p>
-  </div>
-</section>
-
-<section class="team-proof" aria-label="Group overview">
-  <div class="shell team-proof__grid">
+  <div class="team-proof__grid">
     <div>
       <strong>{graduatesCount}</strong>
       <span>graduate students</span>
@@ -57,4 +56,11 @@ const imageSrcset = (extension: "avif" | "webp") =>
       <span>connected research lines</span>
     </div>
   </div>
+  </div>
 </section>
+<style>
+  .team-evidence{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);align-items:center;gap:4vw;padding-block:2.1rem}
+  .team-portrait img{width:100%;height:auto;display:block;border:1px solid var(--rule);padding:5px;background:var(--surface)}
+  .team-proof__grid>div{flex-direction:column}
+  @media(max-width:740px){.team-evidence{grid-template-columns:1fr}.team-proof__grid>div{flex-direction:row}}
+</style>

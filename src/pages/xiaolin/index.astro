@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import ArenaResidentStage from "../../components/ArenaResidentStage.astro";
+import CinemaPlate from "../../components/CinemaPlate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import status from "../../data/xiaolinStatus.json";
 import roomState from "../../data/roomState.json";
@@ -116,7 +117,7 @@ const arenaSchema = {
   pageClass="xiaolin-page"
   schema={arenaSchema}
 >
-  <section class="shell xiaolin-hero" aria-labelledby="xiaolin-title">
+  <CinemaPlate scene="arena">
     <div class="xiaolin-hero-copy">
       <h1 id="xiaolin-title">
         <span>The room has</span>
@@ -136,13 +137,7 @@ const arenaSchema = {
         <span>小林與大野的痕跡仍留在房裡</span>
       </div>
     </div>
-    {heroArtwork && (
-      <figure class="xiaolin-hero-art arena-hero-art">
-        <img src={withBase(heroArtwork)} alt={heroArtworkAlt} width="1600" height="800" />
-        <figcaption>{heroArtworkCaption}</figcaption>
-      </figure>
-    )}
-  </section>
+  </CinemaPlate>
 
   <ArenaResidentStage
     residents={activeRoster}
@@ -191,6 +186,12 @@ const arenaSchema = {
       <a href="#arena-roster">Inspect every entrant →</a>
     </div>
 
+    {heroArtwork && (
+      <figure class="xiaolin-hero-art arena-hero-art">
+        <img src={withBase(heroArtwork)} alt={heroArtworkAlt} loading="lazy" width="1600" height="800" />
+        <figcaption>{heroArtworkCaption}</figcaption>
+      </figure>
+    )}
     <div class="arena-board">
       <div class="arena-counts" aria-label="AI arena current counts">
         <article>
@@ -514,3 +515,11 @@ const arenaSchema = {
     </section>
   )}
 </BaseLayout>
+<style>
+  #main-content .arena-board-section .arena-hero-art {width:min(100%,900px);margin:1rem auto 2rem;overflow:hidden;border-radius:4px}
+  #main-content .arena-board-section .arena-hero-art img {width:100%;max-height:24rem;height:auto;object-fit:contain}
+  #main-content .arena-board-section .arena-hero-art figcaption {color:var(--on-stage-muted);padding:.7rem 1rem}
+  #main-content .cinema-plate .xiaolin-hero-copy {padding:0}
+  #main-content .xiaolin-hero-copy .xiaolin-room-actions span {color:#b8cbd5}
+  #main-content .xiaolin-hero-copy .xiaolin-lede {max-width:32em;color:#d0e0e7}
+</style>

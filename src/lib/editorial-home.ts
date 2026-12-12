@@ -357,7 +357,10 @@ export function mountEditorialHome() {
     button.hidden=false;
     button.addEventListener("click",()=>{
       paused=!paused;
-      for(const el of toggles)el.textContent=paused?"Resume previews":"Pause previews";
+      for(const el of toggles){
+        el.textContent=paused?"Resume previews":"Pause previews";
+        el.toggleAttribute("data-stopped",paused);
+      }
       if(paused)leaveModel();
       syncVisibility();syncExchange();
     },{signal});

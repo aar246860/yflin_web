@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import CinemaPlate from "../../components/CinemaPlate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -13,13 +14,13 @@ const notes = (await getCollection("field-notes", ({ data }) => !data.draft)).so
   description="Short concept papers for non-instantaneous aquifer response problems in pumping tests, thermal response tests, and subsurface energy decisions."
   current="field-notes"
 >
-  <section class="shell section">
+  <CinemaPlate scene="updates">
     <span class="eyebrow">Research notes</span>
     <h1>Short concept papers for non-instantaneous aquifer response problems.</h1>
     <p class="lede">
       These notes explain how flux-gradient asynchrony, delayed hydraulic response, transformation uncertainty, and thermal interpretation connect to engineering decisions.
     </p>
-  </section>
+  </CinemaPlate>
   <section class="shell section">
     <ol class="note-timeline">
       {notes.map(({id,data}) => <li>
