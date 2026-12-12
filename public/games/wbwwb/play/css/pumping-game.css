@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --paper: #f7f4e9;
-  --paper-bright: #fffdf6;
-  --canvas-background: #c6d7cb;
-  --mineral: #dce7d7;
-  --mineral-deep: #a8bea4;
-  --ink: #17332f;
-  --ink-soft: #405c56;
-  --teal: #087b79;
-  --teal-dark: #075d5b;
+  --paper: #f1f5f6;
+  --paper-bright: #fcfdfe;
+  --canvas-background: #c5d8e1;
+  --mineral: #e0e9ee;
+  --mineral-deep: #a8becb;
+  --ink: #10212d;
+  --ink-soft: #405869;
+  --teal: #046885;
+  --teal-dark: #105271;
   --brick: #9a493b;
   --ochre: #a66c16;
   --line: #91a59b;
@@ -29,7 +29,7 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --radius: 0.5rem;
+  --radius: 0.24rem;
   --shadow: 0 1.25rem 3rem rgba(23, 51, 47, 0.14);
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
@@ -231,7 +231,7 @@ p {
 
 .mode-card input:checked + span {
   border-color: var(--teal);
-  box-shadow: inset 0.35rem 0 0 var(--teal);
+  box-shadow: inset 0 0 0 0.1rem var(--teal);
 }
 
 .mode-card input:focus-visible + span {
@@ -372,7 +372,7 @@ p {
 .crew-button[aria-pressed="true"],
 .target-button[data-complete="true"] {
   border-color: var(--teal);
-  box-shadow: inset 0.35rem 0 0 var(--teal);
+  box-shadow: inset 0 0 0 0.1rem var(--teal);
 }
 
 .target-button:disabled {
@@ -492,35 +492,35 @@ p {
 .crew-button[aria-pressed="true"] {
   border-color: var(--teal-dark);
   background: var(--mineral);
-  box-shadow: inset 0.35rem 0 0 var(--teal);
+  box-shadow: inset 0 0 0 0.1rem var(--teal);
 }
 
 .crew-button[data-visual-state="walking"] {
   border-color: var(--ochre);
   border-style: dashed;
-  box-shadow: inset 0.35rem 0 0 var(--ochre);
+  box-shadow: inset 0 0 0 0.1rem var(--ochre);
 }
 
 .crew-button[data-visual-state="task"] {
   border-color: var(--ochre);
   background: var(--mineral);
   box-shadow:
-    inset 0.35rem 0 0 var(--ochre),
-    inset 0 0 0 0.12rem var(--paper-bright);
+    inset 0 0 0 0.1rem var(--ochre),
+    inset 0 0 0 0.18rem var(--paper-bright);
 }
 
 .crew-button[data-visual-state="complete"] {
   border-color: var(--teal);
   border-style: double;
   background: var(--mineral);
-  box-shadow: inset 0.35rem 0 0 var(--teal);
+  box-shadow: inset 0 0 0 0.1rem var(--teal);
 }
 
 .crew-button[data-visual-state="error"] {
   border-color: var(--brick);
   border-style: dashed;
   background: var(--paper-bright);
-  box-shadow: inset 0.35rem 0 0 var(--brick);
+  box-shadow: inset 0 0 0 0.1rem var(--brick);
 }
 
 .crew-button[data-visual-state="complete"] .crew-state-label {
@@ -533,7 +533,7 @@ p {
 
 .target-button[data-valid="true"] {
   border-color: var(--ochre);
-  box-shadow: inset 0.35rem 0 0 var(--ochre);
+  box-shadow: inset 0 0 0 0.1rem var(--ochre);
 }
 
 .target-button[data-complete="true"] {
@@ -580,7 +580,7 @@ p {
 .compact-choice:has(input:checked),
 .check-row:has(input:checked) {
   background: var(--mineral);
-  box-shadow: inset 0.25rem 0 0 var(--teal);
+  box-shadow: inset 0 0 0 0.1rem var(--teal);
 }
 
 .notebook-card {
@@ -920,6 +920,7 @@ button:disabled {
   .masthead h1 {
     font-size: var(--type-hero-mobile);
     line-height: 1;
+    text-wrap: wrap;
   }
 
   .mode-grid,

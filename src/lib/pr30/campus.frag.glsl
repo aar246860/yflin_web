@@ -32,7 +32,9 @@ varying vec2 coords;
       float tone=clamp(pow(l,.40)*exposure,0.,1.);
       vec3 frost=mix(vec3(.045,.074,.135),vec3(.94,.977,1.),tone);
       color=mix(frost,src.rgb,.07);
-      color+=max(a-surround,0.)*vec3(.30,.61,.79);
+      float rim = pow(clamp(1.-abs(dot(normalize(vec3(drift,1.)),vec3(0.,0.,1.))),0.,1.),2.);
+      color+=max(a-surround,0.)*vec3(.30,.61,.79)*(1.+rim);
+      color*=1.-.085*dot(coords-.5,coords-.5);
       color=mix(color,vec3(.36,.81,1.),halo/max(.001,halo+a));
     #endif
     float contact=smoothstep(0.,.029,coords.y);

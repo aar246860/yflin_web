@@ -160,16 +160,17 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(),
     model = new T.Group();
-  scene.background = new T.Color("#0f1119");
+  scene.background = new T.Color("#091621");
+  scene.fog = new T.Fog(0x0e202b, 7.25, 11.85);
   const crystal = crystalMap();
   const reflections = studioReflections(renderer);
   scene.environment = reflections.texture;
-  scene.environmentIntensity = 0.29;
+  scene.environmentIntensity = 0.19;
   const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 35);
   let film: ReturnType<typeof postFX> | undefined;
-  const key = new T.DirectionalLight(0xdaf1ff, 0.87);
-  key.position.set(-3, 6, 4);
-  key.shadow.mapSize.set(512, 512);
+  const key = new T.DirectionalLight(0xe3edf1, 1.0);
+  key.position.set(4.05, 6.35, 1.95);
+  key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, {
     left: -3.2,
     right: 3.2,
@@ -180,9 +181,9 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   });
   key.shadow.normalBias = 0.012;
   key.shadow.bias = -0.00035;
-  const edge = new T.DirectionalLight(0x74cfff, 1.97);
-  edge.position.set(4, 4, -3);
-  scene.add(model, key, edge, new T.HemisphereLight(0xe2f5ff, 0x486582, 0.18));
+  const edge = new T.DirectionalLight(0xc5dbe4, 1.32);
+  edge.position.set(-3.05, 4.15, -7.1);
+  scene.add(model, key, edge, new T.HemisphereLight(0xe2f5ff, 0x486582, 0.078));
 
   function mesh(
     geometry: T.BufferGeometry,
@@ -334,7 +335,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     spine.position.z = 0.105 * Math.sin((i * Math.PI) / 2);
   }
   const light = new T.MeshBasicMaterial({
-    color: new T.Color(0x8eeaff).multiplyScalar(1.8),
+    color: new T.Color(0xc5e3ea).multiplyScalar(1.1),
     toneMapped: false,
   });
   torus(bore, 0.033, steel, 0, head);
@@ -414,7 +415,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
       unit(elapsed / arrival) ** 1.8,
     );
     rim.opacity = age < 0 ? 0 : 1 - unit(age / beat.ring);
-    rim.color.setHex(age < beat.flash ? 0xffffff : 0x65dfff);
+    rim.color.setHex(age < beat.flash ? 0xffffff : 0xa7ccd8);
     ring.scale.setScalar(1 + 1.15 * snap(age / beat.ring));
     const lagged = unit((ms - arrival - 95) / 820);
     paths.forEach((path, i) =>
@@ -464,11 +465,13 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    const half = Math.max(1.93, (2.56 * h) / w);
+    // Crop along the formation, with the active well rising behind the title.
+    const half = w < h ? 1.42 : 1.29;
+    const centre = w < h ? 0 : -.39 * half * w / h;
     camera.top = half;
     camera.bottom = -half;
-    camera.right = (half * w) / h;
-    camera.left = -camera.right;
+    camera.right = centre+(half*w)/h;
+    camera.left = centre-(half*w)/h;
     camera.updateProjectionMatrix();
     const cap = stagePixelRatioCap();
     const ratio = Math.min(devicePixelRatio, cap);

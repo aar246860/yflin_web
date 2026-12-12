@@ -3,7 +3,7 @@ import { mountCinema } from "./home-cinema";
 export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
   mountCinema(root, signal);
   const videos = [...root.querySelectorAll<HTMLVideoElement>("video[data-preview]")];
-  if (!videos.length) return;
+  if (!videos.length && !root.querySelector("[data-sci]")) return;
   const centered = new Set<Element>();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(pointer: coarse)");
@@ -35,8 +35,8 @@ export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
   }
 
   function sync() {
-    toggle.hidden = reduce.matches;
-    if (paused || signal.aborted || reduce.matches || document.hidden || dialogs.some(d => d.open)) return select();
+    toggle.hidden = reduce.matches && !root.querySelector("[data-sci]");
+    if (paused || signal.aborted || reduce.matches || document.hidden || root.hasAttribute("data-science-active") || dialogs.some(d => d.open)) return select();
     if (touch.matches) {
       return select(videos.find(video => centered.has(video)));
     }
@@ -92,9 +92,12 @@ export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
   toggle.addEventListener("click", () => {
     paused = !paused;
     toggle.textContent = paused ? "Resume previews" : "Pause previews";
+    root.toggleAttribute("data-preview-paused", paused);
+    root.dispatchEvent(new Event("previews-change"));
     sync();
   }, { signal });
   root.addEventListener("click", sync, { signal });
+  root.addEventListener("science-playback", sync, {signal});
   for (const dialog of dialogs) dialog.addEventListener("close", sync, { signal });
   document.addEventListener("visibilitychange", sync, { signal });
   reduce.addEventListener("change", sync, { signal });

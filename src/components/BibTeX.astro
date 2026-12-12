@@ -33,6 +33,7 @@ const { paper, compact } = Astro.props;
         try {
           await navigator.clipboard.writeText(code.textContent);
           button.textContent = "Copied";
+          button.dispatchEvent(new Event("instrument-lock", { bubbles: true }));
           status.textContent = "BibTeX copied.";
           timer = window.setTimeout(() => {
             button.textContent = "Copy BibTeX";

@@ -515,11 +515,7 @@ img {
   position: relative;
 }
 
-.research-hero::before {
-  background:
-    linear-gradient(90deg, rgb(var(--text-rgb) / 0.045) 1px, transparent 1px),
-    linear-gradient(180deg, rgb(var(--text-rgb) / 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+.research-home .research-hero::before {
   content: "";
   inset: 0;
   mask-image: linear-gradient(180deg, black, transparent 78%);
@@ -3786,7 +3782,7 @@ img {
 .necessity-checker__disclaimer,
 .service-note {
   background: rgb(var(--surface-rgb) / 0.78);
-  border-left: 3px solid var(--signal-measured);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
   font-size: 0.92rem;
   padding: 0.85rem 0.95rem;
@@ -5404,7 +5400,7 @@ body.stanford-group-site main {
   }
 
   .research-hero__panel [data-slot="card-content"] > p {
-    display: none;
+    display: block;
   }
 
   .research-hero__visual {

@@ -5,6 +5,8 @@ import "../styles/juice.css";
 import VideoTile from "../components/home/VideoTile.astro";
 import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
+import MineralFilms from "../components/home/MineralFilms.astro";
+import "../styles/section-films.css";
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -87,11 +89,11 @@ const homeSchema = [
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <p class="home-kicker">Groundwater hydraulics</p>
           <h2 id="programs-title">Research themes</h2>
         </div>
         <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts <span aria-hidden="true">→</span></a>
       </div>
+      <MineralFilms />
       <div class="home-program-list">
         {researchPrograms.map((program) => (
           <article class={`home-program home-program--${program.tone}`} id={program.id}>
@@ -132,7 +134,6 @@ const homeSchema = [
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <p class="home-kicker">Papers with visual explanations</p>
           <h2 id="outputs-title">Selected publications</h2>
           <p>Several papers include a short video on the study methods and results.</p>
         </div>
@@ -159,7 +160,14 @@ const homeSchema = [
             </div>
             {publication && (() => {
               const visual = getVisualStatus(publication);
-              return visual.kind === "available" && visual.film ? (
+              return publication.id === "2025-07-8" ? (
+                <figure class="home-publication-list__visual">
+                  <a class="cinema-tile" href={withBase("/publications/#study-2025-07-8")}>
+                    <img src={withBase("/media/home-cinema/freshwater-lens.webp")} width="800" height="450" loading="lazy" alt="Explore an island freshwater lens" />
+                    <span class="cinema-tile__duration">Interactive study</span>
+                  </a>
+                </figure>
+              ) : visual.kind === "available" && visual.film ? (
                 <figure class="home-publication-list__visual">
                   <VideoTile src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
                     artwork={publication.id === "2026-01-2" ? "grout" : publication.id === "2026-01-3" ? "lag-times" : "freshwater-lens"}
@@ -185,7 +193,6 @@ const homeSchema = [
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <p class="home-kicker">People and practice</p>
           <h2 id="team-title">People</h2>
         </div>
         <a class="home-text-link" href={withBase("/team/")}>Meet the people <span aria-hidden="true">→</span></a>
@@ -226,7 +233,6 @@ const homeSchema = [
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <p class="home-kicker">Updates</p>
           <h2 id="notes-title">Research notes</h2>
         </div>
         <a class="home-text-link" href={withBase("/field-notes/")}>Read all notes <span aria-hidden="true">→</span></a>
@@ -249,7 +255,6 @@ const homeSchema = [
   <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
     <div class="home-shell home-collaborate__grid">
       <div>
-        <p class="home-kicker">Collaboration</p>
         <h2 id="collaborate-title">Collaborate with us</h2>
         <p>
           We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
@@ -259,6 +264,9 @@ const homeSchema = [
       <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
         <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
         <canvas aria-hidden="true"></canvas>
+        <figcaption class="exchange-credit">Conceptual 3D visualization
+          <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
+        </figcaption>
       </figure>
     </div>
   </section>

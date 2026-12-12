@@ -46,6 +46,8 @@
 }
 
 .official-scoreboard {
+  container-type:inline-size;
+  gap:1rem;
   align-self: stretch;
   background: rgb(24 38 49 / 0.92);
   border: 1px solid var(--game-line);
@@ -71,7 +73,7 @@
 .official-scoreboard strong {
   color: var(--game-signal);
   font-family: var(--font-mono);
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(1.75rem, 15cqw, 4.25rem);
 }
 
 .official-scoreboard div:last-of-type strong {

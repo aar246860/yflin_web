@@ -226,7 +226,18 @@ const steps = [
       const threshold = root.querySelector("[data-scroll-threshold]");
       const steps = [...root.querySelectorAll("[data-scroll-step]")];
       const paths = [theis, ldl, observed].filter(Boolean);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const refresh = () => {
+        scrollStoryDisposers.get(root)?.();
+        initScientificScrollStories();
+      };
+      motion.addEventListener("change", refresh);
+      const cleanup = () => {
+        motion.removeEventListener("change",refresh);
+        initializedScrollStories.delete(root);
+        scrollStoryDisposers.delete(root);
+      };
+      scrollStoryDisposers.set(root, cleanup);
 
       theis?.setAttribute("d", pathFor(rows, "theisNorm"));
       ldl?.setAttribute("d", pathFor(rows, "ldlNorm"));
@@ -237,7 +248,7 @@ const steps = [
       gsap.set([theis, ldl, band, threshold], { opacity: 0 });
       gsap.set(steps.slice(1), { opacity: 0.44 });
 
-      if (reduce) {
+      if (motion.matches) {
         paths.forEach((path) => {
           path.style.strokeDashoffset = "0";
         });
@@ -259,8 +270,7 @@ const steps = [
       scrollStoryDisposers.set(root, () => {
         timeline.scrollTrigger?.kill();
         timeline.kill();
-        initializedScrollStories.delete(root);
-        scrollStoryDisposers.delete(root);
+        cleanup();
       });
 
       timeline

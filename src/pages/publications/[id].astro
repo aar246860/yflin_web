@@ -1,5 +1,10 @@
 ---
 import BibTeX from "../../components/BibTeX.astro";
+import PaperPlate from "../../components/PaperPlate.astro";
+import SciAnimStage from "../../components/SciAnimStage.astro";
+import {lookup} from "../../lib/sci/lab/registry";
+import VideoDialog from "../../components/home/VideoDialog.astro";
+import { isPilot } from "../../lib/sci/catalog";
 import { citationAuthors } from "../../lib/bibtex";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import papers from "../../data/publications.generated.json";
@@ -13,6 +18,9 @@ export function getStaticPaths() {
 }
 
 const { paper, publication } = Astro.props;
+const interactive = isPilot(paper.id)||!!lookup(paper.id);
+const index = papers.findIndex(p => p.id === paper.id);
+const adjacent = [papers.at(index - 1)!, papers[(index + 1) % papers.length]];
 const authors = citationAuthors(paper.authors);
 const doiUrl = paper.publicRecord;
 const { film } = getVisualStatus(paper);
@@ -41,14 +49,25 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   </Fragment>
   <article class="publication-feature">
     <header class="shell feature-header">
+      <div class="paper-heading" data-long={paper.title.en.length > 140 ? "" : undefined}>
       <a class="back-link" href={withBase("/publications/")}>Publications</a>
       <span class="eyebrow">{publication ? "Representative publication" : "Journal article"}</span>
-      <h1>{paper.title.en}</h1>
+      <h1 id="paper-title">{paper.title.en}</h1>
       <p class="lede">{authors.join(", ")} · {paper.venue} · {paper.year}</p>
       <a class="doi-link" href={doiUrl} rel="external">DOI {paper.doi}</a>
       <BibTeX {paper} />
+      </div>
+      <PaperPlate id={paper.id} />
     </header>
 
+    {interactive && <div class="shell sci-detail" data-publication-hub data-study-detail>
+      <div class="study-switch">
+        <a href="#paper-title">Paper details</a>
+        <button type="button" data-preview-toggle hidden>Pause previews</button>
+      </div>
+      <SciAnimStage {paper} detail />
+      <VideoDialog />
+    </div>}
     {publication ? <div class="shell feature-grid">
       <div class="feature-main">
         <section aria-labelledby="question-heading">
@@ -83,7 +102,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <h2 id="result-heading">{publication.resultHeading}</h2>
           <p>{publication.result}</p>
         </section>
-        {film ? (
+        {interactive ? null : film ? (
           <section aria-labelledby="video-heading">
             <span class="section-label">Video</span>
             <h2 id="video-heading">Animated research summary</h2>
@@ -118,9 +137,35 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <p>{getPublicationVenue(paper)}</p>
       {dates.map((date) => <p>{date.label}: <time datetime={date.dateTime}>{date.value}</time></p>)}
     </div>}
+    {!publication&&!interactive&&film&&<section class="shell">
+      <h2>Original MP4</h2>
+      <video style="margin-bottom:3rem" controls preload="none" poster={withBase(film.poster)} width="1280" height="720">
+        <source src={withBase(film.video)} type="video/mp4" />
+        {film.captions&&<track kind="captions" src={withBase(film.captions)} srclang="en" label="English captions" default />}
+      </video>
+    </section>}
+    <nav class="shell paper-pager" aria-label="Browse publications">
+      {adjacent.map((p,i) => <a href={withBase("/publications/" + (getPublicationFeature(p)?.id ?? p.id) + "/")}>
+        <span>{i ? "Next paper →" : "← Previous paper"} · {p.year}</span>
+        {p.title.en}
+      </a>)}
+    </nav>
   </article>
 </BaseLayout>
 
+<script>
+  import {mountPublicationHub} from "../../lib/publication-previews";
+  function initDetail(){
+    const root=document.querySelector<HTMLElement>("[data-study-detail]");
+    if(!root||root.dataset.bound)return;
+    root.dataset.bound="1";
+    const controller=new AbortController();
+    mountPublicationHub(root,controller.signal);
+    document.addEventListener("astro:before-swap",()=>controller.abort(),{once:true});
+  }
+  document.addEventListener("astro:page-load",initDetail);
+  initDetail();
+</script>
 <style>
   .publication-feature { padding-bottom: var(--space-20); }
   .feature-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-12); }

@@ -97,7 +97,6 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
 </section>
 
 <script>
-  const checkerRoots = document.querySelectorAll("[data-necessity-checker]");
 
   const boundaryWeights = { fast: 0.25, moderate: 0.9, slow: 1.5 };
   const mismatchWeights = { low: 0.2, medium: 1.1, high: 2.2 };
@@ -187,11 +186,13 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
     root.querySelector('[data-result="explanation"]').textContent = result.explanation;
   }
 
-  checkerRoots.forEach((root) => {
+  document.addEventListener("astro:page-load", () => {
+  document.querySelectorAll("[data-necessity-checker]").forEach((root) => {
     root.querySelectorAll("[data-input]").forEach((input) => {
       input.addEventListener("input", () => updateChecker(root));
       input.addEventListener("change", () => updateChecker(root));
     });
     updateChecker(root);
+  });
   });
 </script>

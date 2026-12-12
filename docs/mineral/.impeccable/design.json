@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T09:43:55.117Z",
+  "title": "Design System: Lin Groundwater Hydraulics Group",
+  "extensions": {
+    "colorMeta": {
+      "on-stage-accent": {
+        "role": "primary",
+        "displayName": "Registration cyan",
+        "canonical": "#96ebfa",
+        "tonalRamp": [
+          "oklch(15% 0.0203 210)",
+          "oklch(26% 0.044 210)",
+          "oklch(38% 0.0686 210)",
+          "oklch(49% 0.0821 210)",
+          "oklch(61% 0.0847 210)",
+          "oklch(72% 0.0754 210)",
+          "oklch(84% 0.0567 210)",
+          "oklch(95% 0.0203 210)"
+        ]
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Link blue",
+        "canonical": "#105271",
+        "tonalRamp": [
+          "oklch(15% 0.0194 235)",
+          "oklch(26% 0.0419 235)",
+          "oklch(38% 0.0653 235)",
+          "oklch(49% 0.0782 235)",
+          "oklch(61% 0.0807 235)",
+          "oklch(72% 0.0718 235)",
+          "oklch(84% 0.054 235)",
+          "oklch(95% 0.0194 235)"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#091621",
+        "tonalRamp": [
+          "oklch(15% 0.007 246)",
+          "oklch(26% 0.0151 246)",
+          "oklch(38% 0.0235 246)",
+          "oklch(49% 0.0281 246)",
+          "oklch(61% 0.029 246)",
+          "oklch(72% 0.0258 246)",
+          "oklch(84% 0.0194 246)",
+          "oklch(95% 0.007 246)"
+        ]
+      },
+      "stage-raised": {
+        "role": "neutral",
+        "displayName": "Raised graphite",
+        "canonical": "#132a3a",
+        "tonalRamp": [
+          "oklch(15% 0.01 241)",
+          "oklch(26% 0.0216 241)",
+          "oklch(38% 0.0337 241)",
+          "oklch(49% 0.0404 241)",
+          "oklch(61% 0.0416 241)",
+          "oklch(72% 0.037 241)",
+          "oklch(84% 0.0279 241)",
+          "oklch(95% 0.01 241)"
+        ]
+      },
+      "stage-edge": {
+        "role": "neutral",
+        "displayName": "Stage edge",
+        "canonical": "#597789",
+        "tonalRamp": [
+          "oklch(15% 0.0107 235)",
+          "oklch(26% 0.0232 235)",
+          "oklch(38% 0.0361 235)",
+          "oklch(49% 0.0432 235)",
+          "oklch(61% 0.0445 235)",
+          "oklch(72% 0.0396 235)",
+          "oklch(84% 0.0298 235)",
+          "oklch(95% 0.0107 235)"
+        ]
+      },
+      "on-stage": {
+        "role": "neutral",
+        "displayName": "Ice",
+        "canonical": "#f3f9fc",
+        "tonalRamp": [
+          "oklch(15% 0.0018 229)",
+          "oklch(26% 0.0039 229)",
+          "oklch(38% 0.0061 229)",
+          "oklch(49% 0.0073 229)",
+          "oklch(61% 0.0075 229)",
+          "oklch(72% 0.0067 229)",
+          "oklch(84% 0.0051 229)",
+          "oklch(95% 0.0018 229)"
+        ]
+      },
+      "on-stage-muted": {
+        "role": "neutral",
+        "displayName": "Silver blue",
+        "canonical": "#bbcfda",
+        "tonalRamp": [
+          "oklch(15% 0.0064 232)",
+          "oklch(26% 0.0138 232)",
+          "oklch(38% 0.0215 232)",
+          "oklch(49% 0.0258 232)",
+          "oklch(61% 0.0266 232)",
+          "oklch(72% 0.0236 232)",
+          "oklch(84% 0.0178 232)",
+          "oklch(95% 0.0064 232)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Mineral silver",
+        "canonical": "#f1f5f6",
+        "tonalRamp": [
+          "oklch(15% 0.0011 214)",
+          "oklch(26% 0.0023 214)",
+          "oklch(38% 0.0036 214)",
+          "oklch(49% 0.0043 214)",
+          "oklch(61% 0.0045 214)",
+          "oklch(72% 0.004 214)",
+          "oklch(84% 0.003 214)",
+          "oklch(95% 0.0011 214)"
+        ]
+      },
+      "page-depth": {
+        "role": "neutral",
+        "displayName": "Deep silver",
+        "canonical": "#e4ebee",
+        "tonalRamp": [
+          "oklch(15% 0.0021 225)",
+          "oklch(26% 0.0044 225)",
+          "oklch(38% 0.0069 225)",
+          "oklch(49% 0.0083 225)",
+          "oklch(61% 0.0085 225)",
+          "oklch(72% 0.0076 225)",
+          "oklch(84% 0.0057 225)",
+          "oklch(95% 0.0021 225)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Reading surface",
+        "canonical": "#fcfdfe",
+        "tonalRamp": [
+          "oklch(15% 0.0004 248)",
+          "oklch(26% 0.0009 248)",
+          "oklch(38% 0.0014 248)",
+          "oklch(49% 0.0017 248)",
+          "oklch(61% 0.0017 248)",
+          "oklch(72% 0.0015 248)",
+          "oklch(84% 0.0011 248)",
+          "oklch(95% 0.0004 248)"
+        ]
+      },
+      "surface-strong": {
+        "role": "neutral",
+        "displayName": "Print white",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10212d",
+        "tonalRamp": [
+          "oklch(15% 0.0078 241)",
+          "oklch(26% 0.0169 241)",
+          "oklch(38% 0.0263 241)",
+          "oklch(49% 0.0315 241)",
+          "oklch(61% 0.0325 241)",
+          "oklch(72% 0.0289 241)",
+          "oklch(84% 0.0218 241)",
+          "oklch(95% 0.0078 241)"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Prose",
+        "canonical": "#233b48",
+        "tonalRamp": [
+          "oklch(15% 0.009 233)",
+          "oklch(26% 0.0196 233)",
+          "oklch(38% 0.0305 233)",
+          "oklch(49% 0.0365 233)",
+          "oklch(61% 0.0376 233)",
+          "oklch(72% 0.0335 233)",
+          "oklch(84% 0.0252 233)",
+          "oklch(95% 0.009 233)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "#455b68",
+        "tonalRamp": [
+          "oklch(15% 0.0082 234)",
+          "oklch(26% 0.0177 234)",
+          "oklch(38% 0.0276 234)",
+          "oklch(49% 0.0331 234)",
+          "oklch(61% 0.0341 234)",
+          "oklch(72% 0.0304 234)",
+          "oklch(84% 0.0229 234)",
+          "oklch(95% 0.0082 234)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#8197a3",
+        "tonalRamp": [
+          "oklch(15% 0.0074 232)",
+          "oklch(26% 0.016 232)",
+          "oklch(38% 0.0249 232)",
+          "oklch(49% 0.0298 232)",
+          "oklch(61% 0.0307 232)",
+          "oklch(72% 0.0273 232)",
+          "oklch(84% 0.0206 232)",
+          "oklch(95% 0.0074 232)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening research question."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Field-note headline."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Standard paper title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs in field notes."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Home research and collaboration links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates, DOI links and metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 18px 46px -28px rgb(14 44 63 / .32)",
+        "purpose": "Paper plates and photographs."
+      },
+      {
+        "name": "masthead",
+        "value": "0 9px 24px -16px rgb(5 18 29 / .4)",
+        "purpose": "Separate the sticky header from reading pages."
+      },
+      {
+        "name": "menu",
+        "value": "0 24px 32px rgb(2 16 23 / .26)",
+        "purpose": "Anchor the open navigation menu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(.165,.84,.44,1)",
+        "purpose": "Control transitions."
+      },
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Page arrival and menu reveal."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(.7,0,.84,0)",
+        "purpose": "Page departure."
+      },
+      {
+        "name": "hold",
+        "value": "34ms",
+        "purpose": "Local pause after input."
+      },
+      {
+        "name": "flash",
+        "value": "92ms",
+        "purpose": "Initial pulse highlight."
+      },
+      {
+        "name": "ring",
+        "value": "260ms",
+        "purpose": "Pulse ring lifetime."
+      },
+      {
+        "name": "formation",
+        "value": "120ms",
+        "purpose": "Final camera handover interval."
+      },
+      {
+        "name": "drift-in",
+        "value": "360ms",
+        "purpose": "Page arrival when motion is enabled."
+      },
+      {
+        "name": "drift-out",
+        "value": "140ms",
+        "purpose": "Page exit when motion is enabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-navigation",
+        "value": "1120px"
+      },
+      {
+        "name": "single-column-paper",
+        "value": "900px"
+      },
+      {
+        "name": "arena-and-footer",
+        "value": "820px"
+      },
+      {
+        "name": "home-stack",
+        "value": "740px"
+      },
+      {
+        "name": "globe-stack",
+        "value": "720px"
+      },
+      {
+        "name": "narrow-headlines",
+        "value": "540px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Desktop links mark the current route with an underline.",
+      "html": "<nav class=\"ds-stage\" aria-label=\"Primary navigation\"><a href=\"/yflin_web/\">Home</a><a href=\"/yflin_web/projects/\">Projects</a><a aria-current=\"page\" href=\"/yflin_web/publications/\">Publications</a></nav>",
+      "css": ".ds-stage{background:var(--stage,#091621);color:var(--on-stage,#f3f9fc);padding:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.ds-stage a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.5rem clamp(.28rem,.53vw,.7rem);font:500 clamp(.78rem,.96vw,.92rem)/1.3 var(--font-sans,\"Inter Variable\", system-ui, sans-serif);text-decoration:none;color:var(--on-stage-muted,#bbcfda);position:relative}.ds-stage a::after{content:\"\";height:2px;background:var(--on-stage-accent,#96ebfa);position:absolute;inset:auto .5rem 1px;scale:0 1;transform-origin:left}.ds-stage a:is(:hover,:active,[aria-current]){color:var(--on-stage,#f3f9fc)}.ds-stage a:is(:hover,:active,[aria-current])::after{scale:1}.ds-stage a:focus-visible{outline:2px solid var(--on-stage-accent,#96ebfa);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-stage a::after{transition:scale .32s var(--ease,cubic-bezier(.16,1,.3,1))}}"
+    },
+    {
+      "name": "Explore the research",
+      "kind": "button",
+      "refersTo": "research-action",
+      "description": "Primary link to research projects.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-control\" href=\"/yflin_web/projects/\">Explore the research<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-stage{background:var(--stage,#091621);color:var(--on-stage,#f3f9fc);padding:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.ds-control{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.7rem;box-sizing:border-box;min-height:48px;padding:.6rem 1.15rem;border-radius:3px;border:1px solid transparent;font:550 .875rem/1.5 var(--font-sans,\"Inter Variable\", system-ui, sans-serif);text-decoration:none;color:var(--stage,#091621);background:var(--on-stage-accent,#96ebfa)}.ds-control:hover{background:var(--on-stage-accent,#96ebfa);color:var(--stage,#091621);border-color:transparent}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}@media(prefers-reduced-motion:no-preference){.ds-control:active{transform:translateY(2px) scale(.986)}}"
+    },
+    {
+      "name": "Discuss a collaboration",
+      "kind": "button",
+      "refersTo": "collaboration-action",
+      "description": "Secondary link to the collaboration page.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-control\" href=\"/yflin_web/collaborate/\">Discuss a collaboration</a></div>",
+      "css": ".ds-stage{background:var(--stage,#091621);color:var(--on-stage,#f3f9fc);padding:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.ds-control{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.7rem;box-sizing:border-box;min-height:48px;padding:.6rem 1.15rem;border-radius:3px;border:1px solid var(--stage-edge,#597789);font:550 .875rem/1.5 var(--font-sans,\"Inter Variable\", system-ui, sans-serif);text-decoration:none;color:var(--on-stage,#f3f9fc);background:transparent}.ds-control:hover{background:var(--on-stage-accent,#96ebfa);color:var(--stage,#091621);border-color:transparent}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}@media(prefers-reduced-motion:no-preference){.ds-control:active{transform:translateY(2px) scale(.986)}}"
+    },
+    {
+      "name": "Pulse Pumping",
+      "kind": "button",
+      "refersTo": "pulse",
+      "description": "Triggers a pumping pulse on the interactive cutaway.",
+      "html": "<div class=\"ds-stage\"><button type=\"button\" class=\"ds-control\"><i aria-hidden=\"true\"></i>Pulse Pumping</button></div>",
+      "css": ".ds-stage{background:var(--stage,#091621);color:var(--on-stage,#f3f9fc);padding:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.ds-control{display:flex;align-items:center;gap:.65rem;cursor:pointer;min-height:44px;padding:.65rem 1.15rem;border:1px solid var(--stage-edge,#597789);border-radius:99px;font:400 .76rem var(--font-mono,\"JetBrains Mono\", ui-monospace, monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--on-stage,#f3f9fc);background:var(--stage-raised,#132a3a)}.ds-control i{box-sizing:border-box;height:.65rem;width:.65rem;border-radius:50%;box-shadow:inset 0 0 0 2px var(--stage-raised,#132a3a);border:1px solid var(--on-stage-muted,#bbcfda);background:var(--on-stage-muted,#bbcfda)}.ds-control:hover i{background:var(--on-stage-accent,#96ebfa)}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}@media(prefers-reduced-motion:no-preference){.ds-control:active{transform:scale(.954)}}"
+    },
+    {
+      "name": "Globe topics",
+      "kind": "chip",
+      "refersTo": "topic-selected",
+      "description": "Selected and available paper groups with separate totals.",
+      "html": "<div class=\"ds-stage\" role=\"group\" aria-label=\"Highlight a research topic\"><button class=\"ds-control\" type=\"button\" aria-pressed=\"true\">Paper figures <small>48</small></button><button class=\"ds-control\" type=\"button\" aria-pressed=\"false\">All papers <small>49</small></button></div>",
+      "css": ".ds-stage{background:var(--stage,#091621);color:var(--on-stage,#f3f9fc);padding:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.ds-stage{gap:.38rem}.ds-control{cursor:pointer;min-height:44px;padding:.6rem .8rem;border-radius:4px;border:1px solid var(--stage-rule,rgb(190 223 242 / .23));color:inherit;background:none;font:500 .82rem/1.35 var(--font-sans,\"Inter Variable\", system-ui, sans-serif)}.ds-control[aria-pressed=true]{background:var(--on-stage-accent,#96ebfa);color:var(--stage,#091621);border-color:transparent}.ds-control small{font:400 .75rem var(--font-mono,\"JetBrains Mono\", ui-monospace, monospace);margin-left:.6em}.ds-control:hover{border-color:var(--on-stage-accent,#96ebfa);text-decoration:underline;text-underline-offset:.2rem}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}@media(prefers-reduced-motion:no-preference){.ds-control:active{transform:scale(.954)}}"
+    },
+    {
+      "name": "Paper stepper",
+      "kind": "custom",
+      "refersTo": "paper-stepper",
+      "description": "Navigation beside the position in the selected group.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-control\" type=\"button\" aria-label=\"Previous paper\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12H4m7-7-7 7 7 7\"/></svg></button><span>1 / 48</span><button class=\"ds-control\" type=\"button\" aria-label=\"Next paper\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-stage{background:var(--stage,#091621);color:var(--on-stage,#f3f9fc);padding:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.ds-stage{justify-content:center}.ds-stage span{min-width:6.5ch;text-align:center;font:400 .84rem/1.5 var(--font-mono,\"JetBrains Mono\", ui-monospace, monospace)}.ds-control{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;height:44px;width:44px;padding:.6rem .95rem;background:none;color:inherit;cursor:pointer;border:1px solid var(--stage-rule,rgb(190 223 242 / .23));border-radius:50%}.ds-control:hover{border-color:var(--on-stage-accent,#96ebfa)}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}@media(prefers-reduced-motion:no-preference){.ds-control:active{transform:scale(.954)}}"
+    },
+    {
+      "name": "Publication search",
+      "kind": "input",
+      "refersTo": "publication-search",
+      "description": "Labelled field in the publication index.",
+      "html": "<label class=\"ds-filter\">Search publications<input class=\"ds-control\" type=\"search\" placeholder=\"Title, author, journal, year or topic\" autocomplete=\"off\"></label>",
+      "css": ".ds-filter{display:grid;gap:.4rem;padding:clamp(.85rem,2vw,1.6rem);background:var(--page-depth,#e4ebee);color:var(--text,#10212d);font:400 .78rem/1.6 var(--font-mono,\"JetBrains Mono\", ui-monospace, monospace)}.ds-control{box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:.72rem;background:var(--surface-strong,#ffffff);color:var(--text,#10212d);border:1px solid var(--rule-strong,#8197a3);border-radius:3px;font:400 1rem var(--font-sans,\"Inter Variable\", system-ui, sans-serif)}.ds-control:is(:hover,:active){caret-color:var(--action-ink,#105271)}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}"
+    },
+    {
+      "name": "Copy BibTeX",
+      "kind": "button",
+      "refersTo": "copy-bibtex",
+      "description": "Copies the citation and reports the result beside the button.",
+      "html": "<div class=\"ds-citation\"><button class=\"ds-control\" type=\"button\">Copy BibTeX</button><span role=\"status\"></span></div>",
+      "css": ".ds-citation{padding:1rem;background:var(--page,#f1f5f6);color:var(--action-ink,#105271);font:400 .78rem/1.6 var(--font-mono,\"JetBrains Mono\", ui-monospace, monospace)}.ds-control{cursor:pointer;border:1px solid var(--rule-strong,#8197a3);background:transparent;color:var(--action-ink,#105271);border-radius:4px;padding:.65rem .84rem;min-width:8.2rem;min-height:44px;font:500 .84rem/1.2 var(--font-sans,\"Inter Variable\", system-ui, sans-serif)}.ds-control:is(:hover,:focus-visible){background:var(--action-ink,#105271);color:var(--surface,#fcfdfe)}.ds-control:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}@media(prefers-reduced-motion:no-preference){.ds-control:active{transform:scale(.954)}}"
+    },
+    {
+      "name": "Glossary entry",
+      "kind": "card",
+      "refersTo": "glossary-entry",
+      "description": "A definition and a related concept link from the glossary.",
+      "html": "<article class=\"ds-entry\"><h2>Lagging Darcy Law</h2><dl><dt>Definition</dt><dd>Lagging Darcy Law is a generalization of Darcy's law in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales.</dd></dl><a href=\"/yflin_web/concepts/lagging-theory/\">Lagging Theory</a></article>",
+      "css": ".ds-entry{display:grid;gap:1rem;padding:1.15rem;background:var(--surface,#fcfdfe);color:var(--text,#10212d);border:var(--rule-hair,1px solid rgb(20 60 83 / .19));border-radius:4px;font:400 1rem/1.5 var(--font-sans,\"Inter Variable\", system-ui, sans-serif)}.ds-entry:is(:hover,:focus-within){background:white;border-color:var(--action-ink,#105271)}.ds-entry h2{font:500 1.65rem/1.08 var(--font-serif,\"Newsreader Variable\", Georgia, serif);letter-spacing:-.028em;margin:0}.ds-entry dl{margin:0}.ds-entry dt{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.ds-entry dd{margin:.18rem 0 0;color:var(--text-muted,#455b68);line-height:1.65}.ds-entry a{justify-self:start;font:700 .73rem/1 var(--font-sans,\"Inter Variable\", system-ui, sans-serif);padding:.38rem .55rem;color:var(--text-muted,#455b68);border:1px solid var(--rule,#c4d1d7);border-radius:999px;text-decoration:none}.ds-entry a:is(:hover,:active){text-decoration:underline}.ds-entry a:focus-visible{outline:2px solid #0083bc;outline-offset:4px;box-shadow:0 0 0 4px #fbfdff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The aquifer cutaway",
+    "overview": "The opening question and the illuminated well share a graphite stage. Survey lines and registration marks frame the model. The pumping control leads into a four-step explanation of drawdown.\n\nSilver pages give papers, field notes and people room to read. The publication globe brings the dark stage back for browsing. Each selection pairs a study with its source, so the reader can inspect the original.\n\nThis specification supersedes the visual and motion instructions in the [root prototype notes](../../DESIGN.md). The research, attribution and privacy protections still apply. [BaseLayout.astro](../../src/layouts/BaseLayout.astro) loads the shared styles. [mineral.css](../../src/styles/mineral.css) sets the active interface values over the defaults in [tokens.css](../../src/styles/tokens.css) and [global.css](../../src/styles/global.css).",
+    "keyCharacteristics": [
+      "A single research question beside an operable cutaway.",
+      "Cyan controls on graphite, blue links on silver.",
+      "Flat reading pages with credited figures on white mounts."
+    ],
+    "rules": [
+      {
+        "name": "The Figure Rule",
+        "body": "Apply the interface palette to the frame. Preserve the source colors, axes, units, legend and labels inside it.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep all 49 studies reachable. The figure filter includes 48 studies. The remaining study, `2025-02-14`, carries an author-manuscript title block.",
+      "Do preserve the DOI, BibTeX, credits, source links and licenses supplied for each record.",
+      "Do keep keyboard and touch controls available and preserve the distinction between current members and graduates."
+    ],
+    "donts": [
+      "Don't present conceptual curves or simulated results as field observations.",
+      "Don't count the title block as a figure or replace a source plate with a stylized preview.",
+      "Don't expose private manuscripts, reviewer material, student records or internal notes."
+    ]
+  }
+}

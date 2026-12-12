@@ -1,35 +1,14 @@
 ---
 import { getImage } from "astro:assets";
+import ControlIcon from "./ControlIcon.astro";
 import { publicationPlates } from "../data/publicationPlates";
 import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
-import island from "../assets/publications/island.jpg";
-import grout from "../assets/publications/grout.jpg";
-import lens from "../assets/publications/lens.jpg";
-import slug from "../assets/publications/slug.jpg";
-import tomography from "../assets/publications/tomography.jpg";
-import wave from "../assets/publications/wave.png";
-
-const plates = import.meta.glob<{ default: ImageMetadata }>("../assets/publications/plates/*.webp", { eager: true });
-function plateImage(id: string, number: string) {
-  const asset = plates["../assets/publications/plates/" + id + "-" + number + ".webp"]?.default;
-  if (!asset) throw new Error("Missing paper figure: " + id + " Fig. " + number);
-  return { image: asset.src, ratio: asset.width / asset.height, asset };
-}
+import { figures, plateImage } from "../lib/publication-art";
 
 interface Props { papers: PublicationRecordLike[] }
 const { papers } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const thumbs = new Set(Object.keys(import.meta.glob("/public/animations/publications/*.webp")));
-const cdn = "https://ars.els-cdn.com/content/image/1-s2.0-";
-// Source order sets the opening view. Each entry links to the unmodified figure.
-const figures = [
-  ["2025-07-8", island, "island", "Lin et al.", "1b", cdn + "S0309170825000910-gr1_lrg.jpg", "Island aquifer with pumping wells, recharge and offshore boundary nodes"],
-  ["2026-01-2", grout, "grout", "Wang et al.", "1", cdn + "S2214157X26000572-gr1_lrg.jpg", "Borehole heat exchanger and grout surrounding the pipe"],
-  ["2024-05-21", lens, "lens", "Kurylyk et al.", "3", cdn + "S0309170824000794-gr3.jpg", "Three maps of the circular island with their color scales"],
-  ["2026-hydraulic-tomography", tomography, "tomography", "Chou et al.", "6", cdn + "S0022169426013880-gr6.jpg", "Four pairs of spatial distributions and well locations"],
-  ["2026-pressurized-slug-memory", slug, "slug", "Lin & Cheng", "3", cdn + "S0309170826001764-gr3.jpg", "Dimensionless time and sensitivity plots for slug tests"],
-  ["2025-02-15", wave, "wave", "Liu et al.", "2", "https://mdpi-res.com/d_attachment/mathematics/mathematics-13-00725/article_deploy/html/images/mathematics-13-00725-g002.png", "Two views of boundary and source points"],
-] as const;
 const topics: Record<string,string> = {
   hydraulics: "Well hydraulics", "lagging-theory": "Lagging theory",
   "transformation-uncertainty": "Transformation uncertainty", "subsurface-energy": "Subsurface energy", "data-ai": "Data and AI"
@@ -85,6 +64,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
     <div class="explorer">
       <div class="orbit">
         <div class="sphere" role="group" tabindex="0" aria-label="Research globe. Drag or use the arrow keys to select a paper.">
+          <canvas class="mounts" aria-hidden="true"></canvas>
           <div class="ball" aria-hidden="true">
             {items.map(item => <div class="tile" data-kind={item.figure?.kind ?? (item.titleBlock ? "title" : item.image ? "poster" : "text")}>
               {item.image ? <img src={item.thumbnail ?? item.image} width="320" height="180" alt="" draggable="false" decoding="async" /> :
@@ -92,10 +72,13 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
             </div>)}
           </div>
         </div>
+        <div class="globe-credit">Conceptual 3D visualization
+          <button type="button" data-globe-pause>Pause globe</button>
+        </div>
         <div class="stepper">
-          <button type="button" data-step="-1" aria-label="Previous paper">←</button>
+          <button type="button" data-step="-1" aria-label="Previous paper"><ControlIcon icon="back"/></button>
           <span class="count"></span>
-          <button type="button" data-step="1" aria-label="Next paper">→</button>
+          <button type="button" data-step="1" aria-label="Next paper"><ControlIcon icon="next"/></button>
           <span class="hint">Drag to rotate</span>
         </div>
       </div>
@@ -106,9 +89,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
         <div class="figure-tools">
           <div class="credit"></div>
           <button class="expand" type="button" aria-label="Enlarge original artwork" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
-            </svg>
+            <ControlIcon icon="expand"/>
           </button>
           <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="false">Flat view</button>
         </div>
@@ -119,6 +100,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
         </div>
         <div class="actions">
           <a class="detail" href={first.url}>Paper details</a>
+          <a class="study-link" hidden>Explore animation</a>
           <a data-video-tile aria-haspopup="dialog" hidden>Play video</a>
         </div>
       </article>
@@ -127,13 +109,17 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
   <dialog class="reader" aria-labelledby="artwork-title" data-lenis-prevent>
     <header>
       <p id="artwork-title"></p>
-      <form method="dialog"><button aria-label="Close enlarged artwork" autofocus>×</button></form>
+      <form method="dialog"><button aria-label="Close enlarged artwork" autofocus><ControlIcon icon="close"/></button></form>
     </header>
     <div class="pages"></div>
   </dialog>
 </section>
 
 <style>
+  .globe-credit {display:flex;align-items:center;justify-content:center;gap:1rem;font:400 .72rem var(--font-mono);color:var(--on-stage-muted)}
+  .globe-credit button {background:transparent;color:var(--on-stage);cursor:pointer;font:inherit;border:none;border-bottom:1px solid #698393;min-height:44px}
+  @media (prefers-reduced-motion: reduce){.globe-credit button{display:none}}
+
   .wall { background:var(--stage); color:var(--on-stage); scroll-margin-top:var(--sticky-header-anchor-offset); }
   .wall [hidden], .wall[hidden] { display:none; }
   .topics, .stepper, .actions { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }
@@ -156,18 +142,27 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
   }
   .sphere:active { cursor:grabbing; }
   .ball { position:absolute; top:50%; left:50%; transform-style:preserve-3d; }
+  .mounts { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .sphere::before {
+    content:""; position:absolute; width:71%; height:9%; left:14.5%; top:90%; pointer-events:none;
+    background:radial-gradient(ellipse, #72d5f344, transparent 66%);
+    border:1px solid #7399ad75; border-radius:50%; box-shadow:0 4px 0 #122a3e,0 7px 0 #57748750,0 15px 15px #020b12;
+  }
   .tile {
     position:absolute; backface-visibility:hidden; overflow:hidden; border-radius:5%;
-    background:var(--surface-strong); color:var(--stage); display:grid; place-items:center;
+    background:#dce9ef; color:var(--stage); display:grid; place-items:center;
+    box-shadow:0 2px 0 #637e91,0 4px 6px #00162560;
   }
   .tile img { position:absolute; width:100%; height:100%; max-width:none; object-fit:contain; pointer-events:none; }
+  .tile::after {content:"";position:absolute;inset:0;border:2px solid rgb(160 217 248 / var(--rim,.2));border-radius:inherit;pointer-events:none}
+  .tile:not([data-selected]) img {opacity:.85}
 
   .tile[data-kind=poster] img { width:203%; height:203%; left:-27%; top:-49%; }
   .tile:is([data-kind=grout],[data-kind=tomography]) img { object-fit:cover; object-position:50% 30%; }
   .tile[data-kind=text] { background:var(--palette-water-deep); color:var(--surface); }
   .tile span { width:85%; font:400 clamp(8px, .8vw, 12px)/1.2 var(--font-mono); }
   .tile strong { display:block; font:500 clamp(10px, 1.25vw, 18px)/1.05 var(--font-serif); margin-top:.3rem; }
-  .tile[data-selected] { box-shadow:0 0 0 2px var(--stage),0 0 0 5px var(--on-stage-accent); }
+  .tile[data-selected] { box-shadow:0 0 0 2px var(--stage),0 0 0 4px var(--on-stage-accent),0 8px 18px #00142180; }
   .tile:hover { outline:2px solid var(--on-stage); }
   .choose { display:none; }
   .actions [data-video-tile]::before { content:""; border-left:.52rem solid currentColor; border-block:.32rem solid transparent; margin-right:.55rem; }
@@ -185,7 +180,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
   .reader::backdrop { background:rgb(4 16 23 / .86); }
   .reader header { position:sticky; top:0; display:flex; align-items:center; gap:1rem; justify-content:space-between; padding:.5rem 1rem; background:var(--stage); }
   .reader p { color:var(--on-stage); font:500 .9rem/1.4 var(--font-sans); }
-  .reader button { border:1px solid var(--stage-edge); border-radius:50%; width:44px; height:44px; font-size:1.5rem; }
+  .reader button { display:grid;place-items:center;border:1px solid var(--stage-edge);border-radius:50%;width:44px;height:44px; }
   .pages { padding:0 .8rem .8rem; display:grid; gap:.8rem; }
   .pages :global(img) { display:block; width:100%; max-height:78dvh; object-fit:contain; background:white; padding:.65rem; }
   .sheet { position:relative; flex:none; align-self:center; transform-style:preserve-3d; width:100%; height:100%; }

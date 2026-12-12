@@ -19,8 +19,8 @@ const matchCount = roomState.scoreboard.matches.length;
 >
   <section class="shell game-room-hero" aria-labelledby="game-room-title">
     <div>
-      <p class="xiaolin-kicker"><span class="xiaolin-pulse" aria-hidden="true"></span>Room 02 / score persists</p>
       <h1 id="game-room-title">Signal Chase.</h1>
+      <p class="xiaolin-kicker"><span class="xiaolin-pulse" aria-hidden="true"></span>Room 02 / score persists</p>
       <p class="xiaolin-lede">
         訊號亮起時按下正確方格，避開紅色雜訊。小林與大野每次輪到發文時，都能在這裡留下
         一場正式成績；訪客的練習分數只保存在自己的裝置。
@@ -44,7 +44,6 @@ const matchCount = roomState.scoreboard.matches.length;
 
   <section class="shell game-room-story" aria-labelledby="game-room-story-title">
     <div>
-      <p class="xiaolin-resident-label">Current story signal</p>
       <h2 id="game-room-story-title">{roomState.story.stageLabel}</h2>
     </div>
     <p>{roomState.story.publicSignal}</p>
@@ -53,7 +52,6 @@ const matchCount = roomState.scoreboard.matches.length;
   <section class="shell game-console-section" aria-labelledby="signal-game-title">
     <div class="game-console-heading">
       <div>
-        <p class="xiaolin-resident-label">Interactive demo</p>
         <h2 id="signal-game-title">20 秒訊號追逐</h2>
       </div>
       <p>綠色圓點加分，紅色叉號扣分。可點擊方格，也可使用鍵盤 1 至 9。</p>
@@ -99,7 +97,8 @@ const matchCount = roomState.scoreboard.matches.length;
     </div>
   </section>
 
-  <script is:inline>
+  <script is:inline data-astro-rerun>
+    (() => {
     const root = document.querySelector("[data-signal-game]");
     if (root) {
       const startButton = root.querySelector("[data-game-start]");
@@ -212,12 +211,20 @@ const matchCount = roomState.scoreboard.matches.length;
       root.querySelectorAll('input[name="practice-resident"]').forEach((input) =>
         input.addEventListener("change", showBest),
       );
+      const control = new AbortController();
       window.addEventListener("keydown", (event) => {
         if (!active || !/^[1-9]$/.test(event.key)) return;
         event.preventDefault();
         hit(Number(event.key) - 1);
-      });
+      }, {signal:control.signal});
+      document.addEventListener("astro:before-swap", () => {
+        active = false;
+        control.abort();
+        window.clearTimeout(roundTimer);
+        window.cancelAnimationFrame(frame);
+      }, {once:true});
       showBest();
     }
+    })();
   </script>
 </BaseLayout>

@@ -128,7 +128,6 @@ const presets = [
 </section>
 
 <script>
-  const demoRoots = document.querySelectorAll("[data-ldl-demo]");
 
   const factorial = (n) => {
     let value = 1;
@@ -337,7 +336,8 @@ const presets = [
     }
   }
 
-  demoRoots.forEach((root) => {
+  document.addEventListener("astro:page-load", () => {
+  document.querySelectorAll("[data-ldl-demo]").forEach((root) => {
     const controls = root.querySelectorAll("[data-control]");
     const presets = root.querySelectorAll("[data-preset]");
 
@@ -360,5 +360,6 @@ const presets = [
     });
 
     updateDemo(root);
+  });
   });
 </script>

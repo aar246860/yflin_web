@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Button } from "@/components/starwind/button";
 import CollaborationModeCard from "../../components/research/CollaborationModeCard.astro";
 import ConferencePresence from "../../components/research/ConferencePresence.astro";
-import ResearchHero from "../../components/research/ResearchHero.astro";
+import CinemaPlate from "../../components/CinemaPlate.astro";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -16,24 +16,31 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   description="Collaborate with Ying-Fan Lin on aquifer-test residuals, TRT interpretation, transformation uncertainty, subsurface thermal systems, and shallow geothermal energy."
   current="collaborate"
 >
-  <ResearchHero
-    eyebrow="Collaboration modes"
-    title="Research collaboration"
-    lede="We welcome joint research on pumping and recovery tests, delayed hydraulic response, and heat transport in aquifers."
-    thesisTitle="What to include"
-    thesisBody="Describe the test conditions, the observations, and the question you would like to investigate. For a pumping test, include the pumping schedule and the drawdown and recovery data available."
-    actions={[
-      { href: "mailto:yflin1110@cycu.edu.tw?subject=Aquifer-test%20data%20and%20model%20brief", label: "Email a technical brief" },
-      { href: withBase("/services/groundwater-decision-reliability-audit/"), label: "Request a model-assumption audit", variant: "outline" },
-      { href: withBase("/publications/"), label: "Browse publications", variant: "outline" },
-    ]}
-    metrics={[
-      { value: "1", label: "test conditions", tone: "teal" },
-      { value: "2", label: "measured drawdown/recovery", tone: "field" },
-      { value: "3", label: "decision variable", tone: "brick" },
-    ]}
-    tags={["aquifer test interpretation", "drawdown/recovery", "TRT uncertainty", "hydro-mechanical coupling", "decision variables"]}
-  />
+  <CinemaPlate scene="collaborate">
+    <span class="eyebrow">Collaboration modes</span>
+    <h1>Research collaboration</h1>
+    <p>We welcome joint research on pumping and recovery tests, delayed hydraulic response, and heat transport in aquifers.</p>
+    <div class="research-hero__actions">
+      <a href={"mailto:yflin1110@cycu.edu.tw?subject=Aquifer-test%20data%20and%20model%20brief"}>Email a technical brief</a>
+      <a href={withBase("/services/groundwater-decision-reliability-audit/")}>Request a model-assumption audit</a>
+      <a href={withBase("/publications/")}>Browse publications</a>
+    </div>
+  </CinemaPlate>
+  <section class="shell brief-essentials">
+    <div>
+      <span class="eyebrow">Research focus</span>
+      <h2>What to include</h2>
+      <p>Describe the test conditions, the observations, and the question you would like to investigate. For a pumping test, include the pumping schedule and the drawdown and recovery data available.</p>
+    </div>
+    <div>
+      <ol>
+        <li><span>01</span> test conditions</li>
+        <li><span>02</span> measured drawdown/recovery</li>
+        <li><span>03</span> decision variable</li>
+      </ol>
+      <p class="brief-tags">aquifer test interpretation · drawdown/recovery · TRT uncertainty · hydro-mechanical coupling · decision variables</p>
+    </div>
+  </section>
 
   <section class="shell section" id="academic-research" aria-labelledby="academic-research-title">
     <div class="section-head">
@@ -90,3 +97,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
   <ConferencePresence />
 </BaseLayout>
+<style>
+  .brief-essentials{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-block:2.6rem}
+  .brief-essentials h2{margin:.75rem 0;font-size:clamp(2rem,3vw,3.1rem)}
+  .brief-essentials li{border-bottom:var(--rule-hair);padding:.68rem 0;list-style:none}
+  .brief-essentials li span{color:var(--action-ink);font:400 .87rem var(--font-mono);margin-right:1.5rem}
+  .brief-tags{font-size:.88rem;color:var(--text-muted);margin-top:1rem}
+  @media(max-width:740px){.brief-essentials{grid-template-columns:1fr}}
+</style>

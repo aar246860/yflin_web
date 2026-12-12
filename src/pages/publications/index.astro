@@ -1,5 +1,7 @@
 ---
 import ResearchGlobe from "../../components/ResearchGlobe.astro";
+import { experiments, lookup } from "../../lib/sci/lab/registry";
+import { isPilot } from "../../lib/sci/catalog";
 import PublicationVideoLink from "../../components/PublicationVideoLink.astro";
 import PublicationGallery from "../../components/PublicationGallery.astro";
 import VideoDialog from "../../components/home/VideoDialog.astro";
@@ -29,12 +31,11 @@ const retrospectivePublicationId = "2016-07-41";
   <div data-publication-hub>
     <header class="shell intro">
       <div>
-        <p class="index-label">Research library</p>
         <h1>Publications</h1>
       </div>
       <nav aria-label="Publication sections">
         <a href="#archive-title">Search all {allPublications.length} papers ↓</a>
-        <a href="#film-gallery">Featured videos</a>
+        <a href="#film-gallery">Interactive studies</a>
         <a href="#representative-papers">Representative papers</a>
         <a href="#rereview-title">Publication retrospective</a>
       </nav>
@@ -44,10 +45,10 @@ const retrospectivePublicationId = "2016-07-41";
     <section class="shell directory" aria-labelledby="archive-title">
       <h2 id="archive-title">Publication index</h2>
       <p>As of {publicationTally.asOf}, Ying-Fan Lin reports {publicationTally.published} published papers and {publicationTally.accepted} additional papers accepted for publication.</p>
-      <p>{companionCount} papers in the index have a companion video.</p>
+      <p>{experiments.length+3} interactive studies · {companionCount} companion videos. Select Explore animation to open a model.</p>
       <PublicationFilters years={[...new Set(allPublications.map(pub => pub.year))]} topics={topics} />
       <div data-publication-archive>
-        {allPublications.map(pub => {
+        {allPublications.map((pub, position) => {
           const feature = getPublicationFeature(pub);
           const companion = getCompanionFilm(pub);
           const visual = getVisualStatus(pub);
@@ -59,6 +60,7 @@ const retrospectivePublicationId = "2016-07-41";
               data-featured={feature ? "" : undefined} data-video={companion ? "" : undefined}
               data-search={[pub.title.en, pub.authors, pub.venue, pub.year, pub.primaryTheme, ...pub.secondaryTags].join(" ")}>
               <div class="index-label">
+                <span class="record-position">{String(position+1).padStart(2,"0")} / {allPublications.length}</span>
                 <time datetime={String(pub.year)}>{pub.year}</time>
                 <span>{pub.primaryTheme.replaceAll("-", " ")}</span>
               </div>
@@ -81,11 +83,12 @@ const retrospectivePublicationId = "2016-07-41";
               <div class="actions">
                 <div class="links">
                   {pub.publicRecord && <a href={pub.publicRecord} rel="external">DOI</a>}
+                  {(isPilot(pub.id)||lookup(pub.id)) && <a data-study-link={pub.id} href={(isPilot(pub.id)?"":details)+"#study-"+pub.id}>Explore animation</a>}
                   {visual.film && <PublicationVideoLink src={withMediaVersion(visual.film.video)}
                     title={pub.title.en} poster={withMediaVersion(visual.film.poster)}
                     captions={visual.film.captions && withMediaVersion(visual.film.captions)}
                     default={visual.film.id !== "2025-10-6"}>
-                    {companion ? "Play video" : "Play animation"}
+                    {isPilot(pub.id)||lookup(pub.id) ? "Original MP4" : companion ? "Play video" : "Play animation"}
                   </PublicationVideoLink>}
                 </div>
                 <BibTeX paper={pub} compact />

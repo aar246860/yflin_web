@@ -15,10 +15,11 @@ const labels: Record<string, string> = {
 <div class="current-roster">
   <Heading id="current-members-title">{zh ? "現任成員" : "Current members"}</Heading>
   <ul aria-labelledby="current-members-title">
-    {members.currentMembers.map(({ name, roleKey }) => (
+    {members.currentMembers.map(({ name, roleKey, focus }) => (
       <li>
         <strong>{zh ? name["zh-TW"] : name.en}{bilingual && <> <small lang={zh ? "en" : "zh-Hant"}>{zh ? name.en : name["zh-TW"]}</small></>}</strong>
         <span>{labels[roleKey]}</span>
+        {focus && <p>{focus[zh ? "zh-TW" : "en"]}</p>}
       </li>
     ))}
   </ul>

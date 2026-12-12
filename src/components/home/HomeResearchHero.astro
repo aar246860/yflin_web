@@ -4,18 +4,25 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <div class="home-hero-system">
-<section class="research-hero" aria-labelledby="home-title">
+<section class="research-hero film-stage" aria-labelledby="home-title">
   <figure class="research-hero__media specimen" data-diorama>
-    <img class="specimen__still" src={withBase("/media/home-cinema/aquifer-specimen.webp")} width="685" height="540" fetchpriority="high" alt="Cutaway of a pumping well, aquifer strata, and the piezometric surface above the well screen." />
-    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster={withBase("/media/home-cinema/aquifer-specimen.webp")} data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
+    <img class="specimen__still" src={withBase("/media/mineral/aquifer.webp")} width="1440" height="900" fetchpriority="high" alt="A stainless steel well screen extends through the rippling water surface into fractured rock. Copper heat exchanger pipes are visible behind it." />
+    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
+      poster={withBase("/media/mineral/aquifer.webp")} data-src={withBase("/media/mineral/aquifer.webm")} data-mp4={withBase("/media/mineral/aquifer.mp4")}></video>
     <canvas aria-hidden="true"></canvas>
+    <figcaption class="specimen-key">
+      <span>Conceptual 3D visualization</span>
+    </figcaption>
+    <div class="film-controls">
     <button class="specimen__pulse" type="button" aria-label="Pulse Pumping"><i aria-hidden="true"></i>Pulse Pumping</button>
+    <button type="button" class="film-back" hidden>Return to film</button>
+    <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
+    </div>
   </figure>
 
   <div class="home-shell research-hero__content">
     <div class="research-hero__copy">
-      <p class="research-hero__kicker">Groundwater research</p>
-      <h1 id="home-title">Lin Groundwater <em>Hydraulics</em> Group</h1>
+      <h1 id="home-title">How does <em>groundwater</em> <span>respond to</span> pumping?</h1>
       <p class="research-hero__lede">
         We develop analytical solutions and use numerical models and field observations to study groundwater flow and heat transport.
       </p>
@@ -28,14 +35,15 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         </a>
       </div>
       <p class="research-hero__note">
-        Directed by Ying-Fan Lin
+        Lin Groundwater Hydraulics Group · Directed by Ying-Fan Lin
       </p>
     </div>
 
   </div>
+  <a class="scroll-index" href="#pump-response">Scroll to explore <svg width="16" height="21" viewBox="0 0 16 21" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6"/></svg></a>
 </section>
 
-<section class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
+<section id="pump-response" class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
   <div class="home-shell hydraulic-trace-band__inner">
     <div class="hydraulic-trace__heading">
       <p>Aquifer response</p>

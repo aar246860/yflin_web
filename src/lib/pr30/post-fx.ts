@@ -13,7 +13,7 @@ export function postFX(
   const composer = new EffectComposer(renderer);
   let pixelRatio = renderer.getPixelRatio();
   const base = new RenderPass(scene, camera);
-  const glow = new UnrealBloomPass(new T.Vector2(360, 200), 0.25, 0.36, 0.85);
+  const glow = new UnrealBloomPass(new T.Vector2(360, 200), 0.09, 0.26, 0.93);
   const highPass = glow.materialHighPassFilter;
   highPass.fragmentShader = highPass.fragmentShader.replace(
     "float v = luminance( texel.xyz );",
@@ -25,7 +25,7 @@ export function postFX(
   const film = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null },
-      paper: { value: new T.Color("#0f1119") },
+      paper: { value: new T.Color("#0b1822") },
     },
     vertexShader:
       "varying vec2 uv0;void main(){uv0=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
@@ -35,9 +35,15 @@ export function postFX(
     float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;
     gl_FragColor=vec4(c,1.);
     #include <tonemapping_fragment>
-    gl_FragColor.rgb=mix(paper,gl_FragColor.rgb,mask);
+    vec2 xy=uv0-.5;
+    float r=length(xy*vec2(.98,1.14));
+    float halo=1.-smoothstep(.16,.54,r);
+    float f=length(xy*vec2(1.,1.28))+.013*sin(21.*xy.x+4.*xy.y);
+    float isoline=1.-smoothstep(.01,.01+fwidth(f)*83.,abs(sin(83.*f)));
+    vec3 field=paper+vec3(.009,.024,.038)*halo*(.63+.32*isoline);
+    gl_FragColor.rgb=mix(field,gl_FragColor.rgb,mask);
     #include <colorspace_fragment>
-    gl_FragColor.rgb+=mask*(grain*.009-dot(uv0-.5,uv0-.5)*.09);}`,
+    gl_FragColor.rgb+=grain*.012*halo-mask*dot(xy,xy)*.07;}`,
   });
   composer.addPass(base);
   composer.addPass(glow);

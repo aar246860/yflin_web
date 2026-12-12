@@ -1,40 +1,10 @@
-import { beat, snap } from "../utils/juice.js";
+import { snap } from "../utils/juice.js";
 
 export function mountTactileUI(
   root: HTMLElement,
   reduced: MediaQueryList,
   signal: AbortSignal,
 ) {
-  let pressed: HTMLElement | undefined,
-    settle: Animation | undefined,
-    release = 0;
-  function clear() {
-    clearTimeout(release);
-    pressed?.classList.remove("is-hit");
-    settle?.cancel();
-  }
-  root.addEventListener(
-    "click",
-    (e) => {
-      if (!(e.target instanceof Element)) return;
-      const target = e.target.closest<HTMLElement>(
-        "button,.home-button,.research-hero__button,[data-video-tile]",
-      );
-      if (!target || reduced.matches) return;
-      clear();
-      pressed = target;
-      target.classList.add("is-hit");
-      settle = target.animate(
-        [{ transform: "translateY(5px)" }, { transform: "translateY(0)" }],
-        { duration: 125, easing: "cubic-bezier(.16,1,.3,1)" },
-      );
-      release = window.setTimeout(
-        () => target.classList.remove("is-hit"),
-        beat.flash,
-      );
-    },
-    { signal, capture: true },
-  );
 
   const strip = root.querySelector<HTMLElement>(".home-team__photos")!;
   const photos = [...strip.querySelectorAll<HTMLElement>(".svc-photo")];
@@ -95,7 +65,6 @@ export function mountTactileUI(
   );
   strip.addEventListener("pointerleave", reset, { signal });
   const stop = () => {
-    clear();
     for (const animation of reveals.values()) animation.cancel();
     reveals.clear();
     reset();

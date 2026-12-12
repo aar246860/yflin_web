@@ -1,11 +1,19 @@
 // Adapted from CYCU_promotion, fbc51ab.
 // Pure curves shared by the renderer, charts and camera. Time is in milliseconds.
 export const beat = Object.freeze({
-  hold: 110,
+  hold: 34,
   flash: 92,
   ring: 260,
   formation: 120,
 });
+
+// Local, underdamped pose. Clamp the tail to its resting pose.
+export function settle(t, frequency = 17, damping = 0.76) {
+  const w = frequency * Math.sqrt(1 - damping * damping);
+  return 1 - Math.exp(-frequency * damping * t) *
+    (Math.cos(w * t) + damping * frequency / w * Math.sin(w * t));
+}
+export const quartOut = (t) => 1 - (1 - unit(t)) ** 4;
 export function pauseAt(ms, at, duration = beat.hold) {
   return ms - Math.min(duration, Math.max(0, ms - at));
 }
