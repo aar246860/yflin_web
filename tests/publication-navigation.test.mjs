@@ -323,7 +323,7 @@ test("the research globe selects real papers, figures and matching videos", asyn
   await expect(wall).not.toHaveAttribute("data-selected",data[0].id);
   for (const button of await wall.locator("button[data-topic]").all()) {
     const topic = await button.getAttribute("data-topic");
-    const matches = data.filter(p => topic === "all" || p.topic === topic);
+    const matches = data.filter(p => topic === "figures" ? p.figure : topic === "all" || p.topic === topic);
     await button.click();
     await expect(wall.locator(".count")).toHaveText("1 / "+matches.length);
     await expect(wall.locator(".detail")).toHaveAttribute("href", matches[0].url);
@@ -355,4 +355,40 @@ test("mobile globe selection and returning from a paper work with Astro navigati
   await expect(wall.locator(".count")).toHaveText("2 / "+papers.length);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.close();
+});
+
+test("the paper figure view contains only cited art and preserves complete flat figures", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(directory);
+  const wall = page.locator("#research-wall");
+  await expect(wall.locator('[data-topic="figures"]')).toHaveAttribute("aria-pressed", "true");
+  const verified = await wall.evaluate(root => JSON.parse(root.dataset.globe).filter(p => p.figure));
+  expect(verified).toHaveLength(32);
+  await expect(wall.locator(".tile:not([hidden])")).toHaveCount(verified.length);
+  await expect(wall.locator('.tile:is([data-kind="poster"],[data-kind="text"]):not([hidden])')).toHaveCount(0);
+  const sources = new Set();
+  for (const paper of verified) {
+    const f = paper.figure;
+    await expect(wall).toHaveAttribute("data-selected", paper.id);
+    const credit = wall.locator(".credit a");
+    await expect(credit.first()).toHaveAttribute("href", f.src);
+    expect(sources.has(f.src)).toBe(false);
+    sources.add(f.src);
+    if (f.companion) await expect(credit.nth(1)).toHaveAttribute("href", f.companion.src);
+    if (f.kind === "plate") {
+      await expect(wall.locator(".sheet .plane:visible")).toHaveCount(f.companion ? 2 : 1);
+      expect(await wall.locator(".sheet img").evaluateAll(async images => {
+        await Promise.all(images.map(img => img.decode()));
+        return images.every(img => img.naturalWidth > 0);
+      })).toBe(true);
+      await wall.locator(".view").click();
+      const depths = await wall.locator(".sheet .plane:visible").evaluateAll(nodes => nodes.map(el => el.dataset.depth));
+      expect(new Set(depths).size).toBeGreaterThan(1);
+      await wall.locator(".view").click();
+    }
+    await wall.locator('[data-step="1"]').click();
+  }
+  await expect(wall).toHaveAttribute("data-selected", verified[0].id);
+  await wall.locator('[data-topic="all"]').click();
+  await expect(wall.locator(".tile:not([hidden])")).toHaveCount(papers.length);
 });

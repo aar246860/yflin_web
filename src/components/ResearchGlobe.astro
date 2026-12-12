@@ -1,5 +1,6 @@
 ---
 import { getImage } from "astro:assets";
+import { publicationPlates } from "../data/publicationPlates";
 import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
 import island from "../assets/publications/island.jpg";
 import grout from "../assets/publications/grout.jpg";
@@ -7,6 +8,13 @@ import lens from "../assets/publications/lens.jpg";
 import slug from "../assets/publications/slug.jpg";
 import tomography from "../assets/publications/tomography.jpg";
 import wave from "../assets/publications/wave.png";
+
+const plates = import.meta.glob<{ default: ImageMetadata }>("../assets/publications/plates/*.webp", { eager: true });
+function plateImage(id: string, number: string) {
+  const asset = plates["../assets/publications/plates/" + id + "-" + number + ".webp"]?.default;
+  if (!asset) throw new Error("Missing paper figure: " + id + " Fig. " + number);
+  return { image: asset.src, ratio: asset.width / asset.height, asset };
+}
 
 interface Props { papers: PublicationRecordLike[] }
 const { papers } = Astro.props;
@@ -31,14 +39,23 @@ const entries = await Promise.all(papers.map(async paper => {
   const { film } = getVisualStatus(paper);
   const topic = ["well-hydraulics", "analytical-well-hydraulics"].includes(paper.primaryTheme) ? "hydraulics" : paper.primaryTheme;
   const poster = film && "/animations/publications/" + film.id + ".webp";
-  const image = figure ? (await getImage({src: figure[1], width: Math.min(figure[1].width, 1650), format: "webp", quality: 91})).src
+  const plate = publicationPlates[paper.id];
+  const original = plate && plateImage(paper.id, plate.number);
+  const companion = plate?.companion;
+  const second = companion && plateImage(paper.id, companion.number);
+  const asset = original?.asset ?? figure?.[1];
+  const thumbnail = asset && (await getImage({src: asset, width: Math.min(240, asset.width), format:"webp", quality:84})).src;
+  const image = original ? original.image : figure ? (await getImage({src: figure[1], width: Math.min(figure[1].width, 1650), format: "webp", quality: 91})).src
     : film && base + (poster && thumbs.has("/public" + poster) ? poster : film.poster);
   return {
     id: paper.id, topic, label: topics[topic] ?? topic, year: paper.year, title: paper.title.en,
-    venue: paper.venue, tag: paper.secondaryTags[0] ?? topics[topic], image,
+    venue: paper.venue, tag: paper.secondaryTags[0] ?? topics[topic], image, thumbnail,
     url: base + "/publications/" + (getPublicationFeature(paper)?.id ?? paper.id) + "/",
     video: film && {src: base + film.video, poster: base + film.poster, captions: film.captions && base + film.captions, cc: film.id !== "2025-10-6"},
-    figure: figure && {kind: figure[2], credit: figure[3], number: figure[4], src: figure[5], alt: figure[6],
+    figure: original ? {
+      ...plate, kind: "plate", ratio: original.ratio,
+      companion: second && { ...companion, image: second.image, ratio: second.ratio },
+    } : figure && {kind: figure[2], credit: figure[3], number: figure[4], src: figure[5], alt: figure[6],
       license: figure[2] === "tomography" ? "BY-NC" : "BY", ratio: figure[1].width / figure[1].height},
   };
 }));
@@ -46,15 +63,15 @@ const priority = entries.map(p => figures.findIndex(([key]) => key === p.id));
 const items = entries.map((entry,i) => ({entry, order: priority[i] < 0 ? figures.length + i : priority[i]}))
   .sort((a,b) => a.order-b.order).map(item => item.entry);
 const first = items[0];
-const groups = Object.entries({all: "All papers", ...topics}).map(([key, name]) => ({
-  key, name, count: items.filter(paper => key === "all" || paper.topic === key).length,
+const groups = Object.entries({figures: "Paper figures", all: "All papers", ...topics}).map(([key, name]) => ({
+  key, name, count: items.filter(paper => key === "figures" ? paper.figure : key === "all" || paper.topic === key).length,
 })).filter(group => group.count);
 ---
 <section id="research-wall" class="wall" aria-label="Research globe" data-pagefind-ignore data-globe={JSON.stringify(items)} hidden>
   <div class="shell">
     <div class="topics" role="group" aria-label="Highlight a research topic">
       {groups.map(({ key: topic, name, count }) => (
-        <button type="button" data-topic={topic} aria-pressed={topic==="all"?"true":"false"}>
+        <button type="button" data-topic={topic} aria-pressed={topic==="figures"?"true":"false"}>
           {name} <small>{count}</small>
         </button>
       ))}
@@ -67,7 +84,7 @@ const groups = Object.entries({all: "All papers", ...topics}).map(([key, name]) 
         <div class="sphere" role="group" tabindex="0" aria-label="Research globe. Drag or use the arrow keys to select a paper.">
           <div class="ball" aria-hidden="true">
             {items.map(item => <div class="tile" data-kind={item.figure?.kind ?? (item.image ? "poster" : "text")}>
-              {item.image ? <img src={item.image} width="320" height="180" alt="" draggable="false" decoding="async" /> :
+              {item.image ? <img src={item.thumbnail ?? item.image} width="320" height="180" alt="" draggable="false" decoding="async" /> :
                 <span>{item.year}<strong>{item.tag}</strong></span>}
             </div>)}
           </div>
@@ -81,10 +98,12 @@ const groups = Object.entries({all: "All papers", ...topics}).map(([key, name]) 
       </div>
       <article class="selection">
         <div class="art">
-          <div class="sheet"></div>
+          <div class="sheet" role="img"></div>
+        </div>
+        <div class="figure-tools">
+          <div class="credit"></div>
           <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="false">Flat view</button>
         </div>
-        <div class="credit"></div>
         <p class="sr-only">Paper figures are cropped or layered for the globe. Follow each figure link for the original.</p>
         <div aria-live="polite" aria-atomic="true">
           <p class="journal"></p>
@@ -149,10 +168,14 @@ const groups = Object.entries({all: "All papers", ...topics}).map(([key, name]) 
   .sheet :global(.crop) { overflow:hidden; position:absolute; inset:0; }
   .sheet[data-kind=island] :global(img) { width:190.59%; margin-left:-90.59%; }
 
+  .sheet[data-kind=plate] :global(.crop) { background:var(--surface-strong); }
+  .sheet[data-kind=plate] :global(img) { object-fit:contain; }
+  .sheet[data-kind=plate].raised :global(.plane) { filter:drop-shadow(0 7px 6px rgb(var(--text-rgb)/.45)); }
   .sheet[data-kind=text] { display:none; }
   .art:has([data-kind=text]) { display:none; }
-  .view { position:absolute; right:0; bottom:-.8rem; min-height:36px; padding:.4rem .7rem; background:var(--stage-raised); }
-  .credit { min-height:1.5em; color:var(--on-stage-muted); margin-block:.85rem; text-align:center; }
+  .figure-tools { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin:1rem 0; }
+  .view { flex:none; min-height:40px; padding:.4rem .7rem; background:var(--stage-raised); }
+  .credit { min-height:1.5em; color:var(--on-stage-muted); text-align:left; }
   .credit :global(a) { text-decoration:underline; color:inherit; text-underline-offset:.18em; }
   .journal { color:var(--on-stage-accent); letter-spacing:.05em; text-transform:uppercase; }
   .wall h2 { color:var(--on-stage); font:450 clamp(1.55rem,2.28vw,2rem)/1.09 var(--font-serif); margin:.65rem 0 1.3rem; letter-spacing:-.015em; text-wrap:pretty; }
@@ -172,7 +195,7 @@ const groups = Object.entries({all: "All papers", ...topics}).map(([key, name]) 
     .hint { display:block; }
     .selection { max-width:none; display:flex; flex-direction:column; }
     .art { order:1; margin-top:1.15rem; height:190px; }
-    .credit { order:2; margin-bottom:0; }
+    .figure-tools { order:2; margin-bottom:0; }
     .wall h2 { font-size:1.45rem; margin:.45rem 0 .85rem; }
   }
   .sheet[data-kind=island].raised { background:var(--surface-strong); }

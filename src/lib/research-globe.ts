@@ -14,7 +14,17 @@ interface Paper {
     number: string;
     src: string;
     alt: string;
-    license: string;
+    license?: string;
+    manuscript?: boolean;
+    axis?: "x" | "y";
+    cuts?: number[];
+    companion?: {
+      image: string;
+      ratio: number;
+      number: string;
+      alt: string;
+      src: string;
+    };
     ratio: number;
   };
 }
@@ -32,7 +42,7 @@ function seats(count: number) {
   const spots = [];
   for (let row = 0; row < bands; row++) {
     sum += weights[row];
-    const n = Math.round((sum * count) / total) - spots.length;
+    const n: number = Math.round((sum * count) / total) - spots.length;
     const offset = row - (bands - 1) / 2;
     const lat = offset * step;
     const arc = (Math.PI * 2) / n;
@@ -52,7 +62,7 @@ function seats(count: number) {
       });
     }
   }
-  // Place the first six original figures along the central rows.
+  // Place the opening figures along the central rows.
   return spots.sort(
     (a, b) => b.z - Math.abs(b.lat) * 0.18 - (a.z - Math.abs(a.lat) * 0.18),
   );
@@ -68,12 +78,26 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
   const kind = paper.figure?.kind ?? (paper.image ? "poster" : "text");
   sheet.dataset.kind = kind;
   if (!paper.image) return;
-  const ratio =
-    kind === "island" ? 1424 / 1066 : (paper.figure?.ratio ?? 16 / 9);
+  const figure = paper.figure,
+    other = figure?.companion;
+  sheet.setAttribute(
+    "aria-label",
+    figure
+      ? [figure.alt, other?.alt].filter(Boolean).join(". ")
+      : "Video poster for " + paper.title,
+  );
+  const primary = kind === "island" ? 1424 / 1066 : (figure?.ratio ?? 16 / 9);
+  // Keep both complete diagrams visible. Fit long landscape pairs vertically.
+  const stacked = other && primary + other.ratio > 3.35;
+  const ratio = !other
+    ? primary
+    : stacked
+      ? (1 / (1 / primary + 1 / other.ratio)) * 0.94
+      : (primary + other.ratio) / 0.94;
   sheet.style.aspectRatio = String(ratio);
   sheet.style.width = "min(92%, " + ratio * 89 + "cqh)";
   sheet.style.height = "auto";
-  function plane(clip: string, height: number) {
+  function plane(clip: string, height: number, second = false) {
     const layer = document.createElement("div");
     layer.className = "plane";
     layer.dataset.depth = String(height);
@@ -83,15 +107,42 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
     const img = new Image();
     img.width = Math.round(480 * ratio);
     img.height = 480;
-    img.alt = sheet.childElementCount
-      ? ""
-      : (paper.figure?.alt ?? "Video poster for " + paper.title);
-    img.src = paper.image!;
+    img.alt =
+      second && other
+        ? other.alt
+        : sheet.childElementCount
+          ? ""
+          : (paper.figure?.alt ?? "Video poster for " + paper.title);
+    img.src = second && other ? other.image : paper.image!;
     crop.append(img);
     layer.append(crop);
     sheet.append(layer);
+    return layer;
   }
-  if (kind === "island") {
+  if (other) {
+    const front = plane("none", 1),
+      back = plane("none", 0, true);
+    const share = (stacked ? other.ratio : primary) / (primary + other.ratio);
+    const edge = stacked ? "bottom" : "right";
+    front.style[edge] = 100 - share * 94 + "%";
+    back.style[stacked ? "top" : "left"] = 6 + share * 94 + "%";
+  } else if (figure?.cuts) {
+    // Flat mode uses a single copy, avoiding antialias seams between panels.
+    plane("none", 0);
+    const edges = [0, ...figure.cuts, 100];
+    for (const [i, start] of edges.slice(0, -1).entries()) {
+      const end = 100 - edges[i + 1];
+      const clip =
+        figure.axis === "x"
+          ? "inset(0 " + end + "% 0 " + start + "%)"
+          : "inset(" + start + "% 0 " + end + "% 0)";
+      const panel = plane(clip, i % 2 ? 1 : 0);
+      panel.style.transformOrigin =
+        figure.axis === "x"
+          ? (start + edges[i + 1]) / 2 + "% 50%"
+          : "50% " + (start + edges[i + 1]) / 2 + "%";
+    }
+  } else if (kind === "island") {
     plane("none", 0);
     // The original lower-left key and axes sit on blank paper. Reveal that
     // paper behind their raised copies so the lettering never doubles.
@@ -115,8 +166,9 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
 }
 
 export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
-  const wall = root.querySelector<HTMLElement>("[data-globe]");
-  if (!wall) return;
+  const target = root.querySelector<HTMLElement>("[data-globe]");
+  if (!target) return;
+  const wall = target;
   const items: Paper[] = JSON.parse(wall.dataset.globe!);
   if (!items.length) return;
   const get = <T extends HTMLElement = HTMLElement>(s: string) =>
@@ -128,6 +180,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     view = get<HTMLButtonElement>(".view");
   const tiles = [...wall.querySelectorAll<HTMLElement>(".tile")];
   const seatsByDepth = seats(items.length);
+  const illustrated = items.filter((p) => p.figure);
+  const figureSlots = seats(illustrated.length);
   let slots = seatsByDepth;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const picker = get<HTMLSelectElement>(".choose select");
@@ -177,7 +231,25 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     [...sheet.children].forEach((el, i) => {
       const layer = el as HTMLElement;
       const z = enabled ? Number(layer.dataset.depth) : 0;
-      if (sheet.dataset.kind === "island" && i > 0 && i < 3) {
+      if (current.figure?.cuts) {
+        layer.hidden = enabled ? i === 0 : i > 0;
+        const shift = enabled
+          ? (i - 1 - current.figure.cuts.length / 2) * 3.6
+          : 0;
+        const axis = current.figure.axis === "x" ? "X" : "Y";
+        layer.style.transform =
+          "translate" +
+          axis +
+          "(" +
+          shift +
+          "%) translateZ(" +
+          size * 0.072 * z +
+          "px)";
+      } else if (current.figure?.companion) {
+        const angle = enabled ? (i ? -7 : 5) : 0;
+        layer.style.transform =
+          "translateZ(" + size * 0.075 * z + "px) rotateY(" + angle + "deg)";
+      } else if (sheet.dataset.kind === "island" && i > 0 && i < 3) {
         layer.hidden = !z;
         layer.style.transformOrigin = i === 1 ? "35.8% 41%" : "45% 64.5%";
         layer.style.transform =
@@ -212,16 +284,25 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     view.hidden = !f;
     credit.replaceChildren();
     if (f) {
-      const source = document.createElement("a"),
-        license = document.createElement("a");
-      source.href = f.src;
-      source.textContent = "Fig. " + f.number;
-      license.href =
-        "https://creativecommons.org/licenses/" +
-        f.license.toLowerCase() +
-        "/4.0/";
-      license.textContent = "CC " + f.license + " 4.0";
-      credit.append(source, " · " + f.credit + " · Adapted · ", license);
+      const source = (fig: { src: string; number: string }) => {
+        const link = document.createElement("a");
+        link.href = fig.src;
+        link.textContent = "Fig. " + fig.number;
+        return link;
+      };
+      credit.append(source(f));
+      if (f.companion) credit.append(" + ", source(f.companion));
+      credit.append(" · " + f.credit);
+      if (f.manuscript) credit.append(" · Author manuscript");
+      if (f.license) {
+        const license = document.createElement("a");
+        license.href =
+          "https://creativecommons.org/licenses/" +
+          f.license.toLowerCase() +
+          "/4.0/";
+        license.textContent = "CC " + f.license + " 4.0";
+        credit.append(" · Adapted · ", license);
+      }
     } else {
       credit.textContent = current.image ? "Video poster" : current.label;
     }
@@ -260,7 +341,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     ball.style.transform = "rotateX(" + pitch + "rad) rotateY(" + yaw + "rad)";
     tiles.forEach((tile, i) => {
       const z = Math.max(0, facing(i));
-      const match = topic === "all" || items[i].topic === topic;
+      const match =
+        topic === "figures" || topic === "all" || items[i].topic === topic;
       tile.style.opacity = String((0.24 + 0.76 * z) * (match ? 1 : 0.36));
       tile.toggleAttribute("data-selected", items[i] === current);
     });
@@ -303,10 +385,19 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   }
   function filter(key: string, paper?: Paper) {
     topic = key;
-    pool = items.filter((p) => topic === "all" || p.topic === topic);
+    pool =
+      key === "figures"
+        ? illustrated
+        : items.filter((p) => topic === "all" || p.topic === topic);
     picker.value = key;
     const order = [...pool, ...items.filter((p) => !pool.includes(p))];
-    slots = items.map((p) => seatsByDepth[order.indexOf(p)]);
+    slots = items.map((p, i) => {
+      const pos = order.indexOf(p);
+      tiles[i].hidden = key === "figures" && !p.figure;
+      return key === "figures" && p.figure
+        ? figureSlots[pos]
+        : seatsByDepth[pos];
+    });
     layout();
     for (const b of topics)
       b.setAttribute("aria-pressed", String(b.dataset.topic === key));
@@ -440,6 +531,5 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   wall.hidden = false;
   resize.observe(sphere);
   visibility.observe(wall);
-  layout();
-  choose(current);
+  filter(illustrated.length ? "figures" : "all");
 }

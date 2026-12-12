@@ -15,3 +15,9 @@ These files are the publishers’ original figures. The Astro component links to
 [nc]: https://creativecommons.org/licenses/by-nc/4.0/
 
 The globe interaction and distribution of tiles by latitude take inspiration from the [C++ 3D Styles viewer](https://cpp-3d-styles.petergostev.chatgpt.site/) and its [repository](https://github.com/petergpt/cpp-3d-styles). The lab site renders the papers locally with CSS and TypeScript.
+
+## Additional paper figures
+
+The files in `plates/` are display copies named by publication ID and figure number. [The plate catalog](../../data/publicationPlates.ts) links each copy to the publisher or author manuscript and lists the panel margins used in the 2.5D view. These images retain the original authorship and rights. The six licenses in the table apply only to those six files.
+
+The stream drawdown figure by Malama et al. is from page 6 of the [author manuscript](https://www.osti.gov/servlets/purl/2404608#page=6). For new images, compare the DOI with the publication catalog, preserve the full image and provide a direct source link. Separate panels only along existing gutters. For a continuous diagram, use a second complete figure from the same article.
