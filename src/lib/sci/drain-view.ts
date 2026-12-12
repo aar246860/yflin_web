@@ -72,7 +72,10 @@ export const build:Build=(section,plot)=>{
     ${arrow("M228 153V13")}
     ${label(210,21,"Q","end","key")}
     ${line("M18 42H462",ink,1,'data-part="land"')}
-    <g data-part="L">${line("M30 0h8m-4 0V74m-4 0h8",ink,1,'data-part="bracket"')}</g>
+    ${line("M30 0h8m-4 0V74m-4 0h8",ink,1,'data-part="bracket"')}
+    <text data-part="L" x="14" text-anchor="middle" font-style="italic" class="key halo">L</text>
+    ${line(`M30 ${datum}h8m-4 0V${base}m-4 0h8`,ink,1)}
+    ${label(14,(datum+base)/2+5,"b","middle","key halo")}
     ${label(26,35,"Unsaturated zone","start","halo")}
     ${label(447,167,"Saturated zone","end","halo")}
     ${line("M147 186H189L218 156")}
@@ -111,6 +114,7 @@ export const build:Build=(section,plot)=>{
       const ground=datum-17-L*8;
       set("land",{d:`M18 ${ground}H462`});
       set("bracket",{d:`M30 ${ground}h8m-4 0V74m-4 0h8`});
+      set("L",{y:(ground+datum)/2+5});
       thickness=L;flow=Q;
     }
     const state=interpolate(data,physicalTime(t)),s=radial(state,probeR)*Q;

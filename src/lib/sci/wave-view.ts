@@ -46,14 +46,16 @@ export const build:Build=(section,plot)=>{
     ${label(58,101,"s (mm)","start","axis")}
     ${range(5,i=>line(`M${xx(i/4)} 35V83M${xx(i/4)} 107V220`,"#bdd0d6",.75)+label(xx(i/4),237,String(i/2),"middle","axis"))}
     ${label(255,255,"Cycles","middle","axis")}
-    ${line('M137 95h22',blue,1.5)}${label(165,100,"With skin","start","key")}
-    ${line("M290 95h22",muted,1.2,dashed)}${label(318,100,"Skin-free")}
+    ${line('M189 95h22',blue,1.5)}${label(217,100,"With skin","start","key")}
+    ${line("M325 95h22",muted,1.2,dashed)}${label(353,100,"Skin-free")}
     ${line(trace(200,i=>xx(i/200),i=>rate(i/200)),ink,1.2)}
     <path data-part="compare" fill="none" stroke="${muted}" stroke-width="1.4" ${dashed}/>
     <path data-part="base" stroke="${blue}" fill="none" stroke-width="1.4" opacity=".23"/>
     ${marker("active")}
     <g data-part="delay">
       <path data-part="interval" stroke="${blue}" stroke-width="1.2" fill="none"/>
+      <path data-part="projection" stroke="${blue}" stroke-width="1" stroke-opacity=".43" stroke-dasharray="3 3" fill="none"/>
+      <circle data-part="peak" r="2.9" fill="${paper}" stroke="${blue}" stroke-width="1.4"/>
       <text data-part="angle" class="axis" y="27" text-anchor="middle"></text>
     </g>
     <g data-part="cursor">${line("M0 32V85M0 107V219",blue,1,dashed)}
@@ -73,7 +75,15 @@ export const build:Build=(section,plot)=>{
       chart("compare",{d:trace(400,i=>xx(i/400),i=>yy(reference.values[i]))});
       chart("base",{d:trace(400,i=>xx(i/400),i=>yy(response.values[i]))});
       const start=xx(.125),delay=195*response.lag/360;
-      chart("interval",{d:`M${start} 38V31h${delay}V84`});
+      // The first harmonic and the nonlinear maximum need not coincide.
+      // Follow the phase line vertically and finish at the plotted maximum.
+      const firstCycle=response.values.slice(0,200);
+      const peakValue=Math.max(...firstCycle);
+      const peakX=xx(firstCycle.indexOf(peakValue)/400), peakY=yy(peakValue);
+      const phaseX=start+delay;
+      chart("interval",{d:`M${start} 38V31H${f(phaseX)}`});
+      chart("projection",{d:`M${f(phaseX)} 31V${f(peakY-8)}L${f(peakX)} ${f(peakY)}`});
+      chart("peak",{cx:peakX,cy:peakY});
       set("amplitude",{text:"A₁ "+(response.amplitude*1000).toFixed(1)+" mm"});
       chart("angle",{text:response.lag.toFixed(1)+"°",x:start+delay/2});
     }

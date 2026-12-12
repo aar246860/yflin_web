@@ -72,7 +72,7 @@ const Heading=detail?"h2":"h3";
       <a href={base+"/publications/"+(feature?.id??paper.id)+"/"}>{paper.title.en}</a>
     </div>}
     <div class="sci-links">
-      {!detail&&<a href={base+"/publications/"+(feature?.id??paper.id)+"/"}>{feature?"Read summary":"Paper details"}</a>}
+      {!detail&&<a href={base+"/publications/"+(feature?.id??paper.id)+"/"}>Paper details</a>}
       <a href={paper.publicRecord}>DOI</a>
       {film&&<a href={base+film.video} data-video-tile={!detail||undefined} data-poster={base+film.poster}
         data-captions={film.captions&&base+film.captions} data-captions-on aria-haspopup={detail?undefined:"dialog"}>Original MP4</a>}

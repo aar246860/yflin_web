@@ -7,7 +7,8 @@ const mapX=(x:number)=>227+.163*x, mapY=(y:number)=>134-.163*y;
 const cutX=(x:number)=>51+389*(x-span[0])/(span[1]-span[0]);
 const well=cutX(wellX),m=mapX(wellX);
 const contour=trace(coastline.length-1,i=>mapX(coastline[i][0]),i=>mapY(coastline[i][1]))+"Z";
-const sea=83, depth=(h:number)=>sea+h*alpha*4.3;
+const sea=83, depthScale=4.3, headScale=24;
+const depth=(h:number)=>sea+h*alpha*depthScale;
 const sample=(p:[number,number])=>[mapX(p[0]),mapY(p[1])] as const;
 
 // The contour lattice stores the two unit solutions only. Paths between grid
@@ -71,11 +72,6 @@ export const build:Build=(plan,cut)=>{
     ${label(25,28,"N","middle","axis")}${line("M25 36V66M20 46L25 36 30 46",ink,1.2)}
     <g data-part="bar">${line("M367 231h81m-81 -4v8m81 -8v8")}${label(408,251,"500 m","middle","axis")}
     ${label(25,244,"Sea level · h = 0","start","axis")}</g>
-    <g data-part="check">
-      <path data-part="rays" fill="none" stroke="${blue}" stroke-width="1.15" stroke-dasharray="3 3"/>
-      <circle data-part="node" r="5" fill="${paper}" stroke="${blue}" stroke-width="2"/>
-      <text data-part="balance" x="238" y="251" text-anchor="middle" class="axis"></text>
-    </g>
     <g data-part="images">${range(32,i=>{
       const [x,y]=sample(nodes[i*4]),[u,v]=sample(images[i*4]);
       return line(`M${x} ${y} L${u} ${v}`,muted,.85)+dot(x,y,2.3,paper,ink)+dot(u,v,2.7,"#eaf3f6",blue);
@@ -85,6 +81,17 @@ export const build:Build=(plan,cut)=>{
     ${line(`M${m} 126l14 -20h19`)}
     ${label(m+38,110,"Well","start","halo")}
     <circle data-part="well" cx="${m}" cy="134" r="10" stroke="${blue}" stroke-width="1.5" fill="none"/>
+    <g data-part="check">
+      <path data-part="rays" fill="none" stroke="${blue}" stroke-width="1.15" stroke-dasharray="3 3"/>
+      <g data-part="node">
+        ${line("M6 -6L19 -19H24",ink,1.15)}
+        ${dot(0,0,9,paper,paper)}
+        ${dot(0,0,8,paper,blue)}
+        ${dot(0,0,4.4,blue,paper)}
+        ${label(28,-14,"C","start","key halo")}
+      </g>
+      <text data-part="balance" x="238" y="254" text-anchor="middle" class="axis"></text>
+    </g>
   `);
   const right=setup(cut,"lens",`
     <path d="M51 83Q115 23 218 35T440 83Z" fill="#e4dbc6"/>
@@ -96,8 +103,10 @@ export const build:Build=(plan,cut)=>{
     ${line("M28 83H462",ink,1,dashed)}
     ${label(49,73,"A","middle")}${label(445,73,"A′","middle")}
     <path data-part="natural" stroke="${muted}" stroke-width="1.2" fill="none" ${dashed}/>
-    <g data-part="rain">${[118,147,176,205,331,360].map(x=>arrow(`M${x} 10v24`)).join("")}</g>
-    ${label(225,20,"R","middle","key")}
+    ${label(8,15,"Water table vertically","start","axis scale-note")}
+    ${label(8,35,`exaggerated ${(headScale/depthScale).toFixed(1)}×`,"start","axis scale-note")}
+    <g data-part="rain">${[218,235,331,360,389].map(x=>arrow(`M${x} 10v24`)).join("")}</g>
+    ${label(311,23,"R","middle","key")}
     ${rect(well-5,35,10,63,paper,'stroke="#163949" stroke-width="1.2"')}
     ${rect(well-5,81,10,17,"url(#@slots)")}
     <g data-part="out">${arrow(`M${well} 93V12`)}${label(well+10,21,"Q","start","key")}</g>
@@ -125,8 +134,8 @@ export const build:Build=(plan,cut)=>{
       const base=-(x*x+y*y)*s.r/(2000*(1+alpha)*conductivity)+
         s.q*Math.log(Math.hypot(x-wellX,y)/2800)/(Math.PI*(1+alpha)*conductivity);
       const correction=head2(boundary[k],s)-base;
-      left("balance",{text:`h² = ${base.toFixed(3)} + ${correction.toFixed(3)} ≈ 0 m²`});
-      left("node",{cx:u,cy:v});
+      left("balance",{text:`h²(C) = ${base.toFixed(3)} + ${correction.toFixed(3)} ≈ 0 m²`});
+      left("node",{transform:`translate(${f(u)} ${f(v)})`});
       left("rays",{d:range(5,i=>{
         const [a,b]=sample(images[(k+128+4*i-8)%128]);
         return `M${f(a)} ${f(b)}L${f(u)} ${f(v)}`;
@@ -139,14 +148,14 @@ export const build:Build=(plan,cut)=>{
     if(last!==signature){
       const path=(fn:(h:number)=>number,q=s.q)=>trace(section.length-1,i=>cutX(section[i].x),i=>fn(head(section[i].b,{r:s.r,q})));
       const lower=path(depth);
-      const top=trace(section.length-1,i=>cutX(section[section.length-1-i].x),i=>sea-24*head(section[section.length-1-i].b,s));
+      const top=trace(section.length-1,i=>cutX(section[section.length-1-i].x),i=>sea-headScale*head(section[section.length-1-i].b,s));
       right("base",{d:lower});right("table",{d:top});
       lens=new Path2D(lower+top.replace("M","L")+"Z");
       initial=new Path2D(path(depth,0)+top.replace("M","L")+"Z");
       right("fresh",{d:lower+top.replace("M","L")+"Z"});
       right("legend",{opacity:s.q>1?1:0});
       right("natural",{d:path(depth,0),opacity:s.q>1?1:0});
-      const y=sea+4.3*H;
+      const y=sea+depthScale*H;
       right("measure",{d:`M${well+7} 83h10m-5 0V${f(y)}m-5 0h10`});
       right("depth",{y:Math.max(103,(83+y)/2+5)});
       right("out",{opacity:s.q>0?1:0});

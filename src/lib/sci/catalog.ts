@@ -9,7 +9,7 @@ export const studies = {
     story:[
       "Recharge builds a freshwater lens. The water table rises above sea level as the fresh–salt interface deepens below it.",
       "Pumping lowers the water table near the well. The interface rises beneath it. Compare the new lens with its unpumped outline.",
-      "At the marked coast node, the offshore images offset the pumping and recharge terms. Their sum holds the head at sea level."
+      "At coast node C, the offshore images offset the pumping and recharge terms. Their sum holds the head at sea level."
     ],
     controls:[["Recharge R","mm/d",.7,1.5,.05,1.05],["Target pumping Q","m³/d",0,70,1,58]],
     math:"H = 40 h", note:"Steady island model",
@@ -37,7 +37,7 @@ export const studies = {
     story:[
       "The well alternates extraction and injection. The two halves of each pumping cycle move equal volumes of water.",
       "Storage and resistance at the well screen change the signal that reaches the aquifer. Adjust the skin factor to change that resistance.",
-      "Compare the response at 3 m with the dashed skin-free case. The marked delay follows the first harmonic of drawdown relative to pumping."
+      "Compare the response at 3 m with the dashed skin-free case. The angle gives the first-harmonic lag. The dotted guide ends at the drawdown peak."
     ],
     controls:[["Cycle period P","min",30,150,5,75],["Skin factor","",0,8,.5,4]],
     math:"Q = Q₀ sin(ωt)", note:"Simulation · Two cycles",

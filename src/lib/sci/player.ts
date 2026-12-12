@@ -69,12 +69,19 @@ export function installScience(){
       const entering=!entry.ratio;
       entry.ratio=e.isIntersecting?e.intersectionRatio:0;
       if(entering&&entry.ratio>0)entry.resize?.();
-      if(entry.ratio>0&&!root.hasAttribute("data-mounting")){
-        root.dataset.mounting="";
-        void mount(root).catch(()=>{
-          // Keep the original illustration, source and MP4 available.
-          root.dataset.fallback="";
-          observer.unobserve(root);
+      if(entering&&entry.ratio>0&&!root.hasAttribute("data-mounting")){
+        // The globe above the gallery can expand between the observer's
+        // snapshot and delivery. Check the settled layout before importing.
+        requestAnimationFrame(()=>{
+          if(signal.aborted||!entry.ratio||!root.isConnected||root.hasAttribute("data-mounting"))return;
+          const rect=root.getBoundingClientRect();
+          if(rect.top>=innerHeight||rect.bottom<=0||rect.left>=innerWidth||rect.right<=0)return;
+          root.dataset.mounting="";
+          void mount(root).catch(()=>{
+            // Keep the original illustration, source and MP4 available.
+            root.dataset.fallback="";
+            observer.unobserve(root);
+          });
         });
       }
     }

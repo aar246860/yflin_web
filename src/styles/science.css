@@ -110,6 +110,7 @@
   .sci-board {max-width:490px;margin:auto}
   .sci-board svg text {font-size:16px}
   .sci-board svg .axis {font-size:15px}
+  .sci-board svg .axis.scale-note {font:470 14px var(--font-sans)}
   #main-content .sci-title {gap:.5rem;padding:.9rem .75rem}
   #main-content .sci-numeral {display:none}
   #main-content .sci-title :is(h2,h3) {font-size:1.46rem;line-height:1.08}
