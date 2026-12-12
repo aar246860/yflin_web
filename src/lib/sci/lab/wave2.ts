@@ -57,7 +57,7 @@ export const second:Study[]=[
     scale:"T/S = 100 m²/min · u = r²S/(4Tt) · log time starts at 0.1 min",
     legend:["With image","Infinite"],metric:"Slope ratio",unit:"",axis:"log₁₀(t / 0.1 min)",end:4,
     solve(d,sign){
-      return {pair:t=>[slope(t,5)+sign*slope(t,2*d+5),slope(t,5)],aspect:d};
+      return {pair:t=>[slope(t,5)+sign*slope(t,2*d+5),slope(t,5)],aspect:d,span:sign};
     },
     verify:f=>near(...f(50,0).pair(.5))&&f(15,-1).pair(1)[0]<.01
   },

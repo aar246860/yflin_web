@@ -9,6 +9,11 @@ const guide=(d:string)=>line(d,"#becfd3",.85);
 const X=(t:number)=>70+384*t;
 const circle=(x:number,y:number,r:number,fill:string,stroke=ink)=>
   '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.3"/>';
+function radialCursor(m:Result,t:number){
+  const limit=Math.log10(10*m.aspect!)/3;
+  const x=t<limit?248+28*t/limit:276+174*(t-limit)/(1-limit);
+  return "M"+x+" 55V206";
+}
 function plate(s:Study){
   switch(s.diagram){
     case "lens":return circle(202,128,110,"none")+range(4,i=>circle(202,128,22*(i+1),"none","#f7f9f880"))+
@@ -34,6 +39,12 @@ function plate(s:Study){
       rect(294,48,168,151,"url(#@sand)")+line("M18 48H462M18 199H462M186 48V199M294 48V199")+
       label(87,28,"Aquifer","middle")+label(240,28,"Core","middle","key")+label(390,28,"Aquifer","middle")+
       label(240,239,s.id==="2026-01-4"?"Normal flux magnitude":"Hydraulic head","middle","axis");
+    case "skin":return rect(19,55,442,151,"url(#@sand)")+rect(19,39,442,16,"url(#@rock)")+
+      rect(19,206,442,16,"url(#@rock)")+rect(204,55,72,151,"#a9c5cd")+
+      line("M19 55H461M19 206H461M204 55V206M276 55V206")+
+      screen(240,15,203,s.id==="2024-09-17"?136:66,199)+
+      label(23,26,"Formation")+label(338,26,"Near-well zone","middle","key")+line("M329 32L269 79")+
+      label(238,248,s.labels[1]+" · scaled","middle","axis");
     default:return wellPlate(s);
   }
 }
@@ -82,12 +93,13 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     for(const sign of [-1,1]){
       const x=240+sign*d;
       c.save();c.beginPath();c.rect(18,43,444,169);c.clip();
+      if(sign===1&&!m.span){c.restore();continue}
       c.strokeStyle=sign===1?muted:blue;
       if(sign===1)c.setLineDash([3,4]);
       for(let i=1;i<=6;i++){c.beginPath();c.arc(x,129,(8+35*t)*i,0,2*Math.PI);c.stroke()}
       c.fillStyle=sign===1?muted:blue;c.beginPath();c.arc(x,129,6,0,7);c.fill();c.restore();
     }
-    return "M"+(240-d)+" 129H"+(240+d);
+    return m.span?"M"+(240-d)+" 129H"+(240+d)+"M"+(240+d-8)+" 108h16"+(m.span>0?"m-8 -8v16":""):"";
   }
   if(shape==="wedge"){
     const a=m.aspect!*Math.PI/360;c.save();c.translate(128,131);c.scale(2.85,.86);
@@ -106,6 +118,20 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     if(s.id==="2026-01-4")return trace(100,i=>186+108*i/100,i=>193-132*Math.sinh(m.aspect!*t*i/100)/span);
     const drop=110*v/span,loss=(130-drop)*t/2;
     return "M18 57L186 "+(57+loss)+"L294 "+(57+loss+drop)+"L462 "+(57+loss*2+drop);
+  }
+  if(shape==="skin"){
+    const slug=s.id==="2022-03-32",radius=s.id==="2016-07-41";
+    const y=197-132*v/span;
+    c.fillStyle="#c4dce2";c.fillRect(19,55,442,151);
+    if(radius)return radialCursor(m,t);
+    c.strokeStyle=blue;c.lineWidth=1.4;
+    for(const side of [-1,1])for(let i=1;i<=4;i++){
+      if(i<3&&s.id==="2024-09-17")continue;
+      const u=side*(slug?-1:1),px=240+side*125,py=54+i*32,len=9+40*v/span;
+      c.beginPath();c.moveTo(px+u*len,py);c.lineTo(px,py);c.lineTo(px+u*6,py-4);c.moveTo(px,py);c.lineTo(px+u*6,py+4);c.stroke();
+    }
+
+    return slug?"M232 "+y+"H248":"M42 197V"+y+"H56V197Z";
   }
   const y=96+66*v/span;
   c.fillStyle="#d4e5e9";c.fillRect(22,96,436,119);
