@@ -43,6 +43,12 @@ const entries = await Promise.all(papers.map(async paper => {
   const original = plate && plateImage(paper.id, plate.number);
   const companion = plate?.companion;
   const second = companion && plateImage(paper.id, companion.number);
+  const artwork = original ? {
+    ...plate, kind: "plate", ratio: original.ratio,
+    companion: second && { ...companion, image: second.image, ratio: second.ratio },
+  } : figure && {kind: figure[2], credit: figure[3], number: figure[4], src: figure[5], alt: figure[6],
+    license: figure[2] === "tomography" ? "BY-NC" : "BY", ratio: figure[1].width / figure[1].height};
+  const titleOnly = plate?.number === "title";
   const asset = original?.asset ?? figure?.[1];
   const thumbnail = asset && (await getImage({src: asset, width: Math.min(240, asset.width), format:"webp", quality:84})).src;
   const image = original ? original.image : figure ? (await getImage({src: figure[1], width: Math.min(figure[1].width, 1650), format: "webp", quality: 91})).src
@@ -52,11 +58,8 @@ const entries = await Promise.all(papers.map(async paper => {
     venue: paper.venue, tag: paper.secondaryTags[0] ?? topics[topic], image, thumbnail,
     url: base + "/publications/" + (getPublicationFeature(paper)?.id ?? paper.id) + "/",
     video: film && {src: base + film.video, poster: base + film.poster, captions: film.captions && base + film.captions, cc: film.id !== "2025-10-6"},
-    figure: original ? {
-      ...plate, kind: "plate", ratio: original.ratio,
-      companion: second && { ...companion, image: second.image, ratio: second.ratio },
-    } : figure && {kind: figure[2], credit: figure[3], number: figure[4], src: figure[5], alt: figure[6],
-      license: figure[2] === "tomography" ? "BY-NC" : "BY", ratio: figure[1].width / figure[1].height},
+    figure: titleOnly ? undefined : artwork,
+    titleBlock: titleOnly ? artwork : undefined,
   };
 }));
 const priority = entries.map(p => figures.findIndex(([key]) => key === p.id));
@@ -83,7 +86,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
       <div class="orbit">
         <div class="sphere" role="group" tabindex="0" aria-label="Research globe. Drag or use the arrow keys to select a paper.">
           <div class="ball" aria-hidden="true">
-            {items.map(item => <div class="tile" data-kind={item.figure?.kind ?? (item.image ? "poster" : "text")}>
+            {items.map(item => <div class="tile" data-kind={item.figure?.kind ?? (item.titleBlock ? "title" : item.image ? "poster" : "text")}>
               {item.image ? <img src={item.thumbnail ?? item.image} width="320" height="180" alt="" draggable="false" decoding="async" /> :
                 <span>{item.year}<strong>{item.tag}</strong></span>}
             </div>)}
@@ -102,9 +105,14 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
         </div>
         <div class="figure-tools">
           <div class="credit"></div>
+          <button class="expand" type="button" aria-label="Enlarge original artwork" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+            </svg>
+          </button>
           <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="false">Flat view</button>
         </div>
-        <p class="sr-only">Paper figures are cropped or layered for the globe. Follow each figure link for the original.</p>
+        <p class="sr-only">Select the artwork to enlarge it. Figure links lead to the publisher or the author manuscript.</p>
         <div aria-live="polite" aria-atomic="true">
           <p class="journal"></p>
           <h2>{first.title}</h2>
@@ -116,6 +124,13 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
       </article>
     </div>
   </div>
+  <dialog class="reader" aria-labelledby="artwork-title" data-lenis-prevent>
+    <header>
+      <p id="artwork-title"></p>
+      <form method="dialog"><button aria-label="Close enlarged artwork" autofocus>×</button></form>
+    </header>
+    <div class="pages"></div>
+  </dialog>
 </section>
 
 <style>
@@ -162,6 +177,17 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
   .hint { color:var(--on-stage-muted); margin-left:.5rem; }
   .selection { max-width:510px; min-width:0; }
   .art { container-type:size; height:clamp(185px,18vw,247px); position:relative; display:grid; place-items:center; perspective:1050px; }
+  .art:has(.sheet:not([data-kind=poster],[data-kind=text])) { cursor:zoom-in; }
+  .art:has(.sheet.raised) { background:radial-gradient(ellipse, var(--stage-raised), transparent 72%); }
+  .expand { flex:none; display:grid; place-items:center; width:40px; height:40px; margin-left:auto; background:var(--stage-raised); border:1px solid var(--stage-rule); border-radius:50%; }
+  .wall .expand:is(:hover,:focus-visible) { background:var(--on-stage-accent); color:var(--stage); }
+  .reader { margin:auto; width:min(1080px,96vw); max-height:94dvh; overflow:auto; overscroll-behavior:contain; padding:0; background:var(--stage); color:var(--on-stage); border:1px solid var(--stage-edge); }
+  .reader::backdrop { background:rgb(4 16 23 / .86); }
+  .reader header { position:sticky; top:0; display:flex; align-items:center; gap:1rem; justify-content:space-between; padding:.5rem 1rem; background:var(--stage); }
+  .reader p { color:var(--on-stage); font:500 .9rem/1.4 var(--font-sans); }
+  .reader button { border:1px solid var(--stage-edge); border-radius:50%; width:44px; height:44px; font-size:1.5rem; }
+  .pages { padding:0 .8rem .8rem; display:grid; gap:.8rem; }
+  .pages :global(img) { display:block; width:100%; max-height:78dvh; object-fit:contain; background:white; padding:.65rem; }
   .sheet { position:relative; flex:none; align-self:center; transform-style:preserve-3d; width:100%; height:100%; }
   .sheet :global(.plane) { position:absolute; inset:0; filter:drop-shadow(0 6px 6px rgb(var(--text-rgb)/.22)); }
   .sheet :global(img) { width:100%; max-width:none; height:100%; object-fit:fill; }
@@ -170,13 +196,15 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
 
   .sheet[data-kind=plate] :global(.crop) { background:var(--surface-strong); }
   .sheet[data-kind=plate] :global(img) { object-fit:contain; }
-  .sheet[data-kind=plate].raised :global(.plane) { filter:drop-shadow(0 7px 6px rgb(var(--text-rgb)/.45)); }
+  .sheet[data-kind=plate].raised :global(.plane) {
+    filter:drop-shadow(0 1.5px 0 #98adb5) drop-shadow(0 6px 5px rgb(0 7 15 / .48));
+  }
   .sheet[data-kind=text] { display:none; }
   .art:has([data-kind=text]) { display:none; }
   .figure-tools { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin:1rem 0; }
   .view { flex:none; min-height:40px; padding:.4rem .7rem; background:var(--stage-raised); }
   .credit { min-height:1.5em; color:var(--on-stage-muted); text-align:left; }
-  .credit :global(a) { text-decoration:underline; color:inherit; text-underline-offset:.18em; }
+  .credit :global(a) { text-decoration:underline; color:inherit; text-underline-offset:.18em; white-space:nowrap; }
   .journal { color:var(--on-stage-accent); letter-spacing:.05em; text-transform:uppercase; }
   .wall h2 { color:var(--on-stage); font:450 clamp(1.55rem,2.28vw,2rem)/1.09 var(--font-serif); margin:.65rem 0 1.3rem; letter-spacing:-.015em; text-wrap:pretty; }
   @media(max-width:900px) {
