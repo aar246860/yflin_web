@@ -135,7 +135,7 @@ const toolSchema = [
 
     <div class="tool-grid">
       {openTools.map((tool) => (
-        <article class="tool-card" data-tool-card data-tier={tool.tier}>
+        <article class="tool-card" id={tool.id} data-tool-card data-tier={tool.tier}>
           <div class="tool-card__head">
             <div>
               <Badge variant={tool.tier === "Research code" ? "info" : tool.tier === "Public demonstrator" ? "primary" : tool.tier === "Collaboration route" ? "warning" : "outline"} size="sm">
@@ -259,3 +259,7 @@ const toolSchema = [
     });
   });
 </script>
+
+<style>
+  .tool-card { scroll-margin-top: var(--sticky-header-anchor-offset); }
+</style>

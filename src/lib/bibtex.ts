@@ -7,10 +7,14 @@ export function citationAuthors(authors: string) {
 }
 
 function escapeText(value: string) {
-  return value.replace(/[&%$#_{}]/g, "\\$&");
+  const special: Record<string, string> = {
+    "\\": "\\textbackslash{}", "~": "\\textasciitilde{}", "^": "\\textasciicircum{}",
+  };
+  return value.replace(/[\\&%$#_{}~^]/g, char => special[char] ?? "\\" + char);
 }
 
 export function toBibTeX(paper: Article): string {
+  if (!/^[a-z0-9_-]+$/i.test(paper.id)) throw new Error("Invalid citation key " + paper.id);
   const fields = {
     author: citationAuthors(paper.authors).map(escapeText).join(" and "),
     title: "{" + escapeText(paper.title.en) + "}",

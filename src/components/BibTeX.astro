@@ -2,12 +2,13 @@
 import { toBibTeX } from "../lib/bibtex";
 
 interface Props {
+  compact?: boolean;
   paper: Parameters<typeof toBibTeX>[0];
 }
-const { paper } = Astro.props;
+const { paper, compact } = Astro.props;
 ---
 
-<bibtex-citation data-pagefind-ignore>
+<bibtex-citation data-pagefind-ignore class:list={{compact}}>
   <button type="button" hidden>Copy BibTeX</button>
   <details>
     <summary>View BibTeX</summary>
@@ -63,6 +64,10 @@ const { paper } = Astro.props;
     color: var(--action-ink);
     min-width: 0;
   }
+  .compact { margin-top: 0; gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .compact:has(details[open]) { width: 100%; }
+  .compact button { justify-self: start; }
+  .compact button:not([hidden]) + details:not([open]) { display: none; }
   button, summary {
     min-height: 44px;
     padding-block: .6rem;

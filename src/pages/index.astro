@@ -35,6 +35,12 @@ const imageVariant = (path: string, width: number, extension: "avif" | "webp") =
 const imageSrcset = (path: string, extension: "avif" | "webp") => [640, 960, 1440].map((width) => `${withBase(imageVariant(path, width, extension))} ${width}w`).join(", ");
 const rootUrl = siteRoot(Astro.site);
 const homeUrl = absoluteUrl("/", Astro.site);
+const themeTools: Record<string, [string, string]> = {
+  "analytical-well-hydraulics": ["/concepts/lagging-theory/#lagging-pumping-demo", "Compare drawdown curves"],
+  "lagging-theory": ["/decision-lab/", "Interactive pumping test"],
+  "transformation-uncertainty": ["/concepts/transformation-uncertainty/#normalized-ldl-demo", "Compare aquifer models"],
+  "subsurface-energy": ["/tools/#trust-tc", "Thermal response analysis"],
+};
 const selectedPublicationIds = ["2026-01-2", "2026-01-3", "2025-07-8"];
 const selectedPublications = selectedPublicationIds
   .map((id) => publications.find((publication) => publication.id === id))
@@ -95,8 +101,8 @@ const homeSchema = [
               <div>
                 <p>{program.description}</p>
                 {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}
-                {program.id === "lagging-theory" && (
-                  <a class="home-text-link" href={withBase("/decision-lab/")}>Interactive pumping test</a>
+                {themeTools[program.id] && (
+                  <a class="home-text-link" href={withBase(themeTools[program.id][0])}>{themeTools[program.id][1]}</a>
                 )}
               </div>
             </div>
@@ -130,7 +136,10 @@ const homeSchema = [
           <h2 id="outputs-title">Selected publications</h2>
           <p>Several papers include a short video on the study methods and results.</p>
         </div>
-        <a class="home-text-link" href={withBase("/publications/")}>Browse all publications <span aria-hidden="true">→</span></a>
+        <nav class="publication-shortcuts" aria-label="Publication links">
+          <a class="home-text-link" href={withBase("/publications/#film-gallery")}>Video gallery <span aria-hidden="true">→</span></a>
+          <a class="home-text-link" href={withBase("/publications/#archive-title")}>Browse all publications <span aria-hidden="true">→</span></a>
+        </nav>
       </div>
       <div class="home-publication-list">
         {selectedPublications.map((publication) => (

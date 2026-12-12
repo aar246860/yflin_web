@@ -3,17 +3,19 @@ import { expect, test } from "@playwright/test";
 import { toBibTeX } from "../src/lib/bibtex.ts";
 
 const papers = JSON.parse(readFileSync("src/data/publications.generated.json", "utf8"));
+const films = JSON.parse(readFileSync("src/data/publicationFilms.generated.json", "utf8"));
 const directory = "publications/";
 const rows = ".publication-record";
 
-test("each directory entry has a unique article citation with the original metadata", async ({ page }) => {
-  await page.goto(directory);
-  const entries = await page.locator(rows + " pre").allTextContents();
-  const byKey = new Map(entries.map(text => [text.match(/^@article\{([\w-]+),/)[1], text]));
-  expect(byKey.size).toBe(papers.length);
+test("BibTeX has a unique legal key and populated fields for every paper", () => {
+  const keys = new Set();
+  expect(papers).toHaveLength(49);
   for (const paper of papers) {
     const text = toBibTeX(paper);
-    expect(byKey.get(paper.id)).toBe(text);
+    const key = text.match(/^@article\{([\w-]+),/)[1];
+    expect(key).toBe(paper.id);
+    expect(keys.has(key)).toBe(false);
+    keys.add(key);
     expect(text).toMatch(/^@article\{[\w-]+,\n(  \w+ = \{.+\},?\n)+\}$/);
     expect(text).not.toMatch(/undefined|null|= \{\}|[*∗]/);
     expect(text).toContain("doi = {" + paper.doi + "}");
@@ -28,13 +30,22 @@ test("each directory entry has a unique article citation with the original metad
   }
 });
 
+test("directory and gallery render the original citation for each paper", async ({ page }) => {
+  await page.goto(directory);
+  const entries = await page.locator(rows + " pre").allTextContents();
+  expect(entries.sort()).toEqual(papers.map(toBibTeX).sort());
+  for (const text of await page.locator("[data-film-card] pre").allTextContents()) {
+    expect(entries).toContain(text);
+  }
+});
+
 test("the full list and manual citations are readable without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto(directory);
   await expect(page.locator(rows + ":visible")).toHaveCount(papers.length);
   await expect(page.locator("[data-publication-filters]")).toBeHidden();
-  await page.locator("bibtex-citation summary").first().click();
-  await expect(page.locator("bibtex-citation pre").first()).toBeVisible();
+  await page.locator(rows + " bibtex-citation summary").first().click();
+  await expect(page.locator(rows + " bibtex-citation pre").first()).toBeVisible();
   await page.close();
 });
 
@@ -46,7 +57,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await page.goto(directory);
       const controls = page.locator("[data-publication-filters]");
       const input = controls.getByRole("searchbox");
-      const year = controls.getByRole("combobox");
+      const year = controls.getByRole("combobox", { name: "Year" });
+      const topic = controls.getByRole("combobox", { name: "Topic" });
       const visible = page.locator(rows + ":visible");
       async function verify(count) {
         await expect(visible).toHaveCount(count);
@@ -56,18 +68,23 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await controls.getByText("Featured").click();
       await verify(await page.locator(".representative-list li").count());
       await controls.getByText("With video").click();
-      await verify(await page.locator(rows + " video").count());
+      await verify(films.length);
+      expect(await visible.locator("[data-video-tile]").evaluateAll(links =>
+        links.map(a => new URL(a.href).pathname.replace("/yflin_web", "")).sort()
+      )).toEqual(films.map(film => film.video).sort());
       await year.selectOption("2026");
       await input.fill("Kurylyk");
       await verify(1);
       await controls.getByText("Featured").click();
       await verify(0);
+      await topic.selectOption("subsurface-energy");
       await input.fill("Grout Wang");
       await verify(1);
       const url = page.url();
       expect(new URL(url).searchParams.get("type")).toBe("featured");
       await page.reload();
       await expect(year).toHaveValue("2026");
+      await expect(topic).toHaveValue("subsurface-energy");
       await expect(controls.getByText("Featured")).toHaveAttribute("aria-pressed", "true");
       await verify(1);
       await visible.locator("h3 a").click();
@@ -79,6 +96,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await controls.getByText("Reset").click();
       await verify(papers.length);
       await expect(year).toHaveValue("");
+      await expect(topic).toHaveValue("");
       await expect(input).toHaveValue("");
       expect(new URL(page.url()).search).toBe("");
       await input.fill("Advances in Water Resources 2027");
@@ -96,7 +114,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         } });
       });
       await page.goto(directory);
-      const citation = page.locator("bibtex-citation").first();
+      const citation = page.locator(".publication-record bibtex-citation, .feature-header bibtex-citation").first();
       const button = citation.getByRole("button");
       const text = await citation.locator("pre").textContent();
       await button.click();
@@ -123,10 +141,19 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       for (const path of ["concepts/", "concepts/lagging-theory/", "decision-lab/"]) {
         await expect(page.locator('.home-programs a[href="/yflin_web/' + path + '"]')).toBeVisible();
       }
+      await expect(page.locator(".home-program__body a")).toHaveCount(4);
+      await expect(page.locator(".publication-shortcuts a")).toHaveCount(2);
       await expect(page.locator(".home-note-list a")).toHaveCount(4);
       const steps = page.locator("[data-aquifer-step]");
       const plot = page.locator(".aquifer-plot");
       for (let i = 0; i < 4; i++) {
+        if (i > 0) {
+          await steps.nth(i).evaluate(async el => {
+            scrollBy({ top: el.getBoundingClientRect().top - innerHeight * .48 - 4, behavior: "instant" });
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          });
+          await expect(plot).toHaveAttribute("data-stage", String(i - 1));
+        }
         await steps.nth(i).evaluate(el => scrollBy({ top: el.getBoundingClientRect().top - innerHeight * .48 + 4, behavior: "instant" }));
         await expect(plot).toHaveAttribute("data-stage", String(i));
         await expect(plot.locator("[data-visible]")).toHaveCount(i + 1);
@@ -150,3 +177,115 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     });
   });
 }
+
+const previews = "[data-film-card] video";
+
+test("gallery loads on demand, opens the matching film and respects captions", async ({ page }) => {
+  const requests = [];
+  page.on("request", request => {
+    if (/\.(webm|mp4)(\?|$)/.test(request.url())) requests.push(request.url());
+  });
+  await page.goto(directory);
+  const cards = page.locator("[data-film-card]");
+  const featured = await page.locator(".representative-list a").evaluateAll(links => links.map(a => a.href));
+  const expected = await page.locator(rows + "[data-video] h3 a").evaluateAll(
+    (links, urls) => links.filter(link => urls.includes(link.href)).map(link => link.href), featured);
+  expect(expected).toHaveLength(3);
+  await expect(cards).toHaveCount(expected.length);
+  expect(requests).toEqual([]);
+  const dialog = page.locator("dialog.cinema-dialog");
+  for (const [index, href] of expected.entries()) {
+    const card = cards.nth(index);
+    const tile = card.locator("[data-video-tile]");
+    const video = card.locator("video");
+    expect(await card.getByText("Read summary").evaluate(a => a.href)).toBe(href);
+    await expect(video).toHaveAttribute("preload", "none");
+    await tile.hover();
+    await expect.poll(() => video.evaluate(v => !v.paused && v.currentTime > 0)).toBe(true);
+    await page.mouse.move(0, 0);
+    await expect(video).toHaveJSProperty("paused", true);
+    await tile.focus();
+    await expect(video).toHaveJSProperty("paused", false);
+    await tile.click();
+    await expect(dialog).toBeVisible();
+    await expect(video).toHaveJSProperty("paused", true);
+    await expect(dialog.locator("video")).toHaveAttribute("src", await tile.evaluate(a => a.href));
+    await expect(dialog.locator("track")).toHaveAttribute("src", await tile.getAttribute("data-captions"));
+    await dialog.locator("[data-close]").click();
+  }
+  const exception = page.locator(rows + ' a[href*="/2025-10-6/"][data-video-tile]');
+  await exception.click();
+  await expect(dialog.locator("track")).toHaveCount(1);
+  await expect(dialog.locator("[data-cc]")).toHaveAttribute("aria-pressed", "false");
+});
+
+test("gallery keeps posters with reduced motion and supports copying", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", {
+    value: { async writeText(text) { window.copied = text; } },
+  }));
+  await page.goto(directory);
+  const card = page.locator("[data-film-card]").first();
+  await card.hover();
+  await card.locator("[data-video-tile]").focus();
+  await card.getByRole("button", { name: "Copy BibTeX" }).click();
+  await expect(card.getByRole("button")).toHaveText("Copied");
+  expect(await page.evaluate(() => window.copied)).toBe(await card.locator("pre").textContent());
+  expect(await page.locator(previews).evaluateAll(videos =>
+    videos.every(v => v.paused && !v.hasAttribute("src") && v.poster))).toBe(true);
+});
+
+test("touch previews play exclusively at the center and stop on pause, hide or reduced motion", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await page.goto(directory);
+  expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
+  const videos = page.locator(previews);
+  await videos.evaluateAll(items => {
+    window.peak = 0;
+    for (const v of items) v.addEventListener("play", () => {
+      window.peak = Math.max(window.peak, items.filter(item => !item.paused).length);
+    });
+  });
+  const playing = () => videos.evaluateAll(items => items.filter(v => !v.paused).length);
+  const center = i => videos.nth(i).evaluate(v => v.scrollIntoView({ block: "center", behavior: "instant" }));
+  for (let i = 0; i < 3; i++) {
+    await center(i);
+    await expect.poll(() => videos.nth(i).evaluate(v => !v.paused && v.currentTime > 0)).toBe(true);
+    expect(await playing()).toBe(1);
+  }
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { value: true, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect.poll(playing).toBe(0);
+  await page.evaluate(() => {
+    delete document.hidden;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect.poll(playing).toBe(1);
+  await page.getByRole("button", { name: "Pause previews" }).click();
+  await center(0);
+  await expect.poll(playing).toBe(0);
+  await page.getByRole("button", { name: "Resume previews" }).click();
+  await center(1);
+  await expect.poll(playing).toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(playing).toBe(0);
+  expect(await page.evaluate(() => window.peak)).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.close();
+});
+
+test("an unavailable preview leaves the poster and full film link usable", async ({ page }) => {
+  await page.route("**/animations/publications/*.webm", route => route.abort());
+  await page.goto(directory);
+  const card = page.locator("[data-film-card]").first();
+  const request = page.waitForEvent("requestfailed", r => r.url().endsWith(".webm"));
+  await card.hover();
+  await request;
+  await expect(card.locator("video")).not.toHaveAttribute("src", /.+/);
+  await expect(card.locator("video")).toHaveJSProperty("paused", true);
+  await expect(card.locator("video")).toHaveAttribute("poster", /poster\.(png|webp)$/);
+  await card.locator("[data-video-tile]").click();
+  await expect(page.locator(".cinema-dialog video")).toHaveAttribute("src", /\.mp4$/);
+});

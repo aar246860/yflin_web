@@ -3,7 +3,7 @@ import BibTeX from "../../components/BibTeX.astro";
 import { citationAuthors } from "../../lib/bibtex";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import papers from "../../data/publications.generated.json";
-import { getPublicationFeature, getPlainLanguage, getPublicationDateLabels, getPublicationVenue } from "../../data/publicationPresentation";
+import { getVisualStatus, getPublicationFeature, getPlainLanguage, getPublicationDateLabels, getPublicationVenue } from "../../data/publicationPresentation";
 
 export function getStaticPaths() {
   return papers.filter((paper) => ["published", "accepted"].includes(paper.status)).map((paper) => {
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 const { paper, publication } = Astro.props;
 const authors = citationAuthors(paper.authors);
 const doiUrl = paper.publicRecord;
+const { film } = getVisualStatus(paper);
 const summary = getPlainLanguage(paper);
 const dates = getPublicationDateLabels(paper);
 const citationDate = (dates[0]?.dateTime ?? String(paper.year)).replaceAll("-", "/");
@@ -82,13 +83,13 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <h2 id="result-heading">{publication.resultHeading}</h2>
           <p>{publication.result}</p>
         </section>
-        {publication.video && publication.poster ? (
+        {film ? (
           <section aria-labelledby="video-heading">
             <span class="section-label">Video</span>
             <h2 id="video-heading">Animated research summary</h2>
-            <video controls preload="metadata" poster={withBase(publication.poster)} width="1280" height="720">
-              <source src={withBase(publication.video)} type="video/mp4" />
-              {publication.captions && <track kind="captions" src={withBase(publication.captions)} srclang="en" label="English captions" default />}
+            <video controls preload="metadata" poster={withBase(film.poster)} width="1280" height="720">
+              <source src={withBase(film.video)} type="video/mp4" />
+              {film.captions && <track kind="captions" src={withBase(film.captions)} srclang="en" label="English captions" default />}
               Your browser does not support the video element.
             </video>
             <p class="media-scope">Schematic diagrams of the study setting and modeled response.</p>
