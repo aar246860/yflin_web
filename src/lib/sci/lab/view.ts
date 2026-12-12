@@ -45,6 +45,15 @@ function plate(s:Study){
       screen(240,15,203,s.id==="2024-09-17"?136:66,199)+
       label(23,26,"Formation")+label(338,26,"Near-well zone","middle","key")+line("M329 32L269 79")+
       label(238,248,s.labels[1]+" · scaled","middle","axis");
+    case "river":case "dual":{
+      const river=s.diagram==="river";
+      return rect(18,43,444,175,"url(#@sand)")+rect(18,106,444,14,"url(#@rock)")+
+        line("M18 43H462M18 106H462M18 120H462M18 218H462")+
+        (river?'<path d="M42 43L66 89H180L204 43" fill="#90bfcd" stroke="#254354"/>':"")+
+        screen(342,24,206,148,192)+arrow("M342 130V8")+
+        label(40,27,river?"Stream":s.labels[0],"start","key")+label(364,22,"Well")+
+        label(278,184,"Pumped zone","end","halo")+label(240,247,s.legend[0]+" / "+s.legend[1],"middle","axis");
+    }
     default:return wellPlate(s);
   }
 }
@@ -132,6 +141,17 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     }
 
     return slug?"M232 "+y+"H248":"M42 197V"+y+"H56V197Z";
+  }
+  if(shape==="dual"||shape==="river"){
+    const [a,b]=m.pair(t);
+    c.fillStyle="#c9dfe3";c.fillRect(18,120,444,98);
+    for(let i=0;i<3;i++){
+      const x=90+32*i;c.strokeStyle=blue;c.lineWidth=1;
+      c.beginPath();c.moveTo(x,94);c.lineTo(x,139);c.lineTo(x-4,133);c.moveTo(x,139);c.lineTo(x+4,133);c.stroke();
+    }
+    c.fillStyle="#b1bdc1";c.fillRect(407,206-73*b/span,16,73*b/span);
+    c.fillStyle="#458899";c.fillRect(380,206-73*a/span,16,73*a/span);
+    return "M378 "+(206-73*a/span)+"h20";
   }
   const y=96+66*v/span;
   c.fillStyle="#d4e5e9";c.fillRect(22,96,436,119);
