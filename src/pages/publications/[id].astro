@@ -1,6 +1,8 @@
 ---
 import BibTeX from "../../components/BibTeX.astro";
 import PaperPlate from "../../components/PaperPlate.astro";
+import SciAnimStage from "../../components/SciAnimStage.astro";
+import { isPilot } from "../../lib/sci/catalog";
 import { citationAuthors } from "../../lib/bibtex";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import papers from "../../data/publications.generated.json";
@@ -55,6 +57,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <PaperPlate id={paper.id} />
     </header>
 
+    {isPilot(paper.id) && <div class="shell sci-detail"><SciAnimStage {paper} detail /></div>}
     {publication ? <div class="shell feature-grid">
       <div class="feature-main">
         <section aria-labelledby="question-heading">
@@ -89,7 +92,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <h2 id="result-heading">{publication.resultHeading}</h2>
           <p>{publication.result}</p>
         </section>
-        {film ? (
+        {isPilot(paper.id) ? null : film ? (
           <section aria-labelledby="video-heading">
             <span class="section-label">Video</span>
             <h2 id="video-heading">Animated research summary</h2>

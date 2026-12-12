@@ -1,5 +1,6 @@
 ---
 import ResearchGlobe from "../../components/ResearchGlobe.astro";
+import { isPilot } from "../../lib/sci/catalog";
 import PublicationVideoLink from "../../components/PublicationVideoLink.astro";
 import PublicationGallery from "../../components/PublicationGallery.astro";
 import VideoDialog from "../../components/home/VideoDialog.astro";
@@ -33,7 +34,7 @@ const retrospectivePublicationId = "2016-07-41";
       </div>
       <nav aria-label="Publication sections">
         <a href="#archive-title">Search all {allPublications.length} papers ↓</a>
-        <a href="#film-gallery">Featured videos</a>
+        <a href="#film-gallery">Interactive studies</a>
         <a href="#representative-papers">Representative papers</a>
         <a href="#rereview-title">Publication retrospective</a>
       </nav>
@@ -81,11 +82,12 @@ const retrospectivePublicationId = "2016-07-41";
               <div class="actions">
                 <div class="links">
                   {pub.publicRecord && <a href={pub.publicRecord} rel="external">DOI</a>}
+                  {isPilot(pub.id) && <a href={"#study-"+pub.id}>Explore animation</a>}
                   {visual.film && <PublicationVideoLink src={withMediaVersion(visual.film.video)}
                     title={pub.title.en} poster={withMediaVersion(visual.film.poster)}
                     captions={visual.film.captions && withMediaVersion(visual.film.captions)}
                     default={visual.film.id !== "2025-10-6"}>
-                    {companion ? "Play video" : "Play animation"}
+                    {isPilot(pub.id) ? "Original MP4" : companion ? "Play video" : "Play animation"}
                   </PublicationVideoLink>}
                 </div>
                 <BibTeX paper={pub} compact />

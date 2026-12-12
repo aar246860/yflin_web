@@ -1,0 +1,87 @@
+---
+import { studies, pilotIds, type PilotId } from "../lib/sci/catalog";
+import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
+import { figures, plateImage } from "../lib/publication-art";
+import { publicationPlates } from "../data/publicationPlates";
+import ControlIcon from "./ControlIcon.astro";
+import BibTeX from "./BibTeX.astro";
+import "../styles/science.css";
+interface Props { paper: PublicationRecordLike; detail?: boolean }
+const {paper,detail=false}=Astro.props;
+const id=paper.id as PilotId, item=studies[id];
+const base=import.meta.env.BASE_URL.replace(/\/$/,"");
+const feature=getPublicationFeature(paper);
+const {film}=getVisualStatus(paper);
+const plate=publicationPlates[id];
+const cover=plate ? plateImage(id,plate.number).asset : figures.find(f=>f[0]===id)?.[1];
+const number=String(pilotIds.indexOf(id)+1).padStart(2,"0");
+const Heading=detail?"h2":"h3";
+---
+<article class="sci-stage" id={"study-"+id} data-sci={id} data-scene={item.scene} data-standalone={detail||undefined}
+  aria-labelledby={"sci-title-"+id}>
+  <header class="sci-title">
+    <span class="sci-numeral" aria-hidden="true">{number}</span>
+    <div><Heading id={"sci-title-"+id}>{item.heading}</Heading>
+      <p>{item.note}</p></div>
+    <output class="sci-value" aria-live="off"><span data-metric></span><strong data-reading></strong></output>
+  </header>
+  <div class="sci-panes">
+    {item.labels.map((label,i)=><figure class="sci-pane">
+      <figcaption><b>{i===0?"A":"B"}</b>{label}<span data-pane-note></span></figcaption>
+      <div class="sci-board">
+        <canvas aria-hidden="true"></canvas>
+        <svg viewBox="0 0 480 260" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </figure>)}
+    {cover&&<div class="sci-poster"><img loading="lazy" src={cover.src} width={cover.width} height={cover.height} alt={plate?.alt??"Island aquifer and image wells"}/></div>}
+  </div>
+  <div class="sci-live" hidden>
+    <div class="sci-transport">
+      <button class="sci-play" type="button" aria-label="Play"><ControlIcon icon="play"/><ControlIcon icon="pause"/></button>
+      <input class="sci-scrub" type="range" min="0" max="1" step=".001" value=".1" aria-label="Animation progress"/>
+      <output data-stamp aria-live="off"></output>
+    </div>
+    <nav class="sci-acts" aria-label="Animation chapters">
+      {item.acts.map((act,i)=><button type="button" data-act={i} aria-label={"Act "+(i+1)+" — "+act}>
+        <span>Act {i+1}</span>{act}</button>)}
+    </nav>
+    <p class="sci-story" aria-live="polite">{item.story[0]}</p>
+    <div class="sci-controls">
+      {item.controls.map(([label,unit,min,max,step,initial],i)=><label>
+        <span>{label}{label==="Skin factor" && <> <i>S</i><sub>f</sub></>}</span><output aria-live="off">{initial} {unit}</output>
+        <input type="range" min={min} max={max} step={step} value={initial} data-param={i} aria-label={label} />
+      </label>)}
+    </div>
+  </div>
+  <div class="sci-info">
+  <details class="sci-notes">
+    <summary>Model &amp; assumptions</summary>
+    {item.scene==="drainage"?
+      <math display="block" aria-label="Thin unsaturated layer water table boundary">
+        <mi>L</mi><msub><mi>S</mi><mi>y</mi></msub><msub><mi>a</mi><mi>c</mi></msub>
+        <mfrac><mrow><mo>∂</mo><mi>s</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+        <mo>=</mo><mi>L</mi><msub><mi>K</mi><mi>r</mi></msub><msubsup><mo>∇</mo><mi>r</mi><mn>2</mn></msubsup><mi>s</mi><mo>−</mo>
+        <msub><mi>K</mi><mi>z</mi></msub><mfrac><mrow><mo>∂</mo><mi>s</mi></mrow><mrow><mo>∂</mo><mi>z</mi></mrow></mfrac>
+      </math>:<div class="sci-equation">{item.math}</div>}
+    <p>{item.scope}</p><small>{item.scale}</small>
+  </details>
+  <button type="button" data-reset-scene>Reset</button>
+  </div>
+  <footer>
+    {!detail&&<div class="sci-cite"><span>{paper.venue} · {paper.year}</span>
+      <a href={base+"/publications/"+(feature?.id??paper.id)+"/"}>{paper.title.en}</a>
+    </div>}
+    <div class="sci-links">
+      {!detail&&<a href={base+"/publications/"+(feature?.id??paper.id)+"/"}>{feature?"Read summary":"Paper details"}</a>}
+      <a href={paper.publicRecord}>DOI</a>
+      {film&&<a href={base+film.video} data-video-tile={!detail||undefined} data-poster={base+film.poster}
+        data-captions={film.captions&&base+film.captions} data-captions-on aria-haspopup={detail?undefined:"dialog"}>Original MP4</a>}
+      {!detail&&<BibTeX {paper} compact/>}
+    </div>
+  </footer>
+</article>
+<script>
+  import { installScience } from "../lib/sci/player";
+  document.addEventListener("astro:page-load",installScience);
+  installScience();
+</script>

@@ -34,7 +34,7 @@ test("directory and gallery render the original citation for each paper", async 
   await page.goto(directory);
   const entries = await page.locator(rows + " pre").allTextContents();
   expect(entries.sort()).toEqual(papers.map(toBibTeX).sort());
-  for (const text of await page.locator("[data-film-card] pre").allTextContents()) {
+  for (const text of await page.locator("[data-film-card] pre, [data-sci] pre").allTextContents()) {
     expect(entries).toContain(text);
   }
 });
@@ -191,10 +191,14 @@ test("gallery loads on demand, opens the matching film and respects captions", a
   const expected = await page.locator(rows + "[data-video] h3 a").evaluateAll(
     (links, urls) => links.filter(link => urls.includes(link.href)).map(link => link.href), featured);
   expect(expected).toHaveLength(3);
-  await expect(cards).toHaveCount(expected.length);
+  await expect(page.locator("[data-sci]")).toHaveCount(3);
+  const upgraded = await page.locator("[data-sci] .sci-cite a").evaluateAll(links=>links.map(a=>a.href));
+  const remaining = expected.filter(href=>!upgraded.includes(href));
+  expect(remaining).toHaveLength(1);
+  await expect(cards).toHaveCount(remaining.length);
   expect(requests).toEqual([]);
   const dialog = page.locator("dialog.cinema-dialog");
-  for (const [index, href] of expected.entries()) {
+  for (const [index, href] of remaining.entries()) {
     const card = cards.nth(index);
     const tile = card.locator("[data-video-tile]");
     const video = card.locator("video");
@@ -211,6 +215,13 @@ test("gallery loads on demand, opens the matching film and respects captions", a
     await expect(video).toHaveJSProperty("paused", true);
     await expect(dialog.locator("video")).toHaveAttribute("src", await tile.evaluate(a => a.href));
     await expect(dialog.locator("track")).toHaveAttribute("src", await tile.getAttribute("data-captions"));
+    await dialog.locator("[data-close]").click();
+  }
+  for (const trigger of await page.locator("[data-sci] [data-video-tile]").all()) {
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("video")).toHaveAttribute("src", await trigger.evaluate(a=>a.href));
+    await expect(dialog.locator("track")).toHaveAttribute("src", await trigger.getAttribute("data-captions"));
     await dialog.locator("[data-close]").click();
   }
   const exception = page.locator(rows + ' a[href*="/2025-10-6/"][data-video-tile]');
@@ -248,7 +259,8 @@ test("touch previews play exclusively at the center and stop on pause, hide or r
   });
   const playing = () => videos.evaluateAll(items => items.filter(v => !v.paused).length);
   const center = i => videos.nth(i).evaluate(v => v.scrollIntoView({ block: "center", behavior: "instant" }));
-  for (let i = 0; i < 3; i++) {
+  await expect(videos).toHaveCount(1);
+  for (let i = 0; i < await videos.count(); i++) {
     await center(i);
     await expect.poll(() => videos.nth(i).evaluate(v => !v.paused && v.currentTime > 0)).toBe(true);
     expect(await playing()).toBe(1);
@@ -267,7 +279,7 @@ test("touch previews play exclusively at the center and stop on pause, hide or r
   await center(0);
   await expect.poll(playing).toBe(0);
   await page.getByRole("button", { name: "Resume previews" }).click();
-  await center(1);
+  await center(0);
   await expect.poll(playing).toBe(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(playing).toBe(0);

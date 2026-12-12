@@ -157,7 +157,14 @@ const homeSchema = [
             </div>
             {publication && (() => {
               const visual = getVisualStatus(publication);
-              return visual.kind === "available" && visual.film ? (
+              return publication.id === "2025-07-8" ? (
+                <figure class="home-publication-list__visual">
+                  <a class="cinema-tile" href={withBase("/publications/#study-2025-07-8")}>
+                    <img src={withBase("/media/home-cinema/freshwater-lens.webp")} width="800" height="450" loading="lazy" alt="Explore an island freshwater lens" />
+                    <span class="cinema-tile__duration">Interactive study</span>
+                  </a>
+                </figure>
+              ) : visual.kind === "available" && visual.film ? (
                 <figure class="home-publication-list__visual">
                   <VideoTile src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
                     artwork={publication.id === "2026-01-2" ? "grout" : publication.id === "2026-01-3" ? "lag-times" : "freshwater-lens"}

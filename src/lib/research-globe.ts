@@ -1,5 +1,6 @@
 import type { Plate } from "../data/publicationPlates";
 import { globeLight } from "./globe-light";
+import { isPilot } from "./sci/catalog";
 import { beat, settle } from "../utils/juice.js";
 
 interface Cover extends Plate {
@@ -264,6 +265,11 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     get(".journal").textContent = current.venue + " · " + current.year;
     get<HTMLAnchorElement>(".detail").href = current.url;
     const video = get<HTMLAnchorElement>("[data-video-tile]");
+    const study = get<HTMLAnchorElement>(".study-link");
+    study.hidden = !isPilot(current.id);
+    if (study.hidden) study.removeAttribute("href");
+    else study.href = "#study-" + current.id;
+    video.textContent = study.hidden ? "Play video" : "Original MP4";
     video.hidden = !current.video;
     if (current.video) {
       video.href = current.video.src;
