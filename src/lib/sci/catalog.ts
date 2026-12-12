@@ -13,7 +13,7 @@ export const studies = {
     ],
     controls:[["Recharge R","mm/d",.7,1.5,.05,1.05],["Target pumping Q","m³/d",0,70,1,58]],
     math:"H = 40 h", note:"Steady island model",
-    scope:"The two panels use the same synthetic shoreline. A steady Dupuit model solves for squared head, with 128 logarithmic image sources outside the island. The freshwater depth H follows the Ghyben–Herzberg relation. The bore is regularized at 4 m. Q is the target extraction rate. Story time moves through equilibrium scenarios, without predicting the time needed to reach them. The vertical head scale is exaggerated.",
+    scope:"The two panels use the same synthetic shoreline. A steady Dupuit model solves for squared head, with 128 logarithmic image sources outside the island. The freshwater depth H follows the Ghyben–Herzberg relation. The bore is regularized at 4 m. Q is the target extraction rate. Story time moves through equilibrium scenarios, without predicting the time needed to reach them. The vertical head scale is 5.58× the interface depth scale.",
     scale:"K = 12 m/d · Sea level = 0 m · Equations 1, 2, 8–9",
   },
   "2025-03-13": {
@@ -27,7 +27,7 @@ export const studies = {
     ],
     controls:[["Zone thickness L","m",.3,1.9,.1,.5],["Pumping Q","m³/d",80,400,10,280]],
     math:"", note:"Simulation · Log–log",
-    scope:"A radial finite-volume demonstration uses the thin-zone water-table condition with equal Gardner pressure thresholds. It compares a surface store and radial flow with the classical specific-yield boundary. There is no infiltration at the top or leakage through the base. The screen spans the middle of the aquifer. Both curves refer to the water table 10 m from the well. The falling surface is vertically exaggerated. These are simulated responses, not Boise measurements.",
+    scope:"A radial finite-volume demonstration uses the thin-zone water-table condition with equal Gardner pressure thresholds. It compares a surface store and radial flow with the classical specific-yield boundary. There is no infiltration at the top or leakage through the base. The screen spans the middle of the aquifer. Both curves refer to the water table 10 m from the well. Surface motion uses 93 drawing units/m, 12.57× the saturated depth scale. The thin zone is schematic (17 drawing units plus 8 per metre). These are simulated responses, not Boise measurements.",
     scale:"b = 20 m · Kᵣ = 14 m/d · K_z = 1.4 m/d · Sᵧ = 0.18 · a_c = 1/m · Equation 15",
   },
   "2024-02-22": {
@@ -41,7 +41,7 @@ export const studies = {
     ],
     controls:[["Cycle period P","min",30,150,5,75],["Skin factor","",0,8,.5,4]],
     math:"Q = Q₀ sin(ωt)", note:"Simulation · Two cycles",
-    scope:"This radial wave solution includes well storage and the screen term S_f + D |Q|. The reference removes both skin terms while retaining storage. Positive Q denotes extraction and positive drawdown denotes falling head. The section shows piezometric levels, not a moving water table. The timing starts on an established cycle. Values describe a synthetic example and do not estimate field properties.",
+    scope:"This radial wave solution includes well storage and the screen term S_f + D |Q|. The reference removes both skin terms while retaining storage. Positive Q denotes extraction and positive drawdown denotes falling head. The section shows piezometric levels with 26 drawing units/m against 36 horizontally (0.72×). The timing starts on an established cycle. Values describe a synthetic example and do not estimate field properties.",
     scale:"Q₀ = 2 L/min · T = 0.003 m²/min · S = 0.001 · r_w = 0.08 m · D = 600 min/m³ · Equations 4, 9–11",
   }
 } as const;

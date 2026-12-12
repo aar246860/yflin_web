@@ -88,8 +88,10 @@ export function installScience(){
     sync();
   },{threshold:[0,.05,.25,.44,.55,.7,.85,1]});
   async function mount(root:HTMLElement){
-    const item=studies[root.dataset.sci as PilotId];
-    const {build}=await loaders[item.scene]();
+    const id=root.dataset.sci as PilotId;
+    const lab=root.dataset.scene==="lab" ? await import("./lab/view") : null;
+    const item=lab ? lab.presentation(id) : studies[id];
+    const build:Build=lab ? lab.create(id) : (await loaders[studies[id].scene]()).build;
     if(signal.aborted||!root.isConnected)return;
     const state=entries.get(root)!;
     const find=<T extends HTMLElement=HTMLElement>(s:string)=>root.querySelector<T>(s)!;
@@ -104,7 +106,7 @@ export function installScience(){
     const actuators=[...root.querySelectorAll<HTMLInputElement>("[data-param]")];
     const chapters=[...root.querySelectorAll<HTMLButtonElement>("[data-act]")];
     const story=find(".sci-story"),value=find("[data-reading]"),clock=find("[data-stamp]");
-    find("[data-metric]").textContent=({island:"Lens depth at well",drainage:"Drawdown at 10 m",oscillation:"Phase lag"})[item.scene];
+    find("[data-metric]").textContent=item.scene==="lab"?item.metric:({island:"Lens depth at well",drainage:"Drawdown at 10 m",oscillation:"Phase lag"})[item.scene];
     let act=-1,t=reduced.matches ? .95 : .1;
     state.wants=!reduced.matches;
     function paint(){

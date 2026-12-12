@@ -1,4 +1,5 @@
 ---
+import { experiments, presentation } from "../lib/sci/lab/registry";
 import { studies, pilotIds, type PilotId } from "../lib/sci/catalog";
 import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
 import { figures, plateImage } from "../lib/publication-art";
@@ -8,13 +9,13 @@ import BibTeX from "./BibTeX.astro";
 import "../styles/science.css";
 interface Props { paper: PublicationRecordLike; detail?: boolean }
 const {paper,detail=false}=Astro.props;
-const id=paper.id as PilotId, item=studies[id];
+const id=paper.id as PilotId, item=studies[id]??presentation(id);
 const base=import.meta.env.BASE_URL.replace(/\/$/,"");
 const feature=getPublicationFeature(paper);
 const {film}=getVisualStatus(paper);
 const plate=publicationPlates[id];
 const cover=plate ? plateImage(id,plate.number).asset : figures.find(f=>f[0]===id)?.[1];
-const number=String(pilotIds.indexOf(id)+1).padStart(2,"0");
+const number=String([...pilotIds,...experiments.map(m=>m.id)].indexOf(id)+1).padStart(2,"0");
 const Heading=detail?"h2":"h3";
 ---
 <article class="sci-stage" id={"study-"+id} data-sci={id} data-scene={item.scene} data-standalone={detail||undefined}
@@ -33,7 +34,8 @@ const Heading=detail?"h2":"h3";
         <svg viewBox="0 0 480 260" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </figure>)}
-    {cover&&<div class="sci-poster"><img loading="lazy" src={cover.src} width={cover.width} height={cover.height} alt={plate?.alt??"Island aquifer and image wells"}/></div>}
+    {cover&&<div class="sci-poster"><img loading="lazy" src={cover.src} width={cover.width} height={cover.height} alt={plate?.alt??paper.title.en}/></div>}
+    {!cover&&film&&<div class="sci-poster"><img loading="lazy" src={base+film.poster} width="640" height="360" alt={paper.title.en}/></div>}
   </div>
   <div class="sci-live" hidden>
     <div class="sci-transport">
@@ -74,8 +76,8 @@ const Heading=detail?"h2":"h3";
     <div class="sci-links">
       {!detail&&<a href={base+"/publications/"+(feature?.id??paper.id)+"/"}>Paper details</a>}
       <a href={paper.publicRecord}>DOI</a>
-      {film&&<a href={base+film.video} data-video-tile={!detail||undefined} data-poster={base+film.poster}
-        data-captions={film.captions&&base+film.captions} data-captions-on aria-haspopup={detail?undefined:"dialog"}>Original MP4</a>}
+      {film&&<a href={base+film.video} data-video-tile data-poster={base+film.poster}
+        data-captions={film.captions&&base+film.captions} data-captions-on aria-haspopup="dialog">Original MP4</a>}
       {!detail&&<BibTeX {paper} compact/>}
     </div>
   </footer>

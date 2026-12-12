@@ -266,9 +266,10 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     get<HTMLAnchorElement>(".detail").href = current.url;
     const video = get<HTMLAnchorElement>("[data-video-tile]");
     const study = get<HTMLAnchorElement>(".study-link");
-    study.hidden = !isPilot(current.id);
+    const experiment = document.querySelector<HTMLAnchorElement>(`[data-study-link="${current.id}"]`);
+    study.hidden = !isPilot(current.id)&&!experiment;
     if (study.hidden) study.removeAttribute("href");
-    else study.href = "#study-" + current.id;
+    else study.href = experiment?.href ?? "#study-" + current.id;
     video.textContent = study.hidden ? "Play video" : "Original MP4";
     video.hidden = !current.video;
     if (current.video) {

@@ -1,5 +1,6 @@
 ---
 import ResearchGlobe from "../../components/ResearchGlobe.astro";
+import { experiments, lookup } from "../../lib/sci/lab/registry";
 import { isPilot } from "../../lib/sci/catalog";
 import PublicationVideoLink from "../../components/PublicationVideoLink.astro";
 import PublicationGallery from "../../components/PublicationGallery.astro";
@@ -44,7 +45,7 @@ const retrospectivePublicationId = "2016-07-41";
     <section class="shell directory" aria-labelledby="archive-title">
       <h2 id="archive-title">Publication index</h2>
       <p>As of {publicationTally.asOf}, Ying-Fan Lin reports {publicationTally.published} published papers and {publicationTally.accepted} additional papers accepted for publication.</p>
-      <p>{companionCount} papers in the index have a companion video.</p>
+      <p>{experiments.length+3} interactive studies · {companionCount} companion videos. Select Explore animation to open a model.</p>
       <PublicationFilters years={[...new Set(allPublications.map(pub => pub.year))]} topics={topics} />
       <div data-publication-archive>
         {allPublications.map((pub, position) => {
@@ -82,12 +83,12 @@ const retrospectivePublicationId = "2016-07-41";
               <div class="actions">
                 <div class="links">
                   {pub.publicRecord && <a href={pub.publicRecord} rel="external">DOI</a>}
-                  {isPilot(pub.id) && <a href={"#study-"+pub.id}>Explore animation</a>}
+                  {(isPilot(pub.id)||lookup(pub.id)) && <a data-study-link={pub.id} href={(isPilot(pub.id)?"":details)+"#study-"+pub.id}>Explore animation</a>}
                   {visual.film && <PublicationVideoLink src={withMediaVersion(visual.film.video)}
                     title={pub.title.en} poster={withMediaVersion(visual.film.poster)}
                     captions={visual.film.captions && withMediaVersion(visual.film.captions)}
                     default={visual.film.id !== "2025-10-6"}>
-                    {isPilot(pub.id) ? "Original MP4" : companion ? "Play video" : "Play animation"}
+                    {isPilot(pub.id)||lookup(pub.id) ? "Original MP4" : companion ? "Play video" : "Play animation"}
                   </PublicationVideoLink>}
                 </div>
                 <BibTeX paper={pub} compact />

@@ -1,0 +1,126 @@
+import {lookup} from "./registry.ts";
+import type {Build,Board} from "../player";
+import {setup,range,line,label,rect,ink,blue,dot,paper,muted,trace,dashed,update,screen,arrow} from "../drawing";
+import type {Study,Result} from "./core.ts";
+export {presentation} from "./registry.ts";
+const tick=(n:number)=>Math.abs(n)<1e-9?"0":+n.toPrecision(3)+"";
+const part=(key:string)=>'data-part="'+key+'"';
+const guide=(d:string)=>line(d,"#becfd3",.85);
+const X=(t:number)=>70+384*t;
+const circle=(x:number,y:number,r:number,fill:string,stroke=ink)=>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.3"/>';
+function plate(s:Study){
+  switch(s.diagram){
+    case "lens":return circle(202,128,110,"none")+range(4,i=>circle(202,128,22*(i+1),"none","#f7f9f880"))+
+      line("M92 128H450",muted,1,dashed)+dot(240.5,128)+line("M244 124L320 48H343")+
+      label(350,53,"Well","start","key")+line("M307 164L340 194H361")+label(368,199,"Coast")+
+      line("M24 226H79M24 221v10M79 221v10")+label(51,251,"500 m","middle","axis")+
+      label(330,237,"Sea level · 0 m","start","axis");
+    case "tide":return rect(14,48,64,164,"#afccd6")+rect(78,48,380,164,"url(#@sand)")+
+      rect(78,212,380,13,"url(#@rock)")+line("M78 48V212H458M78 48H458")+
+      line("M14 130H458M268 48V212",ink,1,dashed)+label(16,29,"Inlet")+label(268,29,"Probe","middle","key")+
+      label(453,29,"Inland","end")+range(3,i=>label(78+i*190,247,i===0?"0":i===1?"60 m":"120 m","middle","axis"));
+    case "heat":case "solute":return rect(74,40,300,178,"url(#@sand)")+
+      rect(374,40,62,178,"url(#@rock)")+line("M74 40V218H436M74 40H436")+
+      range(5,i=>line("M66 "+(40+44.5*i)+"h8")+label(60,45+44.5*i,String(i*50),"end","axis"))+
+      label(20,21,"z (cm)","start","axis")+label(375,21,s.diagram==="heat"?"Thermal profile":"Solute profile","end","key")+
+      label(74,247,"0","middle","axis")+label(227,247,s.diagram==="heat"?"Relative temperature":"Relative concentration","middle","axis")+label(374,247,"1","middle","axis");
+    default:return wellPlate(s);
+  }
+}
+function wellPlate(s:Study){
+  return rect(22,63,436,152,"url(#@sand)")+rect(22,215,436,16,"url(#@rock)")+
+    line("M22 63H458M22 215H458")+line("M22 96H458",muted,1,dashed)+screen(191,39,202,140,192)+
+    arrow("M191 122V10")+label(173,26,"Pumping","end","key")+
+    label(446,45,"Initial level","end")+line("M406 52V96")+
+    label(44,189,"Screen","start","halo")+line("M111 184H150L182 167")+
+    label(236,251,"Impermeable base","middle","axis");
+}
+function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number,span:number){
+  c.clearRect(0,0,480,260);
+  const shape=s.diagram;
+  if(m.map&&shape==="lens"){
+    // Isolines follow the same disk Green function as the gauge.
+    const step=2;
+    for(let y=-110;y<110;y+=step)for(let x=-110;x<110;x+=step){
+      if((x+1)**2+(y+1)**2>12100)continue;
+      const h=m.map((x+1)/110,(y+1)/110,t);
+      c.fillStyle="hsl(194 34% "+(95-.77*h-3*Math.floor(h/10))+"%)";
+      c.fillRect(x+202,y+128,step,step);
+    }
+    return "";
+  }
+  if(m.profile&&(shape==="heat"||shape==="solute")){
+    const color=shape==="heat"?"#bd7640":blue;
+    const xx=(i:number)=>74+300*m.profile!(i/178,t);
+    for(let j=0;j<178;j++){
+      const frac=(xx(j)-74)/300;
+      c.fillStyle=color;c.globalAlpha=.08+.32*frac;c.fillRect(74,40+j,300,1);
+    }
+    c.globalAlpha=1;
+    const path=trace(178,xx,i=>i+40);
+    c.fillStyle=paper+"a0";c.fill(new Path2D("M74 40"+path.slice(1).replace(/^/,"L")+"L74 218Z"));
+    return path;
+  }
+  if(m.profile&&shape==="tide"){
+    const yy=(i:number)=>130-70*m.profile!(i/380,t);
+    const d=trace(380,i=>78+i,yy);
+    c.fillStyle="#afd2d9";c.fill(new Path2D(d+"L458 212H78Z"));
+    return d;
+  }
+  const y=96+66*v/span;
+  c.fillStyle="#d4e5e9";c.fillRect(22,96,436,119);
+  c.fillStyle="#85b5c0";c.fillRect(22,y,436,215-y);
+  return "M22 "+y+"H458";
+}
+export function create(id:string):Build{
+  const s=lookup(id)!;
+  return (left:Board,right:Board)=>{
+    const warm=s.diagram==="heat"||s.diagram==="earth",color=warm?"#954f21":blue;
+    const field=setup(left,"section-"+id,plate(s)+line("",color,1.9,part("field")));
+    const chart=setup(right,"plot-"+id,
+      line("M72 15H92",color,2)+label(99,20,s.legend[0])+
+      line("M266 15H286",muted,1.6,dashed)+label(293,20,s.legend[1])+
+      range(5,i=>guide("M70 "+(48+i*39)+"H454")+guide("M"+X(i/4)+" 48V204")+
+        '<text x="61" class="axis" text-anchor="end" y="'+(53+i*39)+'" '+part("y"+i)+'></text>'+
+        label(X(i/4),224,tick(s.end*i/4),"middle","axis"))+
+      label(262,250,s.axis,"middle","axis")+line("M70 48V204H454")+
+      line("",muted,1.5,dashed+" "+part("ref"))+line("",color,1.2,part("all")+' opacity=".35"')+
+      line("",color,2,part("action"))+
+      line("M0 48V204",muted,1,dashed+" "+part("cursor"))+
+      dot(0,0,4,paper,muted).replace("<circle",'<circle '+part("second"))+
+      dot(0,0,5,color).replace("<circle",'<circle '+part("first")));
+    let signature="",m:Result,lo=0,hi=1,pts:number[][]=[];
+    const Y=(v:number)=>204-(v-lo)*156/(hi-lo);
+    return (t,a,b,act)=>{
+      const sig=a+"/"+b;
+      if(sig!==signature){
+        m=s.solve(a,b);
+        pts=Array.from({length:241},(_,i)=>[...m.pair(i/240)]);
+        const data=pts.flat(),max=Math.max(1e-8,...data),min=Math.min(0,...data);
+        const step=10**(Math.floor(Math.log10(max-min))-1);
+        hi=Math.ceil((max+.04*(max-min))/step)*step;
+        lo=min<0?Math.floor((min-.04*(max-min))/step)*step:0;
+        for(let i=0;i<=4;i++)chart("y"+i,{text:tick(hi-(hi-lo)*i/4)});
+        for(const [i,key] of ["all","ref"].entries())chart(key,{d:trace(240,j=>X(j/240),j=>Y(pts[j][i]))});
+        signature=sig;
+      }
+      const [v,r]=m.pair(t),x=X(t),y=Y(v),n=Math.floor(t*240);
+      chart("cursor",{transform:"translate("+x+" 0)"});
+      chart("first",{cx:x,cy:y});chart("second",{cx:x,cy:Y(r)});
+      chart("action",{d:trace(n,j=>X(j/240),j=>Y(pts[j][0]))+"L"+x+" "+y});
+      chart("ref",{opacity:act===2?1:.62});
+      const c=right.ctx;
+      c.clearRect(0,0,480,260);
+      c.beginPath();
+      for(let j=0;j<=n;j++)c.lineTo(X(j/240),Y(pts[j][0]));
+      for(let j=n;j>=0;j--)c.lineTo(X(j/240),Y(pts[j][1]));
+      c.closePath();c.fillStyle=warm?"#e9d7c6":"#c2dee3";c.fill();
+      const d=drawField(left.ctx,m,s,t,v,Math.max(hi,-lo));
+      field("field",{d});
+      update(left.note,"Step "+(act+1)+" / 3");
+      update(right.note,s.unit||"Ratio");
+      return tick(v)+(s.unit?" "+s.unit:"");
+    };
+  };
+}
