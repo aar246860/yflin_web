@@ -2,7 +2,8 @@ import {first} from "./wave1.ts";
 import {second} from "./wave2.ts";
 import {third} from "./wave3.ts";
 import {fourth} from "./wave4.ts";
-export const experiments=[...first,...second,...third,...fourth];
+import {fifth} from "./wave5.ts";
+export const experiments=[...first,...second,...third,...fourth,...fifth];
 export const lookup=(id:string)=>experiments.find(item=>item.id===id);
 export function presentation(id:string){
   const model=lookup(id)!;

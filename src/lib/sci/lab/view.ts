@@ -54,6 +54,15 @@ function plate(s:Study){
         label(40,27,river?"Stream":s.labels[0],"start","key")+label(364,22,"Well")+
         label(278,184,"Pumped zone","end","halo")+label(240,247,s.legend[0]+" / "+s.legend[1],"middle","axis");
     }
+    case "earth":return rect(18,48,444,163,"url(#@sand)")+
+      (s.id==="2019-08-37"?rect(18,48,444,37,"url(#@rock)")+rect(18,174,444,37,"url(#@rock)")+
+        line("M18 85H462M18 174H462")+screen(238,26,160,111,153)+arrow("M238 10V119")+
+        label(30,30,"Caprock")+label(440,244,"Bedrock","end")+label(362,123,"Aquifer","middle","halo"):
+        rect(198,48,84,163,"url(#@rock)")+
+        line("M18 48H462M198 48V211H282V48")+line("M219 14V170Q219 187 240 187T261 170V14",ink,9)+
+        line("M219 14V170Q219 187 240 187T261 170V14","#f9ede0",5)+
+        label(140,29,"Grout","middle")+line("M162 22L206 72")+label(360,125,"Formation","middle","halo")+
+        label(240,245,"Heat exchange loop","middle","axis"));
     default:return wellPlate(s);
   }
 }
@@ -152,6 +161,17 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     c.fillStyle="#b1bdc1";c.fillRect(407,206-73*b/span,16,73*b/span);
     c.fillStyle="#458899";c.fillRect(380,206-73*a/span,16,73*a/span);
     return "M378 "+(206-73*a/span)+"h20";
+  }
+  if(shape==="earth"){
+    c.fillStyle="#d3e1e5";c.fillRect(18,48,444,163);
+    c.save();c.beginPath();c.rect(18,48,444,163);c.clip();
+    c.translate(238,130);
+    const core=s.id==="2026-01-2";
+    c.scale(core?1:1.9,core?1.9:.68);
+    const g=c.createRadialGradient(0,0,0,0,0,120);
+    g.addColorStop(0,"#bd7335");g.addColorStop(.34,"#d8a05a");g.addColorStop(1,"#f7d6a000");
+    c.globalAlpha=v/span;c.fillStyle=g;c.fillRect(-240,-180,480,360);c.restore();
+    return "M32 206V"+(206-141*v/span)+"H46V206Z";
   }
   const y=96+66*v/span;
   c.fillStyle="#d4e5e9";c.fillRect(22,96,436,119);
