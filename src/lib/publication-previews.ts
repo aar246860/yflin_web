@@ -9,7 +9,7 @@ export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
   const touch = matchMedia("(pointer: coarse)");
   const hover = matchMedia("(hover: hover)");
   const toggle = root.querySelector<HTMLButtonElement>("[data-preview-toggle]")!;
-  const dialog = root.querySelector<HTMLDialogElement>("dialog")!;
+  const dialogs = [...root.querySelectorAll("dialog")];
   let paused = false;
   let active: HTMLVideoElement | undefined;
   let focused: HTMLVideoElement | undefined;
@@ -36,7 +36,7 @@ export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
 
   function sync() {
     toggle.hidden = reduce.matches;
-    if (paused || signal.aborted || reduce.matches || document.hidden || dialog.open) return select();
+    if (paused || signal.aborted || reduce.matches || document.hidden || dialogs.some(d => d.open)) return select();
     if (touch.matches) {
       return select(videos.find(video => centered.has(video)));
     }
@@ -95,7 +95,7 @@ export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
     sync();
   }, { signal });
   root.addEventListener("click", sync, { signal });
-  dialog.addEventListener("close", sync, { signal });
+  for (const dialog of dialogs) dialog.addEventListener("close", sync, { signal });
   document.addEventListener("visibilitychange", sync, { signal });
   reduce.addEventListener("change", sync, { signal });
   touch.addEventListener("change", observe, { signal });

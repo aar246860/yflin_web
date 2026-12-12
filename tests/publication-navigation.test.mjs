@@ -363,7 +363,7 @@ test("the paper figure view contains only cited art and preserves complete flat 
   const wall = page.locator("#research-wall");
   await expect(wall.locator('[data-topic="figures"]')).toHaveAttribute("aria-pressed", "true");
   const verified = await wall.evaluate(root => JSON.parse(root.dataset.globe).filter(p => p.figure));
-  expect(verified).toHaveLength(32);
+  expect(verified).toHaveLength(papers.length - 1);
   await expect(wall.locator(".tile:not([hidden])")).toHaveCount(verified.length);
   await expect(wall.locator('.tile:is([data-kind="poster"],[data-kind="text"]):not([hidden])')).toHaveCount(0);
   const sources = new Set();
@@ -384,6 +384,7 @@ test("the paper figure view contains only cited art and preserves complete flat 
       await wall.locator(".view").click();
       const depths = await wall.locator(".sheet .plane:visible").evaluateAll(nodes => nodes.map(el => el.dataset.depth));
       expect(new Set(depths).size).toBeGreaterThan(1);
+      if (f.columns) expect(depths).toHaveLength(f.columns.length + f.columns.filter(Boolean).length);
       await wall.locator(".view").click();
     }
     await wall.locator('[data-step="1"]').click();
@@ -391,4 +392,35 @@ test("the paper figure view contains only cited art and preserves complete flat 
   await expect(wall).toHaveAttribute("data-selected", verified[0].id);
   await wall.locator('[data-topic="all"]').click();
   await expect(wall.locator(".tile:not([hidden])")).toHaveCount(papers.length);
+  await expect(wall.locator('.tile:is([data-kind="poster"],[data-kind="text"])')).toHaveCount(0);
+});
+
+test("the unillustrated reply uses its own title and the reader opens full plates", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(directory);
+  const wall = page.locator("#research-wall");
+  const reader = wall.locator(".reader");
+  const expand = wall.getByRole("button", { name: "Enlarge original artwork" });
+  await wall.locator('[data-topic="all"]').click();
+  const data = await wall.evaluate(root => JSON.parse(root.dataset.globe));
+  expect(data.filter(p => p.titleBlock).map(p => p.id)).toEqual(["2025-02-14"]);
+  for (const item of data) {
+    if (item.id === "2026-transient-spherical-thermal-cloak" || item.titleBlock) {
+      await expect(wall).toHaveAttribute("data-selected", item.id);
+      await expand.click();
+      await expect(reader).toBeVisible();
+      await expect(reader.locator("img")).toHaveCount(item.titleBlock ? 1 : 2);
+      await expect(reader.locator("img").first()).toHaveAttribute("src", item.image);
+      await page.keyboard.press("Escape");
+      await expect(expand).toBeFocused();
+      if (item.titleBlock) {
+        await expect(wall.locator(".credit")).toHaveText("Title & byline · Lin & Yeh · Author manuscript");
+        await expect(wall.locator(".credit a")).toHaveAttribute("href", item.titleBlock.src);
+        await wall.locator(".view").click();
+        await expect(wall.locator(".sheet .plane:visible")).toHaveCount(2);
+        break;
+      }
+    }
+    await wall.locator(".sphere").press("ArrowRight");
+  }
 });

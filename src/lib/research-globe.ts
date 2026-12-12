@@ -1,3 +1,11 @@
+import type { Plate } from "../data/publicationPlates";
+
+interface Cover extends Plate {
+  kind: string;
+  ratio: number;
+  companion?: NonNullable<Plate["companion"]> & { image: string; ratio: number };
+}
+
 interface Paper {
   id: string;
   topic: string;
@@ -8,25 +16,8 @@ interface Paper {
   image?: string;
   url: string;
   video?: { src: string; poster: string; captions?: string; cc: boolean };
-  figure?: {
-    kind: string;
-    credit: string;
-    number: string;
-    src: string;
-    alt: string;
-    license?: string;
-    manuscript?: boolean;
-    axis?: "x" | "y";
-    cuts?: number[];
-    companion?: {
-      image: string;
-      ratio: number;
-      number: string;
-      alt: string;
-      src: string;
-    };
-    ratio: number;
-  };
+  figure?: Cover;
+  titleBlock?: Cover;
 }
 
 // Latitude bands with more seats at the equator, following the C++ 3D Styles
@@ -75,11 +66,11 @@ const clamp = (a: number) => Math.max(-Math.PI / 2, Math.min(Math.PI / 2, a));
 // to the right-hand panel of the original 2714 × 1066 JPEG (x = 1290).
 function makeCover(sheet: HTMLElement, paper: Paper) {
   sheet.replaceChildren();
-  const kind = paper.figure?.kind ?? (paper.image ? "poster" : "text");
+  const figure = paper.figure ?? paper.titleBlock;
+  const kind = figure?.kind ?? (paper.image ? "poster" : "text");
   sheet.dataset.kind = kind;
   if (!paper.image) return;
-  const figure = paper.figure,
-    other = figure?.companion;
+  const other = figure?.companion;
   sheet.setAttribute(
     "aria-label",
     figure
@@ -112,7 +103,7 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
         ? other.alt
         : sheet.childElementCount
           ? ""
-          : (paper.figure?.alt ?? "Video poster for " + paper.title);
+          : (figure?.alt ?? "Video poster for " + paper.title);
     img.src = second && other ? other.image : paper.image!;
     crop.append(img);
     layer.append(crop);
@@ -132,15 +123,19 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
     const edges = [0, ...figure.cuts, 100];
     for (const [i, start] of edges.slice(0, -1).entries()) {
       const end = 100 - edges[i + 1];
-      const clip =
-        figure.axis === "x"
-          ? "inset(0 " + end + "% 0 " + start + "%)"
-          : "inset(" + start + "% 0 " + end + "% 0)";
-      const panel = plane(clip, i % 2 ? 1 : 0);
-      panel.style.transformOrigin =
-        figure.axis === "x"
-          ? (start + edges[i + 1]) / 2 + "% 50%"
-          : "50% " + (start + edges[i + 1]) / 2 + "%";
+      const offset = (i - figure.cuts.length / 2) * 3.6;
+      const x = figure.axis === "x";
+      const gutter = figure.columns?.[i];
+      const cols = gutter ? [0, gutter, 100] : [0, 100];
+      for (let j = 0; j < cols.length - 1; j++) {
+        const left = x ? start : cols[j], right = x ? end : 100 - cols[j + 1];
+        const top = x ? 0 : start, bottom = x ? 0 : end;
+        const z = gutter ? (i + j) / 2 : i % 2;
+        const panel = plane(`inset(${top}% ${right}% ${bottom}% ${left}%)`, z);
+        const dx = x ? offset : gutter ? (j - .5) * 3.6 : 0;
+        panel.style.transformOrigin = `${(100 + left - right) / 2}% ${(100 + top - bottom) / 2}%`;
+        panel.style.transform = `translate3d(${dx}%, ${x ? 0 : offset}%, ${z * 5.6}cqw)`;
+      }
     }
   } else if (kind === "island") {
     plane("none", 0);
@@ -188,7 +183,9 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   const topics = [
     ...wall.querySelectorAll<HTMLButtonElement>("button[data-topic]"),
   ];
-  const dialog = root.querySelector("dialog")!;
+  const dialog = root.querySelector<HTMLDialogElement>(".cinema-dialog")!;
+  const reader = get<HTMLDialogElement>(".reader");
+  const expand = get<HTMLButtonElement>(".expand");
   let pool = items.slice(),
     current = items[0],
     topic = "all";
@@ -215,7 +212,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     pointerY = 0;
 
   function relief() {
-    const enabled = !flat && current.figure;
+    const cover = current.figure ?? current.titleBlock;
+    const enabled = !flat && cover;
     const x = enabled ? -0.55 + pointerX + Math.sin(clock) * 0.42 : 0;
     const y = enabled ? 0.4 + pointerY + Math.cos(clock) * 0.28 : 0;
     const size = sheet.offsetWidth;
@@ -231,21 +229,9 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     [...sheet.children].forEach((el, i) => {
       const layer = el as HTMLElement;
       const z = enabled ? Number(layer.dataset.depth) : 0;
-      if (current.figure?.cuts) {
+      if (cover?.cuts) {
         layer.hidden = enabled ? i === 0 : i > 0;
-        const shift = enabled
-          ? (i - 1 - current.figure.cuts.length / 2) * 3.6
-          : 0;
-        const axis = current.figure.axis === "x" ? "X" : "Y";
-        layer.style.transform =
-          "translate" +
-          axis +
-          "(" +
-          shift +
-          "%) translateZ(" +
-          size * 0.072 * z +
-          "px)";
-      } else if (current.figure?.companion) {
+      } else if (cover?.companion) {
         const angle = enabled ? (i ? -7 : 5) : 0;
         layer.style.transform =
           "translateZ(" + size * 0.075 * z + "px) rotateY(" + angle + "deg)";
@@ -279,15 +265,15 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       video.toggleAttribute("data-captions-on", current.video.cc);
     } else video.removeAttribute("href");
     makeCover(sheet, current);
-    const f = current.figure,
+    const f = current.figure ?? current.titleBlock,
       credit = get(".credit");
-    view.hidden = !f;
+    view.hidden = expand.hidden = !f;
     credit.replaceChildren();
     if (f) {
       const source = (fig: { src: string; number: string }) => {
         const link = document.createElement("a");
         link.href = fig.src;
-        link.textContent = "Fig. " + fig.number;
+        link.textContent = fig.number === "title" ? "Title & byline" : "Fig. " + fig.number;
         return link;
       };
       credit.append(source(f));
@@ -301,12 +287,16 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
           f.license.toLowerCase() +
           "/4.0/";
         license.textContent = "CC " + f.license + " 4.0";
-        credit.append(" · Adapted · ", license);
+        credit.append(f.kind === "plate" ? " · " : " · Adapted · ", license);
       }
     } else {
       credit.textContent = current.image ? "Video poster" : current.label;
     }
     wall.dataset.selected = current.id;
+    updateView();
+  }
+
+  function updateView() {
     view.textContent = flat ? "2.5D view" : "Flat view";
     view.setAttribute("aria-pressed", String(flat));
     relief();
@@ -348,14 +338,14 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     });
   }
   function wake() {
-    if (seen && !signal.aborted && !document.hidden && !dialog.open && !frame)
+    if (seen && !signal.aborted && !document.hidden && !dialog.open && !reader.open && !frame)
       frame = requestAnimationFrame(tick);
   }
   function tick(now: number) {
     const dt = Math.min(0.05, (now - last) / 1000);
     frame = 0;
     last = now;
-    if (signal.aborted || document.hidden || !seen || dialog.open) return;
+    if (signal.aborted || document.hidden || !seen || dialog.open || reader.open) return;
     const moving =
       !drag && Math.abs(goalYaw - yaw) + Math.abs(goalPitch - pitch) > 0.0005;
     if (moving) {
@@ -364,7 +354,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       pitch += (goalPitch - pitch) * mix;
       draw();
     }
-    if (!flat && current.figure && !motion.matches) {
+    if (!flat && (current.figure || current.titleBlock) && !motion.matches) {
       clock += dt * 0.75;
       relief();
       wake();
@@ -495,11 +485,31 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     },
     { signal },
   );
+  function enlarge() {
+    const cover = current.figure ?? current.titleBlock;
+    if (!cover || !current.image) return;
+    const pages = get(".pages");
+    pages.replaceChildren();
+    get("#artwork-title").textContent = current.title;
+    const image = (src: string, alt: string) => {
+      const img = new Image();
+      img.src = src;
+      img.alt = alt;
+      pages.append(img);
+    };
+    image(current.image, cover.kind === "island" ? "Island aquifer, panels a and b" : cover.alt);
+    if (cover.companion) image(cover.companion.image, cover.companion.alt);
+    reader.showModal();
+    reader.scrollTop = 0;
+  }
+  expand.addEventListener("click", enlarge, { signal });
+  art.addEventListener("click", enlarge, { signal });
+  reader.addEventListener("close", wake, { signal });
   view.addEventListener(
     "click",
     () => {
       flat = !flat;
-      updateDetail();
+      updateView();
       wake();
     },
     { signal },
