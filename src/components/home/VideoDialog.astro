@@ -1,16 +1,19 @@
+---
+import ControlIcon from "../ControlIcon.astro";
+---
 <dialog class="cinema-dialog" aria-labelledby="cinema-heading" data-lenis-prevent>
   <div class="cinema-stage">
     <div class="cinema-dialog__title"><h2 id="cinema-heading">Research video</h2>
-      <button type="button" aria-label="Close video" data-close autofocus>×</button>
+      <button type="button" aria-label="Close video" data-close autofocus><ControlIcon icon="close"/></button>
     </div>
     <video playsinline preload="metadata"></video>
     <div class="cinema-controls">
-      <button type="button" aria-label="Play" data-toggle>▶</button>
+      <button type="button" aria-label="Play" data-toggle><ControlIcon icon="play"/><ControlIcon icon="pause"/></button>
       <output aria-live="off" data-time>00:00</output>
       <input type="range" aria-label="Seek video" min="0" max="1" step=".1" value="0" />
       <button type="button" aria-label="Mute" aria-pressed="false" data-mute>Mute</button>
       <button type="button" aria-label="Captions" aria-pressed="false" data-cc>CC</button>
-      <button type="button" aria-label="Full screen" data-full>⛶</button>
+      <button type="button" aria-label="Full screen" data-full><ControlIcon icon="expand"/></button>
     </div>
   </div>
 </dialog>
@@ -21,7 +24,8 @@
 .cinema-dialog__title,.cinema-controls {display:flex;align-items:center;gap:.85rem;padding:.6rem 1rem;}
 .cinema-dialog h2 {color:var(--on-stage);margin:0;flex:1;font:400 clamp(1.15rem,2.1vw,1.8rem)/1.2 var(--font-serif);}
 .cinema-dialog button {cursor:pointer;color:var(--on-stage);background:var(--stage-raised);border:1px solid var(--stage-edge);min-width:40px;min-height:38px;font:12px var(--font-mono);}
-.cinema-dialog button[hidden] {display:none;}
+.cinema-dialog button {display:grid;place-items:center;min-width:44px;min-height:44px}
+.cinema-dialog button[hidden], [data-toggle][aria-label=Play] :global([data-icon=pause]), [data-toggle][aria-label=Pause] :global([data-icon=play]) {display:none;}
 .cinema-dialog [data-close] {font:1.5rem/1 var(--font-sans);}
 .cinema-dialog video {display:block;width:100%;height:min(65dvh,58vw);object-fit:contain;background:var(--stage);cursor:pointer;}
 .cinema-controls {font:11px var(--font-mono);flex-wrap:wrap;}

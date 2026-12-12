@@ -2,6 +2,13 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Button } from "@/components/starwind/button";
 import { groupProjects } from "../../data/groupSite";
+import PaperPlate from "../../components/PaperPlate.astro";
+const studies: Record<string,string> = {
+  "lagging-theory": "2017-09-39",
+  "transformation-uncertainty": "2025-10-6",
+  "groundwater-memory": "2026-pressurized-slug-memory",
+  "thermal-response-energy": "2026-01-2",
+};
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -16,7 +23,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   canonicalPath="/projects/"
 >
   <section class="shell section group-page-hero">
-    <span class="eyebrow">Projects</span>
     <h1>Research projects</h1>
     <p class="lede">
       We use analytical solutions, numerical simulations, and field observations to investigate groundwater flow and subsurface heat transport.
@@ -31,6 +37,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <span class="eyebrow">{project.id.replaceAll("-", " ")}</span>
           <h2>{project.title}</h2>
           <p class="group-project__tagline">{project.tagline}</p>
+          {studies[project.id] && <PaperPlate id={studies[project.id]} preview />}
           <dl class="group-project__facts">
             <div>
               <dt>Problem</dt>

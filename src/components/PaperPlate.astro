@@ -1,0 +1,27 @@
+---
+import { getImage } from "astro:assets";
+import { figures, plateImage } from "../lib/publication-art";
+import { publicationPlates } from "../data/publicationPlates";
+import papers from "../data/publications.generated.json";
+import { getPublicationFeature } from "../data/publicationPresentation";
+interface Props { id: string; preview?: boolean; zh?: boolean }
+const { id, preview = false, zh = false } = Astro.props;
+const paper = papers.find(p => p.id === id)!;
+const plate = publicationPlates[id];
+const art = figures.find(f => f[0] === id);
+const asset = plate ? plateImage(id,plate.number).asset : art?.[1];
+const credit = plate?.credit ?? art?.[3];
+const number = plate?.number ?? (art?.[2] === "island" ? "1" : art?.[4]);
+const license = plate?.license ?? (art && (art[2] === "tomography" ? "BY-NC" : "BY"));
+const link = preview ? import.meta.env.BASE_URL.replace(/\/$/,"") + "/publications/" + (getPublicationFeature(paper)?.id ?? id) + "/" : plate?.src ?? art?.[5];
+const image = asset && preview ? (await getImage({src:asset, width:Math.min(asset.width,680), format:"webp",quality:91})).src : asset?.src;
+---
+{asset && <figure class:list={["paper-plate", { "paper-plate--preview":preview }]}>
+  <a href={preview ? link : image} class="paper-print" aria-label={preview ? paper.title.en : "Open full-size plate"}>
+    <img src={image} alt={plate?.alt ?? art?.[6]} width={asset.width} height={asset.height} loading={preview?"lazy":"eager"} decoding="async"/>
+  </a>
+  <figcaption>
+    <a href={link}>{number === "title" ? "Author manuscript" : (zh ? "圖 " : "Fig. ") + number} · {credit} ({paper.year})</a>
+    {license && <a href={"https://creativecommons.org/licenses/" + license.toLowerCase() + "/4.0/"}>CC {license} 4.0</a>}
+  </figcaption>
+</figure>}

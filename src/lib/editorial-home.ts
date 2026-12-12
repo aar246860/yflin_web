@@ -297,7 +297,7 @@ export function mountEditorialHome() {
       lenis = new Lenis({
         autoRaf: true,
         lerp: 0.16,
-        anchors: { offset: -24 },
+        anchors: { offset: -88 },
       });
     if (reduced.matches) {
       scene?.abort();

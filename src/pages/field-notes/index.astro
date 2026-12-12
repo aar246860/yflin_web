@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import FieldNoteCard from "../../components/FieldNoteCard.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const notes = (await getCollection("field-notes", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -21,8 +21,17 @@ const notes = (await getCollection("field-notes", ({ data }) => !data.draft)).so
     </p>
   </section>
   <section class="shell section">
-    <div class="grid cols-2">
-      {notes.map((entry) => <FieldNoteCard entry={entry} />)}
-    </div>
+    <ol class="note-timeline">
+      {notes.map(({id,data}) => <li>
+        <a href={base + "/field-notes/" + id + "/"}>
+          <time datetime={data.date.toISOString()}>{data.date.toISOString().slice(0,10)}</time>
+          <div>
+            <h2>{data.title}</h2>
+            <p>{data.subtitle}</p>
+          </div>
+          <span>{data.noteType.replaceAll("-", " ")} ↗</span>
+        </a>
+      </li>)}
+    </ol>
   </section>
 </BaseLayout>

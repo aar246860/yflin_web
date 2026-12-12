@@ -1,4 +1,6 @@
 import type { Plate } from "../data/publicationPlates";
+import { globeLight } from "./globe-light";
+import { beat, settle } from "../utils/juice.js";
 
 interface Cover extends Plate {
   kind: string;
@@ -174,6 +176,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   const art = get(".art"),
     view = get<HTMLButtonElement>(".view");
   const tiles = [...wall.querySelectorAll<HTMLElement>(".tile")];
+  let mounts: ReturnType<typeof globeLight>;
   const seatsByDepth = seats(items.length);
   const illustrated = items.filter((p) => p.figure);
   const figureSlots = seats(illustrated.length);
@@ -206,17 +209,23 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
         startPitch: number;
         id: number;
         moved: boolean;
+        vx: number;
+        vy: number;
+        time: number;
       }
     | undefined;
   let pointerX = 0,
     pointerY = 0;
+  let fromYaw = 0, fromPitch = 0, lockedAt = 0;
+  let activeUntil = 0;
+  let coverWidth = 0;
 
   function relief() {
     const cover = current.figure ?? current.titleBlock;
     const enabled = !flat && cover;
     const x = enabled ? -0.55 + pointerX + Math.sin(clock) * 0.42 : 0;
     const y = enabled ? 0.4 + pointerY + Math.cos(clock) * 0.28 : 0;
-    const size = sheet.offsetWidth;
+    const size = coverWidth;
     sheet.classList.toggle("raised", Boolean(enabled));
     sheet.style.transform =
       "rotateX(" +
@@ -265,6 +274,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       video.toggleAttribute("data-captions-on", current.video.cc);
     } else video.removeAttribute("href");
     makeCover(sheet, current);
+    coverWidth = sheet.offsetWidth;
     const f = current.figure ?? current.titleBlock,
       credit = get(".credit");
     view.hidden = expand.hidden = !f;
@@ -300,6 +310,11 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     view.textContent = flat ? "2.5D view" : "Flat view";
     view.setAttribute("aria-pressed", String(flat));
     relief();
+    if (!motion.matches) {
+      activeUntil = performance.now() + 2200;
+      sheet.animate([{opacity:.78,scale:".97"},{opacity:1,scale:"1"}],
+        { duration: 330, easing:"cubic-bezier(.16,1,.3,1)" });
+    }
   }
 
   function layout() {
@@ -317,6 +332,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
         radius +
         "px)";
     });
+    mounts?.layout(slots, tiles, sphere.clientWidth);
+    coverWidth = sheet.offsetWidth;
     draw();
     relief();
   }
@@ -328,12 +345,15 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     );
   }
   function draw() {
+    if (seen && !document.hidden) mounts?.draw(yaw, pitch, items.indexOf(current));
     ball.style.transform = "rotateX(" + pitch + "rad) rotateY(" + yaw + "rad)";
     tiles.forEach((tile, i) => {
       const z = Math.max(0, facing(i));
       const match =
         topic === "figures" || topic === "all" || items[i].topic === topic;
-      tile.style.opacity = String((0.24 + 0.76 * z) * (match ? 1 : 0.36));
+      const attenuation = z * z * (3 - 2 * z);
+      tile.style.opacity = String((.09 + .91 * attenuation) * (match ? 1 : .32));
+      tile.style.setProperty("--rim", String(.16 + .7 * (1 - z) ** 3));
       tile.toggleAttribute("data-selected", items[i] === current);
     });
   }
@@ -349,12 +369,13 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     const moving =
       !drag && Math.abs(goalYaw - yaw) + Math.abs(goalPitch - pitch) > 0.0005;
     if (moving) {
-      const mix = motion.matches ? 1 : 1 - Math.exp(-14 * dt);
-      yaw += (goalYaw - yaw) * mix;
-      pitch += (goalPitch - pitch) * mix;
+      const age = Math.max(0, now - lockedAt - beat.hold);
+      const mix = motion.matches || age >= 640 ? 1 : settle(age / 1000);
+      yaw = fromYaw + (goalYaw - fromYaw) * mix;
+      pitch = fromPitch + (goalPitch - fromPitch) * mix;
       draw();
     }
-    if (!flat && (current.figure || current.titleBlock) && !motion.matches) {
+    if (!flat && (current.figure || current.titleBlock) && !motion.matches && now < activeUntil) {
       clock += dt * 0.75;
       relief();
       wake();
@@ -364,12 +385,16 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     const s = slots[items.indexOf(paper)];
     goalYaw = yaw + wrap(-s.lon - yaw);
     goalPitch = -s.lat;
+    fromYaw = yaw;
+    fromPitch = pitch;
+    lockedAt = performance.now();
     if (motion.matches) {
       yaw = goalYaw;
       pitch = goalPitch;
     }
     current = paper;
     updateDetail();
+    if (seen && !motion.matches) art.dispatchEvent(new Event("instrument-lock", { bubbles: true }));
     draw();
     wake();
   }
@@ -422,6 +447,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
         startPitch: pitch,
         id: e.pointerId,
         moved: false,
+        vx: 0, vy: 0, time: e.timeStamp,
       };
       sphere.setPointerCapture(e.pointerId);
     },
@@ -435,8 +461,14 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
         dy = e.clientY - drag.y;
       if (Math.hypot(dx, dy) < 5 && !drag.moved) return;
       drag.moved = true;
-      yaw = drag.startYaw + (dx * 3.5) / sphere.clientWidth;
-      pitch = clamp(drag.startPitch - (dy * 3.5) / sphere.clientHeight);
+      const delta = Math.max(8, e.timeStamp - drag.time);
+      const nextYaw = drag.startYaw + (dx * 3.5) / sphere.clientWidth;
+      const nextPitch = clamp(drag.startPitch - (dy * 3.5) / sphere.clientHeight);
+      drag.vx = .4 * drag.vx + .6 * (nextYaw - yaw) / delta;
+      drag.vy = .4 * drag.vy + .6 * (nextPitch - pitch) / delta;
+      drag.time = e.timeStamp;
+      yaw = nextYaw;
+      pitch = nextPitch;
       draw();
     },
     { signal },
@@ -449,11 +481,19 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
         .elementFromPoint(e.clientX, e.clientY)
         ?.closest<HTMLElement>(".tile");
       const pick = !drag.moved && tile && items[tiles.indexOf(tile)];
+      const release = { yaw, pitch };
+      if (drag.moved && !motion.matches) {
+        const coast = 94 * Math.exp(-(e.timeStamp - drag.time) / 64);
+        yaw += Math.max(-.78, Math.min(.78, drag.vx * coast));
+        pitch = clamp(pitch + Math.max(-.45, Math.min(.45, drag.vy * coast)));
+      }
       drag = undefined;
       if (pick) return pool.includes(pick) ? choose(pick) : filter("all", pick);
       const nearest = pool.reduce((a, b) =>
         facing(items.indexOf(a)) > facing(items.indexOf(b)) ? a : b,
       );
+      yaw = release.yaw;
+      pitch = release.pitch;
       choose(nearest);
     },
     { signal },
@@ -475,6 +515,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       const r = art.getBoundingClientRect();
       pointerX = (e.clientX - r.left) / r.width - 0.5;
       pointerY = 0.5 - (e.clientY - r.top) / r.height;
+      activeUntil = performance.now() + 800;
+      wake();
     },
     { signal },
   );
@@ -482,6 +524,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     "pointerleave",
     () => {
       pointerX = pointerY = 0;
+      activeUntil = performance.now() + 600;
+      wake();
     },
     { signal },
   );
@@ -527,6 +571,10 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   const resize = new ResizeObserver(layout);
   const visibility = new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting;
+    if (seen) {
+      mounts ??= globeLight(get<HTMLCanvasElement>(".mounts"), signal);
+      layout();
+    }
     wake();
   });
   signal.addEventListener(

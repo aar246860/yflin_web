@@ -160,7 +160,8 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(),
     model = new T.Group();
-  scene.background = new T.Color("#0f1119");
+  scene.background = new T.Color("#091621");
+  scene.fog = new T.Fog(0x132f43, 7.8, 13.6);
   const crystal = crystalMap();
   const reflections = studioReflections(renderer);
   scene.environment = reflections.texture;

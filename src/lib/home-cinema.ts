@@ -19,7 +19,6 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
     void video.play().catch(() => {});
   };
   const updatePlay = () => {
-    toggle.textContent = video.paused ? "▶" : "Ⅱ";
     toggle.setAttribute("aria-label", video.paused ? "Play" : "Pause");
   };
   const syncTime = () => {

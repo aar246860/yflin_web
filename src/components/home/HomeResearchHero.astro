@@ -1,21 +1,26 @@
 ---
+import SurveyContours from "../SurveyContours.astro";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <div class="home-hero-system">
 <section class="research-hero" aria-labelledby="home-title">
+  <SurveyContours />
   <figure class="research-hero__media specimen" data-diorama>
     <img class="specimen__still" src={withBase("/media/home-cinema/aquifer-specimen.webp")} width="685" height="540" fetchpriority="high" alt="Cutaway of a pumping well, aquifer strata, and the piezometric surface above the well screen." />
     <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster={withBase("/media/home-cinema/aquifer-specimen.webp")} data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
     <canvas aria-hidden="true"></canvas>
+    <figcaption class="specimen-key">
+      <span>Well section</span>
+      <span>Aquifer</span>
+    </figcaption>
     <button class="specimen__pulse" type="button" aria-label="Pulse Pumping"><i aria-hidden="true"></i>Pulse Pumping</button>
   </figure>
 
   <div class="home-shell research-hero__content">
     <div class="research-hero__copy">
-      <p class="research-hero__kicker">Groundwater research</p>
-      <h1 id="home-title">Lin Groundwater <em>Hydraulics</em> Group</h1>
+      <h1 id="home-title">How does <em>groundwater</em> respond to pumping?</h1>
       <p class="research-hero__lede">
         We develop analytical solutions and use numerical models and field observations to study groundwater flow and heat transport.
       </p>
@@ -28,14 +33,15 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         </a>
       </div>
       <p class="research-hero__note">
-        Directed by Ying-Fan Lin
+        Lin Groundwater Hydraulics Group · Directed by Ying-Fan Lin
       </p>
     </div>
 
   </div>
+  <a class="scroll-index" href="#pump-response">Scroll to explore <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
+<section id="pump-response" class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
   <div class="home-shell hydraulic-trace-band__inner">
     <div class="hydraulic-trace__heading">
       <p>Aquifer response</p>

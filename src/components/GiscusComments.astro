@@ -30,14 +30,16 @@ const giscusConfig = {
     For unpublished data or collaboration details, use a private technical brief instead.
   </p>
   <div class="comments-panel__frame" data-page-title={pageTitle}>
+    <button type="button" class="discussion-open" hidden>Load GitHub comments</button>
     <p class="comments-panel__fallback" data-comments-fallback>
       The embedded discussion loads through GitHub. If it does not appear, open
       <a href={discussionCategoryUrl} target="_blank" rel="noopener noreferrer">
         GitHub Discussions
       </a>.
     </p>
-    <script
-      src="https://giscus.app/client.js"
+    <template>
+    <script is:inline
+      data-src="https://giscus.app/client.js"
       data-repo={giscusConfig.repo}
       data-repo-id={giscusConfig.repoId}
       data-category={giscusConfig.category}
@@ -53,7 +55,8 @@ const giscusConfig = {
       crossorigin="anonymous"
       async>
     </script>
-    <script is:inline>
+    </template>
+    <script is:inline data-astro-rerun>
       (() => {
         const panel = document.currentScript?.closest(".comments-panel");
         if (!panel) return;
@@ -61,6 +64,21 @@ const giscusConfig = {
         const fallback = panel.querySelector("[data-comments-fallback]");
         const categoryUrl = panel.querySelector(".comments-panel__header a")?.href;
 
+        const opener = panel.querySelector(".discussion-open");
+        const controller = new AbortController();
+        let wait;
+        document.addEventListener("astro:before-swap", () => {
+          controller.abort();
+          clearTimeout(wait);
+        }, {once:true});
+        opener.hidden = false;
+        opener.addEventListener("click", () => {
+          const config = panel.querySelector("template").content.querySelector("script");
+          const client = document.createElement("script");
+          Object.assign(client.dataset, config.dataset);
+          client.crossOrigin = "anonymous";
+          client.src = config.dataset.src;
+          opener.replaceWith(client);
         window.addEventListener("message", (event) => {
           if (event.origin !== "https://giscus.app") return;
           const payload = event.data;
@@ -82,9 +100,9 @@ const giscusConfig = {
                 '" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.';
             }
           }
-        });
+        }, {signal:controller.signal});
 
-        window.setTimeout(() => {
+        wait = window.setTimeout(() => {
           if (
             !panel.classList.contains("comments-panel--ready") &&
             !panel.classList.contains("comments-panel--error")
@@ -92,6 +110,7 @@ const giscusConfig = {
             panel.classList.add("comments-panel--pending");
           }
         }, 8000);
+        }, {once:true,signal:controller.signal});
       })();
     </script>
     <noscript>

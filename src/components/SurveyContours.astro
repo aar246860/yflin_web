@@ -1,0 +1,17 @@
+---
+/* Decorative depth contours, never used as data marks. */
+const lines = Array.from({ length: 39 }, (_, i) => {
+  const r = 13 + 9.4 * i;
+  return Array.from({length: 97}, (_, j) => {
+    const t = j * Math.PI / 48;
+    const f = r * (1 + .104 * Math.sin(3*t + .021*r) + .047*Math.cos(5*t - .008*r));
+    const x = 306 + 1.36*f*Math.cos(t) + .18*r;
+    const y = 193 + .81*f*Math.sin(t) - .25*f*Math.cos(t);
+    return (j === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+  }).join("") + "Z";
+});
+---
+<svg class="survey-contours" viewBox="0 0 660 410" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+  {lines.map((d, i) => <path d={d} stroke-width={i % 5 ? .7 : 1.4} />)}
+  <path d="M282 193h48m-24-24v48M144 96h16m-8-8v16M492 304h16m-8-8v16" stroke-width="1.5" />
+</svg>

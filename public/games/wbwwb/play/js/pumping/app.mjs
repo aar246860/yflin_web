@@ -938,10 +938,17 @@ async function beginRun(mode) {
     onRender: () => board?.render(),
   });
   bag.add(() => clock.dispose());
+  let onStage = false;
   const syncClock = () => {
-    if (document.hidden) clock.stop();
+    if (document.hidden || !onStage) clock.stop();
     else clock.start();
   };
+  const stageVisibility = new IntersectionObserver(([entry]) => {
+    onStage = entry.isIntersecting;
+    syncClock();
+  });
+  stageVisibility.observe(elements.gamePanel);
+  bag.add(() => stageVisibility.disconnect());
   bag.add(listen(document, "visibilitychange", syncClock));
   syncClock();
 

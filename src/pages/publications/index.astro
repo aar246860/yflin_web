@@ -29,7 +29,6 @@ const retrospectivePublicationId = "2016-07-41";
   <div data-publication-hub>
     <header class="shell intro">
       <div>
-        <p class="index-label">Research library</p>
         <h1>Publications</h1>
       </div>
       <nav aria-label="Publication sections">
@@ -47,7 +46,7 @@ const retrospectivePublicationId = "2016-07-41";
       <p>{companionCount} papers in the index have a companion video.</p>
       <PublicationFilters years={[...new Set(allPublications.map(pub => pub.year))]} topics={topics} />
       <div data-publication-archive>
-        {allPublications.map(pub => {
+        {allPublications.map((pub, position) => {
           const feature = getPublicationFeature(pub);
           const companion = getCompanionFilm(pub);
           const visual = getVisualStatus(pub);
@@ -59,6 +58,7 @@ const retrospectivePublicationId = "2016-07-41";
               data-featured={feature ? "" : undefined} data-video={companion ? "" : undefined}
               data-search={[pub.title.en, pub.authors, pub.venue, pub.year, pub.primaryTheme, ...pub.secondaryTags].join(" ")}>
               <div class="index-label">
+                <span class="record-position">{String(position+1).padStart(2,"0")} / {allPublications.length}</span>
                 <time datetime={String(pub.year)}>{pub.year}</time>
                 <span>{pub.primaryTheme.replaceAll("-", " ")}</span>
               </div>

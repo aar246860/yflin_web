@@ -211,22 +211,31 @@ const stageLine =
       .forEach((stage) => {
         if (residentStageControllers.has(stage)) return;
 
-        const reduceMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const reduceMotion = media.matches;
+        let visible = false;
+        const pending = new Set<() => void>();
         const timers = new Set<number>();
         let disposed = false;
 
         const schedule = (callback: () => void, delay: number) => {
           const timer = window.setTimeout(() => {
             timers.delete(timer);
-            if (!disposed) callback();
+            if (disposed) return;
+            if (!visible || document.hidden || media.matches) pending.add(callback);
+            else callback();
           }, delay);
           timers.add(timer);
         };
 
         const setPaused = () => {
-          stage.dataset.paused = document.hidden ? "true" : "false";
+          const paused = document.hidden || !visible || media.matches;
+          stage.dataset.paused = String(paused);
+          stage.dataset.reducedMotion = String(media.matches);
+          if (!paused) {
+            pending.forEach(callback => schedule(callback, 20));
+            pending.clear();
+          }
         };
 
         const residents = Array.from(
@@ -236,6 +245,12 @@ const stageLine =
         stage.dataset.reducedMotion = String(reduceMotion);
         setPaused();
         document.addEventListener("visibilitychange", setPaused);
+        media.addEventListener("change", setPaused);
+        const observer = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          setPaused();
+        });
+        observer.observe(stage);
 
         residents.forEach((resident, index) => {
           const behavior = resident.dataset.behavior ?? "watch";
@@ -244,15 +259,11 @@ const stageLine =
             hashText(`${stage.dataset.seed ?? "room"}:${residentId}`),
           );
 
-          if (reduceMotion || behavior === "focus") {
-            resident.dataset.state =
-              behavior === "focus"
-                ? "focus"
-                : behavior === "rest"
-                  ? "sleep"
-                  : "idle";
+          if (behavior === "focus") {
+            resident.dataset.state = "focus";
             return;
           }
+          if (reduceMotion) resident.dataset.state = behavior === "rest" ? "sleep" : "idle";
 
           let trips = 0;
 
@@ -332,6 +343,9 @@ const stageLine =
             disposed = true;
             timers.forEach((timer) => window.clearTimeout(timer));
             timers.clear();
+            pending.clear();
+            observer.disconnect();
+            media.removeEventListener("change", setPaused);
             document.removeEventListener("visibilitychange", setPaused);
           },
         });

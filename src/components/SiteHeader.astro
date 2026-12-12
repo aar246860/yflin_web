@@ -25,13 +25,24 @@ const links = [
 ];
 ---
 
-<header class="site-header" lang={zh ? "zh-Hant" : "en"}>
+<header class="site-header" id="masthead" lang={zh ? "zh-Hant" : "en"}>
   <nav class="nav" aria-label={zh ? "主要導覽" : "Primary navigation"}>
     <a class="brand" href={withBase("/")}>
+      <svg class="well-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M2 14q20 15 40 0M2 19q20 15 40 0M2 24q20 15 40 0M2 29q20 15 40 0"/>
+        <path d="M22 4v13m-4-13h8" stroke-width="2"/>
+        <circle cx="22" cy="18" r="1.6" fill="currentColor"/>
+      </svg>
       <strong>{zh ? "地下水水力學研究團隊" : "Lin Groundwater Group"}</strong>
       <span>{zh ? "林穎凡" : "Ying-Fan Lin"}</span>
     </a>
-    <div class="nav-links">
+    <button class="menu-switch" type="button" aria-controls="site-links" aria-expanded="false">
+      {zh ? "選單" : "Menu"}
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h20"/><path d="M2 16h20"/>
+      </svg>
+    </button>
+    <div id="site-links" class="nav-links" data-lenis-prevent>
       {links.map((link) => (
         <a href={withBase(link.href)} aria-current={current === link.key ? "page" : undefined}>
           {link.label}

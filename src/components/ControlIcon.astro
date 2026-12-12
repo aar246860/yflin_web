@@ -1,0 +1,16 @@
+---
+const glyphs = {
+  back: "M20 12H4m7-7-7 7 7 7",
+  next: "M4 12h16m-7-7 7 7-7 7",
+  close: "M5 5l14 14M19 5 5 19",
+  expand: "M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",
+  play: "M7 4l12 8-12 8Z",
+  pause: "M8 5v14m8-14v14",
+};
+interface Props { icon: keyof typeof glyphs }
+const { icon } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon={icon}>
+  <path d={glyphs[icon]} />
+</svg>

@@ -6,6 +6,12 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/tokens.css";
 import "../styles/global.css";
+import "../styles/mineral.css";
+import "../styles/editions.css";
+import "../styles/library.css";
+import "../styles/fieldwork.css";
+import "../styles/residents.css";
+import SurveyContours from "../components/SurveyContours.astro";
 import { ClientRouter } from "astro:transitions";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -111,11 +117,23 @@ const jsonLd = {
     <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
     <title>{pageTitle}</title>
   </head>
-  <body class={pageClass}>
+  <body class={pageClass} data-route={pagePath.split("/").filter(Boolean)[0] ?? "home"}>
+    <a class="skip-main" href="#main-content">{lang === "zh-Hant" ? "跳至主要內容" : "Skip to content"}</a>
     <SiteHeader current={current} zh={chineseSummary} />
-    <main data-pagefind-body>
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      {!pageClass && !pagePath.startsWith("/publications/") && <SurveyContours />}
       <slot />
     </main>
     <SiteFooter zh={chineseSummary} campusCredits={pageClass === "research-home"} />
+    <script>
+      import { mountInstrument } from "../lib/instrument";
+      let active: AbortController | undefined;
+      document.addEventListener("astro:page-load", () => {
+        active?.abort();
+        active = new AbortController();
+        mountInstrument(active.signal);
+      });
+      document.addEventListener("astro:before-swap", () => active?.abort());
+    </script>
   </body>
 </html>

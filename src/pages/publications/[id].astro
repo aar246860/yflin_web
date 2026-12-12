@@ -1,5 +1,6 @@
 ---
 import BibTeX from "../../components/BibTeX.astro";
+import PaperPlate from "../../components/PaperPlate.astro";
 import { citationAuthors } from "../../lib/bibtex";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import papers from "../../data/publications.generated.json";
@@ -13,6 +14,8 @@ export function getStaticPaths() {
 }
 
 const { paper, publication } = Astro.props;
+const index = papers.findIndex(p => p.id === paper.id);
+const adjacent = [papers.at(index - 1)!, papers[(index + 1) % papers.length]];
 const authors = citationAuthors(paper.authors);
 const doiUrl = paper.publicRecord;
 const { film } = getVisualStatus(paper);
@@ -41,12 +44,15 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   </Fragment>
   <article class="publication-feature">
     <header class="shell feature-header">
+      <div class="paper-heading" data-long={paper.title.en.length > 140 ? "" : undefined}>
       <a class="back-link" href={withBase("/publications/")}>Publications</a>
       <span class="eyebrow">{publication ? "Representative publication" : "Journal article"}</span>
       <h1>{paper.title.en}</h1>
       <p class="lede">{authors.join(", ")} · {paper.venue} · {paper.year}</p>
       <a class="doi-link" href={doiUrl} rel="external">DOI {paper.doi}</a>
       <BibTeX {paper} />
+      </div>
+      <PaperPlate id={paper.id} />
     </header>
 
     {publication ? <div class="shell feature-grid">
@@ -118,6 +124,12 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <p>{getPublicationVenue(paper)}</p>
       {dates.map((date) => <p>{date.label}: <time datetime={date.dateTime}>{date.value}</time></p>)}
     </div>}
+    <nav class="shell paper-pager" aria-label="Browse publications">
+      {adjacent.map((p,i) => <a href={withBase("/publications/" + (getPublicationFeature(p)?.id ?? p.id) + "/")}>
+        <span>{i ? "Next paper →" : "← Previous paper"} · {p.year}</span>
+        {p.title.en}
+      </a>)}
+    </nav>
   </article>
 </BaseLayout>
 

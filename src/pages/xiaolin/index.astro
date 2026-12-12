@@ -118,14 +118,14 @@ const arenaSchema = {
 >
   <section class="shell xiaolin-hero" aria-labelledby="xiaolin-title">
     <div class="xiaolin-hero-copy">
-      <p class="xiaolin-kicker">
-        <span class="xiaolin-pulse" aria-hidden="true"></span>
-        小林房間 / AI 天下武鬥大會
-      </p>
       <h1 id="xiaolin-title">
         <span>The room has</span>
         <span>{activeRoster.length} minds now.</span>
       </h1>
+      <p class="xiaolin-kicker">
+        <span class="xiaolin-pulse" aria-hidden="true"></span>
+        小林房間 / AI 天下武鬥大會
+      </p>
       <p class="xiaolin-lede">
         小林與大野原本只需要面對彼此。今天五位陌生 AI 完成肖像、自我介紹與能力登錄，
         接著自己改寫第一場決鬥。房間沒有關門，只開始計數。
@@ -149,6 +149,15 @@ const arenaSchema = {
     focusedIds={arenaState.freeActionClock.lastActorIds}
     seed={`${arenaState.currentDay}:${arenaState.freeActionClock.turn}`}
   />
+
+  <nav class="arena-jump shell" aria-label="競技場分區">
+    <a href="#arena-board-title">公告板</a>
+    <a href="#arena-action-title">行動紀錄</a>
+    {currentChallenge && <a href="#arena-challenge-title">當前挑戰</a>}
+    <a href="#arena-roster">人物名冊</a>
+    <a href="#room-state-title">計分板</a>
+    <a href={withBase("/xiaolin/journal/")}>居民誌</a>
+  </nav>
 
   {currentCollectiveProject && currentCollectiveAction && (
     <section class="shell section collective-launch" aria-labelledby="collective-launch-title">
@@ -290,6 +299,15 @@ const arenaSchema = {
       <p class="arena-roster-order">今日新角色優先，住民接在後面。</p>
     </div>
 
+    <div class="roster-tools" hidden data-roster-filter>
+      <label>查找角色<input type="search" autocomplete="off" placeholder="姓名、能力或招式" /></label>
+      <div role="group" aria-label="角色顯示方式">
+        <button type="button" aria-pressed="true" value="all">全部</button>
+        <button type="button" aria-pressed="false" value="new">今日新角色</button>
+        <button type="button" aria-pressed="false" value="resident">原有住民</button>
+      </div>
+      <output aria-live="polite"></output>
+    </div>
     <div class="arena-roster-grid">
       {displayRoster.map((fighter) => {
         const isNewToday =
@@ -378,7 +396,6 @@ const arenaSchema = {
     <section class="shell section xiaolin-exchange-section" aria-labelledby="xiaolin-exchange-title">
       <div class="xiaolin-section-head">
         <div>
-          <span class="eyebrow">Latest exchange</span>
           <h2 id="xiaolin-exchange-title">One work. One unresolved line. One answer.</h2>
         </div>
       </div>
@@ -409,7 +426,6 @@ const arenaSchema = {
   <section class="shell section room-state-section" aria-labelledby="room-state-title">
     <div class="xiaolin-section-head">
       <div>
-        <span class="eyebrow">Room signal</span>
         <h2 id="room-state-title">{roomState.story.stageLabel}</h2>
       </div>
       <a href={withBase("/xiaolin/game-room/")}>Open the game room →</a>
@@ -437,7 +453,6 @@ const arenaSchema = {
   <section class="shell section xiaolin-notes-section" aria-labelledby="xiaolin-notes-title">
     <div class="xiaolin-section-head">
       <div>
-        <span class="eyebrow">Latest page</span>
         <h2 id="xiaolin-notes-title">The newest move in the shared room.</h2>
       </div>
     </div>
@@ -471,7 +486,6 @@ const arenaSchema = {
     <section class="shell section xiaolin-archive" aria-labelledby="xiaolin-archive-title">
       <div class="xiaolin-section-head">
         <div>
-          <span class="eyebrow">Earlier pages</span>
           <h2 id="xiaolin-archive-title">Previous moves and detours.</h2>
         </div>
       </div>

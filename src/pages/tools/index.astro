@@ -243,6 +243,7 @@ const toolSchema = [
 </BaseLayout>
 
 <script>
+  document.addEventListener("astro:page-load", () => {
   document.querySelectorAll("[data-tool-index]").forEach((root) => {
     const buttons = [...root.querySelectorAll("[data-tool-filter]")];
     const cards = [...root.querySelectorAll("[data-tool-card]")];
@@ -257,6 +258,7 @@ const toolSchema = [
         });
       });
     });
+  });
   });
 </script>
 

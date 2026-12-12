@@ -1,0 +1,54 @@
+/* The aquifer is the origin of the site's visual scale. */
+#main-content {position:relative;isolation:isolate}
+.survey-contours {position:absolute;pointer-events:none;z-index:-1;top:0;right:-4vw;width:min(55vw,860px);height:auto;color:#22607d;opacity:.16;mask-image:radial-gradient(ellipse at 76% 20%,black 6%,transparent 71%)}
+.research-home #main-content .research-hero {
+  min-height:clamp(648px,calc(94svh - var(--header-h)),880px);
+  background:radial-gradient(ellipse at 76% 52%,#18354b 0%,#0c1f2f 37%,var(--stage) 75%);
+  padding-block:clamp(3rem,4.5vw,6.5rem) clamp(6rem,7vw,8rem);
+}
+.research-home .research-hero .survey-contours {top:5%;right:-2vw;width:63%;color:#9ad3e4;opacity:.25;mask-image:radial-gradient(ellipse,black 16%,transparent 70%)}
+.research-home #home-title {font:440 clamp(3.6rem,6vw,5.85rem)/.98 var(--font-serif);letter-spacing:-.038em;margin:0;max-width:12.5ch;text-wrap:pretty}
+#home-title em {color:var(--on-stage-accent);display:block}
+.research-home .research-hero__copy .research-hero__lede {margin-top:1.5rem;max-width:43ch;font-size:clamp(1.04rem,1.3vw,1.2rem);line-height:1.6}
+.research-home #main-content .research-hero__note {text-transform:none;font-size:.76rem;letter-spacing:.02em;line-height:1.6;max-width:44ch}
+.research-home #main-content .research-hero__button {border-radius:3px;min-height:48px;justify-content:center;background:transparent;color:var(--on-stage);border-color:var(--stage-edge)}
+.research-home #main-content .research-hero__button--solid,.research-home #main-content .research-hero__button:hover {background:var(--on-stage-accent);color:var(--stage);border-color:transparent}
+.research-home .specimen :is(canvas,video,img) {mask-image:radial-gradient(ellipse 63% 62% at 50% 48%,black 62%,transparent 94%)}
+.research-home .specimen::before {inset:0;z-index:1;border-block:var(--keyline);background:repeating-linear-gradient(90deg,#bad3ea77 0 1px,transparent 1px 4%) left top/100% 6px no-repeat}
+.research-home .specimen .specimen__pulse {z-index:2;bottom:1rem;border-color:var(--stage-edge);font-size:.76rem}
+.specimen__pulse:hover i {background:var(--on-stage-accent)}
+.research-home .specimen .specimen-key {position:absolute;pointer-events:none;z-index:1;inset:0;border:none;padding:0}
+.specimen-key span {position:absolute;color:var(--on-stage-muted);font:400 .72rem/1.3 var(--font-mono);letter-spacing:.06em;display:flex;align-items:center;gap:.6rem}
+.specimen-key span::after {content:"";width:3.1vw;height:1px;background:linear-gradient(90deg,#b3e0f755,#b3e0f7)}
+.specimen-key span:first-child {top:6%;left:2%}
+.specimen-key span:last-child {top:65%;left:1%}
+.specimen-key span:last-child::after {width:4.1vw}
+@media(max-width:1140px) {.specimen-key span:last-child {display:none}}
+@media(max-width:740px) {.specimen-key span {font-size:.63rem;top:4%}}
+.scroll-index {position:absolute;bottom:1.25rem;left:max(4.5vw,calc((100vw - 1280px)/2));right:max(4.5vw,calc((100vw - 1280px)/2));display:flex;align-items:center;gap:1.3rem;font:400 .76rem/1.3 var(--font-mono);text-transform:uppercase;letter-spacing:.085em;min-height:44px;color:var(--on-stage-muted)}
+.scroll-index::after {content:"";background:var(--stage-rule);height:1px;flex:1}
+.scroll-index span {font-size:1.4rem;color:var(--on-stage-accent);transition:translate .32s var(--ease)}
+.scroll-index:hover span {translate:0 4px}
+.research-home .home-section {position:relative;border-top:var(--rule-hair)}
+.research-home .home-program {transition:background-color .42s var(--ease)}
+.research-home .home-program:hover {background:var(--page-depth)}
+.research-home .home-program__number {color:var(--action-ink);font-size:1rem}
+.research-home .aquifer-plot {box-shadow:0 24px 48px -32px #15384c66}
+.research-home #main-content .cinema-tile--print img {filter:none;mix-blend-mode:normal}
+.research-home #main-content .cinema-tile--print::before {background:none}
+@media(max-width:740px) {
+  .research-home #main-content .research-hero {padding-block:1.9rem 4rem;gap:.85rem;min-height:0}
+  .research-home #home-title {font-size:clamp(2.65rem,11.6vw,4.65rem);max-width:17ch}
+  .research-home #home-title em {display:inline}
+  .research-home .research-hero__copy .research-hero__lede {margin-top:1rem;font-size:1rem}
+  .research-home #main-content .research-hero__actions {display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.2rem 0 .8rem}
+  .research-home #main-content .research-hero__button {padding:.52rem .32rem;font-size:.815rem;text-align:center;line-height:1.32;gap:.3rem}
+  .research-home .research-hero .survey-contours {inset:auto 0 0;width:100%}
+  .scroll-index {bottom:.55rem}
+  .research-home .specimen .specimen__pulse {bottom:.35rem;right:0}
+  .research-home #main-content .aquifer-plot {top:var(--header-h)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .research-home #home-title {animation:rise-in .72s var(--ease) both}
+  @keyframes rise-in {from {clip-path:inset(0 0 95%);translate:0 18px} to {clip-path:inset(-8%);translate:0}}
+}

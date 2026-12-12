@@ -9,6 +9,7 @@ const activeArenaResidents = arenaState.roster.filter(
 ---
 
 <footer class="site-footer" lang={zh ? "zh-Hant" : "en"}>
+  <div class="shell foot-heading"><a href="#main-content">{zh ? "回頁首" : "Back to top"} ↑</a></div>
   <div class="shell footer-grid">
     <section class="stack">
       <strong>{zh ? "林穎凡地下水水力學研究團隊" : "Lin Groundwater Hydraulics Group"}</strong>
@@ -32,6 +33,10 @@ const activeArenaResidents = arenaState.roster.filter(
       <p><a href="/yflin_web/training/">{zh ? "研究訓練" : "Training"}</a></p>
       <p><a href="/yflin_web/tools/">{zh ? "研究工具" : "Open tools"}</a></p>
       <p><a href="/yflin_web/collaborate/">{zh ? "合作洽詢" : "Collaborate"}</a></p>
+      <p><a href="/yflin_web/search/">{zh ? "站內搜尋" : "Search"}</a></p>
+      <p><a href="/yflin_web/glossary/">{zh ? "詞彙表" : "Glossary"}</a></p>
+      <p><a href="/yflin_web/about/">{zh ? "關於" : "About"}</a></p>
+      <p><a href="/yflin_web/explainers/">{zh ? "解說影片" : "Explainers"}</a></p>
     </section>
   </div>
   {campusCredits && <details class="shell campus-credits">
