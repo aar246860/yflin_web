@@ -15,7 +15,7 @@
   --sci-paper:#f7f9f8;--sci-ink:#183746;--sci-accent:#006e89;--sci-grid:#c0d0d5;--sci-muted:#486271;
   background:var(--sci-paper);color:var(--sci-ink);position:relative;
   border:1px solid var(--sci-grid);box-shadow:0 16px 30px -24px rgb(9 40 59 / .26);
-  scroll-margin-top:70px;container-type:inline-size;
+  scroll-margin-top:calc(var(--header-h) + 66px);container-type:inline-size;
 }
 #main-content .sci-stage+ .sci-stage {margin-top:clamp(2.5rem,5vw,4.5rem)}
 #main-content .sci-title {display:flex;align-items:center;justify-content:flex-start;gap:1.4rem;padding:1.3rem 1.6rem;margin:0;color:var(--sci-ink);border:0;flex-wrap:nowrap}
@@ -82,6 +82,11 @@
 #main-content .sci-links {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;min-width:0}
 #main-content .sci-links>a {display:inline-flex;align-items:center;min-height:44px;font:520 .86rem var(--font-sans);color:var(--action-ink);text-decoration:underline;text-underline-offset:.2em}
 #main-content .sci-detail {margin-bottom:3rem}
+#main-content .sci-detail .study-switch {padding:.3rem 1.15rem}
+#main-content .sci-detail .study-switch button {min-width:max-content}
+#main-content .sci-detail .sci-equation {overflow-wrap:anywhere}
+#main-content .sci-detail .sci-title output {flex-shrink:0}
+#main-content .sci-detail .sci-board svg .axis {font-variant-numeric:tabular-nums}
 #main-content .gallery .legacy-heading {font-size:clamp(2rem,3vw,2.8rem);margin:4rem 0 1.8rem}
 #main-content .gallery .papers:has(> :only-child) {display:block}
 #main-content .gallery [data-film-card]:only-child {display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:.6rem 2.3rem}

@@ -12,10 +12,11 @@ const films=[
   <div class="mineral-meta"><span>Conceptual 3D visualization</span><button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button></div>
   <div class="mineral-cards">
   {films.map(([file,name,caption],i)=>
-    <button type="button" data-film={file} aria-pressed={i===0?"true":"false"} aria-label={name+". "+caption}>
+    <button type="button" data-film={file} data-caption={caption} aria-pressed={i===0?"true":"false"} aria-label={name+". "+caption}>
       <video poster={base+file+".webp"} data-src={base+file+".webm"} data-mp4={base+file+".mp4"} width="768" height="480" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
       <span><small>0{i+1}</small>{name}</span>
-      <span class="mineral-caption">{caption}</span>
+
     </button>)}
   </div>
+  <p class="mineral-caption">{films[0][2]}</p>
 </section>

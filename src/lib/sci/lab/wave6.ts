@@ -45,7 +45,7 @@ export const sixth:Study[]=[
     scope:"Constant water-content limit of the semi-infinite liner. A Robin condition represents membrane resistance. Sorption gives constant retardation R. The simplified solution is evaluated independently of the expression discussed in the reply.",
     scale:"D = 100 cm²/d · C scaled by source concentration",
     legend:["Sorbing","R = 1"],metric:"Fraction",unit:"",axis:"Time (d)",end:80,
-    solve(R,L){return {profile:(x,t)=>diffusion(200*x,80*t,L,R),pair:t=>[diffusion(20,80*t,L,R),diffusion(20,80*t,L,1)]};},
+    solve(R,L){return {aspect:20,profile:(x,t)=>diffusion(200*x,80*t,L,R),pair:t=>[diffusion(20,80*t,L,R),diffusion(20,80*t,L,1)]};},
     verify:f=>near(...f(1,20).pair(.7))&&f(5,20).pair(.6)[0]<f(1,20).pair(.6)[0]
   },
   {
@@ -61,7 +61,7 @@ export const sixth:Study[]=[
     scope:"Independent limit check in a constant-moisture Robin half-space. The dashed line is the required equilibrium. This demonstration does not reconstruct the disputed printed series or assign an unverified correction to its variables.",
     scale:"Companion to 2020-07-34 · D = 100 cm²/d · ℓ = 12 cm",
     legend:["Solution","Limit"],metric:"Fraction",unit:"",axis:"log₁₀(t / day)",end:7,
-    solve(z,R){return {profile:(x,t)=>diffusion(200*x,10**(7*t),12,R),pair:t=>[diffusion(z,10**(7*t),12,R),1]};},
+    solve(z,R){return {aspect:z,profile:(x,t)=>diffusion(200*x,10**(7*t),12,R),pair:t=>[diffusion(z,10**(7*t),12,R),1]};},
     verify:f=>f(100,6).pair(1)[0]>.99&&f(100,6).pair(0)[0]<.01
   },
   {

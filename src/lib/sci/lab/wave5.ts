@@ -15,7 +15,7 @@ export const fifth:Study[]=[
     legend:["Moving water","Conduction"],metric:"Temperature",unit:"",axis:"Time (d)",end:6,
     solve(q,k){
       const signal=(x:number,t:number,v:number)=>15*pulse(200*x,30+7.5*v*t,225+12*k*t);
-      return {profile:(x,t)=>signal(x,t,q),pair:t=>[signal(.45,t,q),signal(.45,t,0)]};
+      return {aspect:90,profile:(x,t)=>signal(x,t,q),pair:t=>[signal(.45,t,q),signal(.45,t,0)]};
     },
     verify:f=>near(...f(0,120).pair(.4))&&near(f(3,100).profile!(.15,0),1)
   },
@@ -36,7 +36,7 @@ export const fifth:Study[]=[
       const run=(fixed:boolean)=>solveODE([1,...Array(20).fill(0)],40,u=>u.map((v,i)=>
         !i||i===20&&fixed?0:k*(u[i-1]-2*v+(u[i+1]??u[i-1]))/100));
       const a=run(false),b=run(true);
-      return {pair:t=>[A*a(15,t),A*b(15,t)],profile:(x,t)=>{
+      return {aspect:150,pair:t=>[A*a(15,t),A*b(15,t)],profile:(x,t)=>{
         const z=x*20,i=Math.min(19,Math.floor(z));return a(i,t)+(z-i)*(a(i+1,t)-a(i,t));
       }};
     },

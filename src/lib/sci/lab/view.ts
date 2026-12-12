@@ -16,7 +16,7 @@ function radialCursor(m:Result,t:number){
 }
 function plate(s:Study){
   switch(s.diagram){
-    case "lens":return circle(202,128,110,"none")+range(4,i=>circle(202,128,22*(i+1),"none","#f7f9f880"))+
+    case "lens":return circle(202,128,110,"none")+
       line("M92 128H450",muted,1,dashed)+dot(240.5,128)+line("M244 124L320 48H343")+
       label(350,53,"Well","start","key")+line("M307 164L340 194H361")+label(368,199,"Coast")+
       line("M24 226H79M24 221v10M79 221v10")+label(51,251,"500 m","middle","axis")+
@@ -80,18 +80,29 @@ function wellPlate(s:Study){
     label(44,189,"Screen","start","halo")+line("M111 184H150L182 167")+
     label(236,251,"Impermeable base","middle","axis");
 }
+const buffers=new WeakMap<CanvasRenderingContext2D,HTMLCanvasElement>();
 function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number,span:number){
   c.clearRect(0,0,480,260);
   const shape=s.diagram;
   if(m.map&&shape==="lens"){
     // Isolines follow the same disk Green function as the gauge.
-    const step=2;
-    for(let y=-110;y<110;y+=step)for(let x=-110;x<110;x+=step){
-      if((x+1)**2+(y+1)**2>12100)continue;
-      const h=m.map((x+1)/110,(y+1)/110,t);
-      c.fillStyle="hsl(194 34% "+(95-.77*h-3*Math.floor(h/10))+"%)";
-      c.fillRect(x+202,y+128,step,step);
+    let buf=buffers.get(c);
+    if(!buf){
+      buf=document.createElement("canvas");buf.width=buf.height=220;
+      buffers.set(c,buf);
     }
+    const ctx=buf.getContext("2d")!,raster=ctx.createImageData(220,220);
+    for(let y=-110;y<110;y++)for(let x=-110;x<110;x++){
+      if((x+.5)**2+(y+.5)**2>12100)continue;
+      const h=m.map((x+.5)/110,(y+.5)/110,t);
+      const i=4*((y+110)*220+x+110);
+      const u=h/60, band=38*Math.exp(-((h/10-Math.round(h/10))**2)*260);
+      raster.data[i]=233-192*u+band;
+      raster.data[i+1]=243-128*u+band;
+      raster.data[i+2]=245-111*u+band;
+      raster.data[i+3]=255;
+    }
+    ctx.putImageData(raster,0,0);c.drawImage(buf,92,18,220,220);
     return "";
   }
   if(m.profile&&(shape==="heat"||shape==="solute")){
@@ -103,13 +114,20 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     }
     c.globalAlpha=1;
     const path=trace(178,xx,i=>i+40);
-    c.fillStyle=paper+"a0";c.fill(new Path2D("M74 40"+path.slice(1).replace(/^/,"L")+"L74 218Z"));
+    c.fillStyle=paper+"a0";c.fill(new Path2D("M74 40L"+path.slice(1)+"L74 218Z"));
+    const probe=m.aspect;
+    if(probe!==undefined){
+      const py=40+178*probe/200,px=74+300*m.profile(probe/200,t);
+      c.strokeStyle=muted;c.setLineDash([4,4]);c.beginPath();c.moveTo(74,py);c.lineTo(374,py);c.stroke();c.setLineDash([]);
+      c.fillStyle=color;c.beginPath();c.arc(px,py,4,0,2*Math.PI);c.fill();
+    }
     return path;
   }
   if(m.profile&&shape==="tide"){
     const yy=(i:number)=>130-70*m.profile!(i/380,t);
     const d=trace(380,i=>78+i,yy);
     c.fillStyle="#afd2d9";c.fill(new Path2D(d+"L458 212H78Z"));
+    c.fillStyle=blue;c.beginPath();c.arc(268,yy(190),5,0,2*Math.PI);c.fill();
     return d;
   }
   if(shape==="boundary"){

@@ -218,12 +218,15 @@ export function mountEditorialHome() {
     v.pause();
     if(v.hasAttribute("src")){ v.removeAttribute("src"); v.load(); }
   };
+  const description=root.querySelector<HTMLElement>(".mineral-caption")!;
   const syncCards=()=>{
     const active=visible.has(selected)?selected:films.find(card=>visible.has(card));
+    const caption=(active??selected).dataset.caption!;
+    if(description.textContent!==caption)description.textContent=caption;
     for(const card of films){
       const v=card.querySelector("video")!;
       const on=active===card;
-      card.setAttribute("aria-pressed",String(on||(!active&&selected===card)));
+      if(card.getAttribute("aria-pressed")!==String(on||(!active&&selected===card)))card.setAttribute("aria-pressed",String(on||(!active&&selected===card)));
       if(reduced.matches)reset(v);
       else if(on&&!blocked()&&!inView)play(v);
       else v.pause();

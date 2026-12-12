@@ -43,7 +43,7 @@ export const first:Study[]=[
     id:"2019-04-38",wave:1,family:"Well hydraulics",diagram:"well",
     heading:"Delayed release at the water table",labels:["Free surface","Surface response"],
     controls:[["Flux lag","min",0,12,.5,8],["Head lag","min",0,12,.5,2]],
-    acts:["Step","Release","Recovery"],story:[
+    acts:["Step","Release","Steady state"],story:[
       "Constant pumping excites a surface mode. Elastic storage supplies the first part of the withdrawal.",
       "Compare the two clocks. Delayed flux and delayed head gradient change how quickly gravity drainage contributes.",
       "Equal lag times reproduce the reference. The two solutions approach the same steady mode under sustained pumping."
