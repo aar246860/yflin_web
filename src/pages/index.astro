@@ -35,6 +35,12 @@ const imageVariant = (path: string, width: number, extension: "avif" | "webp") =
 const imageSrcset = (path: string, extension: "avif" | "webp") => [640, 960, 1440].map((width) => `${withBase(imageVariant(path, width, extension))} ${width}w`).join(", ");
 const rootUrl = siteRoot(Astro.site);
 const homeUrl = absoluteUrl("/", Astro.site);
+const themeTools: Record<string, [string, string]> = {
+  "analytical-well-hydraulics": ["/concepts/lagging-theory/#lagging-pumping-demo", "Compare drawdown curves"],
+  "lagging-theory": ["/decision-lab/", "Interactive pumping test"],
+  "transformation-uncertainty": ["/concepts/transformation-uncertainty/#normalized-ldl-demo", "Compare aquifer models"],
+  "subsurface-energy": ["/tools/#trust-tc", "Thermal response analysis"],
+};
 const selectedPublicationIds = ["2026-01-2", "2026-01-3", "2025-07-8"];
 const selectedPublications = selectedPublicationIds
   .map((id) => publications.find((publication) => publication.id === id))
@@ -76,6 +82,99 @@ const homeSchema = [
   pageClass="research-home"
 >
   <HomeResearchHero />
+
+  <section class="home-section home-programs" aria-labelledby="programs-title">
+    <div class="home-shell">
+      <div class="home-section-heading home-section-heading--split">
+        <div>
+          <p class="home-kicker">Groundwater hydraulics</p>
+          <h2 id="programs-title">Research themes</h2>
+        </div>
+        <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-program-list">
+        {researchPrograms.map((program) => (
+          <article class={`home-program home-program--${program.tone}`} id={program.id}>
+            <span class="home-program__number">{program.number}</span>
+            <div class="home-program__body">
+              <h3>{program.title}</h3>
+              <div>
+                <p>{program.description}</p>
+                {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}
+                {themeTools[program.id] && (
+                  <a class="home-text-link" href={withBase(themeTools[program.id][0])}>{themeTools[program.id][1]}</a>
+                )}
+              </div>
+            </div>
+            <a class="home-text-link" href={withBase(program.link)}>Explore theme <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-proof" aria-labelledby="evidence-title">
+    <div class="home-shell">
+      <div class="home-section-heading">
+        <h2 id="evidence-title">The group’s research</h2>
+      </div>
+      <div class="home-proof__numbers" aria-label="Research overview">
+        <div><strong>{publicationTally.published + publicationTally.accepted}</strong><span>peer-reviewed papers · {publicationTally.published} published and {publicationTally.accepted} accepted, {publicationTally.asOf}</span></div>
+        <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
+        <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
+      </div>
+      <p class="home-ranking">In its August 2026 SciVal lookup, CYCU’s Department of Civil Engineering reported that Ying-Fan Lin ranked second among authors by publication output in “Groundwater Resource Management” (topic T.9485). <a class="home-text-link" href={facultyUrl}>Department profile</a></p>
+      <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="home-section home-publications" aria-labelledby="outputs-title">
+    <div class="home-shell">
+      <div class="home-section-heading home-section-heading--split">
+        <div>
+          <p class="home-kicker">Papers with visual explanations</p>
+          <h2 id="outputs-title">Selected publications</h2>
+          <p>Several papers include a short video on the study methods and results.</p>
+        </div>
+        <nav class="publication-shortcuts" aria-label="Publication links">
+          <a class="home-text-link" href={withBase("/publications/#research-wall")}>Research globe <span aria-hidden="true">→</span></a>
+          <a class="home-text-link" href={withBase("/publications/#archive-title")}>Browse all publications <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <div class="home-publication-list">
+        {selectedPublications.map((publication) => (
+          <article>
+            <div class="home-publication-list__copy">
+              <p class="home-publication-list__meta">
+                <time datetime={String(publication?.year)}>{publication?.year}</time>
+                <span>{publication?.venue}</span>
+              </p>
+              <h3>{publication?.title.en}</h3>
+              <p class="home-publication-list__citation">{publication?.authors}</p>
+              {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
+              <p class="home-publication-list__links">
+                {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
+                <a href={withBase(`/publications/#publication-${publication?.id}`)}>Paper details</a>
+              </p>
+            </div>
+            {publication && (() => {
+              const visual = getVisualStatus(publication);
+              return visual.kind === "available" && visual.film ? (
+                <figure class="home-publication-list__visual">
+                  <VideoTile src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
+                    artwork={publication.id === "2026-01-2" ? "grout" : publication.id === "2026-01-3" ? "lag-times" : "freshwater-lens"}
+                    duration={publication.id === "2026-01-2" ? "00:18" : publication.id === "2026-01-3" ? "01:39" : "01:35"}
+                    print default={visual.film.id !== "2025-10-6"}
+                    captions={visual.film.captions ? withMediaVersion(visual.film.captions) : undefined}
+                    label={`Visual explanation for ${publication.title.en}`} />
+                </figure>
+              ) : null;
+            })()}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <div class="home-cinema">
     <FeaturedResearchFilms />
@@ -123,105 +222,6 @@ const homeSchema = [
     </div>
   </section>
 
-  <section class="home-section home-programs" aria-labelledby="programs-title">
-    <div class="home-shell">
-      <div class="home-section-heading">
-        <p class="home-kicker">Groundwater hydraulics</p>
-        <h2 id="programs-title">Research themes</h2>
-      </div>
-      <div class="home-program-list">
-        {researchPrograms.map((program) => (
-          <article class={`home-program home-program--${program.tone}`} id={program.id}>
-            <span class="home-program__number">{program.number}</span>
-            <div class="home-program__body">
-              <h3>{program.title}</h3>
-              <div><p>{program.description}</p>
-              {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}</div>
-            </div>
-            <a class="home-text-link" href={withBase(program.link)}>Explore theme <span aria-hidden="true">→</span></a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section home-proof" aria-labelledby="evidence-title">
-    <div class="home-shell">
-      <div class="home-section-heading">
-        <h2 id="evidence-title">The group’s research</h2>
-      </div>
-      <div class="home-proof__numbers" aria-label="Research overview">
-        <div><strong>{publicationTally.published + publicationTally.accepted}</strong><span>peer-reviewed papers · {publicationTally.published} published and {publicationTally.accepted} accepted, {publicationTally.asOf}</span></div>
-        <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
-        <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
-      </div>
-      <p class="home-ranking">In its August 2026 SciVal lookup, CYCU’s Department of Civil Engineering reported that Ying-Fan Lin ranked second among authors by publication output in “Groundwater Resource Management” (topic T.9485). <a class="home-text-link" href={facultyUrl}>Department profile</a></p>
-      <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="home-section home-publications" aria-labelledby="outputs-title">
-    <div class="home-shell">
-      <div class="home-section-heading home-section-heading--split">
-        <div>
-          <p class="home-kicker">Papers with visual explanations</p>
-          <h2 id="outputs-title">Selected publications</h2>
-          <p>Several papers include a short video on the study methods and results.</p>
-        </div>
-        <a class="home-text-link" href={withBase("/publications/")}>Browse all publications <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="home-publication-list">
-        {selectedPublications.map((publication) => (
-          <article>
-            <div class="home-publication-list__copy">
-              <p class="home-publication-list__meta">
-                <time datetime={String(publication?.year)}>{publication?.year}</time>
-                <span>{publication?.venue}</span>
-              </p>
-              <h3>{publication?.title.en}</h3>
-              <p class="home-publication-list__citation">{publication?.authors}</p>
-              {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
-              <p class="home-publication-list__links">
-                {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
-                <a href={withBase(`/publications/#publication-${publication?.id}`)}>Paper details</a>
-              </p>
-            </div>
-            {publication && (() => {
-              const visual = getVisualStatus(publication);
-              return visual.kind === "available" && visual.film ? (
-                <figure class="home-publication-list__visual">
-                  <VideoTile src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
-                    artwork={publication.id === "2026-01-2" ? "grout" : publication.id === "2026-01-3" ? "lag-times" : "freshwater-lens"}
-                    duration={publication.id === "2026-01-2" ? "00:18" : publication.id === "2026-01-3" ? "01:39" : "01:35"}
-                    print default={visual.film.id !== "2025-10-6"}
-                    captions={visual.film.captions ? withMediaVersion(visual.film.captions) : undefined}
-                    label={`Visual explanation for ${publication.title.en}`} />
-                </figure>
-              ) : null;
-            })()}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
-    <div class="home-shell home-collaborate__grid">
-      <div>
-        <p class="home-kicker">Collaboration</p>
-        <h2 id="collaborate-title">Collaborate with us</h2>
-        <p>
-          We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
-        </p>
-        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
-      </div>
-      <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
-        <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
-        <canvas aria-hidden="true"></canvas>
-      </figure>
-    </div>
-  </section>
-
   <section class="home-section home-notes" aria-labelledby="notes-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
@@ -243,6 +243,23 @@ const homeSchema = [
       <div class="home-concepts">
         {concepts.slice(0, 4).map((concept) => <a href={withBase(`/concepts/${concept.id}/`)}>{concept.data.title}</a>)}
       </div>
+    </div>
+  </section>
+
+  <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
+    <div class="home-shell home-collaborate__grid">
+      <div>
+        <p class="home-kicker">Collaboration</p>
+        <h2 id="collaborate-title">Collaborate with us</h2>
+        <p>
+          We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
+        </p>
+        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
+        <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
+        <canvas aria-hidden="true"></canvas>
+      </figure>
     </div>
   </section>
   <VideoDialog />

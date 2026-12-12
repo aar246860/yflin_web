@@ -1,0 +1,84 @@
+---
+import PublicationVideoLink from "./PublicationVideoLink.astro";
+import BibTeX from "./BibTeX.astro";
+import { getCompanionFilm, getPublicationFeature, type PublicationRecordLike } from "../data/publicationPresentation";
+
+interface Props { papers: PublicationRecordLike[] }
+const { papers } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const previews = new Set(Object.keys(import.meta.glob("/public/animations/publications/*.webm")));
+const cards = papers.flatMap(paper => {
+  const feature = getPublicationFeature(paper);
+  const film = getCompanionFilm(paper);
+  if (!feature || !film) return [];
+  const path = "/animations/publications/" + film.id + ".webm";
+  const preview = previews.has("/public" + path) ? base + path : undefined;
+  return [{ paper, feature, film, preview }];
+});
+---
+
+{cards.length > 0 && (
+  <section class="shell gallery" aria-labelledby="film-gallery">
+    <header>
+      <h2 id="film-gallery">Featured research videos</h2>
+      <button type="button" data-preview-toggle hidden>Pause previews</button>
+    </header>
+    <div class="papers">
+      {cards.map(({paper, feature, film, preview}) => (
+        <article data-film-card>
+          <PublicationVideoLink class="screen" src={base + film.video} title={paper.title.en}
+            poster={base + film.poster} captions={film.captions && base + film.captions} default>
+            <video data-preview={preview} muted loop playsinline preload="none" width="640" height="360"
+              poster={base + film.poster} aria-hidden="true" tabindex="-1"></video>
+            <span aria-hidden="true">Play video</span>
+          </PublicationVideoLink>
+          <p>{paper.venue} · {paper.year}</p>
+          <h3>{paper.title.en}</h3>
+          <dl>
+            {feature.systemHeading && <><dt>System</dt><dd>{feature.systemHeading}</dd></>}
+            {feature.methodHeading && <><dt>Method</dt><dd>{feature.methodHeading}</dd></>}
+          </dl>
+          <div class="actions">
+            <a href={base + "/publications/" + feature.id + "/"}>Read summary</a>
+            {paper.publicRecord && <a href={paper.publicRecord} rel="external">DOI</a>}
+            <BibTeX {paper} compact />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .gallery { padding-block: 1.65rem 3rem; }
+  header, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  header { justify-content: space-between; margin-bottom: 1.25rem; }
+  h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.1; text-wrap: pretty; }
+  h2 { font-size: clamp(2rem, 3.4vw, 3rem); scroll-margin-top: var(--sticky-header-anchor-offset); }
+  .papers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 1.75rem; }
+  article { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-items: start; }
+  article :global(.screen) { display: block; position: relative; border: 1px solid var(--rule); background: var(--surface-strong); }
+  article :global(.screen):hover, article :global(.screen):focus-visible { border-color: var(--action-ink); }
+  video { width: 100%; height: auto; display: block; aspect-ratio: 16/9; }
+  article :global(.screen) span {
+    background: var(--action-ink); color: var(--surface); padding: .35rem .6rem;
+    position: absolute; bottom: .5rem; left: .5rem; font: 500 .7rem var(--font-mono);
+  }
+  article :global(.screen) span::before { content: ""; display: inline-block; border-left: .5rem solid currentColor; border-block: .3rem solid transparent; margin-right: .4rem; }
+  p, dt { font: 400 .73rem/1.5 var(--font-mono); color: var(--action-ink); }
+  p { padding-block: 1.2rem .65rem; }
+  h3 { font-size: clamp(1.35rem, 1.8vw, 1.65rem); }
+  dl { margin-block: 1rem; display: grid; grid-template-columns: auto 1fr; gap: .5rem .8rem; }
+  dt { padding-top: .15rem; }
+  dd { margin: 0; color: var(--text-muted); font: 400 .92rem/1.5 var(--font-sans); }
+  .actions { border-top: 1px solid var(--rule); padding-top: .75rem; font: 600 .85rem var(--font-sans); }
+  button, .actions a { min-height: 44px; color: var(--action-ink); text-decoration: underline; text-underline-offset: .22em; }
+  button { font: 500 .85rem var(--font-sans); cursor: pointer; }
+  .actions a { display: inline-flex; align-items: center; }
+  :is(a,button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  @media (max-width: 990px) {
+    .papers { grid-template-columns: 1fr; row-gap: 2.5rem; }
+    article { display: block; }
+    article :global(.screen) { max-width: 40rem; margin-inline: auto; }
+  }
+</style>

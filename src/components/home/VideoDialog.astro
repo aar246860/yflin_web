@@ -14,3 +14,24 @@
     </div>
   </div>
 </dialog>
+
+<style>
+.cinema-dialog {margin:auto;padding:0;background:var(--stage);color:var(--on-stage);border:1px solid var(--stage-edge);width:min(1000px,94vw);max-height:94dvh;overflow:auto;}
+.cinema-dialog::backdrop {background:color-mix(in srgb,var(--stage) 91%,transparent);}
+.cinema-dialog__title,.cinema-controls {display:flex;align-items:center;gap:.85rem;padding:.6rem 1rem;}
+.cinema-dialog h2 {color:var(--on-stage);margin:0;flex:1;font:400 clamp(1.15rem,2.1vw,1.8rem)/1.2 var(--font-serif);}
+.cinema-dialog button {cursor:pointer;color:var(--on-stage);background:var(--stage-raised);border:1px solid var(--stage-edge);min-width:40px;min-height:38px;font:12px var(--font-mono);}
+.cinema-dialog button[hidden] {display:none;}
+.cinema-dialog [data-close] {font:1.5rem/1 var(--font-sans);}
+.cinema-dialog video {display:block;width:100%;height:min(65dvh,58vw);object-fit:contain;background:var(--stage);cursor:pointer;}
+.cinema-controls {font:11px var(--font-mono);flex-wrap:wrap;}
+.cinema-controls input {flex:1;min-width:3rem;accent-color:var(--on-stage-accent);}
+.cinema-controls button[aria-pressed="true"] {border-color:var(--on-stage-accent);background:var(--action-hover);}
+.cinema-stage:fullscreen {background:var(--stage);width:100%;height:100%;max-height:none;}
+.cinema-stage:fullscreen video {height:calc(100dvh - 125px);}
+.cinema-dialog :focus-visible {outline:2px solid var(--on-stage-accent);outline-offset:2px;}
+@media(max-width:740px) {
+  .cinema-dialog video {height:55dvh;}
+  .cinema-controls,.cinema-dialog__title {gap:.4rem;padding:.5rem;}
+}
+</style>

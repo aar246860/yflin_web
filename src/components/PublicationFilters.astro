@@ -1,0 +1,156 @@
+---
+interface Props { years: number[]; topics: string[] }
+const { years, topics } = Astro.props;
+---
+
+<div class="filters" hidden data-publication-filters data-pagefind-ignore>
+  <label>
+    Search publications
+    <input type="search" placeholder="Title, author, journal, year or topic" autocomplete="off" />
+  </label>
+  <label>
+    Year
+    <select name="year">
+      <option value="">All years</option>
+      {years.map(year => <option value={year}>{year}</option>)}
+    </select>
+  </label>
+  <label>
+    Topic
+    <select name="topic">
+      <option value="">All topics</option>
+      {topics.map(topic => <option value={topic}>{topic === "data-ai" ? "Data and AI" : topic.replaceAll("-", " ")}</option>)}
+    </select>
+  </label>
+  <div class="tool-filter-panel__controls" role="group" aria-label="Publication type">
+    {Object.entries({ "": "All", featured: "Featured", video: "With video" }).map(([value, label]) => (
+      <button type="button" class="tool-filter-panel__button" value={value}
+        aria-pressed={value === "" ? "true" : "false"}>{label}</button>
+    ))}
+  </div>
+  <div class="results">
+    <span role="status" aria-live="polite"></span>
+    <button type="button" data-reset>Reset</button>
+  </div>
+</div>
+
+<script>
+  function normalize(value: string) {
+    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-‐‑–—]/g, " ");
+  }
+
+  function mountFilters() {
+    const root = document.querySelector<HTMLElement>("[data-publication-filters]");
+    if (!root || !root.hidden) return;
+    const input = root.querySelector("input")!;
+    const [year, topic] = [...root.querySelectorAll("select")];
+    const types = [...root.querySelectorAll<HTMLButtonElement>("[aria-pressed]")];
+    const count = root.querySelector<HTMLElement>('[role="status"]')!;
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-publication-archive] article")]
+      .map(row => ({ row, text: normalize(row.dataset.search!) }));
+
+    const params = new URLSearchParams(location.search);
+    input.value = params.get("q") ?? "";
+    for (const select of [year, topic]) {
+      select.value = params.get(select.name) ?? "";
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    }
+    let type = types.find(button => button.value === params.get("type"))?.value ?? "";
+
+    function apply() {
+      const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+      let matches = 0;
+      for (const { row, text } of rows) {
+        const visible = (!year.value || row.dataset.year === year.value)
+          && (!topic.value || row.dataset.topic === topic.value)
+          && (!type || row.hasAttribute("data-" + type))
+          && terms.every(term => text.includes(term));
+        row.hidden = !visible;
+        if (visible) matches++;
+      }
+      for (const button of types) button.setAttribute("aria-pressed", String(button.value === type));
+      count.textContent = `Showing ${matches} of ${rows.length} publications`;
+    }
+
+    function update() {
+      apply();
+      const url = new URL(location.href);
+      const q = input.value.trim();
+      for (const [key, value] of Object.entries({ year: year.value, topic: topic.value, type, q })) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.hash && document.getElementById(url.hash.slice(1))?.hidden) url.hash = "";
+      history.replaceState(history.state, "", url);
+    }
+
+    input.addEventListener("input", update);
+    topic.addEventListener("change", update);
+    year.addEventListener("change", update);
+    for (const button of types) {
+      button.addEventListener("click", () => {
+        type = button.value;
+        update();
+      });
+    }
+    root.querySelector("[data-reset]")!.addEventListener("click", () => {
+      year.value = "";
+      topic.value = "";
+      type = "";
+      input.value = "";
+      update();
+    });
+    apply();
+    root.hidden = false;
+  }
+
+  document.addEventListener("astro:page-load", mountFilters);
+  mountFilters();
+</script>
+
+<style>
+  .filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: .65rem 1.5rem;
+    align-items: end;
+    border-block: 1px solid var(--rule);
+    padding-top: 1.4rem;
+    margin-top: 1.25rem;
+  }
+  label { font-size: .85rem; font-weight: 650; display: grid; gap: .45rem; min-width: 0; }
+  input, select {
+    background-color: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    color: var(--text);
+    min-height: 44px;
+    font: 400 1rem var(--font-sans);
+    width: 100%;
+    min-width: 0;
+  }
+  select { min-width: 8rem; }
+  button { min-height: 44px; transition: none; }
+  .tool-filter-panel__button { flex: 0 0 auto; }
+  button[aria-pressed="true"] {
+    background: var(--action-ink);
+    border-color: var(--action-ink);
+    color: var(--surface);
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+  :is(button, input, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .results { display: flex; justify-content: space-between; align-items: center; grid-column: 1/-1; color: var(--text-muted); font-size: .9rem; }
+  [data-reset] { color: var(--action-ink); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 1080px) {
+    .filters:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .tool-filter-panel__controls { grid-column: 1/-1; }
+  }
+  @media (max-width: 760px) {
+    .filters:not([hidden]) { grid-template-columns: 1fr 1.6fr; gap: .65rem; }
+    label:first-child { grid-column: 1/-1; }
+    select { min-width: 0; text-overflow: ellipsis; }
+    .tool-filter-panel__controls { gap: .4rem; }
+    .tool-filter-panel__button { flex: 1 0 auto; padding-inline: .65rem; font-size: .82rem; }
+  }
+</style>

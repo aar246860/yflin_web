@@ -103,10 +103,14 @@ export function getPublicationFeature(publication: PublicationRecordLike): Publi
   return featureByDoi.get(normalizeDoi(publication.doi));
 }
 
+export function getCompanionFilm(publication: PublicationRecordLike) {
+  return filmByDoi.get(normalizeDoi(publication.doi));
+}
+
 export function getPlainLanguage(publication: PublicationRecordLike): string | undefined {
   if (publication.id === "tidal-tomography") return "This study uses the way tidal signals weaken and arrive later at different monitoring wells to infer how hydraulic conductivity varies across a coastal aquifer.";
   const doi = normalizeDoi(publication.doi);
-  const film = filmByDoi.get(doi);
+  const film = getCompanionFilm(publication);
   return featurePlainLanguage.get(doi) ?? (film ? filmPlainLanguageById.get(film.id) ?? film.plainLanguage : undefined);
 }
 
@@ -151,7 +155,7 @@ export function getVisualStatus(publication: PublicationRecordLike) {
       evidencePage: `/publications/${feature.id}/`,
     };
   }
-  const film = filmByDoi.get(normalizeDoi(publication.doi));
+  const film = getCompanionFilm(publication);
   if (film) {
     return {
       kind: "available" as const,

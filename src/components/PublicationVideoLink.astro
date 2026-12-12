@@ -1,0 +1,15 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  captions?: string;
+  default: boolean;
+  title: string;
+  class?: string;
+}
+const { src, poster, captions, default: captionsOn, title, class: className } = Astro.props;
+---
+<a href={src} class={className} aria-label={`Play video for ${title}`} aria-haspopup="dialog"
+  data-video-tile data-poster={poster} data-captions={captions} data-captions-on={captionsOn || undefined}>
+  <slot />
+</a>
