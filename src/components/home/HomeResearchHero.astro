@@ -8,14 +8,16 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 <section class="research-hero" aria-labelledby="home-title">
   <SurveyContours />
   <figure class="research-hero__media specimen" data-diorama>
-    <img class="specimen__still" src={withBase("/media/home-cinema/aquifer-specimen.webp")} width="685" height="540" fetchpriority="high" alt="Cutaway of a pumping well, aquifer strata, and the piezometric surface above the well screen." />
-    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster={withBase("/media/home-cinema/aquifer-specimen.webp")} data-src={withBase("/media/home-cinema/pumping-impulse.webm")}></video>
+    <img class="specimen__still" src={withBase("/media/mineral/aquifer.webp")} width="1440" height="900" fetchpriority="high" alt="A layered aquifer cutaway with a drawdown cone at the well and a copper heat exchange loop." />
+    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
+      poster={withBase("/media/mineral/aquifer.webp")} data-src={withBase("/media/mineral/aquifer.webm")} data-mp4={withBase("/media/mineral/aquifer.mp4")}></video>
     <canvas aria-hidden="true"></canvas>
     <figcaption class="specimen-key">
-      <span>Well section</span>
-      <span>Aquifer</span>
+      <span>Conceptual 3D visualization</span>
     </figcaption>
     <button class="specimen__pulse" type="button" aria-label="Pulse Pumping"><i aria-hidden="true"></i>Pulse Pumping</button>
+    <button type="button" class="film-back" hidden>Return to film</button>
+    <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
   </figure>
 
   <div class="home-shell research-hero__content">

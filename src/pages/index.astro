@@ -5,6 +5,8 @@ import "../styles/juice.css";
 import VideoTile from "../components/home/VideoTile.astro";
 import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
+import MineralFilms from "../components/home/MineralFilms.astro";
+import "../styles/section-films.css";
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -91,6 +93,7 @@ const homeSchema = [
         </div>
         <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts <span aria-hidden="true">→</span></a>
       </div>
+      <MineralFilms />
       <div class="home-program-list">
         {researchPrograms.map((program) => (
           <article class={`home-program home-program--${program.tone}`} id={program.id}>
@@ -261,6 +264,9 @@ const homeSchema = [
       <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
         <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
         <canvas aria-hidden="true"></canvas>
+        <figcaption class="exchange-credit">Conceptual 3D visualization
+          <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
+        </figcaption>
       </figure>
     </div>
   </section>

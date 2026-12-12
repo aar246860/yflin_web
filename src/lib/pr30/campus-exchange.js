@@ -174,10 +174,10 @@ function createCampusExchange(renderer, gate) {
   const camera = new T.OrthographicCamera(-9, 9, 5, -5, 0.1, 60);
   camera.position.z = 20;
   scene.background = new T.Color("#091621");
-  scene.fog = new T.Fog(0x122b3a, 20, 32);
-  const key = new T.DirectionalLight(0xdceaff, 2.35);
+  scene.fog = new T.Fog(0x193342, 19, 31);
+  const key = new T.DirectionalLight(0xe3edf1, 2.28);
   key.position.set(-3, 6, 4);
-  scene.add(root, key, new T.HemisphereLight(0xbedfff, 0x465173, 1.4));
+  scene.add(root, key, new T.HemisphereLight(0xc6dce4, 0x42546a, 1.4));
   const cy = station(
     root,
     gate.texture,

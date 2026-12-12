@@ -1,0 +1,21 @@
+---
+const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/media/mineral/";
+const films=[
+  ["well","Well hydraulics","Pumping lowers head around a screened well."],
+  ["lag","Lagging theory","A periodic signal reaches four observation points at different times."],
+  ["energy","Subsurface energy","Borehole loops exchange heat with the surrounding formation."],
+  ["coast","Coastal groundwater","A freshwater lens floats above a denser saline layer."],
+  ["data","Data and AI","A monitoring grid samples a changing groundwater surface."],
+];
+---
+<section class="mineral" aria-label="Conceptual 3D visualization">
+  <div class="mineral-meta"><span>Conceptual 3D visualization</span><button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button></div>
+  <div class="mineral-cards">
+  {films.map(([file,name,caption],i)=>
+    <button type="button" data-film={file} aria-pressed={i===0?"true":"false"} aria-label={name+". "+caption}>
+      <video poster={base+file+".webp"} data-src={base+file+".webm"} data-mp4={base+file+".mp4"} width="768" height="480" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <span><small>0{i+1}</small>{name}</span>
+      <span class="mineral-caption">{caption}</span>
+    </button>)}
+  </div>
+</section>

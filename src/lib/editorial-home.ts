@@ -202,43 +202,61 @@ export function mountEditorialHome() {
   let inView = false;
   let scene: AbortController | undefined, lenis: Lenis | undefined;
   const intro = stage.querySelector<HTMLVideoElement>(".specimen__intro")!;
-  let played = false;
-  let staticOnly = false;
-  const startIntro = () => {
-    if (
-      !inView ||
-      reduced.matches ||
-      staticOnly ||
-      document.hidden ||
-      stage.hasAttribute("data-ready") ||
-      played
-    )
-      return;
-    if (!intro.canPlayType('video/webm; codecs="vp9"')) return;
-    intro.src ||= intro.dataset.src!;
-    void intro.play().catch(() => {
-      delete stage.dataset.intro;
-    });
+  const back=stage.querySelector<HTMLButtonElement>(".film-back")!;
+  const toggles=[...root.querySelectorAll<HTMLButtonElement>("[data-film-toggle]")];
+  const films=[...root.querySelectorAll<HTMLButtonElement>("[data-film]")];
+  const visible=new Set<HTMLElement>();
+  const cinema=root.querySelector<HTMLDialogElement>(".cinema-dialog")!;
+  let paused=false, staticOnly=false, requested=false;
+  let selected=films[0];
+  const blocked=()=>paused||document.hidden||reduced.matches||cinema.open;
+  const play=(v:HTMLVideoElement)=>{
+    if(!v.getAttribute("src"))v.src=v.canPlayType('video/webm; codecs="vp9"')?v.dataset.src!:v.dataset.mp4!;
+    if(v.paused)void v.play().catch(()=>{if(v===intro)delete stage.dataset.intro});
   };
-  intro.addEventListener(
-    "playing",
-    () => {
-      if (!staticOnly) stage.dataset.intro = "";
-    },
-    { signal },
-  );
-  intro.addEventListener(
-    "ended",
-    () => {
-      played = true;
-      delete stage.dataset.intro;
-    },
-    { signal },
-  );
-  let requested = false;
+  const reset=(v:HTMLVideoElement)=>{
+    v.pause();
+    if(v.hasAttribute("src")){ v.removeAttribute("src"); v.load(); }
+  };
+  const syncCards=()=>{
+    const active=visible.has(selected)?selected:films.find(card=>visible.has(card));
+    for(const card of films){
+      const v=card.querySelector("video")!;
+      const on=active===card;
+      card.setAttribute("aria-pressed",String(on||(!active&&selected===card)));
+      if(reduced.matches)reset(v);
+      else if(on&&!blocked()&&!inView)play(v);
+      else v.pause();
+    }
+  };
+  const cards=new IntersectionObserver(entries=>{
+    for(const e of entries){
+      const target=e.target as HTMLElement;
+      if(e.isIntersecting&&e.intersectionRatio>.12)visible.add(target);
+      else visible.delete(target);
+    }
+    syncCards();
+  },{threshold:[0,.12,.5]});
+  for(const card of films){
+    cards.observe(card);
+    const choose=()=>{selected=card;syncCards()};
+    for(const type of ["click","focus"])card.addEventListener(type,choose,{signal});
+    card.addEventListener("pointerenter",()=>{if(fine.matches)choose()},{signal});
+  }
+  const startIntro=()=>{
+    if(inView&&!blocked()&&!scene&&!requested)play(intro);
+    else intro.pause();
+  };
+  intro.addEventListener("playing",()=>{if(!blocked()&&!scene)stage.dataset.intro=""},{signal});
+  const leaveModel=()=>{
+    scene?.abort();scene=undefined;requested=false;back.hidden=true;
+    delete stage.dataset.ready;
+    startIntro();
+  };
+  back.addEventListener("click",leaveModel,{signal});
   const loadStage = () => {
     requested = true;
-    if (!inView || !stageInView(stage) || reduced.matches || staticOnly || scene || signal.aborted) return;
+    if (!inView || !stageInView(stage) || blocked() || staticOnly || scene || signal.aborted) return;
     const instance = new AbortController();
     scene = instance;
     void import("./aquifer-diorama")
@@ -250,36 +268,27 @@ export function mountEditorialHome() {
           return;
         }
         mountDiorama(stage, instance.signal);
+        back.hidden=false;
         intro.pause();
         delete stage.dataset.intro;
       })
       .catch(() => {
         if (instance.signal.aborted) return;
         staticOnly = true;
-        intro.pause();
+        leaveModel();
         delete stage.dataset.ready;
         delete stage.dataset.intro;
         delete stage.dataset.interactive;
         instance.abort();
       });
   };
-  const hero = stage.closest("section")!;
-  hero.addEventListener("pointermove", loadStage, { passive: true, signal });
-  hero.addEventListener("focusin", loadStage, { signal });
-  stage.querySelector("button")!.addEventListener(
-    "click",
-    () => {
-      if (!stage.hasAttribute("data-ready")) {
-        played = false;
-        intro.currentTime = 0;
-        startIntro();
-      }
-      loadStage();
-    },
-    { signal },
-  );
+  stage.querySelector(".specimen__pulse")!.addEventListener("click",()=>{
+    if(paused)toggles[0].click();
+    loadStage();
+  },{signal});
   const syncVisibility = () => {
-    if (inView && !document.hidden) {
+    syncCards();
+    if (inView && !blocked()) {
       startIntro();
       if (requested) loadStage();
     } else intro.pause();
@@ -290,6 +299,8 @@ export function mountEditorialHome() {
   });
   observer.observe(stage);
   document.addEventListener("visibilitychange", syncVisibility, { signal });
+  const modals=new MutationObserver(syncVisibility);
+  modals.observe(cinema,{attributes:true,attributeFilter:["open"]});
   const preferences = () => {
     lenis?.destroy();
     lenis = undefined;
@@ -300,11 +311,11 @@ export function mountEditorialHome() {
         anchors: { offset: -88 },
       });
     if (reduced.matches) {
-      scene?.abort();
-      scene = undefined;
-      intro.pause();
+      leaveModel();
+      reset(intro);
       delete stage.dataset.intro;
       delete stage.dataset.interactive;
+      syncCards();
     } else if (!staticOnly) {
       stage.dataset.interactive = "";
       syncVisibility();
@@ -320,7 +331,7 @@ export function mountEditorialHome() {
   let gallery: AbortController | undefined,
     near = false;
   const syncExchange = () => {
-    if (reduced.matches) {
+    if (reduced.matches||paused) {
       gallery?.abort();
       gallery = undefined;
       return;
@@ -339,10 +350,20 @@ export function mountEditorialHome() {
     syncExchange();
   });
   exchangeObserver.observe(exchange);
+  for(const button of toggles){
+    button.hidden=false;
+    button.addEventListener("click",()=>{
+      paused=!paused;
+      for(const el of toggles)el.textContent=paused?"Resume previews":"Pause previews";
+      if(paused)leaveModel();
+      syncVisibility();syncExchange();
+    },{signal});
+  }
   reduced.addEventListener("change", syncExchange, { signal });
   dispose = () => {
     observer.disconnect();
-    exchangeObserver.disconnect();
+    exchangeObserver.disconnect();cards.disconnect();modals.disconnect();
+    for(const card of films)reset(card.querySelector("video")!);
     gallery?.abort();
     intro.pause();
     intro.removeAttribute("src");

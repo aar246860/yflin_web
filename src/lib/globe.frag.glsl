@@ -19,8 +19,8 @@ void main(){
     vec2 base=(uv+vec2(0.,.883))*vec2(1.,5.8);
     float pool=exp(-dot(base,base)*5.);
     float plinth=line(length(base)-.42,.003);
-    vec3 ink=vec3(.038,.099,.157)+vec3(.084,.168,.204)*(shell*.65+fresnel);
-    ink+=vec3(.23,.53,.68)*(.32*scale+.09*rings+.32*pool+.31*plinth)+grain*.017;
+    vec3 ink=vec3(.043,.094,.133)+vec3(.099,.170,.210)*(shell*.65+fresnel);
+    ink+=vec3(.39,.54,.64)*(.32*scale+.09*rings+.32*pool+.31*plinth)+grain*.017;
     float alpha=1.-smoothstep(.991,1.,r);
     color=vec4(ink*alpha,alpha);
   }else{
@@ -30,9 +30,9 @@ void main(){
     float fresnel=pow(1.-facing,3.);
     float edge=line(d-.006,.0025);
     float silver=.19+.56*fog+.22*fresnel;
-    vec3 light=mix(vec3(.29,.51,.64),vec3(.58,.97,1.),chosen);
+    vec3 light=mix(vec3(.29,.51,.64),vec3(.77,.89,.94),chosen);
     float alpha=smoothstep(.01,.32,facing)*(1.-smoothstep(.009,.021,d));
-    vec3 body=mix(vec3(.043,.107,.152),vec3(.15,.28,.35),fog);
+    vec3 body=mix(vec3(.043,.094,.133),vec3(.18,.30,.36),fog);
     color=vec4(mix(body,light,edge*silver)*alpha,alpha);
   }
 }

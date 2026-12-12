@@ -72,6 +72,9 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
             </div>)}
           </div>
         </div>
+        <div class="globe-credit">Conceptual 3D visualization
+          <button type="button" data-globe-pause>Pause globe</button>
+        </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Previous paper"><ControlIcon icon="back"/></button>
           <span class="count"></span>
@@ -113,6 +116,10 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
 </section>
 
 <style>
+  .globe-credit {display:flex;align-items:center;justify-content:center;gap:1rem;font:400 .72rem var(--font-mono);color:var(--on-stage-muted)}
+  .globe-credit button {background:transparent;color:var(--on-stage);cursor:pointer;font:inherit;border:none;border-bottom:1px solid #698393;min-height:44px}
+  @media (prefers-reduced-motion: reduce){.globe-credit button{display:none}}
+
   .wall { background:var(--stage); color:var(--on-stage); scroll-margin-top:var(--sticky-header-anchor-offset); }
   .wall [hidden], .wall[hidden] { display:none; }
   .topics, .stepper, .actions { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }

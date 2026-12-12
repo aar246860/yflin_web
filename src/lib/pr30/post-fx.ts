@@ -13,7 +13,7 @@ export function postFX(
   const composer = new EffectComposer(renderer);
   let pixelRatio = renderer.getPixelRatio();
   const base = new RenderPass(scene, camera);
-  const glow = new UnrealBloomPass(new T.Vector2(360, 200), 0.25, 0.36, 0.85);
+  const glow = new UnrealBloomPass(new T.Vector2(360, 200), 0.09, 0.26, 0.93);
   const highPass = glow.materialHighPassFilter;
   highPass.fragmentShader = highPass.fragmentShader.replace(
     "float v = luminance( texel.xyz );",
@@ -25,7 +25,7 @@ export function postFX(
   const film = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null },
-      paper: { value: new T.Color("#091621") },
+      paper: { value: new T.Color("#0b1822") },
     },
     vertexShader:
       "varying vec2 uv0;void main(){uv0=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",

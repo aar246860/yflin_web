@@ -161,14 +161,14 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   const scene = new T.Scene(),
     model = new T.Group();
   scene.background = new T.Color("#091621");
-  scene.fog = new T.Fog(0x132f43, 7.8, 13.6);
+  scene.fog = new T.Fog(0x193342, 7.65, 13.35);
   const crystal = crystalMap();
   const reflections = studioReflections(renderer);
   scene.environment = reflections.texture;
   scene.environmentIntensity = 0.29;
   const camera = new T.OrthographicCamera(-3, 3, 3, -3, 0.1, 35);
   let film: ReturnType<typeof postFX> | undefined;
-  const key = new T.DirectionalLight(0xdaf1ff, 0.87);
+  const key = new T.DirectionalLight(0xe3edf1, 0.92);
   key.position.set(-3, 6, 4);
   key.shadow.mapSize.set(512, 512);
   Object.assign(key.shadow.camera, {
@@ -181,7 +181,7 @@ export function mountDiorama(stage: HTMLElement, signal: AbortSignal) {
   });
   key.shadow.normalBias = 0.012;
   key.shadow.bias = -0.00035;
-  const edge = new T.DirectionalLight(0x74cfff, 1.97);
+  const edge = new T.DirectionalLight(0xa7cad8, 1.58);
   edge.position.set(4, 4, -3);
   scene.add(model, key, edge, new T.HemisphereLight(0xe2f5ff, 0x486582, 0.18));
 

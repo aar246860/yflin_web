@@ -182,6 +182,17 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   const illustrated = items.filter((p) => p.figure);
   const figureSlots = seats(illustrated.length);
   let slots = seatsByDepth;
+  const pause=get<HTMLButtonElement>("[data-globe-pause]");
+  const paused=()=>root.hasAttribute("data-preview-paused");
+  pause.addEventListener("click",()=>root.querySelector<HTMLButtonElement>("[data-preview-toggle]")?.click(),{signal});
+  root.addEventListener("previews-change",()=>{
+    pause.textContent=paused()?"Resume globe":"Pause globe";
+    if(paused()){
+      activeUntil=0;
+      yaw=goalYaw;pitch=goalPitch;draw();
+      cancelAnimationFrame(frame);frame=0;
+    }else wake();
+  },{signal});
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const picker = get<HTMLSelectElement>(".choose select");
   const topics = [
@@ -317,7 +328,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     view.textContent = flat ? "2.5D view" : "Flat view";
     view.setAttribute("aria-pressed", String(flat));
     relief();
-    if (!motion.matches) {
+    if (!motion.matches && !paused()) {
       activeUntil = performance.now() + 2200;
       sheet.animate([{opacity:.78,scale:".97"},{opacity:1,scale:"1"}],
         { duration: 330, easing:"cubic-bezier(.16,1,.3,1)" });
@@ -377,12 +388,12 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       !drag && Math.abs(goalYaw - yaw) + Math.abs(goalPitch - pitch) > 0.0005;
     if (moving) {
       const age = Math.max(0, now - lockedAt - beat.hold);
-      const mix = motion.matches || age >= 640 ? 1 : settle(age / 1000);
+      const mix = motion.matches || paused() || age >= 640 ? 1 : settle(age / 1000);
       yaw = fromYaw + (goalYaw - fromYaw) * mix;
       pitch = fromPitch + (goalPitch - fromPitch) * mix;
       draw();
     }
-    if (!flat && (current.figure || current.titleBlock) && !motion.matches && now < activeUntil) {
+    if (!flat && (current.figure || current.titleBlock) && !motion.matches && !paused() && now < activeUntil) {
       clock += dt * 0.75;
       relief();
       wake();
@@ -395,13 +406,13 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     fromYaw = yaw;
     fromPitch = pitch;
     lockedAt = performance.now();
-    if (motion.matches) {
+    if (motion.matches || paused()) {
       yaw = goalYaw;
       pitch = goalPitch;
     }
     current = paper;
     updateDetail();
-    if (seen && !motion.matches) art.dispatchEvent(new Event("instrument-lock", { bubbles: true }));
+    if (seen && !motion.matches && !paused()) art.dispatchEvent(new Event("instrument-lock", { bubbles: true }));
     draw();
     wake();
   }
@@ -489,7 +500,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
         ?.closest<HTMLElement>(".tile");
       const pick = !drag.moved && tile && items[tiles.indexOf(tile)];
       const release = { yaw, pitch };
-      if (drag.moved && !motion.matches) {
+      if (drag.moved && !motion.matches && !paused()) {
         const coast = 94 * Math.exp(-(e.timeStamp - drag.time) / 64);
         yaw += Math.max(-.78, Math.min(.78, drag.vx * coast));
         pitch = clamp(pitch + Math.max(-.45, Math.min(.45, drag.vy * coast)));
@@ -518,7 +529,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   art.addEventListener(
     "pointermove",
     (e) => {
-      if (motion.matches || e.pointerType === "touch") return;
+      if (motion.matches || paused() || e.pointerType === "touch") return;
       const r = art.getBoundingClientRect();
       pointerX = (e.clientX - r.left) / r.width - 0.5;
       pointerY = 0.5 - (e.clientY - r.top) / r.height;
