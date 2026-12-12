@@ -1,5 +1,6 @@
 import {first} from "./wave1.ts";
-export const experiments=[...first];
+import {second} from "./wave2.ts";
+export const experiments=[...first,...second];
 export const lookup=(id:string)=>experiments.find(item=>item.id===id);
 export function presentation(id:string){
   const model=lookup(id)!;

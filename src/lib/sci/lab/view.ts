@@ -25,6 +25,15 @@ function plate(s:Study){
       range(5,i=>line("M66 "+(40+44.5*i)+"h8")+label(60,45+44.5*i,String(i*50),"end","axis"))+
       label(20,21,"z (cm)","start","axis")+label(375,21,s.diagram==="heat"?"Thermal profile":"Solute profile","end","key")+
       label(74,247,"0","middle","axis")+label(227,247,s.diagram==="heat"?"Relative temperature":"Relative concentration","middle","axis")+label(374,247,"1","middle","axis");
+    case "boundary":return rect(18,43,222,169,"url(#@sand)")+rect(240,43,222,169,"url(#@rock)")+
+      line("M240 32V223",blue,2)+label(120,26,"Pumping well","middle")+label(365,26,"Image well","middle")+
+      label(240,249,"Plane of reflection","middle","axis");
+    case "wedge":return label(24,25,"Fixed head","start","key")+label(440,25,"Angular mode","end")+
+      label(240,249,"Both banks at zero drawdown","middle","axis");
+    case "fault":return rect(18,48,168,151,"url(#@sand)")+rect(186,48,108,151,"url(#@rock)")+
+      rect(294,48,168,151,"url(#@sand)")+line("M18 48H462M18 199H462M186 48V199M294 48V199")+
+      label(87,28,"Aquifer","middle")+label(240,28,"Core","middle","key")+label(390,28,"Aquifer","middle")+
+      label(240,239,s.id==="2026-01-4"?"Normal flux magnitude":"Hydraulic head","middle","axis");
     default:return wellPlate(s);
   }
 }
@@ -67,6 +76,36 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     const d=trace(380,i=>78+i,yy);
     c.fillStyle="#afd2d9";c.fill(new Path2D(d+"L458 212H78Z"));
     return d;
+  }
+  if(shape==="boundary"){
+    const d=m.aspect!*2.34;
+    for(const sign of [-1,1]){
+      const x=240+sign*d;
+      c.save();c.beginPath();c.rect(18,43,444,169);c.clip();
+      c.strokeStyle=sign===1?muted:blue;
+      if(sign===1)c.setLineDash([3,4]);
+      for(let i=1;i<=6;i++){c.beginPath();c.arc(x,129,(8+35*t)*i,0,2*Math.PI);c.stroke()}
+      c.fillStyle=sign===1?muted:blue;c.beginPath();c.arc(x,129,6,0,7);c.fill();c.restore();
+    }
+    return "M"+(240-d)+" 129H"+(240+d);
+  }
+  if(shape==="wedge"){
+    const a=m.aspect!*Math.PI/360;c.save();c.translate(128,131);c.scale(2.85,.86);
+    for(let i=0;i<140;i++){
+      const u=i/140;
+      c.fillStyle="hsl(193 35% "+(94-44*v/span*Math.sin(u*Math.PI))+"%)";
+      c.beginPath();c.moveTo(0,0);c.arc(0,0,118,-a+2*a*u,-a+2*a*(i+1.3)/140);c.fill();
+    }
+    c.strokeStyle=ink;c.lineWidth=.8;
+    for(let j=1;j<=5;j++){c.beginPath();c.arc(0,0,118*j/5,-a,a);c.stroke()}c.restore();
+    const x=128+336*Math.cos(a),h=101.5*Math.sin(a);
+    return "M"+x+" "+(131-h)+"L128 131L"+x+" "+(131+h);
+  }
+  if(shape==="fault"){
+    c.fillStyle="#97b8c6";c.globalAlpha=.28;c.fillRect(186,48,108,151);c.globalAlpha=1;
+    if(s.id==="2026-01-4")return trace(100,i=>186+108*i/100,i=>193-132*Math.sinh(m.aspect!*t*i/100)/span);
+    const drop=110*v/span,loss=(130-drop)*t/2;
+    return "M18 57L186 "+(57+loss)+"L294 "+(57+loss+drop)+"L462 "+(57+loss*2+drop);
   }
   const y=96+66*v/span;
   c.fillStyle="#d4e5e9";c.fillRect(22,96,436,119);
