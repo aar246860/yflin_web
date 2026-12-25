@@ -21,21 +21,21 @@ const cover = (width: number) => `${base}media/aquifer-wars/aquifer-wars-cover-$
     />
     <div class="game-showcase__copy">
       <h2 id="game-showcase-title" lang={zh ? "en" : undefined}>AQUIFER WARS</h2>
-      <p class="game-showcase__subtitle">{zh ? "地下水即時策略互動模擬" : "Interactive Groundwater RTS Simulation"}</p>
+      <p class="game-showcase__subtitle">{zh ? "地下水即時戰略互動模擬" : "Interactive Groundwater RTS Simulation"}</p>
       <p>
         {zh
-          ? "免費、免安裝，開啟瀏覽器就能玩的即時策略模擬。雙方在同一座含水層抽水，井與井之間會互相干擾，超抽則引發地層下陷。遊戲中的非平衡延遲取材自延遲達西定律。"
+          ? "免費、免安裝，開啟瀏覽器就能玩的即時戰略模擬。雙方在同一座含水層抽水，井與井之間會互相干涉，超抽則引發地層下陷。遊戲中的非平衡延遲取材自延遲達西定律。"
           : "A free real-time strategy simulation that runs in the browser without installation. Two sides pump from one aquifer: their wells interfere with each other, and overpumping causes land subsidence. The game's non-equilibrium lag draws on Lagging Darcy's Law."}
       </p>
       <p>
         {zh
-          ? "四個陣營分別代表解析、數值、序率與 AI/SciML 四種建模方法，各有長處與取捨。"
-          : "Its four factions stand for analytical, numerical, stochastic, and AI/SciML modeling, each with its own trade-offs."}
+          ? "四個陣營分別代表解析、數值、序率與 AI / SciML 四種建模方法，各有長處與取捨。"
+          : "Its four factions stand for analytical, numerical, stochastic, and AI / SciML modeling, each with its own trade-offs."}
       </p>
       <p class="game-showcase__note">
         {zh
           ? "適合地下水科普，也可作為課堂上建立直覺的教具。遊戲中的物理經過簡化；操作需使用滑鼠與鍵盤。"
-          : "Intended for groundwater outreach and as an intuition aid in class. The physics is simplified for play. The game is in Chinese and needs a mouse and keyboard."}
+          : "Intended for groundwater outreach and as an intuition aid in class. The underlying physics is simplified for real-time play. The game is in Chinese and needs a mouse and keyboard."}
       </p>
       <a class="home-button home-button--dark zh-button zh-button--dark" href="https://aar246860.github.io/aquifer-wars/" target="_blank" rel="noopener noreferrer">
         <span>{zh ? "立即於瀏覽器試玩（公開測試版）" : "Play in Browser (Open Beta)"} <span aria-hidden="true">↗</span><span class="visually-hidden">{zh ? "（在新分頁開啟）" : "(opens in a new tab)"}</span></span>
