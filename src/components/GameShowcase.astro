@@ -1,0 +1,57 @@
+---
+interface Props { zh?: boolean }
+const { zh = false } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const cover = (width: number) => `${base}media/aquifer-wars/aquifer-wars-cover-${width}.webp`;
+---
+
+<section class="game-showcase" aria-labelledby="game-showcase-title">
+  <div class="game-showcase__shell home-shell zh-shell">
+    <img
+      src={cover(640)}
+      srcset={`${cover(640)} 640w, ${cover(1280)} 1280w`}
+      sizes="(max-width: 740px) 92vw, (max-width: 1400px) 44vw, 610px"
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+      alt={zh
+        ? "遊戲封面：左側青銅環形裝置與右側橘色砲擊機具隔著一口抽水井對峙，地面格線向井口凹陷，形成洩降錐。"
+        : "Game cover: a bronze ringed device and an orange artillery machine face each other across a pumping well, where the ground grid sinks into a cone of depression."}
+    />
+    <div class="game-showcase__copy">
+      <h2 id="game-showcase-title" lang={zh ? "en" : undefined}>AQUIFER WARS</h2>
+      <p class="game-showcase__subtitle">{zh ? "地下水即時策略互動模擬" : "Interactive Groundwater RTS Simulation"}</p>
+      <p>
+        {zh
+          ? "免費、免安裝，開啟瀏覽器就能玩的即時策略模擬。雙方在同一座含水層抽水，井與井之間會互相干擾，超抽則引發地層下陷。遊戲中的非平衡延遲取材自延遲達西定律。"
+          : "A free real-time strategy simulation that runs in the browser without installation. Two sides pump from one aquifer: their wells interfere with each other, and overpumping causes land subsidence. The game's non-equilibrium lag draws on Lagging Darcy's Law."}
+      </p>
+      <p>
+        {zh
+          ? "四個陣營分別代表解析、數值、序率與 AI/SciML 四種建模方法，各有長處與取捨。"
+          : "Its four factions stand for analytical, numerical, stochastic, and AI/SciML modeling, each with its own trade-offs."}
+      </p>
+      <p class="game-showcase__note">
+        {zh
+          ? "適合地下水科普，也可作為課堂上建立直覺的教具。遊戲中的物理經過簡化；操作需使用滑鼠與鍵盤。"
+          : "Intended for groundwater outreach and as an intuition aid in class. The physics is simplified for play. The game is in Chinese and needs a mouse and keyboard."}
+      </p>
+      <a class="home-button home-button--dark zh-button zh-button--dark" href="https://aar246860.github.io/aquifer-wars/" target="_blank" rel="noopener noreferrer">
+        <span>{zh ? "立即於瀏覽器試玩（公開測試版）" : "Play in Browser (Open Beta)"} <span aria-hidden="true">↗</span><span class="visually-hidden">{zh ? "（在新分頁開啟）" : "(opens in a new tab)"}</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .game-showcase { background: var(--page); border-block: 1px solid var(--rule); padding-block: clamp(3rem, 7vw, 6rem); }
+  .game-showcase__shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+  .game-showcase img { display: block; width: 100%; height: auto; border-radius: var(--editorial-radius); }
+  .game-showcase .game-showcase__copy h2 { margin: 0; font-size: clamp(2rem, 3.2vw, 2.9rem); }
+  .game-showcase__copy p { margin: .9rem 0 0; color: var(--text-muted); line-height: 1.65; }
+  .game-showcase__copy .game-showcase__subtitle { margin-top: .5rem; color: var(--action-ink); font-weight: 550; }
+  .game-showcase__copy .game-showcase__note { font-size: .875rem; }
+  .game-showcase__copy a { margin-top: 1.4rem; }
+  @media (max-width: 740px) { .game-showcase__shell { grid-template-columns: minmax(0, 1fr); } }
+</style>

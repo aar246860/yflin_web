@@ -9,6 +9,7 @@ import MineralFilms from "../components/home/MineralFilms.astro";
 import "../styles/section-films.css";
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
+import GameShowcase from "../components/GameShowcase.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { absoluteUrl, siteRoot, facultyUrl } from "../lib/seo";
 import CurrentMemberRoster from "../components/team/CurrentMemberRoster.astro";
@@ -251,6 +252,8 @@ const homeSchema = [
       </div>
     </div>
   </section>
+
+  <GameShowcase />
 
   <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
     <div class="home-shell home-collaborate__grid">

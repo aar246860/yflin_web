@@ -5,6 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { activityPhotos, conferenceTeamPhoto } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import PaperPlate from "./PaperPlate.astro";
+import GameShowcase from "./GameShowcase.astro";
 const studies = {water:"2025-07-8",lag:"2017-09-39",uncertainty:"2025-10-6",thermal:"2024-07-18"};
 
 import { summaryPaths } from "../lib/seo";
@@ -74,6 +75,8 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       </div>
     </div>
   </section>
+
+  <GameShowcase {zh} />
 
   <section class="zh-section">
     <div class="zh-shell zh-cta">
