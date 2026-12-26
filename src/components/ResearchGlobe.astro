@@ -49,7 +49,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
   key, name, count: items.filter(paper => key === "figures" ? paper.figure : key === "all" || paper.topic === key).length,
 })).filter(group => group.count);
 ---
-<section id="research-wall" class="wall" aria-label="Research globe" data-pagefind-ignore data-globe={JSON.stringify(items)} hidden>
+<section id="research-wall" class="wall" aria-label="Research globe" data-pagefind-ignore data-globe={JSON.stringify(items)}>
   <div class="shell">
     <div class="topics" role="group" aria-label="Highlight a research topic">
       {groups.map(({ key: topic, name, count }) => (
@@ -121,7 +121,9 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
   @media (prefers-reduced-motion: reduce){.globe-credit button{display:none}}
 
   .wall { background:var(--stage); color:var(--on-stage); scroll-margin-top:var(--sticky-header-anchor-offset); }
-  .wall [hidden], .wall[hidden] { display:none; }
+  .wall [hidden] { display:none; }
+  /* In place from the first frame, so the index below never jumps. The globe needs scripts. */
+  @media (scripting: none) { .wall { display:none; } }
   .topics, .stepper, .actions { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }
   .topics { padding-block:1rem; border-bottom:1px solid var(--stage-rule); gap:.4rem; }
   .wall button,.wall a { cursor:pointer; color:inherit; }

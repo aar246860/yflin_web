@@ -1,6 +1,8 @@
 ---
 import { clauses } from "../lib/phrase";
-interface Props { text: string }
-const parts = clauses(Astro.props.text);
+/** `flow` is for running text: it keeps words whole but fills each line. */
+interface Props { text: string; flow?: boolean }
+const { text, flow = false } = Astro.props;
+const parts = flow ? [clauses(text).flat()] : clauses(text);
 ---
-<span class="phrase">{parts.map((pieces) => <span class="clause">{pieces.map((piece, i) => <Fragment>{i > 0 && <wbr />}{piece}</Fragment>)}</span>)}</span>
+<span class="phrase">{parts.map((pieces) => <span class:list={{ clause: !flow }}>{pieces.map((piece, i) => <Fragment>{i > 0 && <wbr />}{piece}</Fragment>)}</span>)}</span>

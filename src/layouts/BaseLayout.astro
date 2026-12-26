@@ -13,6 +13,8 @@ import "../styles/library.css";
 import "../styles/fieldwork.css";
 import "../styles/residents.css";
 import "../styles/masthead.css";
+import sansCore from "../assets/fonts/noto-sans-tc-core.woff2?url";
+import serifCore from "../assets/fonts/noto-serif-tc-core.woff2?url";
 import "../styles/ledger.css";
 import "../styles/craft.css";
 import SurveyContours from "../components/SurveyContours.astro";
@@ -115,6 +117,7 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {lang === "zh-Hant" && [sansCore, serifCore].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <slot name="head" />
     <TrackingHead />
     <ClientRouter fallback="swap" />

@@ -33,7 +33,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         <a class="summary-language" href={withBase(summaryPaths[otherLang])} hreflang={otherLang} lang={otherLang}>{zh ? "English" : "繁體中文"}</a>
         <h1>{zh ? <Phrase text="林穎凡地下水水力學研究團隊" /> : "Lin Groundwater Hydraulics Group"}</h1>
         <p class="zh-lede">
-          {zh ? "我們結合解析解、數值模擬與現地觀測，研究抽水造成的水位降深、含水層的延遲反應，以及含水層中的熱傳。" : "We combine analytical solutions, numerical simulations, and field observations to study pumping-induced drawdown, delayed hydraulic response, and heat transport in aquifers."}
+          {zh ? <Phrase flow text="我們結合解析解、數值模擬與現地觀測，研究抽水造成的水位降深、含水層的延遲反應，以及含水層中的熱傳。" /> : "We combine analytical solutions, numerical simulations, and field observations to study pumping-induced drawdown, delayed hydraulic response, and heat transport in aquifers."}
         </p>
         <div class="zh-actions">
           <a class="zh-button zh-button--dark" href={withBase("/projects/")}>{zh ? "研究方向" : "Research themes"}</a>
@@ -50,7 +50,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
             <span>{program.number}</span>
             <div>
               <h3>{zh ? <Phrase text={program.zh.title} /> : program.title}</h3>
-              <p>{zh ? program.zh.description : program.description}</p>
+              <p>{zh ? <Phrase flow text={program.zh.description} /> : program.description}</p>
               <a href={withBase(program.link)}>{zh ? "深入了解" : "Explore this topic"} <span aria-hidden="true">→</span></a>
             </div>
             <PaperPlate id={studies[program.tone]} preview {zh} />
@@ -65,7 +65,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   <section class="zh-section zh-section--tint" aria-labelledby="zh-team-title">
     <div class="zh-shell">
       <h2 id="zh-team-title">{zh ? "研究團隊" : "Research group"}</h2>
-      <p class="zh-lede zh-lede--small">{zh ? "團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
+      <p class="zh-lede zh-lede--small">{zh ? <Phrase flow text="團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" /> : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
       <div class="zh-roster"><CurrentMemberRoster bilingual lang={lang} /></div>
       <div class="zh-photos">
         <figure>

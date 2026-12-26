@@ -604,7 +604,6 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     },
     { once: true },
   );
-  wall.hidden = false;
   resize.observe(sphere);
   visibility.observe(wall);
   filter(illustrated.length ? "figures" : "all");
