@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { summaryPaths } from "../lib/seo";
+import { cvPaths, summaryPaths } from "../lib/seo";
 import papers from "../data/publications.generated.json";
 import { getPublicationFeature } from "../data/publicationPresentation";
 
@@ -21,6 +21,7 @@ const staticPages = [
   "/about/",
   "/team/",
   ...Object.values(summaryPaths),
+  ...Object.values(cvPaths),
   "/games/wbwwb/",
   "/aquifer-wars-codex/",
   "/xiaolin/",
@@ -72,8 +73,9 @@ ${uniqueEntries
     const lastModified = updated
       ? `<lastmod>${updated.toISOString().slice(0, 10)}</lastmod>`
       : "";
-    const alternates = path === summaryPaths.en || path === summaryPaths["zh-Hant"]
-      ? Object.entries({ ...summaryPaths, "x-default": summaryPaths.en })
+    const pair = [summaryPaths, cvPaths].find((paths) => Object.values<string>(paths).includes(path));
+    const alternates = pair
+      ? Object.entries({ ...pair, "x-default": pair.en })
         .map(([lang, route]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(base + route)}"/>`).join("")
       : "";
     return `  <url><loc>${xmlEscape(`${base}${path}`)}</loc>${lastModified}${alternates}</url>`;

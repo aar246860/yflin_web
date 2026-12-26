@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Phrase from "./Phrase.astro";
+import papers from "../data/publications.generated.json";
+import { getPublicationFeature, getPublicationVenue } from "../data/publicationPresentation";
+import { splitAuthors } from "../data/authorNames";
+import { cvUpdated, interests, position, sections, type Text } from "../data/cv";
+import { absoluteUrl, cvPaths, facultyUrl, orcidUrl, siteRoot } from "../lib/seo";
+
+interface Props { lang: keyof typeof cvPaths }
+const { lang } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = (text: Text) => zh ? text.zh : text.en;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const list = papers.filter((paper) => ["published", "accepted"].includes(paper.status))
+  .sort((a, b) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0));
+const years = [...new Set(list.map((paper) => paper.year))];
+const former = list.filter((paper) => paper.authors.includes("Ye-Chen Lin")).map((paper) => paper.year);
+const span = [Math.min(...former), Math.max(...former)];
+const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
+---
+
+<BaseLayout
+  title={zh ? "履歷" : "Curriculum Vitae"}
+  description={zh ? "林穎凡，中原大學土木工程學系助理教授。學經歷、研究計畫、榮譽與期刊論文清單。" : "Curriculum vitae of Ying-Fan Lin, Assistant Professor of Civil Engineering at Chung Yuan Christian University: appointments, education, funded projects, honors and journal articles."}
+  current={zh ? "" : "about"}
+  canonicalPath={cvPaths[lang]}
+  translatedPath={cvPaths[zh ? "en" : "zh-Hant"]}
+  lang={lang}
+  chineseChrome={zh}
+  type="profile"
+  schema={{ "@type": "ProfilePage", "@id": `${pageUrl}#profile`, url: pageUrl, mainEntity: { "@id": `${siteRoot(Astro.site)}/#person` } }}
+>
+  <div class="cv">
+    <header class="shell section page-open cv-head">
+      <h1>{zh ? "林穎凡" : "Ying-Fan Lin"} <span lang={zh ? "en" : "zh-Hant"}>{zh ? "Ying-Fan Lin" : "林穎凡"}</span></h1>
+      <p class="cv-title">{t(position.title)}<br />{t(position.place)}</p>
+      <ul class="cv-links">
+        <li><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></li>
+        <li><a href={orcidUrl}>ORCID 0000-0002-4853-3944</a></li>
+        <li><a href={facultyUrl}>{zh ? "系所網頁" : "Faculty profile"}</a></li>
+      </ul>
+      <p class="cv-tools"><button class="btn" type="button" data-print hidden>{zh ? "列印或存成 PDF" : "Print or save as PDF"}</button><span>{zh ? "更新於 " : "Updated "}<time datetime={cvUpdated.iso}>{zh ? cvUpdated.zh : cvUpdated.en}</time></span></p>
+    </header>
+
+    <div class="shell section cv-body">
+      <section aria-labelledby="cv-interests">
+        <h2 id="cv-interests">{zh ? "研究領域" : "Research interests"}</h2>
+        <p class="cv-text">{zh ? <Phrase flow text={interests.zh} /> : interests.en}</p>
+      </section>
+      {sections.map((section) => (
+        <section aria-labelledby={`cv-${section.id}`}>
+          <h2 id={`cv-${section.id}`}>{t(section.title)}</h2>
+          <dl>
+            {section.rows.map((row) => (
+              <div>
+                <dt>{t(row.when)}</dt>
+                <dd>{t(row.what)}{row.note && <small>{t(row.note)}</small>}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+      <section class="cv-papers" aria-labelledby="cv-papers">
+        <div>
+          <h2 id="cv-papers">{zh ? "期刊論文" : "Journal articles"}</h2>
+          <p>{zh
+            ? `共 ${list.length} 篇。粗體為林穎凡，星號為通訊作者。${span[0]} 至 ${span[1]} 年的論文以 Ye-Chen Lin 之名發表。`
+            : `${list.length} papers. Bold marks Ying-Fan Lin and an asterisk marks a corresponding author. Papers from ${span[0]} to ${span[1]} appeared under the name Ye-Chen Lin.`}</p>
+        </div>
+        <dl>
+          {years.map((year) => (
+            <div>
+              <dt>{year}</dt>
+              <dd>
+                <ul lang="en">
+                  {list.filter((paper) => paper.year === year).map((paper) => (
+                    <li>
+                      <a href={`${base}publications/${getPublicationFeature(paper)?.id ?? paper.id}/`}>{paper.title.en}</a>
+                      <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
+                      <span>{getPublicationVenue(paper)}{paper.status === "accepted" && " · Accepted"} · <a class="cv-doi" href={paper.publicRecord}>doi.org/{paper.doi}</a></span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const button = document.querySelector<HTMLButtonElement>("[data-print]");
+    if (!button) return;
+    button.hidden = false;
+    button.addEventListener("click", () => print());
+  });
+</script>
+
+<style>
+  .cv-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem var(--grid-gap); align-items: end; }
+  .cv-head h1 { grid-column: 1 / -1; max-width: none; }
+  .cv-head h1 span { margin-left: .3em; font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+  .cv-title { grid-column: 1 / -1; margin: 0; font-size: var(--step-2); line-height: 1.5; color: var(--text); }
+  .cv-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
+  .cv-links a { display: inline-flex; align-items: center; min-height: 44px; font: 500 var(--step-0)/1.4 var(--font-sans); color: var(--action-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  .cv-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 0; font-size: var(--step-0); color: var(--text-muted); }
+  .cv-tools time { font: inherit; }
+  .cv-body { padding-top: 0; }
+  .cv-body > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.25rem var(--grid-gap); padding-block: clamp(1.75rem, 3vw, 2.6rem); border-top: 1px solid var(--rule-strong); }
+  .cv-body h2 { margin: 0; font: 470 var(--step-4)/1.18 var(--font-serif); letter-spacing: -.018em; }
+  .cv-body h2:lang(zh-Hant) { letter-spacing: 0; }
+  .cv-text { margin: 0; max-width: 66ch; font-size: var(--step-1); line-height: 1.65; }
+  .cv-papers > div p { margin: .75rem 0 0; max-width: 34ch; font-size: var(--step-0); line-height: 1.6; color: var(--text-muted); }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: .85rem; border-top: 1px solid var(--rule); }
+  dl > div:first-child { padding-top: 0; border-top: 0; }
+  dt { font: 400 var(--step-0)/1.6 var(--font-sans); color: var(--text-muted); font-variant-numeric: lining-nums tabular-nums; }
+  dd { margin: 0; font-size: var(--step-1); line-height: 1.55; color: var(--text); }
+  small { display: block; margin-top: .2rem; font-size: var(--step-0); line-height: 1.6; color: var(--text-muted); }
+  .cv-papers dl > div { grid-template-columns: 4rem minmax(0, 1fr); }
+  .cv-papers ul { margin: 0; padding: 0; list-style: none; }
+  .cv-papers li + li { margin-top: 1.1rem; }
+  .cv-papers li > a { color: var(--text); text-decoration: none; }
+  .cv-papers li > a:focus-visible, .cv-doi { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  @media (hover: hover) { .cv-papers li > a:hover { text-decoration: underline; text-underline-offset: .22em; } }
+  .cv-papers li span { display: block; margin-top: .15rem; font-size: var(--step-0); line-height: 1.6; color: var(--text-muted); }
+  .cv-papers b { font-weight: 600; color: var(--text); }
+  .cv-doi { color: var(--action-ink); overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .cv-body > section { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { dl > div, .cv-papers dl > div { grid-template-columns: minmax(0, 1fr); } }
+
+  @media print {
+    @page { size: A4; margin: 16mm 15mm; }
+    :global(body:has(.cv)) { background: #fff !important; }
+    :global(body:has(.cv) :is(.site-header, .site-footer, .skip-main, .survey-contours)) { display: none !important; }
+    .cv { --text: #111; --text-muted: #444; --action-ink: #111; --rule: #ccc; --rule-strong: #777; font-size: 9.5pt; }
+    .cv :global(.shell) { width: 100%; max-width: none; padding-inline: 0; }
+    .cv-head { padding-block: 0 5mm !important; gap: 2mm; }
+    .cv-head h1 { font-size: 24pt !important; }
+    .cv-title { font-size: 11pt; }
+    .cv-links { align-items: baseline; }
+    .cv-links a { min-height: 0 !important; }
+    .cv-text { max-width: none; }
+    .cv-tools button { display: none; }
+    .cv-body { padding: 0 !important; }
+    .cv-body > section { display: block; padding-block: 4mm; }
+    .cv-body h2 { margin-bottom: 2mm; font-size: 13pt; break-after: avoid; }
+    .cv-papers > div p { max-width: none; margin: 0 0 2mm; }
+    dl > div { grid-template-columns: 40mm minmax(0, 1fr); padding-block: 1.5mm; break-inside: avoid; }
+    .cv-papers dl > div { grid-template-columns: 14mm minmax(0, 1fr); break-inside: auto; }
+    dd, .cv-text { font-size: 10pt; line-height: 1.4; }
+    dt, small, .cv-papers li span, .cv-papers > div p, .cv-links a, .cv-tools { font-size: 9pt; line-height: 1.4; }
+    .cv-papers li { break-inside: avoid; }
+    .cv-papers li + li { margin-top: 2mm; }
+  }
+</style>

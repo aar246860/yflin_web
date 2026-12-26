@@ -4,6 +4,7 @@ export const siteName = "Ying-Fan Lin - Lagging Theory";
 export const authorName = "Ying-Fan Lin";
 export const defaultOrigin = "https://aar246860.github.io";
 export const summaryPaths = { en: "/research-summary/", "zh-Hant": "/zh/" } as const;
+export const cvPaths = { en: "/cv/", "zh-Hant": "/zh/cv/" } as const;
 export const defaultBasePath = "/yflin_web";
 
 export const researchKeywords = [
@@ -84,7 +85,8 @@ export function personNode(rootUrl: string): JsonLdNode {
     "@id": `${rootUrl}/#person`,
     name: authorName,
     url: `${rootUrl}/`,
-    jobTitle: "Groundwater and subsurface-energy researcher",
+    jobTitle: "Assistant Professor",
+    affiliation: { "@type": "CollegeOrUniversity", name: "Chung Yuan Christian University", department: "Department of Civil Engineering" },
     knowsAbout: researchKeywords,
     sameAs: authorityLinks,
   };

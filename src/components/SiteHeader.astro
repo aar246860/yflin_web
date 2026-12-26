@@ -2,7 +2,7 @@
 import { summaryPaths } from "../lib/seo";
 import arenaState from "../data/arenaState.json";
 
-const { current = "", zh = false } = Astro.props;
+const { current = "", zh = false, translatedPath } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -51,7 +51,7 @@ const more = [
         {more.map((link, i) => (
           <a href={withBase(link.href)} style={`--i:${i + 7}`} aria-current={current === link.key ? "page" : undefined}>{link.label}</a>
         ))}
-        <a class="nav-language" style="--i:9" href={withBase(summaryPaths[zh ? "en" : "zh-Hant"])} hreflang={zh ? "en" : "zh-Hant"} lang={zh ? "en" : "zh-Hant"}>{zh ? "English" : "中文"}</a>
+        <a class="nav-language" style="--i:9" href={withBase(translatedPath ?? summaryPaths[zh ? "en" : "zh-Hant"])} hreflang={zh ? "en" : "zh-Hant"} lang={zh ? "en" : "zh-Hant"}>{zh ? "English" : "中文"}</a>
       </div>
       <a class="nav-mail" style="--i:10" href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a>
     </nav>

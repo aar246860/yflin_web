@@ -29,7 +29,7 @@ def used(*patterns):
     return found
 
 
-core = used("zh/index.html", "research-summary/index.html", "team/index.html", "index.html") | set("，。、；：？！「」『』（）《》〈〉・…—　")
+core = used("zh/**/index.html", "research-summary/index.html", "team/index.html", "index.html") | set("，。、；：？！「」『』（）《》〈〉・…—　")
 arena = used("**/index.html") - core
 common = set()
 for high in range(0xA4, 0xC7):

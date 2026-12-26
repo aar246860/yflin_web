@@ -5,7 +5,7 @@ interface Props { heading?: "h2" | "h3"; bilingual?: boolean; lang?: "en" | "zh-
 const { heading: Heading = "h3", bilingual = false, lang = "en" } = Astro.props;
 const zh = lang === "zh-Hant";
 const labels: Record<string, string> = {
-  team_role_pi: zh ? "主持人" : "Faculty",
+  team_role_pi: zh ? "主持人，助理教授" : "Assistant Professor",
   "research-assistant": zh ? "研究助理" : "Research Assistant",
   team_role_master: zh ? "研究生" : "Graduate Student",
   team_role_ra: zh ? "研究助理" : "Research Assistant",

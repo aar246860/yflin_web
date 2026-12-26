@@ -131,7 +131,7 @@ const jsonLd = {
   </head>
   <body class={pageClass} data-route={pagePath.split("/").filter(Boolean)[0] ?? "home"}>
     <a class="skip-main" href="#main-content">{lang === "zh-Hant" ? "跳至主要內容" : "Skip to content"}</a>
-    <SiteHeader current={current} zh={chineseSummary} />
+    <SiteHeader current={current} zh={chineseSummary} {translatedPath} />
     <main id="main-content" tabindex="-1" data-pagefind-body>
       {!pageClass && !pagePath.startsWith("/publications/") && <SurveyContours />}
       <slot />

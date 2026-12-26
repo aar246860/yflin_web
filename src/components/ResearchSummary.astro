@@ -11,7 +11,7 @@ import { publicationFeatures } from "../data/publicationFeatures";
 import GameShowcase from "./GameShowcase.astro";
 const studies = {water:"2025-07-8",lag:"2017-09-39",uncertainty:"2025-10-6",thermal:"2024-07-18"};
 
-import { summaryPaths } from "../lib/seo";
+import { cvPaths, summaryPaths } from "../lib/seo";
 
 interface Props { lang: keyof typeof summaryPaths }
 const { lang } = Astro.props;
@@ -63,6 +63,8 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     </div>
   </section>
 
+  <GameShowcase {zh} light />
+
   <section class="zh-section zh-section--papers" aria-labelledby="zh-papers-title">
     <div class="zh-shell">
       <div class="zh-papers__head">
@@ -82,6 +84,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <h2 id="zh-team-title">{zh ? "研究團隊" : "Research group"}</h2>
       <p class="zh-lede zh-lede--small">{zh ? <Phrase flow text="團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" /> : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
       <div class="zh-roster"><CurrentMemberRoster bilingual lang={lang} /></div>
+      <p class="zh-cv"><a href={withBase(cvPaths[lang])}>{zh ? "林穎凡的履歷" : "Curriculum vitae of Ying-Fan Lin"}<span class="arrow" aria-hidden="true">→</span></a></p>
       <div class="zh-photos">
         <figure>
         <img src={withBase(conferenceTeamPhoto.src)} alt={zh ? "團隊成員在年會會場外合影。" : "Group members outside the JpGU 2026 venue."} width={conferenceTeamPhoto.width} height={conferenceTeamPhoto.height} loading="lazy" />
@@ -93,8 +96,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       </div>
     </div>
   </section>
-
-  <GameShowcase {zh} light />
 
   <section class="zh-section">
     <div class="zh-shell zh-cta">
@@ -135,12 +136,12 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   .zh-programs a { color: var(--action-ink); font-size: var(--step-0); font-weight: 750; }
   #main-content .cinema-plate .zh-note { margin-top: 1rem; font-size: var(--step--1); color: #bdd0d8; }
   .zh-papers__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; }
-  .zh-papers__head a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font: 500 var(--step-0)/1.4 var(--font-sans); color: var(--action-ink); }
+  .zh-cv { margin: 0; }
+  .zh-papers__head a, .zh-cv a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font: 500 var(--step-0)/1.4 var(--font-sans); color: var(--action-ink); }
   .zh-papers { list-style: none; margin: 1.75rem 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
   .zh-papers li { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: .3rem var(--grid-gap); align-items: baseline; padding-block: 1.15rem; border-top: 1px solid var(--rule); }
   .zh-papers a { font: 460 var(--step-2)/1.3 var(--font-serif); letter-spacing: -.012em; color: var(--text); text-wrap: pretty; }
   .zh-papers span { font: 400 var(--step-0)/1.5 var(--font-sans); color: var(--text-muted); }
-  .zh-section.zh-section--papers { padding-top: 0; }
   @media (hover: hover) { .zh-papers a:hover { color: var(--action-ink); text-decoration: underline; } }
   @media (max-width: 760px) { .zh-papers li { grid-template-columns: minmax(0, 1fr); } }
   .zh-roster { margin-top: 2.5rem; }
