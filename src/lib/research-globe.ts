@@ -607,5 +607,6 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   );
   resize.observe(sphere);
   visibility.observe(wall);
-  filter(illustrated.length ? "figures" : "all");
+  // A topic may have been chosen before this script was ready.
+  filter(picker.value === "figures" && !illustrated.length ? "all" : picker.value);
 }

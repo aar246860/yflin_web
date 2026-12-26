@@ -110,6 +110,9 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
+/* A phone zoomed to twice its size still fits the longest word of a title. */
+@media (max-width: 300px) { :root { --step-6: 1.875rem; --step-5: 1.625rem; --step-4: 1.4375rem; } }
+
 /* The site carries its own Chinese faces (styles/cjk.css), so no system font sets Chinese text. */
 :lang(zh-Hant) {
   --font-serif: "Newsreader Variable", "Noto Serif TC Web", "Noto Sans TC Web", "Noto Serif TC", "Songti TC", serif;

@@ -19,10 +19,10 @@ export function drawdownFigure() {
     lagging: `M20 ${top}H${start}L${line(lagging)}`,
     band: `M${line((x) => lagging(x) - half(x))}L${line((x) => lagging(x) + half(x), [...xs].reverse())}Z`,
     points: [[50, top], [95, top], ...at.map((x, i) => [x, round(lagging(x) + wobble[i])])],
-    /** Where the marker lands at each step. Each point lies on what the step adds. */
+    /** Label positions, clear of the curves at the larger phone type as well. */
     labels: {
       observed: round(lagging(500) - 24),
-      classicalX: 176, classical: round(classical(176) + 34),
+      classicalX: 140, classical: round(classical(265) + 22),
       laggingX: 262, lagging: round(lagging(262) - 18),
       band: 293,
     },

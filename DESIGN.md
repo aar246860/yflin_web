@@ -18,17 +18,22 @@ These rules replace any older statement below that disagrees with them.
 - **One place per part.** `masthead.css` holds the header, the menu sheet and the footer. `ledger.css` holds the ruled entries, columns and openings of the secondary pages. `craft.css` loads last and holds shared rhythm, buttons and the reading page. Change a rule where it lives instead of overriding it later.
 - **Rules, not boxes.** Text entries sit between hairlines. A box is for an instrument the reader operates or for a picture.
 - **Chinese type.** The site carries its own Noto Sans TC and Noto Serif TC cuts (`src/styles/cjk.css`, SIL OFL 1.1). After Chinese wording changes, build, run `scripts/subset_cjk_fonts.py` with the two source fonts, and build again. Set Chinese headings with `Phrase.astro`: they turn at punctuation first and never inside a term. Add new terms to `src/lib/phrase.ts`.
-- **Home order.** Hero, aquifer response, research themes, the group's research, selected publications, research videos, AQUIFER WARS, people, notes, collaboration.
-- **Publications order.** Globe, searchable index, interactive studies, representative papers, retrospective. The index groups records by year, highlights matches and keeps its state in the address. The globe and the filter bar take their space before scripts run.
-- **Motion.** State changes take 120 to 200 ms and the menu sheet 320 ms. Hover styles apply only to devices that hover. Pictures have a hard lower edge; there is no fade into the page.
+- **Type scale.** `--step--1` (13px) to `--step-6` (page titles) in `tokens.css`. Nothing is smaller than 13px outside figures. Only the home hero is larger than step 6. Sections use step 5, entries step 3 or 4.
+- **Monospace is for data and code.** Labels, dates and credits use Inter in sentence case.
+- **One button, one radius, one ring.** `.btn` in `craft.css` sets 48px, `--radius` and step 0; older button classes take the same rule. Focus is a 2px outline.
+- **Home order.** Hero, drawdown figure, research themes, the group's research, selected publications, research videos, people, AQUIFER WARS, notes, collaboration.
+- **Drawdown figure.** `src/lib/drawdown-figure.ts` computes the curves and `drawdown.css` styles them. Every curve has a direct label, and the figure is marked "Schematic, not field data".
+- **Publications order.** Header, searchable index, research globe, interactive studies, representative papers, retrospective. The index groups records by year, highlights matches and keeps its state in the address. The first record is visible without scrolling. Names in bold come from `src/data/authorNames.ts`, topics from `src/data/publicationTopics.ts`.
+- **Paper pages.** Authors, journal, plain-language summary, DOI and figure come first; the interactive model follows.
+- **Motion.** Pages change in one cut with the header held in place. State changes take 120 to 200 ms and the menu sheet 200 ms. Hover styles apply only to devices that hover, and only to things that can be pressed. Pictures have a hard lower edge; there is no fade into the page.
 
 ## AQUIFER WARS showcase
 
-`GameShowcase.astro` follows the research videos on the home page, and the research themes on the summary pages. It opens the game in a new tab and never embeds it.
+`GameShowcase.astro` follows the people on the home page and the group on the summary pages. It fills about two thirds of one screen; the four schools and the facts fold away below it. It opens the game in a new tab and never embeds it.
 
-- Media near the viewport only: a silent 7.4 s loop and four 3 s previews, each under 1.5 MB. The loop pauses off screen and has its own pause control. Touch devices and reduced motion get still pictures in the cards; reduced motion also skips the scroll reveal and the loop.
+- Media near the viewport only: a silent 7.4 s loop under 1.5 MB. The loop pauses off screen and has its own pause control. Reduced motion gets a still picture.
 - The film window creates its player on opening and removes it on closing. The opening film streams from the game site; the two trailers are 720p files under 10 MB. Masters stay out of this repository.
-- Styles sit in `src/styles/game-showcase.css` and are written into the page beside the section, because a separate stylesheet held back the first screen. GSAP ScrollTrigger loads when the section is near.
+- Styles sit in `src/styles/game-showcase.css` and are written into the page beside the section, because a separate stylesheet held back the first screen.
 - Chinese text uses a cut-down Noto Sans TC (SIL OFL 1.1) in `public/media/aquifer-wars/fonts/`. New Chinese wording needs a new cut.
 
 ## 0. Research Log
@@ -65,7 +70,7 @@ The homepage follows this order:
 
 The home page has one `h1`. Section headings use `h2`, and item headings use `h3`. Navigation remains short:
 
-`Home / Projects / People / Publications / Updates / Collaborate`
+`Home / Projects / Publications / People / Notes / Collaborate / About`
 
 Training, Network, Open Tools, Glossary, Explain­ers, and About remain available through the footer and relevant contextual links.
 

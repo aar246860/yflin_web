@@ -66,3 +66,5 @@ const more = [
     </button>
   </div>
 </header>
+<!-- The header takes its final height before the first paint, not when the page script arrives. -->
+<script is:inline data-astro-rerun>document.getElementById("masthead").dataset.ready = "";</script>

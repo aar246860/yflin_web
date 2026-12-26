@@ -112,11 +112,11 @@
   }
   #main-content .film-stage .film-controls {bottom:max(18px,env(safe-area-inset-bottom))}
   #main-content .film-stage .research-hero__lede{font-size:var(--step-1);line-height:1.47;margin-top:1rem;text-wrap:pretty}
-  #main-content .film-stage .research-hero__actions{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .6rem;margin-top:1.25rem}
+  #main-content .film-stage .research-hero__actions{display:grid;grid-template-columns:auto 1fr;gap:.35rem .6rem;margin-top:1.25rem}
   #main-content .film-stage .research-hero__button span{display:none}
   #main-content .film-stage .hero-identity{margin-bottom:1rem;font-size:var(--step--1);line-height:1.45}
   #main-content .hero-identity strong{font-size:var(--step-1)}
-  #main-content .film-stage .research-hero__button{padding:5px 10px;gap:.5rem;min-height:48px;font-size:var(--step-0);text-align:center}
+  #main-content .film-stage .research-hero__button{padding:5px 14px;gap:.5rem;min-height:48px;font-size:var(--step-0);text-align:center}
     #main-content .film-controls{gap:1rem}
   #main-content .film-controls .film-back{position:absolute;bottom:3.15rem;right:0;white-space:nowrap;color:#edf6f9;text-shadow:0 1px 4px #000}
   #main-content .film-stage .specimen[data-ready] .specimen-key {bottom:7.35rem}

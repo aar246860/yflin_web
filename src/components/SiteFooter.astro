@@ -3,7 +3,7 @@ import Phrase from "./Phrase.astro";
 import { facultyUrl, orcidUrl, scopusUrl } from "../lib/seo";
 import arenaState from "../data/arenaState.json";
 
-const { campusCredits = false, zh = false } = Astro.props;
+const { zh = false } = Astro.props;
 const activeArenaResidents = arenaState.roster.filter(
   (resident) => resident.status === "active",
 ).length;
@@ -62,10 +62,6 @@ const profiles = [
   </div>
   <div class="foot-base">
     <a href={facultyUrl} target="_blank" rel="noopener noreferrer">{zh ? "中原大學土木工程學系" : "Department of Civil Engineering, Chung Yuan Christian University"}</a>
-    {campusCredits && <details class="campus-credits">
-      <summary>Campus image credits</summary>
-      <p><a href="https://commons.wikimedia.org/wiki/File:Chung_Yuan_Christian_University_entrance_20150813.jpg">CYCU entrance</a> by 綠魚 · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. The gate photograph was cropped, masked, and toned in silver.</p>
-    </details>}
     <a class="foot-top" href="#main-content">{zh ? "回頁首" : "Back to top"} <span aria-hidden="true">↑</span></a>
   </div>
 </footer>

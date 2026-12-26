@@ -43,9 +43,19 @@ const starts = ["pumping test", "tidal", "thermal response", "skin effect", "unc
   };
   const page = 10;
   // Words that visitors type for pages which name the same thing differently.
-  const aliases: Record<string, string> = {
-    cv: "Ying-Fan Lin profile", biography: "Ying-Fan Lin profile", professor: "Ying-Fan Lin profile", "林穎凡": "Ying-Fan Lin profile",
-    contact: "collaboration", email: "collaboration", join: "students training", updates: "research notes",
+  const profile = ["about/", "About Ying-Fan Lin", "Department, email, academic profiles and research chronology."];
+  const contact = ["collaborate/", "Collaborate", "Email the group about aquifer testing, groundwater flow or subsurface heat transport."];
+  const team = ["team/", "People", "Current and graduated members, with a note for interested students."];
+  const direct: Record<string, string[]> = {
+    cv: profile, bio: profile, biography: profile, professor: profile, profile, lin: profile, "ying-fan lin": profile, "林穎凡": profile,
+    contact, email: contact, address: contact, join: team, students: team, members: team,
+    updates: ["field-notes/", "Research notes", "Notes on methods, manuscripts and field interpretation."],
+  };
+  // Pagefind shortens a word until something matches. Keep the results only if a match starts like the query.
+  const related = (query: string, hit: Hit) => {
+    const starts = query.toLowerCase().split(/\s+/).map((word) => word.slice(0, 3));
+    const marks = [...new DOMParser().parseFromString(hit.excerpt, "text/html").querySelectorAll("mark")].map((mark) => mark.textContent!.toLowerCase());
+    return !marks.length || marks.some((mark) => starts.some((start) => mark.includes(start)));
   };
 
   document.addEventListener("astro:page-load", () => {
@@ -100,10 +110,17 @@ const starts = ["pumping test", "tidal", "thermal response", "skin effect", "unc
       const slow = setTimeout(() => { if (id === run && !list.childElementCount) state.textContent = "Searching…"; }, 180);
       try {
         engine ??= import(/* @vite-ignore */ target.dataset.engine!);
-        const found = await (await engine).search(aliases[query.toLowerCase()] ?? query);
+        const found = await (await engine).search(query);
         clearTimeout(slow);
         if (id !== run) return;
         hits = found.results;
+        if (hits.length && !related(query, await hits[0].data())) hits = [];
+        const known = direct[query.toLowerCase()];
+        if (known) {
+          const [path, title, excerpt] = known;
+          const url = new URL(`../${path}`, new URL(target.dataset.engine!, location.href)).href;
+          hits = [{ data: async () => ({ url, excerpt, meta: { title } }) }, ...hits];
+        }
         await draw(0, id);
         if (id !== run) return;
         starts.hidden = hits.length > 0;
