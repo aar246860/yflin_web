@@ -59,6 +59,8 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     </div>
   </section>
 
+  <GameShowcase {zh} light />
+
   <section class="zh-section zh-section--tint" aria-labelledby="zh-team-title">
     <div class="zh-shell">
       <h2 id="zh-team-title">{zh ? "研究團隊" : "Research group"}</h2>
@@ -75,8 +77,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       </div>
     </div>
   </section>
-
-  <GameShowcase {zh} />
 
   <section class="zh-section">
     <div class="zh-shell zh-cta">

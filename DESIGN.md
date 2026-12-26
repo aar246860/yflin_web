@@ -10,6 +10,15 @@ The collaboration exhibit uses the CYCU and LSU cutouts with the original night 
 
 The tokens live in `src/styles/tokens.css`. Astro handles page transitions. The homepage releases its renderer, observers, media, and input handlers on navigation.
 
+## AQUIFER WARS showcase
+
+`GameShowcase.astro` follows the hero and the aquifer response on the home page, and the research themes on the summary pages. It opens the game in a new tab and never embeds it.
+
+- Media near the viewport only: a silent 7.4 s loop and four 3 s previews, each under 1.5 MB. The loop pauses off screen and has its own pause control. Touch devices and reduced motion get still pictures in the cards; reduced motion also skips the scroll reveal and the loop.
+- The film window creates its player on opening and removes it on closing. The opening film streams from the game site; the two trailers are 720p files under 10 MB. Masters stay out of this repository.
+- Styles sit in `src/styles/game-showcase.css` and are written into the page beside the section, because a separate stylesheet held back the first screen. GSAP ScrollTrigger loads when the section is near.
+- Chinese text uses a cut-down Noto Sans TC (SIL OFL 1.1) in `public/media/aquifer-wars/fonts/`. New Chinese wording needs a new cut.
+
 ## 0. Research Log
 
 - **Reference structure**: reviewed the public EARTHE Lab / EARTH Lab pattern of a clear mission, people, research areas, engagement, and outputs. The site borrows the sequence of ideas, not its code, copy, branding, or imagery.
