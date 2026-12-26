@@ -40,7 +40,7 @@ const schema = {
 
 <BaseLayout title="《AQUIFER WARS》圖鑑與故事檔案" description={description} current="game" canonicalPath="/aquifer-wars-codex/" image={`${media}film/hero-1600.webp`} pageClass="codex-page" lang="zh-Hant" chineseChrome schema={schema}>
   <Fragment slot="head">
-    <noscript><style is:inline>.cx-panel[hidden] { display: block !important; } .cx .cx-tabs { display: none; }</style></noscript>
+    <noscript><style is:inline>@layer theme { .cx-panel[hidden] { display: block !important; } } .cx .cx-tabs { display: none; }</style></noscript>
     <style is:inline set:html={fonts}></style>
     {["codex-ming-title", "codex-tc"].map((f) => <link rel="preload" as="font" type="font/woff2" href={`${media}fonts/${f}.woff2`} crossorigin />)}
     <link rel="preload" as="image" type="image/webp" href={`${media}film/hero-1600.webp`} imagesrcset={`${media}film/hero-1600.webp 1600w, ${media}film/hero-2560.webp 2560w`} imagesizes="100vw" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
