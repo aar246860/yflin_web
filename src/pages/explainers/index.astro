@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { Badge } from "@/components/starwind/badge";
 import { Button } from "@/components/starwind/button";
 import { absoluteUrl, siteRoot } from "../../lib/seo";
 
@@ -55,8 +54,8 @@ const explainerSchema = [
   image={posterPath}
   schema={explainerSchema}
 >
-  <section class="shell section explainer-hero">
-    <div class="explainer-hero__copy">
+  <section class="shell section page-open page-open--split">
+    <div>
       <span class="eyebrow">Research explainers</span>
       <h1>Short videos for non-instantaneous aquifer-test decisions.</h1>
       <p class="lede">
@@ -71,7 +70,7 @@ const explainerSchema = [
         </Button>
       </div>
     </div>
-    <aside class="explainer-hero__panel">
+    <aside class="aside-note">
       <strong>First visual explainer</strong>
       <p>
         A React/Remotion composition draws the video from computed normalized response curves.
@@ -95,7 +94,7 @@ const explainerSchema = [
       </video>
     </div>
     <div class="explainer-feature__copy">
-      <Badge variant="primary">45-second short</Badge>
+      <span class="eyebrow">45-second short</span>
       <h2 id="ldl-explainer-title">Drawdown is measured; transmissivity is interpreted.</h2>
       <p>
         The video shows a measured pumping-test response, overlays a classical analytical model,
@@ -103,30 +102,30 @@ const explainerSchema = [
         propagates the interpretation difference to decision variables.
       </p>
 
-      <div class="explainer-facts">
+      <dl class="facts facts--three">
         <div>
-          <span>Format</span>
-          <strong>1080 x 1920 MP4</strong>
+          <dt>Format</dt>
+          <dd>1080 × 1920 MP4</dd>
         </div>
         <div>
-          <span>Source</span>
-          <strong>Remotion / React</strong>
+          <dt>Source</dt>
+          <dd>Remotion / React</dd>
         </div>
         <div>
-          <span>Scope</span>
-          <strong>normalized teaching response</strong>
+          <dt>Scope</dt>
+          <dd>normalized teaching response</dd>
         </div>
-      </div>
+      </dl>
 
-      <article class="transcript-card">
-        <span class="eyebrow">Transcript</span>
+      <div class="transcript">
+        <h3>Transcript</h3>
         <ol>
           <li>Drawdown is measured. A pumping test gives a time record, not a unique hydraulic parameter.</li>
           <li>Transmissivity is interpreted. Different analytical models can explain similar observations through different assumptions.</li>
           <li>Lag is not a generic delay. The head-side lag exceeds the flux-side lag, producing an S-like normalized response.</li>
           <li>Model choice becomes a decision. Pumping limits, recovery time, and risk margins inherit the interpretation model.</li>
         </ol>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -148,104 +147,19 @@ const explainerSchema = [
 </BaseLayout>
 
 <style>
-  .explainer-hero {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
-  }
-
-  .explainer-hero__copy {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .explainer-hero__panel,
-  .transcript-card {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 1.5rem;
-  }
-
-  .explainer-hero__panel {
-    align-self: end;
-    display: grid;
-    gap: 0.85rem;
-  }
-
-  .explainer-feature {
-    align-items: start;
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: minmax(280px, 0.64fr) minmax(0, 1fr);
-  }
-
-  .explainer-feature__media {
-    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-muted) 100%);
-    border: 1px solid var(--rule);
-    border-radius: calc(var(--radius) * 2);
-    box-shadow: var(--shadow);
-    padding: 0.85rem;
-  }
-
-  .explainer-feature__media video {
-    aspect-ratio: 9 / 16;
-    background: var(--surface-muted);
-    border-radius: var(--radius);
-    display: block;
-    height: auto;
-    width: 100%;
-  }
-
-  .explainer-feature__copy {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .explainer-facts {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .explainer-facts div {
-    background: rgb(var(--surface-strong-rgb) / 0.76);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    display: grid;
-    gap: 0.35rem;
-    padding: 1rem;
-  }
-
-  .explainer-facts span {
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-
-  .explainer-facts strong {
-    color: var(--text);
-    font-size: 0.95rem;
-  }
-
-  .transcript-card ol {
-    color: var(--text-muted);
-    display: grid;
-    gap: 0.75rem;
-    margin: 0.75rem 0 0;
-    padding-left: 1.2rem;
-  }
-
-  @media (max-width: 900px) {
-    .explainer-hero,
-    .explainer-feature {
-      grid-template-columns: 1fr;
-    }
-
-    .explainer-facts {
-      grid-template-columns: 1fr;
-    }
+  .explainer-feature { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--grid-gap); row-gap: 2rem; align-items: start; }
+  .explainer-feature__media { background: var(--stage); border-radius: var(--radius); overflow: clip; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  .explainer-feature__copy { padding-left: clamp(0rem, 3vw, 3rem); }
+  h2 { max-width: 20ch; }
+  .explainer-feature__copy > p { max-width: 60ch; margin: 1.25rem 0 2rem; font-size: 1.06rem; line-height: 1.7; }
+  .transcript { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule-strong); }
+  .transcript h3 { margin: 0 0 .75rem; font: 470 1.5rem/1.2 var(--font-serif); }
+  ol { display: grid; gap: .7rem; max-width: 62ch; margin: 0; padding-left: 1.4rem; list-style: decimal; line-height: 1.65; }
+  li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) {
+    .explainer-feature { grid-template-columns: minmax(0, 1fr); }
+    .explainer-feature__media { max-width: 24rem; }
+    .explainer-feature__copy { padding-left: 0; }
   }
 </style>

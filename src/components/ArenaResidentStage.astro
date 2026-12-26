@@ -1,4 +1,5 @@
 ---
+import Phrase from "./Phrase.astro";
 type ResidentPortrait = {
   src: string;
   alt: string;
@@ -89,7 +90,7 @@ const stageLine =
   <div class="xiaolin-section-head arena-resident-stage-head">
     <div>
       <span class="eyebrow">Resident floor / room activity</span>
-      <h2 id="arena-resident-stage-title">房間醒著，沒有每個人都在工作。</h2>
+      <h2 id="arena-resident-stage-title" lang="zh-Hant"><Phrase text="房間醒著，沒有每個人都在工作。" /></h2>
     </div>
     <p>{stageLine}</p>
   </div>

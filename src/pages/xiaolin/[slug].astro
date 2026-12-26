@@ -1,4 +1,5 @@
 ---
+import Phrase from "../../components/Phrase.astro";
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { absoluteUrl, siteRoot } from "../../lib/seo";
@@ -64,7 +65,7 @@ const noteSchema = {
       <p class="xiaolin-kicker">
         {residentName} · {dayeData ? dayeData.rivalAction : entry.data.format ?? entry.data.category}
       </p>
-      <h1>{entry.data.title}</h1>
+      <h1 lang="zh-Hant"><Phrase text={entry.data.title} /></h1>
       <p class="xiaolin-lede">{entry.data.subtitle}</p>
       <p class="xiaolin-entry-date">
         <time datetime={roomDate}>

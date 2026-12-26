@@ -1,34 +1,21 @@
 ---
-import { Badge } from "@/components/starwind/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/starwind/card";
-
 interface Props {
   mode: string;
   title: string;
   body: string;
   decision: string;
-  tone?: "teal" | "brick" | "gold" | "field";
 }
 
-const { mode, title, body, decision, tone = "teal" } = Astro.props;
-const toneClass = {
-  teal: "border-primary/30",
-  brick: "border-error/25",
-  gold: "border-warning/50",
-  field: "border-info/80",
-}[tone];
+const { mode, title, body, decision } = Astro.props;
 ---
 
-<Card class={`collaboration-mode-card ${toneClass}`}>
-  <CardHeader>
-    <div class="mode-card__header">
-      <Badge variant="outline" size="sm">{mode}</Badge>
-      <span>{decision}</span>
-    </div>
-    <CardTitle>{title}</CardTitle>
-  </CardHeader>
-  <CardContent>
-    <p>{body}</p>
-  </CardContent>
-</Card>
-
+<article class="entry">
+  <div class="entry__name">
+    <p class="entry__kind">{mode}</p>
+    <h3>{title}</h3>
+  </div>
+  <div class="entry__body">
+    <p class="entry__lead">{body}</p>
+    <p class="entry__tags">{decision}</p>
+  </div>
+</article>

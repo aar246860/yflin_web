@@ -20,7 +20,7 @@ body[data-route] #main-content > .shell.section:first-of-type:not(.arena-residen
 #main-content .comments-panel__frame {min-height:0;background:transparent;padding:0;border:0}
 #main-content .comments-panel__fallback a {color:var(--action-ink)}
 .discussion-open {padding:.85rem 1rem;border-radius:4px;color:var(--on-stage);background:var(--action-ink);cursor:pointer}
-#main-content :is(.eyebrow,.section-label,.scientific-scroll__step>span,.game-steps li>span,.training-entry>span,.conference-presence figcaption span,.network-label,.group-project__index) {color:var(--action-ink)}
+#main-content :is(.eyebrow,.section-label,.scientific-scroll__step>span,.game-steps li>span,.conference-presence figcaption span,.group-project__index) {color:var(--action-ink)}
 #main-content :is(.collective-launch,.evidence-boundary,.team-band--ink) .eyebrow {color:var(--on-stage-accent)}
 #main-content .tu-story__timeline button {min-height:44px;align-items:center}
 #main-content :is(.team-section,.team-proof) :is(.team-kicker,.team-label,.thesis-entry__number,.team-status,.graduate-destination__label,time) {color:var(--action-ink)}
@@ -39,7 +39,7 @@ body[data-route=projects] #main-content > .shell.section.group-project-list {bor
 #main-content .group-project__body .paper-plate {grid-area:1/2/7/3;align-self:start}
 #main-content .group-project__facts {display:grid;grid-template-columns:1fr;gap:0}
 .group-project__facts > div {display:grid;gap:1rem;grid-template-columns:6rem 1fr;border-top:var(--rule-hair);padding-block:.6rem}
-#main-content .group-project__facts dt,.network-label,.mode-card__header {font:400 .77rem/1.65 var(--font-mono);color:var(--action-ink)}
+#main-content .group-project__facts dt {font:400 .77rem/1.65 var(--font-mono);color:var(--action-ink)}
 #main-content .group-project__facts dd {font-size:.94rem;line-height:1.6;margin:0}
 #main-content .group-project__people span {background:var(--page-depth);padding:.3rem .55rem;font-size:.78rem;border-radius:3px}
 .zh-summary #main-content .zh-hero {background:var(--stage);color:var(--on-stage);padding-block:clamp(2.8rem,6vw,6.5rem)}
@@ -82,30 +82,23 @@ body[data-route=field-notes] #main-content .note-timeline time {font-size:.86rem
 .note-timeline a:hover time::before {background:var(--action-ink)}
 .note-timeline a>span {font:400 .75rem/1.5 var(--font-mono);color:var(--action-ink);text-align:right;text-transform:uppercase}
 /* Tools, consultations, glossary, demonstrations and the research record */
-#main-content :is(.tool-card,.necessity-checker,.method-card,.collaboration-mode-card,.glossary-entry,.service-grid article,.ldl-demo__panel,.tu-demo__panel,.tools-hero__panel,.research-hero__panel) {
+#main-content :is(.method-card,.ldl-demo__panel,.tu-demo__panel,.research-hero__panel) {
   background:var(--surface);border:var(--rule-hair);border-radius:4px;box-shadow:none;
 }
-#main-content :is(.ldl-demo__panel,.tu-demo__panel,.necessity-checker,.tool-filter-panel) {background:var(--page-depth)}
+#main-content :is(.ldl-demo__panel,.tu-demo__panel) {background:var(--page-depth)}
 #main-content :is(.ldl-demo__figure,.tu-demo__figure,.scientific-scroll figure) {background:var(--surface-strong);border:var(--rule-hair)}
-#main-content :is(.method-card,.collaboration-mode-card,.tool-card,.glossary-entry) {transition:border-color .24s var(--ease),background-color .24s var(--ease)}
-#main-content :is(.method-card,.collaboration-mode-card,.tool-card,.glossary-entry):is(:hover,:focus-within) {border-color:var(--action-ink);background:white}
-#main-content :is(.method-card,.collaboration-mode-card) [data-slot=card-title] {font:480 clamp(1.6rem,2.25vw,2.25rem)/1.13 var(--font-serif)}
-#main-content .tools-hero__panel,.tools-hero__panel strong {font-family:var(--font-mono)}
-#main-content .tool-filter-panel__button {min-height:44px;min-width:44px;border-radius:3px}
-#main-content .tool-filter-panel__button[aria-pressed=true] {color:var(--on-stage);background:var(--action-ink)}
+#main-content .method-card {transition:border-color .24s var(--ease),background-color .24s var(--ease)}
+#main-content .method-card:is(:hover,:focus-within) {border-color:var(--action-ink);background:white}
+#main-content .method-card [data-slot=card-title] {font:480 clamp(1.6rem,2.25vw,2.25rem)/1.13 var(--font-serif)}
 #main-content [data-tool-card][hidden] {display:none}
-#main-content .network-row {border-top:var(--rule-hair);border-bottom:0;gap:2rem}
-#main-content :is(.network-row__status,.training-entry>span:first-child,.tool-card__maturity,.glossary-entry__header span) {font-family:var(--font-mono);letter-spacing:.02em}
-#main-content .training-entry {border-top:var(--rule-hair);padding-block:2.25rem}
 #main-content .profile-links {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
 #main-content .profile-links a {font-family:var(--font-mono);text-decoration:underline;min-height:44px;display:flex;align-items:center}
-#main-content .explainer-feature video {padding:.6rem;background:var(--stage);border-radius:4px}
 #main-content .research-hero__inner {padding-block:clamp(2.7rem,6vw,6.5rem);gap:4vw}
 #main-content .research-hero__panel {padding:.65rem;box-shadow:var(--shadow)}
 #main-content .research-hero__actions {gap:.65rem}
-#main-content :is(.method-card,.research-hero__copy,.necessity-checker__result,.research-hero__actions) > * {min-width:0}
-#main-content :is(.method-card__meta,.research-hero__actions,.necessity-checker__result,.action-row) :is(a,.starwind-badge) {white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;line-height:1.5}
-#main-content :is(.research-hero__actions,.necessity-checker__result,.action-row) a {min-height:44px;text-align:center;padding-block:.6rem}
+#main-content :is(.method-card,.research-hero__copy,.research-hero__actions) > * {min-width:0}
+#main-content :is(.method-card__meta,.research-hero__actions,.action-row) :is(a,.starwind-badge) {white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;line-height:1.5}
+#main-content :is(.research-hero__actions,.action-row) a {min-height:44px;text-align:center;padding-block:.6rem}
 #main-content .method-card :is([data-slot=card-header],[data-slot=card-title]) {min-width:0;grid-template-columns:minmax(0,1fr)}
 #main-content a[href^="mailto:"] {min-height:46px;overflow-wrap:anywhere}
 #main-content .research-hero__actions a[href^="mailto:"] {padding:1rem 1.35rem;background:var(--action-ink);color:#fff}

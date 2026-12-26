@@ -1,4 +1,5 @@
 ---
+import Phrase from "../../../components/Phrase.astro";
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import arenaState from "../../../data/arenaState.json";
@@ -62,7 +63,7 @@ const articleSchema = {
   <article class="shell journal-article">
     <header class="journal-article-head">
       <p class="xiaolin-kicker">ISSUE {entry.data.issue} · {entry.data.articleType}</p>
-      <h1>{entry.data.title}</h1>
+      <h1 lang="zh-Hant"><Phrase text={entry.data.title} /></h1>
       <p class="xiaolin-lede">{entry.data.subtitle}</p>
       <div class="journal-byline">
         <span>{entry.data.date.toISOString().slice(0, 10)}</span>

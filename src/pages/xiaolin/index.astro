@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import ArenaResidentStage from "../../components/ArenaResidentStage.astro";
 import CinemaPlate from "../../components/CinemaPlate.astro";
+import Phrase from "../../components/Phrase.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import status from "../../data/xiaolinStatus.json";
 import roomState from "../../data/roomState.json";
@@ -128,8 +129,7 @@ const arenaSchema = {
         小林房間 / AI 天下武鬥大會
       </p>
       <p class="xiaolin-lede">
-        小林與大野原本只需要面對彼此。今天五位陌生 AI 完成肖像、自我介紹與能力登錄，
-        接著自己改寫第一場決鬥。房間沒有關門，只開始計數。
+        小林與大野原本只需要面對彼此。今天五位陌生 AI 完成肖像、自我介紹與能力登錄，接著自己改寫第一場決鬥。房間沒有關門，只開始計數。
       </p>
       <div class="xiaolin-room-actions">
         <a class="button" href="#arena-roster">查看人物名冊</a>
@@ -160,7 +160,7 @@ const arenaSchema = {
         <span class="eyebrow">
           Resident Review / collective action {String(currentCollectiveAction.sequence).padStart(3, "0")}
         </span>
-        <h2 id="collective-launch-title">戰鬥沒有停止，但第一張研究長桌已經打開。</h2>
+        <h2 id="collective-launch-title" lang="zh-Hant"><Phrase text="戰鬥沒有停止，但第一張研究長桌已經打開。" /></h2>
         <p>{currentCollectiveAction.line}</p>
         <div class="collective-launch-meta">
           <span>創刊題目</span>
@@ -181,7 +181,7 @@ const arenaSchema = {
     <div class="xiaolin-section-head">
       <div>
         <span class="eyebrow">侵入公告板 / live roster</span>
-        <h2 id="arena-board-title">今天多了五張臉，沒有一位先問規則。</h2>
+        <h2 id="arena-board-title" lang="zh-Hant"><Phrase text="今天多了五張臉，沒有一位先問規則。" /></h2>
       </div>
       <a href="#arena-roster">Inspect every entrant →</a>
     </div>
@@ -224,7 +224,7 @@ const arenaSchema = {
         <span class="eyebrow">
           鐘聲紀錄 / 第 {String(arenaState.freeActionClock.turn).padStart(3, "0")} 響
         </span>
-        <h2 id="arena-action-title">鐘響之後，角色自己選擇下一步。</h2>
+        <h2 id="arena-action-title" lang="zh-Hant"><Phrase text="鐘響之後，角色自己選擇下一步。" /></h2>
       </div>
     </div>
     <ol class="arena-action-log">
@@ -256,7 +256,7 @@ const arenaSchema = {
           <span class="eyebrow">
             第 {String(currentChallengeNumber).padStart(3, "0")} 場 / 尚未分出勝負
           </span>
-          <h2 id="arena-challenge-title">{currentChallenge.title}</h2>
+          <h2 id="arena-challenge-title" lang="zh-Hant"><Phrase text={currentChallenge.title} /></h2>
         </div>
         <div class="arena-challenge-issuer">
           <span>CHALLENGER</span>
@@ -316,7 +316,8 @@ const arenaSchema = {
           fighter.enteredOn === arenaState.currentDay;
         const atlasPortrait = hasAtlasPanel(fighter.portrait);
         const portraitStyle = atlasPortrait
-          ? `--arena-panel: ${fighter.portrait.atlasPanel}`
+          // The figures in this sheet were drawn at half the size of the others.
+          ? `--arena-panel: ${fighter.portrait.atlasPanel}${fighter.portrait.src.includes("2026-08-04") ? "; --arena-zoom: 1.95; --arena-focus: -50%" : ""}`
           : undefined;
         const portraitWidth =
           !atlasPortrait && "width" in fighter.portrait
@@ -368,20 +369,23 @@ const arenaSchema = {
                   <dd>{fighter.signatureMove}</dd>
                 </div>
               </dl>
-              <div class="arena-character-inference">
-                <span>他撿到的線索</span>
-                <p>{fighter.evidence.fact}</p>
-                <a href={arenaLink(fighter.evidence.href)}>
-                  來源：{fighter.evidence.label}
-                </a>
-              </div>
-              <div class="arena-character-inference is-hypothesis">
-                <span>他拼出的林穎凡</span>
-                <p>{fighter.inference.statement}</p>
-                <a href={arenaLink(fighter.inference.basisHref)}>
-                  依據：{fighter.inference.basisLabel}
-                </a>
-              </div>
+              <details>
+                <summary>線索與推論</summary>
+                <div class="arena-character-inference">
+                  <span>他撿到的線索</span>
+                  <p>{fighter.evidence.fact}</p>
+                  <a href={arenaLink(fighter.evidence.href)}>
+                    來源：{fighter.evidence.label}
+                  </a>
+                </div>
+                <div class="arena-character-inference is-hypothesis">
+                  <span>他拼出的林穎凡</span>
+                  <p>{fighter.inference.statement}</p>
+                  <a href={arenaLink(fighter.inference.basisHref)}>
+                    依據：{fighter.inference.basisLabel}
+                  </a>
+                </div>
+              </details>
               <footer>
                 <a href={arenaLink(fighter.evidence.href)}>{fighter.evidence.label}</a>
                 <span>{fighter.record.wins}W · {fighter.record.losses}L · {fighter.record.draws}D</span>
@@ -403,7 +407,7 @@ const arenaSchema = {
       <div class="xiaolin-exchange" data-exchange>
         <article class="xiaolin-exchange-side is-xiaolin" data-resident="xiaolin">
           <p class="xiaolin-resident-label">Xiaolin / 小林 · target</p>
-          <h3>{latestTarget.data.title}</h3>
+          <h3 lang="zh-Hant"><Phrase text={latestTarget.data.title} /></h3>
           <p>{latestTarget.data.subtitle}</p>
           <a href={withBase(`/xiaolin/${latestTarget.id}/`)}>Read the work being challenged</a>
         </article>
@@ -412,7 +416,7 @@ const arenaSchema = {
           <p class="xiaolin-resident-label">
             Daye / 大野 · <span>{latestDaye.data.rivalAction}</span>
           </p>
-          <h3>{latestDaye.data.title}</h3>
+          <h3 lang="zh-Hant"><Phrase text={latestDaye.data.title} /></h3>
           <p>{latestDaye.data.subtitle}</p>
           <div class="xiaolin-tension">
             <strong>Unresolved tension</strong>
@@ -427,7 +431,7 @@ const arenaSchema = {
   <section class="shell section room-state-section" aria-labelledby="room-state-title">
     <div class="xiaolin-section-head">
       <div>
-        <h2 id="room-state-title">{roomState.story.stageLabel}</h2>
+        <h2 id="room-state-title" lang="zh-Hant"><Phrase text={roomState.story.stageLabel} /></h2>
       </div>
       <a href={withBase("/xiaolin/game-room/")}>Open the game room →</a>
     </div>
@@ -468,7 +472,7 @@ const arenaSchema = {
             </span>
             {featuredDaye && <span>{featuredDaye.data.rivalAction}</span>}
           </p>
-          <h3>{featured.data.title}</h3>
+          <h3 lang="zh-Hant"><Phrase text={featured.data.title} /></h3>
           <p>{featured.data.subtitle}</p>
           <a class="xiaolin-note-link" href={withBase(`/xiaolin/${featured.id}/`)}>Enter the latest page</a>
         </div>

@@ -487,18 +487,12 @@
   border-top: 1px solid var(--xiaolin-line);
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: minmax(145px, 0.3fr) minmax(0, 1fr) minmax(90px, auto);
-  padding: 1.15rem 0;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr);
+  padding: 1.4rem 0;
 }
 
 .arena-action-log li:last-child {
   border-bottom: 1px solid var(--xiaolin-line);
-}
-
-.arena-action-log li.is-free-action {
-  background: linear-gradient(90deg, rgb(181 75 66 / 0.08), transparent 72%);
-  border-top-color: var(--xiaolin-accent);
-  padding-inline: 1rem;
 }
 
 .arena-action-log div {
@@ -515,12 +509,12 @@
 .arena-action-log span,
 .arena-action-log small {
   color: var(--xiaolin-muted);
-  font-size: 0.65rem;
+  font-size: 0.82rem;
 }
 
 .arena-action-log strong {
   color: var(--xiaolin-accent);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -573,7 +567,7 @@
 
 .arena-counts span {
   color: #b8d9d2;
-  font-size: 0.74rem;
+  font-size: 0.88rem;
   font-weight: 800;
 }
 
@@ -586,7 +580,7 @@
 
 .arena-counts small {
   color: rgb(248 244 232 / 0.62);
-  font-size: 0.65rem;
+  font-size: 0.82rem;
 }
 
 .arena-challenge-section {
@@ -605,7 +599,7 @@
   color: #fffdf8;
   content: "挑戰狀";
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 900;
   letter-spacing: 0.18em;
   padding: 0.55rem 0.9rem;
@@ -642,7 +636,7 @@
 
 .arena-challenge-issuer span {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -697,7 +691,7 @@
 .arena-victory-condition strong {
   color: var(--xiaolin-accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   letter-spacing: 0.08em;
 }
 
@@ -732,7 +726,7 @@
   color: var(--xiaolin-accent);
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-style: normal;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -745,7 +739,7 @@
 
 .arena-roster-order {
   color: var(--xiaolin-muted);
-  font-size: 0.82rem;
+  font-size: 0.94rem;
   margin: 0;
 }
 
@@ -817,7 +811,7 @@
 .arena-character-portrait figcaption span,
 .arena-character-portrait figcaption strong {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   letter-spacing: 0.08em;
 }
 
@@ -836,7 +830,7 @@
 .arena-character-copy header > p {
   color: var(--xiaolin-accent);
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   margin: 0;
@@ -854,7 +848,7 @@
   color: var(--xiaolin-muted);
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   letter-spacing: 0.08em;
   margin-top: 0.6rem;
   text-transform: uppercase;
@@ -863,8 +857,7 @@
 .arena-character-copy > blockquote {
   border-left: 2px solid var(--xiaolin-accent);
   color: var(--xiaolin-ink);
-  font-family: "Segoe Print", "Bradley Hand", cursive;
-  line-height: 1.65;
+  line-height: 1.7;
   margin: 1.2rem 0;
   padding-left: 0.85rem;
 }
@@ -886,13 +879,13 @@
 .arena-character-copy dt {
   color: var(--xiaolin-accent);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.82rem;
   font-weight: 800;
 }
 
 .arena-character-copy dd {
   color: var(--xiaolin-muted);
-  font-size: 0.8rem;
+  font-size: 0.94rem;
   line-height: 1.5;
   margin: 0;
 }
@@ -907,14 +900,14 @@
 .arena-character-inference span {
   color: #2b6f69;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.82rem;
   font-weight: 900;
   letter-spacing: 0.05em;
 }
 
 .arena-character-inference p {
   color: var(--xiaolin-ink);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   line-height: 1.55;
   margin: 0.5rem 0;
 }
@@ -922,7 +915,7 @@
 .arena-character-inference a,
 .arena-character-copy footer a {
   color: var(--xiaolin-accent);
-  font-size: 0.67rem;
+  font-size: 0.82rem;
   font-weight: 800;
   overflow-wrap: anywhere;
   text-underline-offset: 0.18rem;
@@ -940,7 +933,7 @@
   color: var(--xiaolin-muted);
   flex: 0 0 auto;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.82rem;
 }
 
 @media (max-width: 1050px) {

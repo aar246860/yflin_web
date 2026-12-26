@@ -155,7 +155,7 @@ const { years, topics, total } = Astro.props;
       apply();
       remember();
       // Fewer rows would leave the reader below the results, so bring the first one into view.
-      if (stuck) scrollBy({ top: archive.getBoundingClientRect().top - root!.getBoundingClientRect().bottom, behavior: "instant" });
+      if (stuck) scrollBy({ top: archive.getBoundingClientRect().top - root!.offsetHeight - parseFloat(getComputedStyle(root!).top), behavior: "instant" });
     }
     function clear() {
       year.value = "";

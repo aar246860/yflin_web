@@ -59,12 +59,12 @@ const starts = ["pumping test", "tidal", "thermal response", "skin effect", "unc
     const row = (hit: Hit) => {
       const item = document.createElement("li");
       const link = document.createElement("a");
-      const path = new URL(hit.url, location.href).pathname.replace(/^\/yflin_web\//, "").split("/")[0];
+      const parts = new URL(hit.url, location.href).pathname.replace(/^\/yflin_web\//, "").split("/").filter(Boolean);
       const kind = document.createElement("span");
       const title = document.createElement("strong");
       const text = document.createElement("p");
       link.href = hit.url;
-      kind.textContent = kinds[path] ?? "Page";
+      kind.textContent = (parts.length > 1 && kinds[parts[0]]) || "Page";
       title.textContent = hit.meta.title.replace(/ \| Ying-Fan Lin$/, "");
       text.innerHTML = hit.excerpt; // Pagefind escapes the page text and adds only <mark>.
       link.append(kind, title, text);

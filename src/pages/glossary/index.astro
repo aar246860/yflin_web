@@ -36,7 +36,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
   canonicalPath="/glossary/"
   schema={glossarySchema}
 >
-  <section class="shell section visibility-hero">
+  <section class="shell section page-open">
     <span class="eyebrow">Technical glossary</span>
     <h1>Groundwater hydraulics glossary</h1>
     <p class="lede">
@@ -44,36 +44,41 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
     </p>
   </section>
 
-  <section class="shell section glossary-grid" aria-label="Glossary entries">
-    {glossaryEntries.map((entry) => (
-      <article class="glossary-entry" id={entry.slug}>
-        <div class="glossary-entry__header">
-          <h2>{entry.term}</h2>
-        </div>
-        <dl>
-          <div>
-            <dt>Definition</dt>
-            <dd>{entry.shortDefinition}</dd>
+  <section class="shell section" aria-label="Glossary entries">
+    <nav class="term-index" aria-label="Terms">
+      {glossaryEntries.map((entry) => <a href={`#${entry.slug}`}>{entry.term}</a>)}
+    </nav>
+    <div class="ledger">
+      {glossaryEntries.map((entry) => (
+        <article class="entry glossary-entry" id={entry.slug}>
+          <div class="entry__name">
+            <h2>{entry.term}</h2>
           </div>
-          <div>
-            <dt>Why it matters</dt>
-            <dd>{entry.whyItMatters}</dd>
+          <div class="entry__body">
+            <dl class="facts facts--three">
+              <div class="facts__lead">
+                <dt class="sr-only">Definition</dt>
+                <dd>{entry.shortDefinition}</dd>
+              </div>
+              <div>
+                <dt>Why it matters</dt>
+                <dd>{entry.whyItMatters}</dd>
+              </div>
+              <div>
+                <dt>When it matters</dt>
+                <dd>{entry.whenItMatters}</dd>
+              </div>
+              <div>
+                <dt>Interpretation</dt>
+                <dd>{entry.commonMisunderstanding}</dd>
+              </div>
+            </dl>
+            <p class="entry__links">
+              {entry.relatedPages.map((page) => <a href={withBase(page.href)}>{page.label}</a>)}
+            </p>
           </div>
-          <div>
-            <dt>When it matters</dt>
-            <dd>{entry.whenItMatters}</dd>
-          </div>
-          <div>
-            <dt>Interpretation</dt>
-            <dd>{entry.commonMisunderstanding}</dd>
-          </div>
-        </dl>
-        <div class="tag-row">
-          {entry.relatedPages.map((page) => (
-            <a class="tag" href={withBase(page.href)}>{page.label}</a>
-          ))}
-        </div>
-      </article>
-    ))}
+        </article>
+      ))}
+    </div>
   </section>
 </BaseLayout>

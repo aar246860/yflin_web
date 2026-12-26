@@ -11,32 +11,31 @@
 
 <style>
   .rereview-shell {
-    margin: 0 auto;
-    max-width: 1160px;
-    padding-inline: var(--space-content-inline);
+    margin-inline: auto;
+    width: var(--measure);
   }
 
   .rereview-hero {
     background: var(--group-wax);
     border-bottom: 1px solid rgb(var(--text-rgb) / 0.16);
-    padding: var(--space-section-xlarge) 0 var(--space-section-large);
+    padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
   }
 
   .rereview-kicker {
-    color: var(--palette-numerical);
-    font-size: var(--type-label);
-    font-weight: 800;
-    letter-spacing: var(--rereview-kicker-spacing);
-    margin: 0 0 var(--rereview-kicker-margin);
+    color: var(--action-ink);
+    font: 400 .82rem/1.5 var(--font-mono);
+    letter-spacing: .04em;
+    margin: 0 0 .9rem;
     text-transform: uppercase;
   }
 
   .rereview-hero h1 {
     color: var(--text);
     font-family: var(--font-serif);
-    font-size: var(--type-display-page);
-    letter-spacing: 0;
-    line-height: var(--rereview-hero-leading);
+    font-size: clamp(3rem, 6.4vw, 6rem);
+    font-weight: 440;
+    letter-spacing: -.032em;
+    line-height: 1;
     margin: 0;
   }
 
@@ -47,9 +46,9 @@
 
   .rereview-deck {
     color: rgb(var(--text-rgb) / 0.72);
-    font-size: var(--rereview-deck-size);
+    font-size: 1.15rem;
     line-height: var(--leading-body);
-    margin: var(--space-8) 0 0 auto;
-    max-width: var(--rereview-deck-measure);
+    margin: 1.75rem 0 0;
+    max-width: 58ch;
   }
 </style>

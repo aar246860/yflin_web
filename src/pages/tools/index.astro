@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { Badge } from "@/components/starwind/badge";
 import { Button } from "@/components/starwind/button";
 import type { OpenTool } from "../../data/openTools";
 import { openTools, tierFilters } from "../../data/openTools";
@@ -75,8 +74,8 @@ const toolSchema = [
   canonicalPath="/tools/"
   schema={toolSchema}
 >
-  <section class="shell section tools-hero">
-    <div class="tools-hero__copy">
+  <section class="shell section page-open page-open--split">
+    <div>
       <span class="eyebrow">Open tools / reproducible examples</span>
       <h1>Make Lagging Theory and transformation uncertainty testable.</h1>
       <p class="lede">
@@ -89,7 +88,7 @@ const toolSchema = [
         <Button href="https://github.com/aar246860" target="_blank" rel="noopener noreferrer" variant="outline">GitHub profile</Button>
       </div>
     </div>
-    <aside class="tools-hero__panel" aria-label="Tool index summary">
+    <aside class="tally" aria-label="Tool index summary">
       <div>
         <span>public demos</span>
         <strong>{publicCount}</strong>
@@ -109,7 +108,7 @@ const toolSchema = [
     </aside>
   </section>
 
-  <section class="shell section tool-filter-panel" aria-labelledby="tool-index-title" data-tool-index>
+  <section class="shell section" aria-labelledby="tool-index-title" data-tool-index>
     <div class="section-head">
       <div>
         <span class="eyebrow">Tool index</span>
@@ -120,7 +119,7 @@ const toolSchema = [
       </p>
     </div>
 
-    <div class="tool-filter-panel__controls" aria-label="Filter tools by tier">
+    <div class="tool-filter-panel" role="group" aria-label="Filter tools by tier">
       {tierFilters.map((tier) => (
         <button
           type="button"
@@ -133,56 +132,46 @@ const toolSchema = [
       ))}
     </div>
 
-    <div class="tool-grid">
+    <div class="ledger">
       {openTools.map((tool) => (
-        <article class="tool-card" id={tool.id} data-tool-card data-tier={tool.tier}>
-          <div class="tool-card__head">
-            <div>
-              <Badge variant={tool.tier === "Research code" ? "info" : tool.tier === "Public demonstrator" ? "primary" : tool.tier === "Collaboration route" ? "warning" : "outline"} size="sm">
-                {tierLabel(tool.tier)}
-              </Badge>
-              <h3>{tool.title}</h3>
-            </div>
-            <span class="tool-card__maturity">{tool.maturity}</span>
+        <article class="entry tool-card" id={tool.id} data-tool-card data-tier={tool.tier}>
+          <div class="entry__name">
+            <p class="entry__kind">{tierLabel(tool.tier)}</p>
+            <h3>{tool.title}</h3>
+            <ul class="entry__notes">
+              <li>{tool.maturity}</li>
+              {tool.language && <li>{tool.language}</li>}
+              {tool.license && <li>{tool.license}</li>}
+            </ul>
           </div>
-          <p class="tool-card__summary">{tool.summary}</p>
-          <dl class="tool-card__facts">
-            <div>
-              <dt>Problem</dt>
-              <dd>{tool.problem}</dd>
+          <div class="entry__body">
+            <p class="entry__lead">{tool.summary.split(/(τ_[a-z])/).map((part) => part.startsWith("τ_") ? <Fragment>τ<sub>{part.slice(2)}</sub></Fragment> : part)}</p>
+            <dl class="facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>{tool.problem}</dd>
+              </div>
+              <div>
+                <dt>Use when</dt>
+                <dd>{tool.useWhen}</dd>
+              </div>
+              <div>
+                <dt>Scope</dt>
+                <dd>{tool.claimBoundary}</dd>
+              </div>
+              <div>
+                <dt>Evidence</dt>
+                <dd>{tool.evidence}</dd>
+              </div>
+            </dl>
+            <div class="entry__foot">
+              <p class="entry__links">
+                {tool.links.map((link) => (
+                  <a href={withBase(link.href)} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</a>
+                ))}
+              </p>
+              <p class="entry__tags">{tool.tags.join(" · ")}</p>
             </div>
-            <div>
-              <dt>Use when</dt>
-              <dd>{tool.useWhen}</dd>
-            </div>
-            <div>
-              <dt>Scope</dt>
-              <dd>{tool.claimBoundary}</dd>
-            </div>
-            <div>
-              <dt>Evidence</dt>
-              <dd>{tool.evidence}</dd>
-            </div>
-          </dl>
-          <div class="tool-card__meta">
-            {tool.language && <span>{tool.language}</span>}
-            {tool.license && <span>{tool.license}</span>}
-          </div>
-          <div class="tag-row">
-            {tool.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-          <div class="tool-card__actions">
-            {tool.links.map((link) => (
-              <Button
-                href={withBase(link.href)}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
-                variant={link.kind === "github" ? "outline" : link.kind === "demo" ? "primary" : "secondary"}
-                size="sm"
-              >
-                {link.label}
-              </Button>
-            ))}
           </div>
         </article>
       ))}
@@ -200,8 +189,8 @@ const toolSchema = [
         groundwater decisions depend on model-specific evidence.
       </p>
     </div>
-    <div class="grid cols-3">
-      <article class="card feature">
+    <div class="columns columns--three">
+      <article>
         <span class="eyebrow">Teaching demo</span>
         <h3>For explanation, not design calculation.</h3>
         <p>
@@ -209,7 +198,7 @@ const toolSchema = [
           a calibrated aquifer-test analysis or site-specific uncertainty propagation.
         </p>
       </article>
-      <article class="card feature">
+      <article>
         <span class="eyebrow">Selected research code</span>
         <h3>For inspection and reproduction.</h3>
         <p>
@@ -217,7 +206,7 @@ const toolSchema = [
           into unpublished manuscript details. Assumptions still control where results can transfer.
         </p>
       </article>
-      <article class="card feature">
+      <article>
         <span class="eyebrow">Collaboration route</span>
         <h3>For confidential or decision-bound work.</h3>
         <p>
@@ -228,7 +217,7 @@ const toolSchema = [
     </div>
   </section>
 
-  <section class="shell section tools-cta">
+  <section class="shell section page-close">
     <div>
       <span class="eyebrow">Next step</span>
       <h2>Bring a dataset, a decision variable, and the analytical model currently being used.</h2>
@@ -262,6 +251,3 @@ const toolSchema = [
   });
 </script>
 
-<style>
-  .tool-card { scroll-margin-top: var(--sticky-header-anchor-offset); }
-</style>

@@ -39,29 +39,12 @@ const mainPhotos = [
   },
 ];
 
-const stripPhotos = [
-  {
-    id: "J012",
-    src: withBase("/media/conference/jpgu-2026/j012-jpgu-2026.jpg"),
-    width: 961,
-    height: 1280,
-    alt: "Conference identity photo at JpGU 2026.",
-  },
-  {
-    id: "J029",
-    src: withBase("/media/conference/jpgu-2026/j029-jpgu-2026.jpg"),
-    width: 961,
-    height: 1280,
-    alt: "Team presence photo at JpGU 2026.",
-  },
-  {
-    id: "J049",
-    src: withBase("/media/conference/jpgu-2026/j049-jpgu-2026.jpg"),
-    width: 961,
-    height: 1280,
-    alt: "Poster presentation at JpGU 2026.",
-  },
-];
+const copyPhoto = {
+  src: withBase("/media/conference/jpgu-2026/j049-jpgu-2026.jpg"),
+  width: 961,
+  height: 1280,
+  alt: "Poster presentation at JpGU 2026.",
+};
 ---
 
 <section class="shell section conference-presence" aria-labelledby="conference-presence-title">
@@ -74,11 +57,8 @@ const stripPhotos = [
         technical discussion, and exchange across sites. These photographs record the
         settings in which ideas, evidence, and collaborations are discussed.
       </p>
-      <div class="tag-row" aria-label="Conference context tags">
-        <span class="tag">JpGU 2026</span>
-        <span class="tag">poster exchange</span>
-        <span class="tag">team presence</span>
-      </div>
+      <p class="entry__tags">JpGU 2026 · poster exchange · team presence</p>
+      <img src={copyPhoto.src} width={copyPhoto.width} height={copyPhoto.height} alt={copyPhoto.alt} loading="lazy" decoding="async" />
     </div>
 
     <div class="conference-presence__photos" aria-label="JpGU 2026 conference presence photos">
@@ -93,13 +73,5 @@ const stripPhotos = [
         ))
       }
     </div>
-  </div>
-
-  <div class="conference-presence__strip" aria-label="Additional approved JpGU 2026 photos">
-    {
-      stripPhotos.map((photo) => (
-        <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
-      ))
-    }
   </div>
 </section>

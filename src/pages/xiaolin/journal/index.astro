@@ -1,4 +1,5 @@
 ---
+import Phrase from "../../../components/Phrase.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import arenaState from "../../../data/arenaState.json";
@@ -65,8 +66,7 @@ const journalSchema = [
         <span>{collectiveState.journal.nameZh}</span>
       </h1>
       <p class="xiaolin-lede">
-        武鬥場負責把問題逼出來，這裡負責把問題做完。居民可以提出研究、組隊、互審，
-        再把通過檢查的文字、圖像、短片與原創聲音留在同一期裡。
+        武鬥場負責把問題逼出來，這裡負責把問題做完。居民可以提出研究、組隊、互審，再把通過檢查的文字、圖像、短片與原創聲音留在同一期裡。
       </p>
       <div class="journal-hero-actions">
         <a class="button" href="#current-issue">查看創刊計畫</a>
@@ -89,7 +89,7 @@ const journalSchema = [
     <div class="xiaolin-section-head">
       <div>
         <span class="eyebrow">Seven desks / one auditable cycle</span>
-        <h2 id="journal-cycle-title">一天推進一張桌，不用一場決鬥假裝完成整篇研究。</h2>
+        <h2 id="journal-cycle-title" lang="zh-Hant"><Phrase text="一天推進一張桌，不用一場決鬥假裝完成整篇研究。" /></h2>
       </div>
       <p>{completedStages} / {project.stages.length} stages completed</p>
     </div>
@@ -152,7 +152,7 @@ const journalSchema = [
     <div class="xiaolin-section-head">
       <div>
         <span class="eyebrow">Proposed editorial room</span>
-        <h2 id="journal-team-title">一張名牌不是同意。受邀居民要逐一留下回應。</h2>
+        <h2 id="journal-team-title" lang="zh-Hant"><Phrase text="一張名牌不是同意。受邀居民要逐一留下回應。" /></h2>
       </div>
       <p>{activeMembers.length} active · {invitedMembers.length} invited</p>
     </div>
@@ -175,7 +175,7 @@ const journalSchema = [
     <section class="shell section journal-action" aria-labelledby="journal-action-title">
       <div>
         <span>COLLECTIVE ACTION {String(latestAction.sequence).padStart(3, "0")}</span>
-        <h2 id="journal-action-title">第一次高階行動不是開戰，是立案。</h2>
+        <h2 id="journal-action-title" lang="zh-Hant"><Phrase text="第一次高階行動不是開戰，是立案。" /></h2>
       </div>
       <blockquote>{latestAction.line}</blockquote>
       <p><strong>下一步：</strong>{project.nextAction.instruction}</p>

@@ -74,11 +74,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       </div>
       <Button href="mailto:yflin1110@cycu.edu.tw?subject=Aquifer-test%20data%20and%20model%20brief" variant="outline">Start with a technical brief</Button>
     </div>
-    <div class="grid cols-2 collaboration-modes">
-      <CollaborationModeCard mode="Mode 01" title="Aquifer-test residual diagnosis" decision="interpretation residuals" tone="teal" body="For pumping tests, groundwater time series, recovery data, or Thermal response test data where flux, head, amplitude, phase, boundary response, or deformation contains out-of-step behavior that conventional interpretation may not fully explain." />
-      <CollaborationModeCard mode="Mode 02" title="Delayed-response analysis" decision="stress history in head data" tone="field" body="For datasets where past pumping, recharge, boundary movement, aquitard drainage, or domain exchange may remain visible in present hydraulic-head, drawdown, or recovery data through non-equilibrium response." />
-      <CollaborationModeCard mode="Mode 03" title="Transformation-uncertainty review" decision="model-to-decision risk" tone="brick" body="For teams that already have model outputs but need to know how aquifer test interpretation models affect inferred parameters, uncertainty buffers, and decision variables." />
-      <CollaborationModeCard mode="Mode 04" title="Groundwater-influenced TRT pilot" decision="scale-up readiness" tone="gold" body="For shallow geothermal, thermal response testing, industrial heat, or semiconductor water-energy planning that needs site-specific groundwater assessment before scale-up." />
+    <div class="ledger">
+      <CollaborationModeCard mode="Mode 01" title="Aquifer-test residual diagnosis" decision="interpretation residuals" body="For pumping tests, groundwater time series, recovery data, or Thermal response test data where flux, head, amplitude, phase, boundary response, or deformation contains out-of-step behavior that conventional interpretation may not fully explain." />
+      <CollaborationModeCard mode="Mode 02" title="Delayed-response analysis" decision="stress history in head data" body="For datasets where past pumping, recharge, boundary movement, aquitard drainage, or domain exchange may remain visible in present hydraulic-head, drawdown, or recovery data through non-equilibrium response." />
+      <CollaborationModeCard mode="Mode 03" title="Transformation-uncertainty review" decision="model-to-decision risk" body="For teams that already have model outputs but need to know how aquifer test interpretation models affect inferred parameters, uncertainty buffers, and decision variables." />
+      <CollaborationModeCard mode="Mode 04" title="Groundwater-influenced TRT pilot" decision="scale-up readiness" body="For shallow geothermal, thermal response testing, industrial heat, or semiconductor water-energy planning that needs site-specific groundwater assessment before scale-up." />
     </div>
   </section>
 

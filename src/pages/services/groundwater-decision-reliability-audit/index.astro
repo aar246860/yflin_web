@@ -34,7 +34,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
   canonicalPath="/services/groundwater-decision-reliability-audit/"
   schema={serviceSchema}
 >
-  <section class="shell section visibility-hero">
+  <section class="shell section page-open">
     <span class="eyebrow">Applied research</span>
     <h1>Groundwater model review</h1>
     <p class="lede">
@@ -46,18 +46,18 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
     </div>
   </section>
 
-  <section class="shell section service-grid">
-    <article class="service-panel service-panel--wide">
+  <section class="shell section columns columns--two">
+    <article>
       <span class="eyebrow">Who it is for</span>
       <h2>Applications</h2>
-      <ul>
+      <ul class="ruled">
         <li>engineering consultants interpreting tests or reviewing groundwater models</li>
         <li>semiconductor and industrial water teams evaluating water supply or recovery</li>
         <li>shallow geothermal and subsurface energy teams interpreting TRT or thermal design margins</li>
         <li>public agencies evaluating drought reserves, pumping limits, remediation boundaries, or monitoring plans</li>
       </ul>
     </article>
-    <article class="service-panel">
+    <article>
       <span class="eyebrow">Model comparison</span>
       <h2>Estimating aquifer properties</h2>
       <p>
@@ -74,28 +74,28 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
       </div>
       <p>We summarize the analysis and discuss which additional observations or calculations would help.</p>
     </div>
-    <div class="grid cols-3">
-      <article class="card feature">
+    <div class="columns columns--three">
+      <article>
         <h3>Data and model assumptions</h3>
         <p>Review test conditions, response variables, simplifications, calibration targets, and validation gaps.</p>
       </article>
-      <article class="card feature">
+      <article>
         <h3>Quantities for design and operation</h3>
         <p>Identify the quantities affected by model choice, such as allowable pumping rate, recovery time, or thermal design margin.</p>
       </article>
-      <article class="card feature">
+      <article>
         <h3>Delayed hydraulic response</h3>
         <p>Examine early drawdown, recovery, and phase or amplitude differences for evidence of delayed response.</p>
       </article>
-      <article class="card feature">
+      <article>
         <h3>Uncertainty propagation plan</h3>
         <p>Estimate how uncertainty in model choice and fitted parameters affects predicted quantities.</p>
       </article>
-      <article class="card feature">
+      <article>
         <h3>Follow-up analysis</h3>
         <p>Identify an analysis that can distinguish the candidate models or narrow uncertainty.</p>
       </article>
-      <article class="card feature">
+      <article>
         <h3>Technical summary</h3>
         <p>Summarize findings in language usable by engineers, managers, and technical reviewers.</p>
       </article>
@@ -103,29 +103,29 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
   </section>
 
   <section class="shell section">
-    <div class="service-levels">
+    <div class="columns columns--four">
       <article>
-        <span>01</span>
+        <span class="ordinal">01</span>
         <h3>Technical scoping meeting</h3>
         <p>Discuss the field setting, available observations, and quantities to estimate.</p>
       </article>
       <article>
-        <span>02</span>
+        <span class="ordinal">02</span>
         <h3>Paid technical review</h3>
         <p>Four to six weeks to review data and assumptions and assess whether delayed response affects the interpretation.</p>
       </article>
       <article>
-        <span>03</span>
+        <span class="ordinal">03</span>
         <h3>Pilot analysis</h3>
         <p>Compare conventional and lag-aware interpretation models on a selected site, dataset, or anonymized case.</p>
       </article>
       <article>
-        <span>04</span>
+        <span class="ordinal">04</span>
         <h3>Extended analysis</h3>
         <p>Extend the analysis to quantify uncertainty in predictions and document the results for review or publication.</p>
       </article>
     </div>
-    <p class="service-note">
+    <p class="aside-note">
       We discuss data access, reporting, and project scope at the initial meeting.
     </p>
   </section>

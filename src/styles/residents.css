@@ -21,11 +21,26 @@ body.xiaolin-page {
 #main-content .arena-roster-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:stretch}
 #main-content .xiaolin-hero-copy .xiaolin-kicker {margin-top:1.25rem}
 #main-content .xiaolin-hero-copy h1 {margin-top:0}
-#main-content .arena-character-card {grid-template-columns:1fr;min-height:0}
+#main-content .arena-character-card {grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}
+#main-content .arena-character-card::after {display:none}
 #main-content .arena-character-portrait {aspect-ratio:.88;min-height:0;align-self:start;background:var(--stage-raised)}
 #main-content .arena-character-portrait img {object-position:center 29%}
-#main-content .arena-character-portrait.is-atlas img {height:auto;position:absolute;top:0;left:0;transform:translate(calc(var(--arena-panel) * -20%),-3%)}
-#main-content .arena-character-copy {padding:1.55rem}
+#main-content .arena-character-portrait.is-atlas img {--w:calc(500% * var(--arena-zoom,1.05));width:var(--w);height:auto;position:absolute;top:50%;left:50%;transform:translate(calc(var(--arena-panel) * -20% - 10%),var(--arena-focus,-38%))}
+#main-content .arena-character-copy {display:flex;flex-direction:column;justify-content:flex-start;padding:1.4rem}
+#main-content .arena-character-copy h3 {line-height:1.15;margin-top:.35rem}
+#main-content .arena-character-copy h3 span {margin-top:.25rem}
+#main-content .arena-character-copy :is(p,dt,dd,a) {letter-spacing:0}
+.arena-character-copy details {margin-top:.35rem}
+.arena-character-copy summary {display:flex;align-items:center;justify-content:space-between;min-height:44px;list-style:none;font:500 .94rem/1.4 var(--font-sans);color:var(--xiaolin-accent);cursor:pointer}
+.arena-character-copy summary::-webkit-details-marker {display:none}
+.arena-character-copy summary::after {content:"";width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -3px;transition:rotate .18s var(--ease-standard),translate .18s var(--ease-standard)}
+.arena-character-copy details[open] summary::after {rotate:225deg;translate:0 2px}
+#main-content .arena-character-copy .arena-character-inference {margin:0 0 .75rem;border:0;background:var(--page-depth);border-radius:var(--radius)}
+#main-content .arena-character-copy footer {margin-top:auto;padding-top:.75rem}
+#main-content .arena-action-log {border-width:1px 0 0;border-radius:0}
+#main-content .xiaolin-section-head {margin-bottom:1.75rem}
+#main-content .xiaolin-section-head h2 {font-size:clamp(1.9rem,2.9vw,2.75rem);max-width:none}
+.xiaolin-section-head > :is(p,a) {flex:none;max-width:46ch}
 #main-content .arena-resident-stage {background:radial-gradient(ellipse at 50% 60%,#25485e,#081521 85%);box-shadow:0 16px 32px -18px #1d334880;border:1px solid #6e8696;border-radius:5px}
 #main-content .arena-resident-stage[data-paused=true] * {animation-play-state:paused!important}
 .arena-jump {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;background:var(--stage);padding-block:1rem;color:var(--on-stage)}
@@ -34,11 +49,11 @@ body.xiaolin-page {
 #main-content .arena-counts article {background:var(--stage-raised);color:var(--on-stage);border:var(--keyline);border-radius:3px}
 #main-content .arena-counts article :is(span,small) {color:var(--on-stage-muted)}
 #main-content .arena-counts article strong {font:400 clamp(1.8rem,3.5vw,3.8rem)/1.2 var(--font-mono);color:var(--on-stage-accent)}
-#main-content :is(.arena-character-card,.arena-action-log,.room-score-card,.room-signal-card,.xiaolin-featured,.xiaolin-exchange-side,.journal-archive,.journal-team article,.journal-issue article) {border:var(--rule-hair);border-radius:4px;box-shadow:none}
+#main-content :is(.arena-character-card,.room-score-card,.room-signal-card,.xiaolin-featured,.xiaolin-exchange-side,.journal-archive,.journal-team article,.journal-issue article) {border:var(--rule-hair);border-radius:4px;box-shadow:none}
 #main-content .arena-character-card[hidden] {display:none}
 #main-content .arena-character-card {background:var(--surface);transition:border-color .35s var(--ease)}
 #main-content .arena-character-card:hover {border-color:var(--stage-edge)}
-#main-content .arena-character-copy :is(dt,small),.roster-tools output,.arena-action-log time {font:400 .78rem/1.65 var(--font-mono);font-variant-numeric:tabular-nums}
+#main-content .arena-character-copy :is(dt,small),.roster-tools output,.arena-action-log time {font:400 .86rem/1.65 var(--font-mono);font-variant-numeric:tabular-nums}
 .roster-tools:not([hidden]) {display:flex;align-items:flex-end;flex-wrap:wrap;gap:1rem 1.5rem;padding:1.35rem;background:var(--page-depth);border-block:var(--rule-hair);margin:1.5rem 0}
 .roster-tools label {display:grid;gap:.5rem;font-size:.88rem;flex:1 1 15rem}
 .roster-tools input {font-size:1rem;background:white;border:1px solid var(--rule-strong);border-radius:3px;width:100%;padding:.65rem .75rem;min-height:46px}
@@ -48,7 +63,7 @@ body.xiaolin-page {
 .roster-tools output {line-height:46px}
 #main-content .xiaolin-entry {padding-block:clamp(2.2rem,5vw,5rem)}
 #main-content .xiaolin-entry-head {border-bottom:var(--rule-hair);padding-bottom:1.65rem;margin-bottom:2rem}
-#main-content .xiaolin-entry-head h1,#main-content .journal-article h1 {font-family:var(--font-sans);font-weight:630;letter-spacing:.005em;line-height:1.24;font-size:clamp(2.15rem,4vw,4rem)}
+#main-content .xiaolin-entry-head h1,#main-content .journal-article h1 {font-weight:460;letter-spacing:.012em;line-height:1.25;font-size:clamp(2.15rem,4vw,3.8rem)}
 #main-content .xiaolin-entry-art {padding:.65rem;background:var(--surface);box-shadow:var(--shadow);border:var(--rule-hair);border-radius:4px;margin-block:1.6rem 2.4rem}
 #main-content .xiaolin-entry-art img {max-height:65svh;object-fit:contain;background:var(--page-depth)}
 #main-content .arena-hero-art::before,#main-content .xiaolin-entry-art::before {display:none}
@@ -56,12 +71,12 @@ body.resident-journal-page {--journal-copper:#93432f;--journal-night:var(--stage
 #main-content .journal-question p,#main-content .journal-team-grid article[data-status=active] p {color:var(--on-stage)}
 #main-content .journal-team-grid article[data-status=active] span,#main-content .journal-hero .xiaolin-kicker {color:var(--on-stage-accent)}
 #main-content .journal-action>p,#main-content .collective-launch aside p {color:var(--text)}
-#main-content .arena-character-portrait figcaption :is(span,strong) {font-size:.75rem}
+#main-content .arena-character-portrait figcaption :is(span,strong) {font-size:.8rem}
 #main-content .xiaolin-entry-grid .article-body,#main-content .journal-article .article-body {font-size:1.06rem;line-height:1.9;max-width:42em}
 #main-content .xiaolin-entry-return {padding-block:1.6rem;border-top:var(--rule-hair)}
 #main-content .xiaolin-entry-return a {display:inline-flex;align-items:center;min-height:44px}
 #main-content .journal-hero {background:linear-gradient(125deg,var(--stage),#1b4053);border-radius:4px;box-shadow:none}
-#main-content .journal-hero h1 {color:var(--on-stage);font-size:clamp(3rem,8vw,6rem)}
+#main-content .journal-hero h1 {letter-spacing:-.025em;color:var(--on-stage);font-size:clamp(3rem,8vw,6rem)}
 #main-content .journal-article aside {padding:1.35rem;background:var(--page-depth);border-top:1px solid var(--rule-strong)}
 :root body.game-room-page {background:var(--stage);color:var(--on-stage);--game-panel:var(--stage-raised);--game-night:var(--stage);--game-signal:var(--on-stage-accent)}
 .game-room-page #main-content .signal-game {border:var(--keyline);border-radius:4px;box-shadow:inset 0 1px #a3c7db4d}

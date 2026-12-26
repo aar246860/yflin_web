@@ -1,7 +1,6 @@
 .episode__shell {
-  margin: 0 auto;
-  max-width: 1160px;
-  padding-inline: var(--space-content-inline);
+  margin-inline: auto;
+  width: var(--measure);
 }
 
 .episode {
