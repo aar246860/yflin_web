@@ -119,11 +119,6 @@ export function mountInstrument(signal: AbortSignal) {
       shine(e.target);
     }
   }, {signal});
-  main.addEventListener("pointerover", e => {
-    if (e.pointerType !== "mouse" || reduced.matches || !(e.target instanceof Element) || batch.size) return;
-    const card = e.target.closest<HTMLElement>(".group-project, .home-program, .zh-card, .collaboration-mode, [data-film-card], .arena-character-card");
-    if (card && !card.contains(e.relatedTarget as Node)) shine(card);
-  }, {signal});
   const roster = main.querySelector<HTMLElement>("[data-roster-filter]");
   if (roster) {
     const query = roster.querySelector("input")!;

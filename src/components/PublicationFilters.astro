@@ -1,5 +1,5 @@
 ---
-interface Props { years: number[]; topics: [string, string][]; total: number }
+interface Props { years: number[]; topics: [string, string, number][]; total: number }
 const { years, topics, total } = Astro.props;
 ---
 
@@ -21,7 +21,7 @@ const { years, topics, total } = Astro.props;
     <span>Topic</span>
     <select name="topic">
       <option value="">All topics</option>
-      {topics.map(([value, name]) => <option {value}>{name}</option>)}
+      {topics.map(([value, name, count]) => <option {value} data-name={name}>{name} ({count})</option>)}
     </select>
   </label>
   <div class="types" role="group" aria-label="Publication type">
@@ -62,6 +62,7 @@ const { years, topics, total } = Astro.props;
           at.push(node.data.length);
           for (const term of useful) {
             for (let i = text.indexOf(term); i >= 0; i = text.indexOf(term, i + term.length)) {
+              if (/[a-z0-9]/.test(text[i - 1] ?? "") && /[a-z0-9]/.test(term[0])) continue;
               const range = new Range();
               range.setStart(node, at[i]);
               range.setEnd(node, at[i + term.length]);
@@ -93,11 +94,15 @@ const { years, topics, total } = Astro.props;
     const params = new URLSearchParams(location.search);
     input.value = params.get("q") ?? "";
     for (const select of [year, topic]) {
-      select.value = params.get(select.name) ?? "";
+      // Links made before the two well hydraulics topics were joined keep working.
+      select.value = (params.get(select.name) ?? "").replace(/^analytical-/, "");
       if (select.selectedIndex < 0) select.selectedIndex = 0;
     }
     let type = types.find(button => button.value === params.get("type"))?.value ?? "";
-    const termsOf = () => fold(input.value).split(/\s+/).filter(Boolean);
+    // Common short forms stand for the journal name.
+    const journals: Record<string, string> = { jtae: "journal of taiwan agricultural engineering", wrr: "water resources research", awr: "advances in water resources", joh: "journal of hydrology" };
+    // A hyphenated name is one term, so “Ye-Chen” does not match “Yeh”.
+    const termsOf = () => input.value.trim().split(/\s+/).map(term => fold(term).trim()).filter(Boolean).map(term => journals[term] ?? term);
 
     function apply() {
       const terms = termsOf();
@@ -122,7 +127,7 @@ const { years, topics, total } = Astro.props;
 
       empty.hidden = shown.length > 0;
       if (empty.hidden) return;
-      const filters = [year.value, topic.value && topic.selectedOptions[0].text, type && types.find(b => b.value === type)!.textContent].filter(Boolean);
+      const filters = [year.value, topic.value && topic.selectedOptions[0].dataset.name, type && types.find(b => b.value === type)!.textContent].filter(Boolean);
       const quoted = `“${input.value.trim()}”`;
       // Offer the smallest step that brings papers back.
       widen.hidden = !(terms.length && filters.length && textOnly);
@@ -202,7 +207,7 @@ const { years, topics, total } = Astro.props;
   .filters {
     position: sticky; top: var(--header-h); z-index: 6;
     display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem minmax(9rem, 12.5rem) auto; gap: .75rem;
-    margin-top: 1.75rem; padding-block: .85rem .55rem;
+    padding-block: .85rem .35rem;
     background: var(--page); border-bottom: 1px solid var(--rule-strong);
   }
   .query { position: relative; min-width: 0; }

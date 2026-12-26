@@ -5,12 +5,8 @@
 .research-home .home-program {transition:background-color .42s var(--ease)}
 .research-home .home-program:hover {background:var(--page-depth)}
 .research-home .home-program__number {color:var(--action-ink);font-size:1rem}
-.research-home .aquifer-plot {box-shadow:0 24px 48px -32px #15384c66}
 .research-home #main-content .cinema-tile--print img {filter:none;mix-blend-mode:normal}
 .research-home #main-content .cinema-tile--print::before {background:none}
-@media(max-width:740px) {
-  .research-home #main-content .aquifer-plot {top:var(--header-h)}
-}
 @media(prefers-reduced-motion:no-preference) {
   .research-home #home-title {animation:rise-in .72s var(--ease) both}
   @keyframes rise-in {from {clip-path:inset(0 0 95%);translate:0 18px} to {clip-path:inset(-8%);translate:0}}

@@ -131,7 +131,7 @@ const jsonLd = {
       {!pageClass && !pagePath.startsWith("/publications/") && <SurveyContours />}
       <slot />
     </main>
-    <SiteFooter zh={chineseSummary} campusCredits={pageClass === "research-home"} />
+    <SiteFooter zh={chineseSummary} />
     <script>
       import { mountInstrument } from "../lib/instrument";
       let active: AbortController | undefined;

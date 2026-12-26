@@ -12,9 +12,6 @@
 .research-home .cinema-tile {background:var(--stage);border:1px solid color-mix(in srgb,var(--on-stage-accent) 50%,var(--stage-edge));}
 .research-home .cinema-tile__duration {text-transform:uppercase;letter-spacing:.09em;background:color-mix(in srgb,var(--stage) 86%,transparent);color:var(--on-stage);}
 .research-home .cinema-tile:hover .cinema-tile__duration {color:var(--surface-strong);background:var(--action-ink);}
-.research-home .aquifer-plot {background:var(--page-depth);border:1px solid var(--stage-edge);border-top:3px solid var(--action-ink);}
-.research-home .aquifer-plot .plot-frame,.research-home .aquifer-plot .plot-tick {stroke:var(--text);}
-.research-home .plot-focus circle.plot-shock {fill:none;}
 .research-home .home-collaborate {background:var(--stage);color:var(--on-stage);padding-block:clamp(3rem,6vw,6rem);}
 .research-home .home-collaborate__grid {grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;}
 .research-home .home-collaborate h2 {color:var(--page);max-width:10ch;}
@@ -22,14 +19,7 @@
 .research-home .home-collaborate p:not(.home-kicker){max-width:39ch;color:var(--on-stage-muted);margin-block:1rem;}
 .research-home .home-collaborate .home-button {background:var(--ice);color:var(--stage);border-color:var(--ice);}
 .research-home .home-collaborate .home-button:hover {background:#fff;border-color:#fff;text-decoration:none;}
-.exchange-stage {position:relative;margin:0;aspect-ratio:1.54;isolation:isolate;}
-.exchange-stage {margin-bottom:3rem;}
-.exchange-stage img,.exchange-stage canvas {position:absolute;inset:0;height:100%;width:100%;object-fit:contain;}
-.exchange-stage canvas {visibility:hidden;}
-.exchange-stage[data-ready] canvas {visibility:visible;}
-.exchange-stage[data-ready] img {opacity:0;}
 @media(max-width:740px){
   .research-home .home-collaborate__grid {grid-template-columns:1fr;}
-  .exchange-stage {aspect-ratio:1.42;}
 }
 @media(prefers-reduced-motion:reduce){.research-home .svc-photo {translate:none;}.research-home .svc-photo:hover img {transform:none;}}

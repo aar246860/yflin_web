@@ -1,0 +1,57 @@
+/* The drawdown figure on the home page: heading and steps on the left, the figure on the right. */
+#main-content .hydraulic-trace-band {position:relative;padding-block:clamp(3.5rem,6vw,5rem);color:var(--on-stage);background:var(--stage)}
+.hydraulic-trace {display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,5vw,4.5rem);align-items:start}
+#main-content .hydraulic-trace__heading h2 {max-width:15ch;margin:0;font-size:var(--step-5);line-height:1.06;color:var(--on-stage)}
+.hydraulic-trace__steps {grid-column:1;margin:1.75rem 0 0;padding:0;list-style:none}
+.hydraulic-trace__steps li {border-top:1px solid var(--stage-rule)}
+.hydraulic-trace__steps button {position:relative;display:block;width:100%;min-height:92px;padding:.95rem 0 1rem;border:0;background:none;color:var(--on-stage-muted);text-align:left;cursor:pointer}
+.hydraulic-trace__steps button::before {content:"";position:absolute;inset:-1px 0 auto;height:1px;background:var(--ice);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-emphasized)}
+.hydraulic-trace__steps strong {display:block;font:430 var(--step-3)/1.2 var(--font-serif);letter-spacing:-.015em}
+.hydraulic-trace__steps span {display:block;max-width:44ch;margin-top:.3rem;font:400 var(--step-0)/1.5 var(--font-sans)}
+.hydraulic-trace__steps li[data-active] button::before {transform:none}
+.hydraulic-trace__steps li[data-active] strong {color:var(--on-stage)}
+@media(hover:hover) {.hydraulic-trace__steps button:hover strong {color:var(--ice)}}
+
+.aquifer-plot {position:sticky;top:calc(var(--header-h) + 1.25rem);grid-column:2;grid-row:1/3;margin:0;padding:1.1rem 1.5rem 1.25rem;background:var(--page);color:var(--text)}
+#main-content .aquifer-plot .plot-caption {display:flex;justify-content:space-between;gap:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule);font:500 var(--step-0)/1.5 var(--font-sans);letter-spacing:0;text-transform:none;color:var(--text)}
+#main-content .plot-caption span {font:inherit;letter-spacing:0;text-transform:none}
+#main-content .plot-caption span+span {font-weight:400;font-size:var(--step--1);color:var(--text-muted)}
+.aquifer-plot svg {display:block;width:100%;height:auto;margin-top:.75rem;overflow:visible}
+.aquifer-plot text {fill:var(--text-muted);font:400 13px var(--font-sans)}
+.aquifer-plot :is(.plot-frame,.plot-step,.plot-flow,.plot-model,.plot-lag,.plot-scan,.mini-head,.mini-well) {fill:none;stroke:var(--text)}
+.plot-frame {stroke-width:1}
+.aquifer-plot .plot-step {stroke:var(--rule-strong);stroke-dasharray:2 4}
+.aquifer-plot .plot-flow {stroke:var(--action-ink);stroke-width:2.5}
+.aquifer-plot .plot-model {stroke:var(--text-muted);stroke-width:1.75;stroke-dasharray:6 4}
+.aquifer-plot .plot-lag {stroke:var(--palette-warm);stroke-width:2.25}
+.aquifer-plot .plot-label--lag {fill:var(--palette-warm)}
+.aquifer-plot .plot-band {fill:var(--palette-warm);opacity:.16}
+.aquifer-plot .plot-layer circle {fill:var(--page);stroke:var(--action-ink);stroke-width:1.6}
+/* Later steps are faintly in place, so the panels are never empty. */
+.aquifer-plot[data-stage] .plot-layer:not([data-visible]) {opacity:.16}
+.aquifer-plot[data-stage] .plot-layer:not([data-visible]) text {opacity:0}
+.aquifer-plot[data-stage="0"] .plot-layer:nth-of-type(1),.aquifer-plot[data-stage="1"] .plot-layer:nth-of-type(2),.aquifer-plot[data-stage="2"] .plot-layer:nth-of-type(3),.aquifer-plot[data-stage="3"] .plot-layer:nth-of-type(4) {clip-path:inset(-20px var(--reveal,0%) -20px 0)}
+/* A brief mark at the step, gone once the figure settles. */
+.plot-focus {opacity:var(--glint,0)}
+.plot-focus circle {fill:var(--palette-warm);stroke:none}
+.plot-focus .plot-shock {fill:none;stroke:var(--palette-water-mid)}
+.aquifer-plot .plot-scan {stroke:var(--palette-water-mid);opacity:0}
+.aquifer-plot .aquifer-section {padding-top:.75rem;border-top:1px solid var(--rule)}
+.mini-bed {fill:var(--rule)}
+.mini-seam {fill:var(--rule-strong)}
+.aquifer-plot .mini-head {stroke:var(--action-ink);stroke-width:1.75}
+.aquifer-plot .mini-well {fill:var(--page);stroke-width:1.25}
+
+@media(min-width:861px) and (max-height:820px) {.aquifer-section {display:none!important}}
+@media(max-width:860px) {
+  .hydraulic-trace {grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .aquifer-plot {grid-column:1;grid-row:2;top:var(--header-h);z-index:1;margin:1.5rem calc(-1 * var(--gutter)) 0;padding:.75rem var(--gutter) .9rem}
+  .hydraulic-trace__steps {margin-top:.5rem}
+  .hydraulic-trace__steps li:first-child {border-top:0}
+  .aquifer-plot .aquifer-section {display:none}
+}
+@media(max-width:640px) {.aquifer-plot text {font-size:19px}}
+@media(prefers-reduced-motion:reduce) {
+  .plot-scan,.plot-focus {display:none}
+  .hydraulic-trace__steps button::before {transition:none}
+}

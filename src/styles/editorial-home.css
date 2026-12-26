@@ -16,14 +16,14 @@
 .research-home h3 { font-size: clamp(1.65rem, 2.8vw, 2.65rem); }
 .research-home p { max-width: 68ch; }
 .research-home a { text-underline-offset: .24em; }
-.research-home :is(.home-kicker, .research-hero__kicker, .research-hero__note, figcaption, .featured-film__meta, .rereview-feature__kicker, .home-program__number, .home-note-list time, .hydraulic-trace__heading > p, .hydraulic-trace__steps span) {
+.research-home :is(.home-kicker,.research-hero__kicker,.research-hero__note,figcaption,.featured-film__meta,.rereview-feature__kicker,.home-program__number,.home-note-list time) {
   font-family: var(--font-mono);
   font-size: .72rem;
   font-weight: 400;
   letter-spacing: .075em;
   text-transform: uppercase;
 }
-.research-home :is(.home-kicker, .research-hero__kicker, .hydraulic-trace__heading > p) { color: var(--action-ink); }
+.research-home :is(.home-kicker,.research-hero__kicker) { color: var(--action-ink); }
 .research-home .research-hero {
   position: relative;
   isolation: isolate;
@@ -51,26 +51,6 @@
 .research-home :is(.research-hero__button--solid,.home-button--dark) { background: var(--action-ink); color: var(--surface-strong); }
 .research-home :is(.research-hero__button,.home-button):hover { text-decoration: underline; }
 .research-home .research-hero__note { color: var(--text-muted); }
-.research-home .hydraulic-trace-band { background: var(--page-depth); border-block: 1px solid var(--rule); padding-block: clamp(3rem, 7vw, 6rem); }
-.research-home .hydraulic-trace__heading h2 { margin-top: .65rem; max-width: 20ch; }
-.research-home .hydraulic-trace { display: grid; grid-template-columns: .73fr 1.27fr; align-items: start; gap: 3rem; margin-top: 2.25rem; }
-.research-home .hydraulic-trace__steps { list-style: none; margin: 0; padding: 0; }
-.research-home .hydraulic-trace__steps li { display: flex; align-items: center; gap: 1.25rem; min-height: clamp(5.5rem, 18vh, 10rem); border-top: 1px solid var(--rule); color: var(--text-muted); }
-.research-home .hydraulic-trace__steps li[data-active] { color: var(--action-ink); border-color: var(--action-ink); }
-.research-home .hydraulic-trace__steps [aria-pressed="true"] span { border-bottom: 2px solid currentColor; }
-.research-home .hydraulic-trace__steps strong { font: 400 clamp(1.5rem, 3vw, 2.8rem)/1 var(--font-serif); }
-.research-home .aquifer-plot { position: sticky; top: 20vh; margin: 0; padding: 1rem; background: var(--page); border: 1px solid var(--rule); }
-.research-home .aquifer-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
-.research-home .aquifer-plot text { fill: var(--text-muted); font: 13px var(--font-mono); }
-.research-home :is(.plot-frame,.plot-tick,.plot-grid,.plot-flow,.plot-model,.plot-lag) { fill: none; stroke: var(--action-ink); }
-.research-home .plot-grid { opacity: .13; }
-.research-home .plot-flow { stroke-width: 2.5; }
-.research-home .plot-model { stroke-dasharray: 5 4; stroke-width: 1.5; }
-.research-home .plot-lag { stroke: var(--palette-warm); stroke-width: 2; }
-.research-home .plot-band { fill: var(--palette-warm); opacity: .17; }
-.research-home .aquifer-plot circle { fill: var(--page); stroke: var(--action-ink); stroke-width: 1.5; }
-.research-home .plot-layer { clip-path: inset(0); transition: opacity .5s var(--ease), clip-path .65s var(--ease); }
-.research-home .aquifer-plot[data-stage] .plot-layer:not([data-visible]) { opacity: 0; clip-path: inset(0 100% 0 0); }
 
 .research-home .home-cinema { background: var(--stage); color: var(--on-stage); padding-block: var(--editorial-section); }
 .research-home :is(.research-hero, .home-cinema, .home-collaborate, .cinema-dialog) { --editorial-focus: var(--on-stage); }
@@ -158,9 +138,6 @@
   .research-home .research-hero__media { grid-row: 2; grid-column: 1; }
   .research-home .research-hero__actions { margin-block: 1.25rem .85rem; }
   .research-home .research-hero h1 { font-size: clamp(2.85rem, 11.65vw, 4.8rem); }
-  .research-home .hydraulic-trace { gap: .8rem; grid-template-columns: 1fr; grid-template-rows: auto; }
-  .research-home .aquifer-plot { grid-row: 1; top: 0; z-index: 1; padding: .35rem; }
-  .research-home .hydraulic-trace__steps li { min-height: 5.8rem; }
   .research-home .featured-films__heading,
   .research-home .featured-film--lead,
   .research-home .featured-films__grid,
@@ -182,8 +159,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .research-home *, .research-home *::after, .research-home *::before { scroll-behavior: auto !important; transition: none !important; }
-  .research-home .aquifer-plot { position: static; }
-  .research-home .aquifer-plot[data-stage] .plot-layer:not([data-visible]) { opacity: 1; clip-path: none; }
 }
 
 /* Mineral specimen stage */
@@ -224,20 +199,6 @@
 .research-home .team-photo:hover img {transform:scale(1.022);}
 
 /* Interactive instrument */
-.research-home .hydraulic-trace__steps li {padding:0; min-height:0;}
-.hydraulic-trace__steps button {cursor:pointer;text-align:left;display:flex;align-items:center;gap:1.25rem;color:inherit;width:100%;min-height:clamp(5.5rem,16vh,9rem);padding:.65rem .15rem;background:none;border:0;}
-.hydraulic-trace__steps button:hover {color:var(--action-ink);}
-.research-home .aquifer-plot {padding:1.1rem clamp(.5rem,1.8vw,1.6rem);background:var(--surface);border:1px solid var(--rule-strong);border-top:3px solid var(--action-ink);}
-.plot-caption {display:flex;justify-content:space-between;padding:0 .45rem .6rem;color:var(--text-muted);font:11px var(--font-mono);letter-spacing:.075em;text-transform:uppercase;border-bottom:1px solid var(--rule);}
-.aquifer-plot .plot-layer {transition:none;}
-.aquifer-plot[data-stage="0"] .plot-layer:nth-of-type(1),.aquifer-plot[data-stage="1"] .plot-layer:nth-of-type(2),.aquifer-plot[data-stage="2"] .plot-layer:nth-of-type(3),.aquifer-plot[data-stage="3"] .plot-layer:nth-of-type(4) {clip-path:inset(0 var(--reveal,0%) 0 0);}
-.research-home .plot-focus circle:first-child {stroke:var(--palette-water-mid);fill:color-mix(in srgb,var(--palette-water-mid) 20%,transparent);stroke-width:1;}
-.research-home .plot-focus circle:last-child {fill:var(--palette-warm);stroke:var(--surface-strong);}
-.plot-scan {stroke:var(--palette-water-mid);stroke-width:1;opacity:0;}
-.aquifer-plot .plot-caption {border-bottom-color:color-mix(in srgb,var(--rule), var(--palette-water-mid) calc(var(--glint,0) * 100%));}
-.mini-bed {fill:var(--rule);}.mini-seam {fill:var(--rule-strong);}.mini-head {stroke:var(--action-ink);stroke-width:1.7;fill:none;}
-.mini-well {stroke:var(--action-ink);fill:var(--surface-muted);stroke-width:1.5;}
-.research-home .aquifer-section {border-top:1px solid var(--rule);margin-top:.4rem;}
 /* Nine film triggers share a single, focus-contained player. */
 .research-home .cinema-tile {position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;aspect-ratio:16/9;
   border:1px solid var(--stage-edge);background:var(--stage-raised);transform:perspective(900px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
@@ -267,11 +228,9 @@
   .research-home .research-hero h1 {font-size:clamp(2.95rem,12vw,4.8rem);}
   .research-home .specimen {max-width:580px;justify-self:center;}
   .specimen__pulse {right:0;bottom:.3rem;}
-  .hydraulic-trace__steps button {min-height:5.3rem;}
 }
 @media (prefers-reduced-motion:reduce) {
   .research-home :is(.cinema-tile,.research-hero__button,.team-photo img),.research-home .cinema-tile img {transform:none!important;scale:1!important;}
-  .plot-scan {display:none;}
 }
 .research-home .research-hero__copy {display:block;}
 .research-home .research-hero__copy .research-hero__kicker {color:var(--on-stage-accent);}

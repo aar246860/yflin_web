@@ -146,9 +146,11 @@ const films = [
     </div>
   </div>
 
-  <div class="aw-shell">
+  <details class="aw-more">
+    <summary>{t.schools}</summary>
+    <div class="aw-shell">
     <div class="aw-heading">
-      <h3>{t.schools}</h3>
+      <h3 class="visually-hidden">{t.schools}</h3>
       <p>{t.schoolsLede}</p>
     </div>
     <div class="aw-bento">
@@ -172,7 +174,8 @@ const films = [
         <div><dt>{label}</dt><dd class="aw-facts__value">{value}</dd><dd>{detail}</dd></div>
       ))}
     </dl>
-  </div>
+    </div>
+  </details>
 
   <dialog class="aw-cinema" aria-label={t.dialog} data-aw-cinema data-lenis-prevent>
     <div class="aw-cinema__bar">

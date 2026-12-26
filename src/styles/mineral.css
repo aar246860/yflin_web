@@ -39,13 +39,11 @@ html:root {
 }
 :root body p {text-wrap:pretty}
 .effect-frame {position:relative}
-@keyframes drift-out {to {opacity:0;transform:translateX(calc(-1 * var(--travel, 16px)))}}
-@keyframes drift-in {from {opacity:.4;transform:translateX(var(--travel,16px))} to {opacity:1;transform:none}}
+/* Pages change in one cut. The header keeps its place on a solid ground, so nothing shows through it. */
+::view-transition-old(*) {display:none}
+::view-transition-new(*),::view-transition-group(*) {animation:none}
+::view-transition-group(lab-nav) {background:var(--stage)}
 @media(prefers-reduced-motion:no-preference) {
-  html[data-astro-transition="back"] {--travel:-16px}
-  html::view-transition-old(root) {animation:drift-out .14s var(--ease-exit) both}
-  html::view-transition-new(root) {animation:drift-in .36s var(--ease) both}
-  html::view-transition-group(lab-nav) {animation-duration:.2s}
   dialog[open].cinema-dialog {animation:instrument-open .34s cubic-bezier(.18,.96,.3,1.08)}
   dialog[open].reader::backdrop {animation:reader-shade .24s var(--ease)}
   @keyframes reader-shade {from {background:rgb(4 16 23 / .62)} to {background:rgb(4 16 23 / .86)}}

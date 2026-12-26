@@ -1,11 +1,11 @@
 ---
 const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/media/mineral/";
 const films=[
-  ["well","Well hydraulics","Pumping lowers head around a screened well."],
-  ["lag","Lagging theory","A pressure wave reaches coarse and fine pores at different phases."],
-  ["energy","Subsurface energy","A copper loop exchanges heat with water in fractured rock."],
-  ["coast","Coastal groundwater","A refracting interface separates fresh water from denser saline water."],
-  ["data","Data and AI","Optical probes sample a changing field of hydraulic head."],
+  ["well","Pumping well","Pumping lowers head around a screened well."],
+  ["lag","Coarse and fine pores","A pressure wave reaches coarse and fine pores at different phases."],
+  ["energy","Ground heat loop","A copper loop exchanges heat with water in fractured rock."],
+  ["coast","Coastal interface","A refracting interface separates fresh water from denser saline water."],
+  ["data","Head sensors","Optical probes sample a changing field of hydraulic head."],
 ];
 ---
 <section class="mineral" aria-label="Conceptual 3D visualization">
@@ -14,7 +14,7 @@ const films=[
   {films.map(([file,name,caption],i)=>
     <button type="button" data-film={file} data-caption={caption} aria-pressed={i===0?"true":"false"} aria-label={name+". "+caption}>
       <video poster={base+file+".webp"} data-src={base+file+".webm"} data-mp4={base+file+".mp4"} width="960" height="600" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-      <span><small>0{i+1}</small>{name}</span>
+      <span>{name}</span>
     </button>)}
   </div>
   <p class="mineral-caption">{films[0][2]}</p>

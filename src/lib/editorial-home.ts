@@ -28,10 +28,10 @@ function mountStudy(
   let handover = 0,
     switchTime = -Infinity;
   const targets = [
-    [190, 57],
-    [272, 181],
-    [368, 226],
-    [475, 254],
+    [130, 46],
+    [232, 199.9],
+    [304, 227.5],
+    [446, 257.6],
   ];
   let plotVisible = false;
   let active = -1,
@@ -51,8 +51,6 @@ function mountStudy(
         .setAttribute("aria-pressed", String(i === index));
     });
     figure.dataset.stage = String(index);
-    figure.querySelector("[data-step-index]")!.textContent =
-      "0" + (index + 1) + " / 04";
     figure.querySelector("[data-step-name]")!.textContent =
       steps[index].querySelector("strong")!.textContent;
     cancelAnimationFrame(frame);
@@ -73,7 +71,7 @@ function mountStudy(
       );
       crossSection.setAttribute(
         "d",
-        `M60 13C246 13 259 13 295 ${13 + depth}C331 13 344 13 530 13`,
+        `M20 31C246 31 259 31 295 ${31 + depth}C331 31 344 31 540 31`,
       );
       ring(shock, staticPose ? -1 : elapsed - 48, 8);
       if (ms >= 48) {
@@ -97,7 +95,7 @@ function mountStudy(
       );
       scan.setAttribute(
         "transform",
-        `translate(${468 * snap((ms - 48) / 270)} 0)`,
+        `translate(${519 * snap((ms - 48) / 270)} 0)`,
       );
       scan.style.opacity = String(
         staticPose ? 0 : 1 - snap(Math.max(0, ms - 48) / 270),
@@ -330,29 +328,6 @@ export function mountEditorialHome() {
   mountStudy(root, reduced, signal);
   mountCinema(root, signal);
   mountTactileUI(root, reduced, signal);
-  const exchange = root.querySelector<HTMLElement>("[data-exchange]")!;
-  let gallery: AbortController | undefined,
-    near = false;
-  const syncExchange = () => {
-    if (reduced.matches||paused) {
-      gallery?.abort();
-      gallery = undefined;
-      return;
-    }
-    if (!near || gallery) return;
-    const job = new AbortController();
-    gallery = job;
-    void import("./pr30/campus-exchange.js")
-      .then(({ mountExchange }) => {
-        if (!job.signal.aborted) return mountExchange(exchange, job.signal);
-      })
-      .catch(() => job.abort());
-  };
-  const exchangeObserver = new IntersectionObserver(([entry]) => {
-    near = entry.isIntersecting;
-    syncExchange();
-  });
-  exchangeObserver.observe(exchange);
   for(const button of toggles){
     button.hidden=false;
     button.addEventListener("click",()=>{
@@ -362,15 +337,13 @@ export function mountEditorialHome() {
         el.toggleAttribute("data-stopped",paused);
       }
       if(paused)leaveModel();
-      syncVisibility();syncExchange();
+      syncVisibility();
     },{signal});
   }
-  reduced.addEventListener("change", syncExchange, { signal });
   dispose = () => {
     observer.disconnect();
-    exchangeObserver.disconnect();cards.disconnect();modals.disconnect();
+    cards.disconnect();modals.disconnect();
     for(const card of films)reset(card.querySelector("video")!);
-    gallery?.abort();
     intro.pause();
     intro.removeAttribute("src");
     intro.load();

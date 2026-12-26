@@ -1,24 +1,19 @@
 ---
+import { facultyUrl, orcidUrl } from "../../lib/seo";
+import { drawdownFigure } from "../../lib/drawdown-figure";
+const figure = drawdownFigure();
+const steps = [
+  ["Pumping schedule", "The pumping rate steps up and then stays constant."],
+  ["Drawdown", "The water level in an observation well falls, quickly at first and then slowly."],
+  ["Aquifer model", "Each model predicts its own drawdown curve for the same pumping."],
+  ["Parameter estimation", "The data limit the parameters to a range, not to a single value."],
+];
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <div class="home-hero-system">
 <section class="research-hero film-stage" aria-labelledby="home-title">
-  <figure class="research-hero__media specimen" data-diorama>
-    <img class="specimen__still" src={withBase("/media/mineral/aquifer.webp")} width="1440" height="900" fetchpriority="high" alt="A stainless steel well screen extends through the rippling water surface into fractured rock. Copper heat exchanger pipes are visible behind it." />
-    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
-      poster={withBase("/media/mineral/aquifer.webp")} data-src={withBase("/media/mineral/aquifer.webm")} data-mp4={withBase("/media/mineral/aquifer.mp4")}></video>
-    <canvas aria-hidden="true"></canvas>
-    <figcaption class="specimen-key">
-      <span>Conceptual 3D visualization</span>
-    </figcaption>
-    <div class="film-controls">
-    <button class="specimen__pulse" type="button"><i aria-hidden="true"></i>Pulse pumping</button>
-    <button type="button" class="film-back" hidden>Return to film</button>
-    <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
-    </div>
-  </figure>
 
   <div class="home-shell research-hero__content">
     <div class="research-hero__copy">
@@ -34,52 +29,77 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         <a class="research-hero__button research-hero__button--line" href={withBase("/publications/")}>
           Publications
         </a>
-        <a class="hero-more" href={withBase("/collaborate/")}>Discuss a collaboration</a>
       </div>
+      <p class="hero-profiles">
+        <a href={withBase("/about/")}>About Ying-Fan Lin</a>
+        <a href={facultyUrl}>Faculty profile</a>
+        <a href={orcidUrl}>ORCID</a>
+        <a href="https://scholar.google.com/citations?user=PW0RFf0AAAAJ&hl=en&oi=ao">Google Scholar</a>
+        <a href="mailto:yflin1110@cycu.edu.tw">Email</a>
+      </p>
     </div>
 
   </div>
+  <figure class="research-hero__media specimen" data-diorama>
+    <img class="specimen__still" src={withBase("/media/mineral/aquifer.webp")} width="1440" height="900" fetchpriority="high" alt="A stainless steel well screen extends through the rippling water surface into fractured rock. Copper heat exchanger pipes are visible behind it." />
+    <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
+      poster={withBase("/media/mineral/aquifer.webp")} data-src={withBase("/media/mineral/aquifer.webm")} data-mp4={withBase("/media/mineral/aquifer.mp4")}></video>
+    <canvas aria-hidden="true"></canvas>
+    <figcaption class="specimen-key">
+      <span>Conceptual 3D visualization</span>
+    </figcaption>
+    <div class="film-controls">
+    <button class="specimen__pulse" type="button">3D pumping model</button>
+    <button type="button" class="film-back" hidden>Return to film</button>
+    <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
+    </div>
+  </figure>
   <a class="scroll-index" href="#pump-response">Scroll to explore <svg width="16" height="21" viewBox="0 0 16 21" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6"/></svg></a>
 </section>
 
 <section id="pump-response" class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
   <div class="home-shell hydraulic-trace-band__inner">
-    <div class="hydraulic-trace__heading">
-      <p>Aquifer response</p>
-      <h2 id="hydraulic-trace-title">Drawdown after a change in pumping rate</h2>
-    </div>
     <div class="hydraulic-trace" data-aquifer-study>
+      <div class="hydraulic-trace__heading">
+        <h2 id="hydraulic-trace-title">Drawdown after a change in pumping rate</h2>
+      </div>
       <ol class="hydraulic-trace__steps">
-        {["Pumping schedule", "Drawdown", "Aquifer model", "Parameter estimation"].map((step, index) => (
-          <li data-aquifer-step><button type="button" aria-controls="aquifer-display"><span>0{index + 1}</span><strong>{step}</strong></button></li>
+        {steps.map(([name, text]) => (
+          <li data-aquifer-step><button type="button" aria-controls="aquifer-display"><strong>{name}</strong><span>{text}</span></button></li>
         ))}
       </ol>
       <figure class="aquifer-plot" id="aquifer-display">
-        <div class="plot-caption" aria-hidden="true"><span data-step-index>01 / 04</span><span data-step-name>Pumping schedule</span></div>
-        <svg viewBox="0 0 560 320" role="img" aria-labelledby="trace-svg-title trace-svg-description">
-          <title id="trace-svg-title">Conceptual pumping and drawdown time series</title>
-          <desc id="trace-svg-description">Schematic diagram of pumping rate and drawdown as functions of time.</desc>
-          {[104, 155, 206, 257].map((y) => <path class="plot-grid" d={`M60 ${y}H530`} />)}
-          <rect class="plot-frame" x="60" y="27" width="470" height="255" />
-          {[107, 154, 201, 248, 295, 342, 389, 436, 483].map((x) => <path class="plot-tick" d={`M${x} 27v8M${x} 282v-8`} />)}
-          {[78, 129, 180, 231].map((y) => <path class="plot-tick" d={`M60 ${y}h8M530 ${y}h-8`} />)}
-          <text x="16" y="81">Q(t)</text><text x="16" y="182">s(t)</text>
-          <g class="plot-layer" data-plot-layer><path class="plot-flow" d="M68 105H190V57H522" /></g>
+        <figcaption class="plot-caption"><span data-step-name>Pumping schedule</span><span>Schematic, not field data</span></figcaption>
+        <svg viewBox="0 0 560 330" role="img" aria-labelledby="trace-svg-title trace-svg-description">
+          <title id="trace-svg-title">Pumping rate and drawdown against time</title>
+          <desc id="trace-svg-description">The upper panel shows a step increase in pumping rate. The lower panel shows observations, a classical model, a lagging model and an estimated range of drawdown.</desc>
+          <path class="plot-frame" d="M20 22V104H540M20 134V300H540" />
+          <path class="plot-step" d={`M${figure.start} 22V104M${figure.start} 134V300`} />
+          <text x="20" y="14">Pumping rate, Q</text>
+          <text x="20" y="126">Drawdown, s</text>
+          <text x="540" y="321" text-anchor="end">Time</text>
+          <g class="plot-layer" data-plot-layer><path class="plot-flow" d={`M20 84H${figure.start}V46H540`} /></g>
           <g class="plot-layer" data-plot-layer>
-            {[[82,146],[138,146],[198,148],[234,159],[272,181],[315,204],[364,224],[415,237],[475,246],[518,252]].map(([x,y]) => <circle cx={x} cy={y} r="4" />)}
+            {figure.points.map(([x, y]) => <circle cx={x} cy={y} r="4" />)}
+            <text x="536" y={figure.labels.observed} text-anchor="end">Observations</text>
           </g>
           <g class="plot-layer" data-plot-layer>
-            <path class="plot-model" d="M68 146H190C226 177 268 205 322 222S442 246 522 249" />
-            <path class="plot-lag" d="M68 146H185C226 146 244 167 267 179S352 233 522 252" />
+            <path class="plot-model" d={figure.classical} /><path class="plot-lag" d={figure.lagging} />
+            <text class="plot-label--model" x={figure.labels.classicalX} y={figure.labels.classical}>Classical model</text>
+            <text class="plot-label--lag" x={figure.labels.laggingX} y={figure.labels.lagging}>Lagging model</text>
           </g>
-          <g class="plot-layer" data-plot-layer><path class="plot-band" d="M190 147C227 142 261 161 286 173S382 223 522 230V266C391 266 325 237 281 204S221 161 190 147Z" /></g>
+          <g class="plot-layer" data-plot-layer>
+            <path class="plot-band" d={figure.band} />
+            <text x="536" y={figure.labels.band} text-anchor="end">Estimated range</text>
+          </g>
           <g class="plot-focus" aria-hidden="true"><circle class="plot-shock" fill="none" opacity="0" r="8"/><circle r="3" /></g>
-          <path class="plot-scan" d="M61 28v253" aria-hidden="true"/>
+          <path class="plot-scan" d="M21 22V300" aria-hidden="true"/>
         </svg>
-        <svg class="aquifer-section" viewBox="0 0 560 70" aria-hidden="true">
-          <path class="mini-bed" d="M60 26H530V57H60Z"/><path class="mini-seam" d="M60 45Q192 36 300 45T530 42V52Q413 57 300 50T60 53Z"/>
-          <path class="mini-head" d="M60 13C250 13 254 13 295 32C336 13 340 13 530 13"/>
-          <path class="mini-well" d="M292 4V48H298V4M290 4H300"/>
+        <svg class="aquifer-section" viewBox="0 0 560 84" role="img" aria-label="Section through the pumping well. The water level falls around it.">
+          <text x="20" y="14">Section through the pumping well</text>
+          <path class="mini-bed" d="M20 44H540V78H20Z"/><path class="mini-seam" d="M20 64Q192 55 300 64T540 61V71Q413 76 300 69T20 72Z"/>
+          <path class="mini-head" d="M20 31C250 31 254 31 295 50C336 31 340 31 540 31"/>
+          <path class="mini-well" d="M292 20V66H298V20M290 20H300"/>
         </svg>
       </figure>
     </div>

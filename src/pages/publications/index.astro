@@ -11,6 +11,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import publications from "../../data/publications.generated.json";
 import { publicationTally } from "../../data/publicationTally";
 import { publicationFeatures } from "../../data/publicationFeatures";
+import { topicKey, topicName, topicOrder } from "../../data/publicationTopics";
+import { splitAuthors } from "../../data/authorNames";
+import { readableTitle } from "../../lib/readable-title";
 import { studentPublicationIds } from "../../data/groupSite";
 import { getCompanionFilm, getPlainLanguage, getPublicationDateLabels, getPublicationFeature, getPublicationVenue, getVisualStatus } from "../../data/publicationPresentation";
 
@@ -24,34 +27,34 @@ const publicationMediaVersion = "20260721";
 const withMediaVersion = (path: string) => `${withBase(path)}?v=${publicationMediaVersion}`;
 const companionCount = allPublications.filter(pub => getCompanionFilm(pub)).length;
 const years = [...new Set(allPublications.map((pub) => pub.year))];
-const topicName = (topic: string) => topic === "data-ai" ? "Data and AI" : topic.replaceAll("-", " ");
-const topics = [...new Set(allPublications.map(pub => pub.primaryTheme))].sort();
+const topics = topicOrder.map((key) => [key, topicName(key), allPublications.filter((pub) => topicKey(pub.primaryTheme) === key).length] as [string, string, number]);
+const formerName = allPublications.filter((pub) => /Ye.Chen Lin/.test(pub.authors)).map((pub) => pub.year);
 const retrospectivePublicationId = "2016-07-41";
 ---
 
 <BaseLayout title="Publications by Research Concept" description="Publications by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer test interpretation, transformation uncertainty, and subsurface energy." current="publications" pageClass="publications-archive">
   <div data-publication-hub>
-    <header class="shell intro">
-      <div>
-        <h1>Publications</h1>
-      </div>
-      <nav aria-label="Publication sections">
-        <a href="#archive-title">Search all {allPublications.length} papers ↓</a>
-        <a href="#film-gallery">Interactive studies</a>
-        <a href="#representative-papers">Representative papers</a>
-        <a href="#rereview-title">Publication retrospective</a>
-      </nav>
-    </header>
-    <ResearchGlobe papers={allPublications} />
-    <section class="shell directory" aria-labelledby="archive-title">
-      <header class="directory__head">
-        <h2 id="archive-title">Publication index</h2>
+    <header class="intro">
+      <div class="shell intro__grid">
         <div>
+          <h1>Publications</h1>
           <p>As of {publicationTally.asOf}, Ying-Fan Lin reports {publicationTally.published} published papers and {publicationTally.accepted} additional papers accepted for publication.</p>
-          <p>{experiments.length+3} interactive studies · {companionCount} companion videos. Select Explore animation to open a model.</p>
+          <nav aria-label="Publication sections">
+            <a href="#representative-papers">Representative papers</a>
+            <a href="#film-gallery">Interactive studies</a>
+            <a href="#research-wall">Research globe</a>
+            <a href="#rereview-title">Retrospective</a>
+          </nav>
         </div>
-      </header>
-      <PublicationFilters {years} topics={topics.map((topic) => [topic, topicName(topic)])} total={allPublications.length} />
+        <a class="intro__globe" href="#research-wall" tabindex="-1" aria-hidden="true">
+          <img src={withBase("/media/research-globe.webp")} width="560" height="560" alt="" fetchpriority="high" />
+        </a>
+      </div>
+    </header>
+    <section class="shell directory" aria-labelledby="archive-title">
+      <h2 id="archive-title" class="sr-only">Publication index</h2>
+      <PublicationFilters {years} {topics} total={allPublications.length} />
+      <p class="legend"><b>Bold</b> marks Ying-Fan Lin. Papers from {Math.min(...formerName)} to {Math.max(...formerName)} appeared under the name Ye-Chen Lin. An asterisk marks a corresponding author.</p>
       <div data-publication-archive>
         {years.map((year) => (
           <section class="year" data-year-group aria-label={String(year)}>
@@ -66,37 +69,33 @@ const retrospectivePublicationId = "2016-07-41";
                 const dates = getPublicationDateLabels(pub);
                 return (
                   <article class="publication-record" id={pub.id === "tidal-tomography" ? pub.id : `publication-${pub.id}`}
-                    data-year={pub.year} data-topic={pub.primaryTheme}
+                    data-year={pub.year} data-topic={topicKey(pub.primaryTheme)}
                     data-featured={feature ? "" : undefined} data-video={companion ? "" : undefined}
-                    data-search={[pub.title.en, pub.authors, pub.venue, pub.year, pub.primaryTheme, ...pub.secondaryTags].join(" ")}>
+                    data-search={[readableTitle(pub.title.en), pub.authors, "Ying-Fan Lin 林穎凡", pub.venue, pub.year, topicName(pub.primaryTheme), ...pub.secondaryTags].join(" ")}>
+                    <h3><a href={details}>{readableTitle(pub.title.en)}</a></h3>
+                    <p class="topic">{topicName(pub.primaryTheme)}</p>
                     <div class="citation">
-                      <h3><a href={details}>{pub.title.en}</a></h3>
-                      <p class="authors">{pub.authors.split(/(Ying-Fan Lin)/).map((part) => part === "Ying-Fan Lin" ? <b>{part}</b> : part)}</p>
-                      <p class="venue">{getPublicationVenue(pub)}</p>
-                      <p class="record">
-                        <span>{pub.status === "accepted" ? "Accepted" : "Published"}</span>
-                        {dates.map((date) => <span>{date.label}: <time datetime={date.dateTime}>{date.value}</time></span>)}
-                        {isStudentInvolved(pub.id) && <span>Co-authored by graduate students</span>}
+                      <p class="authors">{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
+                      <p class="venue">
+                        <span>{getPublicationVenue(pub)}</span>
+                        {pub.status === "accepted" && <span>Accepted</span>}
+                        {dates.map((date) => <span>{date.label} <time datetime={date.dateTime}>{date.value}</time></span>)}
+                        {isStudentInvolved(pub.id) && <span>With graduate students</span>}
                       </p>
-                      {summary && <details><summary>In plain language</summary><p>{summary}</p></details>}
                     </div>
-                    <div class="actions">
-                      <p class="topic">{topicName(pub.primaryTheme)}</p>
-                      <div class="links">
-                        {pub.publicRecord && <a href={pub.publicRecord} rel="external">DOI</a>}
-                        {pub.id === "tidal-tomography" && <a href={pub.provenance.url} rel="external">Read the article</a>}
-                        {pub.id === "tidal-tomography" && <a href={withBase("/collaborate/")}>Discuss a similar dataset</a>}
-                        {(isPilot(pub.id)||lookup(pub.id)) && <a data-study-link={pub.id} href={(isPilot(pub.id)?"":details)+"#study-"+pub.id}>Explore animation</a>}
-                        {visual.film && <PublicationVideoLink src={withMediaVersion(visual.film.video)}
-                          title={pub.title.en} poster={withMediaVersion(visual.film.poster)}
-                          captions={visual.film.captions && withMediaVersion(visual.film.captions)}
-                          default={visual.film.id !== "2025-10-6"}>
-                          {isPilot(pub.id)||lookup(pub.id) ? "Original MP4" : companion ? "Play video" : "Play animation"}
-                        </PublicationVideoLink>}
-                        {feature && <a href={details}>Read the research note</a>}
-                        {pub.id === retrospectivePublicationId && <a href={withBase("/papers-re-reviewed/")}>Read the retrospective</a>}
-                        <BibTeX paper={pub} compact />
-                      </div>
+                    <div class="links">
+                      {pub.publicRecord && <a href={pub.publicRecord} rel="external">DOI</a>}
+                      <BibTeX paper={pub} compact />
+                      {pub.id === "tidal-tomography" && <a href={pub.provenance.url} rel="external">Read the article</a>}
+                      {(isPilot(pub.id)||lookup(pub.id)) && <a data-study-link={pub.id} href={(isPilot(pub.id)?"":details)+"#study-"+pub.id}>Interactive model</a>}
+                      {visual.film && <PublicationVideoLink src={withMediaVersion(visual.film.video)}
+                        title={pub.title.en} poster={withMediaVersion(visual.film.poster)}
+                        captions={visual.film.captions && withMediaVersion(visual.film.captions)}
+                        default={visual.film.id !== "2025-10-6"}>Video</PublicationVideoLink>}
+                      {feature && <a href={details}>Research note</a>}
+                      {pub.id === retrospectivePublicationId && <a href={withBase("/papers-re-reviewed/")}>Retrospective</a>}
+                      {pub.id === "tidal-tomography" && <a href={withBase("/collaborate/")}>Discuss a similar dataset</a>}
+                      {summary && <details><summary>In plain language</summary><p>{summary}</p></details>}
                     </div>
                   </article>
                 );
@@ -114,6 +113,11 @@ const retrospectivePublicationId = "2016-07-41";
         </div>
       </div>
     </section>
+    <div class="globe-head"><div class="shell">
+      <h2 id="globe-title">Research globe</h2>
+      <p>The same {allPublications.length} papers, arranged by their figures. Drag the globe, or choose a topic to highlight it.</p>
+    </div></div>
+    <ResearchGlobe papers={allPublications} />
     <PublicationGallery papers={allPublications} />
     <VideoDialog />
   </div>
@@ -237,59 +241,67 @@ const retrospectivePublicationId = "2016-07-41";
   .publications-rereview__episode:hover span,
   .publications-rereview__episode:focus-visible span { color: var(--signal-measured-strong); }
 
-  .intro, nav, .links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.25rem; }
-  .intro { padding-block: 1.2rem 1rem; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--rule); }
   h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
-  h1 { font-size: clamp(2.6rem, 4vw, 4.2rem); margin: .35rem 0 0; }
-  h2 { font-size: clamp(2rem, 3.4vw, 3rem); scroll-margin-top: var(--sticky-header-anchor-offset); }
-  nav a, .citation summary, .actions :global(a) { color: var(--action-ink); font: 600 .88rem/1.55 var(--font-sans); text-decoration: underline; text-underline-offset: .21em; cursor: pointer; }
-  .directory { padding-block: clamp(3rem, 5vw, 4.75rem) 1rem; }
-  .directory__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem var(--grid-gap); align-items: end; }
-  .directory__head p { max-width: 64ch; }
-  .directory__head p + p { margin-top: .35rem; }
+  h2 { font-size: var(--step-5); scroll-margin-top: var(--sticky-header-anchor-offset); }
+  .intro { color: var(--on-stage); background: radial-gradient(ellipse 60% 130% at 82% 60%, #14303e, transparent 70%), var(--stage); overflow: clip; }
+  .intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--grid-gap); align-items: center; }
+  .intro__grid > div { padding-block: 2.75rem 2.25rem; }
+  .intro h1 { font-weight: 430; font-size: var(--step-6); line-height: 1; letter-spacing: -.034em; }
+  .intro p { max-width: 56ch; margin-top: 1rem; color: var(--on-stage-muted); font-size: var(--step-1); line-height: 1.6; }
+  .intro nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: .75rem; }
+  .intro nav a { display: flex; align-items: center; min-height: 44px; color: var(--ice); font: 500 var(--step-0)/1.4 var(--font-sans); text-decoration: underline; text-decoration-color: var(--stage-edge); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+  .intro__globe { align-self: end; width: 230px; margin: 1.5rem 3.5rem -4.25rem 0; border-radius: 50%; }
+  .intro__globe img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease-emphasized); }
+  .directory { padding-block: 1.25rem clamp(3.5rem, 6vw, 5.5rem); }
+  .legend { max-width: none; margin: 0; padding-block: .75rem .85rem; font: 400 var(--step--1)/1.55 var(--font-sans); color: var(--text-muted); border-bottom: 1px solid var(--rule); }
+  .legend b { font-weight: 600; color: var(--text); }
   .year { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--grid-gap); }
   .year[hidden], .publication-record[hidden] { display: none; }
   .year + .year { border-top: 1px solid var(--rule-strong); }
-  .year__mark { position: sticky; top: calc(var(--header-h) + var(--bar-h, 5rem) + 1.15rem); align-self: start; margin: 1.35rem 0; font: 430 2rem/1 var(--font-serif); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--text); }
-  .publication-record { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 1.5rem 1.6rem; scroll-margin-top: calc(var(--header-h) + var(--bar-h, 5rem) + .5rem); }
+  .year__mark { position: sticky; top: calc(var(--header-h) + var(--bar-h, 5rem) + .85rem); align-self: start; margin: 1.1rem 0; font: 430 var(--step-4)/1 var(--font-serif); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--text); }
+  .publication-record { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem; column-gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 1.15rem .7rem; scroll-margin-top: calc(var(--header-h) + var(--bar-h, 5rem) + .5rem); }
   .publication-record + .publication-record { border-top: var(--rule-hair); }
-  .citation, .actions { min-width: 0; overflow-wrap: anywhere; }
-  .directory h3 { font-size: 1.36rem; line-height: 1.22; letter-spacing: -.014em; text-wrap: pretty; }
-  .directory h3 a { font: 480 1.36rem/1.22 var(--font-serif); letter-spacing: inherit; color: var(--text); text-decoration: none; }
-  .citation p { font: 400 .95rem/1.55 var(--font-sans); color: var(--text-muted); }
-  .citation .authors { margin-top: .55rem; }
+  .publication-record > * { min-width: 0; overflow-wrap: anywhere; }
+  .directory h3, .directory h3 a { font: 480 var(--step-3)/1.24 var(--font-serif); letter-spacing: -.014em; text-wrap: pretty; color: var(--text); text-decoration: none; }
+  .citation, .links { grid-column: 1; }
+  .citation p { max-width: 78ch; font: 400 var(--step-0)/1.55 var(--font-sans); color: var(--text-muted); }
+  .citation .authors { margin-top: .4rem; }
   .authors b { font-weight: 600; color: var(--text); }
-  .citation .venue { color: var(--text); }
-  .citation .record { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .2rem; font-size: .85rem; }
-  .record time { font: inherit !important; letter-spacing: 0 !important; }
-  .citation details { margin-top: .35rem; }
-  .citation summary { width: fit-content; min-height: 32px; padding-block: .3rem; font-size: .88rem; font-weight: 500; }
-  .citation details p { max-width: 64ch; padding: .1rem 0 .5rem; }
-  .topic { font: 400 .85rem/1.55 var(--font-sans); color: var(--text-muted); }
-  .topic::first-letter { text-transform: uppercase; }
-  .links { display: grid; justify-items: start; gap: 0; margin-top: .25rem; }
-  .links :global(> a), .links :global(bibtex-citation button:not([hidden])) { display: flex; align-items: center; min-width: 0; min-height: 28px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--action-ink); font: 500 .9rem/1.4 var(--font-sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .21em; }
-  .links :global(bibtex-citation button:is(:hover, :focus-visible)) { background: none; color: var(--action-hover); }
-  .actions:has(:global(details[open])) { grid-column: 1 / -1; }
+  .venue { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+  .venue span:first-child { color: var(--text); }
+  .venue time { font: inherit !important; letter-spacing: 0 !important; color: inherit; }
+  .topic { padding-top: .3rem; font: 400 var(--step--1)/1.5 var(--font-sans); color: var(--text-muted); }
+  .links { display: flex; flex-wrap: wrap; align-items: start; gap: 0 1.35rem; }
+  .links :global(> a), .links summary, .links :global(bibtex-citation button:not([hidden])) { display: flex; align-items: center; min-width: 0; min-height: 36px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--action-ink); font: 500 var(--step-0)/1.4 var(--font-sans); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-strong); text-underline-offset: .24em; cursor: pointer; }
+  .links summary { list-style: none; }
+  .links summary::-webkit-details-marker { display: none; }
+  .links summary::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 .5rem; border: solid currentColor; border-width: 0 1.4px 1.4px 0; rotate: 45deg; transition: rotate .2s var(--ease-standard), margin .2s var(--ease-standard); }
+  .links details[open] summary::after { rotate: 225deg; margin-top: 3px; }
+  .links details[open] { flex: 1 0 100%; }
+  .links details p { max-width: 68ch; padding-bottom: .6rem; font: 400 var(--step-1)/1.6 var(--font-sans); color: var(--text); }
+  .globe-head { display: flow-root; padding-top: var(--editorial-section); color: var(--on-stage); background: var(--stage); }
+  .globe-head p { max-width: 60ch; margin-block: .75rem 1.75rem; color: var(--on-stage-muted); }
   .no-match { max-width: 46rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
   .no-match h3 { font-size: 1.85rem; }
   .no-match p { margin-top: .75rem; }
   .no-match div { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
   :is(a,summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  @media (hover: hover) { .directory h3 a:hover { color: var(--action-ink); text-decoration: underline; text-decoration-thickness: 1px; } }
+  @media (hover: hover) {
+    .directory h3 a:hover { color: var(--action-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .links :global(> a:hover), .links summary:hover, .links :global(bibtex-citation button:hover) { background: none; color: var(--action-hover); text-decoration-color: currentColor; }
+    .intro nav a:hover { text-decoration-color: currentColor; }
+    .intro__globe:hover img { transform: scale(1.03); }
+  }
   @media (max-width: 860px) {
-    .directory__head, .year, .publication-record { grid-template-columns: minmax(0, 1fr); }
-    .year__mark { position: static; margin: 1.5rem 0 .35rem; }
-    .publication-record { row-gap: .5rem; padding-block: 1.15rem 1.25rem; }
+    .year, .publication-record { grid-template-columns: minmax(0, 1fr); }
+    .year__mark { position: static; margin: 1.35rem 0 .1rem; }
     .topic { display: none; }
-    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin: 0; }
-    .links :global(> a), .links :global(bibtex-citation button:not([hidden])), .citation summary { min-height: 44px; }
-    .actions:has(:global(details[open])) { grid-column: auto; }
+    .links :global(> a), .links summary, .links :global(bibtex-citation button:not([hidden])) { min-height: 44px; }
   }
   @media (max-width: 680px) {
-    .intro { padding-block: .8rem; gap:.4rem; }
-    .intro nav { gap:.3rem .9rem; }
-    .intro nav a { font-size:.78rem; }
+    .intro__grid { grid-template-columns: minmax(0, 1fr); }
+    .intro__grid > div { padding-block: 1.75rem 1rem; }
+    .intro__globe { display: none; }
     .publications-rereview { grid-template-columns: 1fr; }
     .publications-rereview__episode { justify-self: center; width: min(72vw, 280px); }
   }

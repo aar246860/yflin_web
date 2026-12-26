@@ -1,6 +1,8 @@
 ---
 import { getImage } from "astro:assets";
 import ControlIcon from "./ControlIcon.astro";
+import { topicName, topicOrder } from "../data/publicationTopics";
+import { readableTitle } from "../lib/readable-title";
 import { publicationPlates } from "../data/publicationPlates";
 import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
 import { figures, plateImage } from "../lib/publication-art";
@@ -10,8 +12,8 @@ const { papers } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const thumbs = new Set(Object.keys(import.meta.glob("/public/animations/publications/*.webp")));
 const topics: Record<string,string> = {
-  hydraulics: "Well hydraulics", "lagging-theory": "Lagging theory",
-  "transformation-uncertainty": "Transformation uncertainty", "subsurface-energy": "Subsurface energy", "data-ai": "Data and AI"
+  hydraulics: topicName("well-hydraulics"),
+  ...Object.fromEntries(topicOrder.slice(1).map((key) => [key, topicName(key)])),
 };
 const entries = await Promise.all(papers.map(async paper => {
   const figure = figures.find(([id]) => id === paper.id);
@@ -33,7 +35,7 @@ const entries = await Promise.all(papers.map(async paper => {
   const image = original ? original.image : figure ? (await getImage({src: figure[1], width: Math.min(figure[1].width, 1650), format: "webp", quality: 91})).src
     : film && base + (poster && thumbs.has("/public" + poster) ? poster : film.poster);
   return {
-    id: paper.id, topic, label: topics[topic] ?? topic, year: paper.year, title: paper.title.en,
+    id: paper.id, topic, label: topics[topic] ?? topic, year: paper.year, title: readableTitle(paper.title.en),
     venue: paper.venue, tag: paper.secondaryTags[0] ?? topics[topic], image, thumbnail,
     url: base + "/publications/" + (getPublicationFeature(paper)?.id ?? paper.id) + "/",
     video: film && {src: base + film.video, poster: base + film.poster, captions: film.captions && base + film.captions, cc: film.id !== "2025-10-6"},
@@ -91,7 +93,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
           <button class="expand" type="button" aria-label="Enlarge original artwork" aria-haspopup="dialog">
             <ControlIcon icon="expand"/>
           </button>
-          <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="false">Flat view</button>
+          <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="true">Layered view</button>
         </div>
         <p class="sr-only">Select the artwork to enlarge it. Figure links lead to the publisher or the author manuscript.</p>
         <div aria-live="polite" aria-atomic="true">
@@ -100,7 +102,7 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
         </div>
         <div class="actions">
           <a class="detail" href={first.url}>Paper details</a>
-          <a class="study-link" hidden>Explore animation</a>
+          <a class="study-link" hidden>Interactive model</a>
           <a data-video-tile aria-haspopup="dialog" hidden>Play video</a>
         </div>
       </article>

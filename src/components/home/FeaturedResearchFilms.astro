@@ -11,8 +11,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <header class="featured-films__heading">
       <h2 id="featured-films-title">Research videos</h2>
       <p>
-        Short videos introducing field pumping tests, lagging groundwater flow, aquifer parameter estimation, and
-        manuscript workflows.
+        Short videos introducing field pumping tests, lagging groundwater flow, and aquifer parameter estimation.
       </p>
     </header>
 
@@ -36,7 +35,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         </div>
       </article>
 
-      <article class="featured-film featured-film--column-start">
+      <article class="featured-film">
         <div class="featured-film__player">
           <VideoTile artwork="lagging-flow" duration="01:48" label="Why Lagging Theory? research video"
             poster={withBase("/videos/featured/why-lagging-theory.webp")} src={withBase("/videos/featured/why-lagging-theory.mp4")}
@@ -78,7 +77,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         </div>
       </article>
 
-      <article class="featured-film featured-film--wide">
+      <article class="featured-film">
         <div class="featured-film__player">
           <VideoTile artwork="periodic-head" duration="00:56" label="Estimating hydraulic diffusivity from periodic hydraulic head observations research video"
             poster={withBase("/videos/featured/one-wave-two-answers.webp")} src={withBase("/videos/featured/one-wave-two-answers.mp4")}
@@ -102,8 +101,10 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           </div>
         </div>
       </article>
-
-      <article class="featured-film featured-film--wide">
+    </div>
+    <details class="more-films">
+      <summary>One more video: editing manuscripts on the web</summary>
+      <article class="featured-film">
         <div class="featured-film__player">
           <VideoTile artwork="manuscript" duration="00:24" label="Web-first manuscript workflow research video"
             poster={withBase("/videos/featured/web-first-manuscript-workflow.webp")} src={withBase("/videos/featured/web-first-manuscript-workflow.mp4")}
@@ -125,6 +126,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           </div>
         </div>
       </article>
-    </div>
+    </details>
   </div>
 </section>

@@ -7,11 +7,12 @@ import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
 import MineralFilms from "../components/home/MineralFilms.astro";
 import "../styles/section-films.css";
+import "../styles/drawdown.css";
 import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
 import GameShowcase from "../components/GameShowcase.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { absoluteUrl, siteRoot, facultyUrl } from "../lib/seo";
+import { absoluteUrl, siteRoot, facultyUrl, orcidUrl, scopusUrl } from "../lib/seo";
 import CurrentMemberRoster from "../components/team/CurrentMemberRoster.astro";
 import members from "../data/members.generated.json";
 import publications from "../data/publications.generated.json";
@@ -190,8 +191,6 @@ const homeSchema = [
     <PapersRereviewedFeature />
   </div>
 
-  <GameShowcase />
-
   <section class="home-section home-team" aria-labelledby="team-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
@@ -232,6 +231,8 @@ const homeSchema = [
     </div>
   </section>
 
+  <GameShowcase />
+
   <section class="home-section home-notes" aria-labelledby="notes-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
@@ -264,13 +265,11 @@ const homeSchema = [
         </p>
         <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="exchange-stage" data-exchange data-gate={withBase("/media/campus/cycu.webp")}>
-        <img src={withBase("/media/campus/exchange.webp")} alt="Three survey arcs connect the CYCU gate to abstract coordinate markers." width="860" height="560" loading="lazy" />
-        <canvas aria-hidden="true"></canvas>
-        <figcaption class="exchange-credit">Conceptual 3D visualization
-          <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
-        </figcaption>
-      </figure>
+      <dl class="home-contact">
+        <div><dt>Email</dt><dd><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></dd></div>
+        <div><dt>Department</dt><dd>Department of Civil Engineering, Chung Yuan Christian University</dd></div>
+        <div><dt>Profiles</dt><dd><a href={facultyUrl}>Faculty profile</a><a href={orcidUrl}>ORCID</a><a href={scopusUrl}>Scopus</a></dd></div>
+      </dl>
     </div>
   </section>
   <VideoDialog />

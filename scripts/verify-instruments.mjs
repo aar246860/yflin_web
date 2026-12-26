@@ -36,7 +36,7 @@ try {
   };
   await p.goto(base+"/",{waitUntil:"domcontentloaded"});
   if(width===390) {
-    await q(".menu-switch").click();await expect(q("#site-links a")).toHaveCount(10);
+    await q(".menu-switch").click();await expect(q("#site-links a")).toHaveCount(11);
     await expect(q("#site-links")).toBeVisible();
     await p.waitForTimeout(400);
     await shot("navigation");await p.keyboard.press("Escape");
@@ -50,11 +50,6 @@ try {
   await p.waitForTimeout(460);
   await shot("aquifer");
   pass("WebGL pumping pulse");
-  await q("[data-exchange]").scrollIntoViewIfNeeded();
-  await q("[data-exchange][data-ready]").waitFor();
-  await p.waitForTimeout(1800);
-  await shot("campus");
-  pass("campus WebGL");
   await nav("projects/");
   await q(".group-project .paper-print").first().click();
   await q(".publication-feature").waitFor();
@@ -90,8 +85,8 @@ try {
   await q(".expand").click();await expect(q("dialog.reader")).toBeVisible();
   for(const im of await q(".reader img").all()) expect(await im.evaluate(async img=>{await img.decode();return [img.naturalWidth>0,getComputedStyle(img).filter,getComputedStyle(img).opacity]})).toEqual([true,"none","1"]);
   await shot("reader");await p.keyboard.press("Escape");pass("unfiltered full figures and Escape");
-  await q("#research-wall .view").click();await expect(q(".sheet")).not.toHaveClass(/raised/);
   await q("#research-wall .view").click();await expect(q(".sheet")).toHaveClass(/raised/);
+  await q("#research-wall .view").click();await expect(q(".sheet")).not.toHaveClass(/raised/);
   pass("flat and relief");
   if(width===390)await q(".choose select").selectOption("figures");
   else await q('[data-topic="figures"]').click();

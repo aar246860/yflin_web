@@ -208,7 +208,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     pitch = 0,
     goalYaw = 0,
     goalPitch = 0;
-  let flat = motion.matches,
+  // Published figures open flat, as printed.
+  let flat = true,
     seen = false,
     frame = 0,
     last = 0,
@@ -281,7 +282,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     study.hidden = !isPilot(current.id)&&!experiment;
     if (study.hidden) study.removeAttribute("href");
     else study.href = experiment?.href ?? "#study-" + current.id;
-    video.textContent = study.hidden ? "Play video" : "Original MP4";
+    video.textContent = "Play video";
     video.hidden = !current.video;
     if (current.video) {
       video.href = current.video.src;
@@ -325,7 +326,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   }
 
   function updateView() {
-    view.textContent = flat ? "2.5D view" : "Flat view";
+    view.textContent = flat ? "Layered view" : "Flat view";
     view.setAttribute("aria-pressed", String(flat));
     relief();
     if (!motion.matches && !paused()) {
@@ -579,7 +580,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   motion.addEventListener(
     "change",
     () => {
-      flat = motion.matches;
+      flat = true;
       choose(current);
     },
     { signal },

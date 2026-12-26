@@ -1,6 +1,4 @@
-// Behaviour of the AQUIFER WARS showcase. The scroll reveal and the tilt follow ideas from
-// award-winning-website and vanilla-tilt.js; no code, media or fonts of theirs are used.
-// GSAP is fetched only when the section is near the viewport.
+// Behaviour of the AQUIFER WARS showcase: a background loop and a film window.
 let dispose: (() => void) | undefined;
 
 const source = (el: HTMLElement) =>
@@ -18,7 +16,6 @@ export function mountGameShowcase() {
   if (!root || dispose) return;
   const controller = new AbortController(), { signal } = controller;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
   const frame = root.querySelector<HTMLElement>("[data-aw-frame]")!;
   const loop = root.querySelector<HTMLVideoElement>("[data-aw-loop]")!;
@@ -43,77 +40,12 @@ export function mountGameShowcase() {
   const watch = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.05 });
   watch.observe(frame);
 
-  // The window opens with the scroll position.
-  let undoReveal: (() => void) | undefined, wanted = false;
-  const reveal = async () => {
-    if (wanted || reduced.matches) return;
-    wanted = true;
-    const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-    if (signal.aborted || reduced.matches) { wanted = false; return; }
-    gsap.registerPlugin(ScrollTrigger);
-    const context = gsap.context(() => {
-      const media = gsap.matchMedia();
-      media.add({ wide: "(min-width: 741px)", narrow: "(max-width: 740px)" }, (c) => {
-        const from = c.conditions!.wide
-          ? "polygon(34% 20%, 66% 14%, 71% 20%, 67% 64%, 34% 70%, 29% 63%)"
-          : "polygon(20% 14%, 78% 10%, 86% 14%, 82% 46%, 22% 50%, 14% 46%)";
-        gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: "[data-aw-reveal]", start: "top 65%", end: "bottom bottom+=190", scrub: 0.4, invalidateOnRefresh: true },
-        })
-          .fromTo(frame, { clipPath: from }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 100%)", ease: "power1.inOut" }, 0)
-          .fromTo(frame.querySelectorAll("img, video"), { scale: 1.22 }, { scale: 1, ease: "power1.out" }, 0);
-      });
-    }, root);
-    undoReveal = () => { context.revert(); undoReveal = undefined; wanted = false; };
-  };
   const poster = root.querySelector<HTMLImageElement>("[data-aw-poster]")!;
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     if (!poster.src) { poster.srcset = poster.dataset.srcset!; poster.src = poster.dataset.src!; }
-    void reveal();
   }, { rootMargin: "60% 0px" });
   near.observe(root);
-
-  // Cards: tilt, reflection and a silent preview for a mouse; a still picture for touch and reduced motion.
-  const stops: (() => void)[] = [];
-  for (const card of root.querySelectorAll<HTMLElement>("[data-aw-card]")) {
-    const body = card.firstElementChild as HTMLElement;
-    let film: HTMLVideoElement | undefined;
-    const leave = () => {
-      delete card.dataset.on;
-      for (const name of ["--rx", "--ry"]) body.style.removeProperty(name);
-      if (film) { film.pause(); delete film.dataset.playing; }
-    };
-    card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse" || !fine.matches || reduced.matches) return;
-      card.dataset.on = "";
-      if (saving) return;
-      if (!film) {
-        film = document.createElement("video");
-        Object.assign(film, { muted: true, loop: true, playsInline: true, preload: "auto", tabIndex: -1, src: source(card) });
-        film.ariaHidden = "true";
-        const shown = film;
-        film.addEventListener("playing", () => { if ("on" in card.dataset) shown.dataset.playing = ""; });
-        body.querySelector("img")!.after(film);
-      }
-      film.currentTime = 0;
-      void film.play().catch(() => {});
-    }, { signal });
-    card.addEventListener("pointermove", (event) => {
-      if (!("on" in card.dataset)) return;
-      const box = card.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;
-      body.style.setProperty("--ry", `${((x - 0.5) * 8).toFixed(2)}deg`);
-      body.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
-      body.style.setProperty("--px", `${(x * 100).toFixed(1)}%`);
-      body.style.setProperty("--py", `${(y * 100).toFixed(1)}%`);
-    }, { signal, passive: true });
-    card.addEventListener("pointerleave", leave, { signal });
-    const out = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) leave(); });
-    out.observe(card);
-    stops.push(() => { out.disconnect(); leave(); if (film) { release(film); film.remove(); } });
-  }
 
   // Films: the player exists only while the window is open.
   const screen = root.querySelector<HTMLElement>("[data-aw-screen]")!;
@@ -155,8 +87,6 @@ export function mountGameShowcase() {
   cinema.addEventListener("close", () => { stop(); sync(); }, { signal });
 
   reduced.addEventListener("change", () => {
-    if (reduced.matches) undoReveal?.();
-    else void reveal();
     sync();
   }, { signal });
 
@@ -164,8 +94,6 @@ export function mountGameShowcase() {
     controller.abort();
     watch.disconnect();
     near.disconnect();
-    undoReveal?.();
-    for (const end of stops) end();
     if (cinema.open) cinema.close();
     stop();
     release(loop);

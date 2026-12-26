@@ -182,14 +182,6 @@ img {
   max-width: 100%;
 }
 
-@supports (view-transition-name: root) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 360ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-}
 
 .article-body a:focus-visible {
   outline: 2px solid currentColor;
