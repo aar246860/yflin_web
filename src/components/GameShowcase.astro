@@ -20,6 +20,7 @@ const poster = {
   src: `${media}showcase-poster-1600.webp`,
   srcset: [960, 1600, 2400].map((w) => `${media}showcase-poster-${w}.webp ${w}w`).join(", "),
 };
+const codex = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/aquifer-wars-codex/`;
 const game = "https://aar246860.github.io/aquifer-wars/";
 const t = zh
   ? {
@@ -35,6 +36,10 @@ const t = zh
       schools: "四種解法，四個陣營",
       schoolsLede: "每一派都來自一種真實的地下水計算方法。",
       ultimate: "王牌",
+      codexKicker: "前線觀測官檔案",
+      codex: "圖鑑與故事檔案",
+      codexLede: "十二種單位、二十座建築、六關劇情。每份檔案都寫明遊戲簡化了什麼，並連到相關論文。",
+      codexOpen: "開啟檔案",
       facts: "製作與驗證",
       dialog: "AQUIFER WARS 影片",
       close: "關閉影片",
@@ -54,6 +59,10 @@ const t = zh
       schools: "Four schools, one aquifer",
       schoolsLede: "Each side is based on a way of modeling groundwater.",
       ultimate: "Ultimate",
+      codexKicker: "Field dossier",
+      codex: "Codex and story files",
+      codexLede: "Twelve units, twenty buildings, and six missions. Each file states what the game simplifies and links to related papers. The dossier is in Chinese.",
+      codexOpen: "Open the dossier",
       facts: "Production and testing",
       dialog: "AQUIFER WARS films",
       close: "Close film",
@@ -139,6 +148,9 @@ const films = [
           <button class="aw-film-open" type="button" data-aw-open>
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor" /></svg>{t.trailer}
           </button>
+          <a class="aw-film-open" href={codex}>
+            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 1H12v9l-3 3H1V3.5zM4 6h5M4 9h3" /></svg>{t.codex}
+          </a>
         </div>
         <p class="aw-note">{t.note}</p>
       </div>
@@ -146,6 +158,15 @@ const films = [
     </div>
   </div>
 
+  <a class="aw-codex" href={codex}>
+      <img src={`${media}codex-cast-1280.webp`} srcset={`${media}codex-cast-768.webp 768w, ${media}codex-cast-1280.webp 1280w`} sizes="(max-width: 740px) 91vw, 62vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
+      <span class="aw-codex__text">
+        <span class="aw-kicker">{t.codexKicker}</span>
+        <strong>{t.codex}</strong>
+        <span class="aw-codex__say">{t.codexLede}</span>
+        <span class="aw-button aw-button--solid"><span>{t.codexOpen}</span></span>
+      </span>
+  </a>
   <details class="aw-more">
     <summary>{t.schools}</summary>
     <div class="aw-shell">

@@ -29,12 +29,23 @@ These rules replace any older statement below that disagrees with them.
 
 ## AQUIFER WARS showcase
 
-`GameShowcase.astro` follows the people on the home page and the group on the summary pages. It fills about two thirds of one screen; the four schools and the facts fold away below it. It opens the game in a new tab and never embeds it.
+`GameShowcase.astro` follows the people on the home page and the group on the summary pages. It fills about two thirds of one screen; the way into the codex follows, and the four schools and the facts fold away below that. It opens the game in a new tab and never embeds it.
 
 - Media near the viewport only: a silent 7.4 s loop under 1.5 MB. The loop pauses off screen and has its own pause control. Reduced motion gets a still picture.
 - The film window creates its player on opening and removes it on closing. The opening film streams from the game site; the two trailers are 720p files under 10 MB. Masters stay out of this repository.
 - Styles sit in `src/styles/game-showcase.css` and are written into the page beside the section, because a separate stylesheet held back the first screen.
 - Chinese text uses a cut-down Noto Sans TC (SIL OFL 1.1) in `public/media/aquifer-wars/fonts/`. New Chinese wording needs a new cut.
+
+## AQUIFER WARS codex
+
+`/aquifer-wars-codex/` is the field dossier of the game: four schools, 12 units, 20 buildings, four ultimates, and the six story missions. It is in Chinese only, like the game; the English home page says so beside the link.
+
+- **Sources**: `scripts/build_aquifer_codex.mjs <game folder>` reads names, values, lines, and the script of the missions from the game into `src/data/aquiferCodex.generated.json`. Explanations sit in `src/data/aquiferCodexNotes.ts` and follow the physics audit of the shipped game. Every file states what the game simplifies. Papers are given by id, and an unknown id stops the build.
+- **Look**: near-black blue, one tint per school, cut corners, GenYoMin2 for titles, Noto Sans TC for text, and Oxanium for numbers. The background figure of each school (Theis curves, mesh and contours, calibration rings, variogram) is computed in `src/lib/codex-textures.ts` during the build.
+- **Pictures**: renders and line drawings come from the same 3D models. Dossiers wait in `<template>` elements, so their pictures load on opening. Voice files load on a click and never play by themselves.
+- **Story**: the outcome of each mission is sealed until the reader opens it. The seals are `<details>`, and a map shows its fault only after unsealing. Without JavaScript all four schools are listed and the seals still open; dossiers need JavaScript.
+- **Fonts**: `scripts/aquifer_codex_fonts.py` cuts the fonts of the codex and of the showcase. Run it after a change of wording; `node --experimental-strip-types --test tests/aquifer-codex.test.mjs` names missing characters.
+- **Entry**: a text link in the showcase and the band `.aw-codex` above the fold-out with the four schools. The home page loads one lazy picture for it and nothing from the codex.
 
 ## 0. Research Log
 

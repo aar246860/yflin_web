@@ -50,6 +50,8 @@ interface Props {
   pageClass?: string;
   lang?: "en" | "zh-Hant";
   translatedPath?: string;
+  /** Chinese navigation and footer on a page outside the research summary. */
+  chineseChrome?: boolean;
 }
 
 const {
@@ -64,8 +66,9 @@ const {
   pageClass = "",
   lang = "en",
   translatedPath,
+  chineseChrome = false,
 } = Astro.props;
-const chineseSummary = current === "summary" && lang === "zh-Hant";
+const chineseSummary = chineseChrome || (current === "summary" && lang === "zh-Hant");
 const pageTitle = `${title} | Ying-Fan Lin`;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL

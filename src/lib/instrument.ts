@@ -92,7 +92,7 @@ export function mountInstrument(signal: AbortSignal) {
   main.addEventListener("click", e => {
     if (reduced.matches || !(e.target instanceof Element)) return;
     const el = e.target.closest<HTMLElement>(contact);
-    if (!el || el.matches(":disabled,.expand") || el.closest("[data-sci],.study-switch")) return;
+    if (!el || el.matches(":disabled,.expand") || el.closest("[data-sci],.study-switch,[data-cx]")) return;
     stop();
     const strong = el.matches(lockTarget);
     impulse(el, strong);

@@ -5,7 +5,7 @@ html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Chinese headings break only where phrase.ts allows it. */
 .word,.clause {white-space:nowrap}
 @media(max-width:899px) {.clause--wide {white-space:normal}}
-:root body :is(h1,h2,h3):lang(zh-Hant) {font-family:var(--font-serif);letter-spacing:.012em;line-height:1.3}
+:root body :is(h1,h2,h3):lang(zh-Hant):not(:where(.cx *)) {font-family:var(--font-serif);letter-spacing:.012em;line-height:1.3}
 /* Figures that sit in columns or change while you look at them keep their width. */
 :is(time,output,[role=status],.count,.cinema-tile__duration,.home-proof__numbers strong) {font-variant-numeric:tabular-nums}
 .home-proof__numbers strong {font-variant-numeric:lining-nums}
@@ -86,8 +86,8 @@ input[type="search"]::-webkit-search-cancel-button {
   font:500 var(--step-0)/1.25 var(--font-sans);letter-spacing:0;white-space:normal;text-decoration:none;
 }
 /* Titles */
-#main-content h1:not(.film-stage h1) {line-height:1.04;letter-spacing:-.034em}
-#main-content h1:lang(zh-Hant):not(.film-stage h1) {line-height:1.28;letter-spacing:.012em}
+#main-content h1:not(.film-stage h1, .cx h1) {line-height:1.04;letter-spacing:-.034em}
+#main-content h1:lang(zh-Hant):not(.film-stage h1, .cx h1) {line-height:1.28;letter-spacing:.012em}
 /* The Chinese title turns before it reaches the picture. */
 #main-content .cinema-plate h1:lang(zh-Hant) {max-width:8.4em}
 #main-content .cinema-plate h1:lang(zh-Hant) .clause {display:inline;white-space:normal}
