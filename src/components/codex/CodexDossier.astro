@@ -7,7 +7,9 @@ interface Props { file: Dossier; media: string; papers: { note: string; href: st
 const { file, media, papers, factionName, house } = Astro.props;
 const { drawing: d, note } = file;
 const tile = (px: number) => (px / 32).toFixed(1);
-const views = d ? ([["side", "側視", 0, 2], ["front", "正視", 1, 2], ["plan", "俯視", 0, 1]] as const).map(([id, label, a, b]) => ({ id, label, w: d.views[id][0], h: d.views[id][1], across: tile(d.size[a]), up: tile(d.size[b]) })) : [];
+// A machine drives along x; a building turns its long side to the reader.
+const names = file.kind === "building" ? ["正視", "側視"] : ["側視", "正視"];
+const views = d ? ([["side", names[0], 0, 2], ["front", names[1], 1, 2], ["plan", "俯視", 0, 1]] as const).map(([id, label, a, b]) => ({ id, label, w: d.views[id][0], h: d.views[id][1], across: tile(d.size[a]), up: tile(d.size[b]) })) : [];
 const wide = Math.max(...views.map((v) => v.w), 1);
 const W = 1200, H = 960;
 const at = ([x, y]: number[]) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
@@ -19,14 +21,17 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
 <article class="cx-file" data-faction={file.faction}>
   <div class="cx-file__see">
     {file.kind === "ultimate" ? (
+      <>
       <figure class="cx-film">
         <img src={`${media}film/ultimate-${file.faction}.webp`} width="1920" height="1080" alt="" decoding="async" />
         <figcaption>3D 開場影片畫面，用來表現王牌的意象，並非遊戲內畫面。</figcaption>
-        {house && <a class="cx-house" href={`#${house.id}`} data-cx-turn={house.id}><img src={`${media}plate/${house.id}-640.webp`} width="640" height="512" alt="" decoding="async" /><span><small>解鎖建築</small><strong>{house.name}</strong><span>{house.text}</span></span></a>}
       </figure>
+        {house && <a class="cx-house" href={`#${house.id}`} data-cx-turn={house.id}><img src={`${media}plate/${house.id}-640.webp`} width="640" height="512" alt="" decoding="async" /><span><small>解鎖建築</small><strong>{house.name}</strong><span>{house.text}</span></span></a>}
+        <ol class="cx-phases">{file.phases?.map((p) => <li><b>{p.label}</b><span>{p.value}</span></li>)}</ol>
+      </>
     ) : (
       <>
-        <figure class="cx-scan" data-cx-scan style="--cut:100%">
+        <figure class="cx-scan" data-cx-scan style="--cut-at:100%" data-end>
           <div class="cx-scan__frame">
             <img src={`${media}draft/${file.id}.svg`} width={W} height={H} alt={`${file.name}的戰術線圖`} decoding="async" />
             {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[0], d.corners[1]))}>{file.tiles[0]} 格</span>}
@@ -77,8 +82,8 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
 
     <section class="cx-edge">
       <h3>物理假設與失效邊界</h3>
-      <div><h4>成立條件</h4><p>{note.best}</p></div>
-      <div class="cx-edge__fail"><h4>失效邊界</h4><p>{note.fails}</p></div>
+      <div><h4>成立條件</h4><p><b>理論</b>{note.theory.holds}</p><p><b>戰場</b>{note.best}</p></div>
+      <div class="cx-edge__fail"><h4>失效邊界</h4><p><b>理論</b>{note.theory.breaks}</p><p><b>戰場</b>{note.fails}</p></div>
     </section>
 
     {file.lines.length > 0 && (
@@ -89,6 +94,7 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
             <li>
               <q>{l.text}</q>
               {l.voice && <button type="button" data-cx-voice={`${media}voice/${l.voice}`} aria-label={`試聽：${l.text}`}><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i><span>試聽</span></button>}
+              {!l.voice && spoken.length > 0 && <small>無錄音</small>}
             </li>
           ))}
         </ul>
@@ -105,12 +111,12 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
 
     <section class="cx-papers">
       <h3>背後的真實研究</h3>
+      <p class="cx-small">依主題挑選的站內論文，供延伸閱讀。遊戲沒有使用這些論文的模式或數據。</p>
       <ul>
         {papers.map((p) => (
           <li><a href={p.href}><span>{p.year}</span><strong lang="en">{p.title}</strong><em lang="en">{p.venue}</em><small>{codexPapers[p.note]}</small></a></li>
         ))}
       </ul>
-      <p class="cx-small">論文與本條目只有主題關聯，遊戲沒有使用論文的模式或數據。</p>
     </section>
   </div>
 </article>

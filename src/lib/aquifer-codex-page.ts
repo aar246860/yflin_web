@@ -26,24 +26,30 @@ export function mountCodex(): void {
   // ---- schools ----------------------------------------------------------------------------------
   const codex = one("[data-cx-codex]"), tabs = all<HTMLButtonElement>("[role=tab]"), panels = all("[data-cx-panel]");
   const bar = one("[data-cx-tabs]");
-  const show = (faction: string, focus = false) => {
+  let swap = 0;
+  /** `soft`: the words of the old school leave before those of the new one come. */
+  const show = (faction: string, { focus = false, soft = false } = {}) => {
     const tab = tabs.find((t) => t.dataset.faction === faction);
     if (!tab) return;
     if (focus) tab.focus({ preventScroll: true });
-    if (codex.dataset.faction === faction && !one(`#${faction}`).hidden) return;
+    if (codex.dataset.faction === faction) return;
     const from = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"), to = tabs.indexOf(tab);
     // Deep in a long panel the start of the new one would be out of sight.
     const top = one(".cx-panels").getBoundingClientRect().top + scrollY - bar.getBoundingClientRect().bottom;
     for (const t of tabs) { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; }
     codex.dataset.faction = faction;
     codex.style.setProperty("--way", to > from ? "1" : "-1");
-    for (const p of panels) { p.hidden = p.dataset.faction !== faction; p.classList.toggle("is-new", !p.hidden); }
-    if (scrollY > top) scrollTo({ top, behavior: "instant" });
+    clearTimeout(swap);
+    const turn = () => {
+      for (const p of panels) { p.hidden = p.dataset.faction !== faction; p.classList.remove("is-old"); p.classList.toggle("is-new", !p.hidden); }
+      if (scrollY > top) scrollTo({ top, behavior: "instant" });
+    };
+    if (soft && !calm.matches && scrollY <= top) { panels.forEach((p) => p.classList.toggle("is-old", !p.hidden)); swap = window.setTimeout(turn, 90); } else turn();
     tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
   };
   bar.addEventListener("click", (e) => {
     const tab = (e.target as Element).closest<HTMLElement>("[role=tab]");
-    if (tab) { show(tab.dataset.faction!); address(tab.dataset.faction!); }
+    if (tab) { show(tab.dataset.faction!, { soft: true }); address(tab.dataset.faction!); }
   }, { signal });
   bar.addEventListener("keydown", (e) => {
     const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
@@ -51,7 +57,7 @@ export function mountCodex(): void {
     if (n === null) return;
     e.preventDefault();
     const f = tabs[(n + tabs.length) % tabs.length].dataset.faction!;
-    show(f, true);
+    show(f, { focus: true, soft: true });
     address(f);
   }, { signal });
 
@@ -67,6 +73,13 @@ export function mountCodex(): void {
       });
     }, { signal });
     card.addEventListener("pointerleave", () => { cancelAnimationFrame(frame); card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); }, { signal });
+  }
+
+  // Without a pointer that hovers, a card turns to its machine while it stands in the middle of the screen.
+  if (matchMedia("(hover: none)").matches) {
+    const middle = new IntersectionObserver((list) => { for (const e of list) e.target.classList.toggle("is-near", e.isIntersecting); }, { rootMargin: "-46% 0px -46% 0px" });
+    all(".cx-unit, .cx-plan").forEach((c) => middle.observe(c));
+    signal.addEventListener("abort", () => middle.disconnect());
   }
 
   // ---- recordings -------------------------------------------------------------------------------
@@ -89,7 +102,8 @@ export function mountCodex(): void {
   const cut = (value: number) => {
     const scan = page.querySelector<HTMLElement>("[data-cx-scan]");
     if (!scan) return;
-    scan.style.setProperty("--cut", `${value.toFixed(2)}%`);
+    scan.style.setProperty("--cut-at", `${value.toFixed(2)}%`);
+    scan.toggleAttribute("data-end", value <= 0 || value >= 100);
     scan.querySelector<HTMLInputElement>("[data-cx-cut]")!.value = String(value);
     for (const b of all("[data-cx-to]", scan)) b.setAttribute("aria-pressed", String(Number(b.dataset.cxTo) === Math.round(value)));
   };
@@ -105,11 +119,18 @@ export function mountCodex(): void {
     };
     sweep = requestAnimationFrame(step);
   };
+  /** The pictures stay beside the text. Where they are taller than the window they scroll first, and stay with their lower edge in sight. */
+  const settle = () => { const see = page.querySelector<HTMLElement>(".cx-file__see"); if (see) see.style.top = `${Math.min(0, page.clientHeight - see.offsetHeight)}px`; };
+  addEventListener("resize", settle, { passive: true, signal });
+  const plate = (at: number) => files[(at + files.length) % files.length].content.querySelector<HTMLImageElement>(".cx-scan__render, .cx-film > img")!.getAttribute("src")!;
+  const fetchPlate = (src: string) => Object.assign(new Image(), { src }).decode().catch(() => {});
   const open = (id: string, from: HTMLElement | null = null) => {
     const file = files.find((f) => f.dataset.cxFile === id);
     if (!file) return false;
     hush();
+    cancelAnimationFrame(sweep);
     current = id;
+    const fresh = !dialog.open;
     page.replaceChildren(file.content.cloneNode(true));
     for (const b of all("[data-cx-step]", dialog)) one("[data-cx-name]", b).textContent = files[(order.indexOf(id) + Number(b.dataset.cxStep) + order.length) % order.length].dataset.name!;
     const faction = one("[data-faction]", page).dataset.faction!;
@@ -127,13 +148,34 @@ export function mountCodex(): void {
     }
     // The drawing is there first; the picture is wiped over it once it has arrived.
     const render = page.querySelector<HTMLImageElement>(".cx-scan__render");
-    if (render) { cut(0); render.decode().catch(() => {}).then(() => { if (current === id && dialog.open) glide(0, 100, 1150, 260); }); }
+    if (render) {
+      if (fresh) { cut(0); render.decode().catch(() => {}).then(() => { if (current === id && dialog.open) glide(0, 100, 1150, 260); }); } else cut(100);
+    }
+    // The neighbours, for whoever leafs through the files.
+    const at = order.indexOf(id);
+    setTimeout(() => { if (current === id) for (const by of [1, -1]) void fetchPlate(plate(at + by)); }, 700);
+    settle();
     one("#cx-file-title", page).focus({ preventScroll: true });
     address(id);
     return true;
   };
-  const step = (by: number) => open(order[(order.indexOf(current) + by + order.length) % order.length]);
+  let turning = 0;
+  /** From one file to another: the old one fades, the picture of the new one is there before it shows. */
+  const leaf = async (id: string) => {
+    const mine = ++turning;
+    if (!calm.matches) {
+      page.classList.add("is-leaving");
+      await Promise.all([new Promise((r) => setTimeout(r, 110)), Promise.race([fetchPlate(plate(order.indexOf(id))), new Promise((r) => setTimeout(r, 450))])]);
+      if (mine !== turning) return;
+      page.classList.remove("is-leaving");
+    }
+    if (dialog.open) open(id);
+  };
+  let target = "";
+  const step = (by: number) => { const from = page.classList.contains("is-leaving") ? target : current; target = order[(order.indexOf(from) + by + order.length) % order.length]; void leaf(target); };
   dialog.addEventListener("close", () => {
+    turning++;
+    page.classList.remove("is-leaving");
     cancelAnimationFrame(sweep);
     hush();
     document.documentElement.classList.remove("cx-locked");
@@ -150,9 +192,9 @@ export function mountCodex(): void {
     const by = t.closest<HTMLElement>("[data-cx-step]");
     if (by) { step(Number(by.dataset.cxStep)); return; }
     const turn = t.closest<HTMLElement>("[data-cx-turn]");
-    if (turn) { e.preventDefault(); open(turn.dataset.cxTurn!); return; }
+    if (turn) { e.preventDefault(); void leaf(turn.dataset.cxTurn!); return; }
     const to = t.closest<HTMLElement>("[data-cx-to]");
-    if (to) { glide(parseFloat(one("[data-cx-scan]", page).style.getPropertyValue("--cut")), Number(to.dataset.cxTo), 700); return; }
+    if (to) { glide(parseFloat(one("[data-cx-scan]", page).style.getPropertyValue("--cut-at")), Number(to.dataset.cxTo), 700); return; }
     const voice = t.closest<HTMLElement>("[data-cx-voice]");
     if (voice) speak(voice);
   }, { signal });
@@ -168,17 +210,24 @@ export function mountCodex(): void {
   }, { signal });
 
   // ---- chronicle --------------------------------------------------------------------------------
-  const seals = all<HTMLButtonElement>("[data-cx-seal]"), every = one<HTMLButtonElement>("[data-cx-all]"), status = one("[data-cx-status]");
-  const fold = (seal: HTMLButtonElement, on: boolean) => {
-    seal.setAttribute("aria-expanded", String(on));
-    const part = document.getElementById(seal.getAttribute("aria-controls")!)!;
-    part.inert = !on;
+  // Plain <details>, so nothing is given away before this script runs, or without it. Here they only learn to move.
+  const seals = all<HTMLDetailsElement>("[data-cx-seal]"), every = one<HTMLButtonElement>("[data-cx-all]"), status = one("[data-cx-status]");
+  const isOpen = (s: HTMLElement) => s.classList.contains("is-open"), timers = new Map<HTMLElement, number>();
+  const fold = (seal: HTMLDetailsElement, on: boolean, still = calm.matches) => {
+    clearTimeout(timers.get(seal));
+    timers.delete(seal);
+    if (on) { seal.open = true; if (!still) void seal.offsetHeight; }
+    else if (still) seal.open = false;
+    else timers.set(seal, window.setTimeout(() => { seal.open = false; }, 620));
+    seal.classList.toggle("is-open", on);
     seal.closest("[data-cx-chapter]")!.classList.toggle("is-open", on);
   };
-  const tally = () => every.setAttribute("aria-pressed", String(seals.every((s) => s.getAttribute("aria-expanded") === "true")));
+  const tally = () => every.setAttribute("aria-pressed", String(seals.every(isOpen)));
   seals.forEach((s) => {
-    fold(s, false);
-    s.addEventListener("click", () => { fold(s, s.getAttribute("aria-expanded") !== "true"); tally(); }, { signal });
+    fold(s, s.open, true);
+    one("summary", s).addEventListener("click", (e) => { e.preventDefault(); fold(s, !isOpen(s)); tally(); }, { signal });
+    // The search of the browser may open one by itself.
+    s.addEventListener("toggle", () => { if (s.open && !isOpen(s) && !timers.has(s)) { fold(s, true, true); tally(); } if (!s.open) timers.delete(s); }, { signal });
   });
   const chronicle = one("[data-cx-chronicle]"), chapters = all("[data-cx-chapter]"), jumps = all<HTMLAnchorElement>("[data-cx-goto]"), rail = one("[data-cx-line]");
   every.addEventListener("click", () => {
@@ -186,7 +235,7 @@ export function mountCodex(): void {
     // Keep the chapter that is being read where it is, although everything above it changes height.
     const read = chapters.findLast((c) => c.getBoundingClientRect().top < innerHeight * 0.4), before = read?.getBoundingClientRect().top;
     chronicle.classList.add("is-instant");
-    seals.forEach((s) => fold(s, on));
+    seals.forEach((s) => fold(s, on, true));
     if (read && before !== undefined) scrollBy({ top: read.getBoundingClientRect().top - before, behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => chronicle.classList.remove("is-instant")));
     tally();

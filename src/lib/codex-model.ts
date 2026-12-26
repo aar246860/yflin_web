@@ -22,6 +22,8 @@ export interface Dossier {
   facts: Fact[];
   lines: VoicedLine[];
   note: CodexNote;
+  /** What an ultimate does, in the order of time. */
+  phases?: Fact[];
   drawing?: Drawing;
   /** Footprint in tiles. */
   tiles?: [number, number];
@@ -59,7 +61,7 @@ const unitScale = {
 };
 const buildingScale = {
   hull: scaled(buildings, (b) => b.hp + (b.shield ?? 0)), cost: scaled(buildings, (b) => b.data + (b.compute ?? 0)),
-  time: scaled(buildings, (b) => b.buildTime), band: scaled(buildings, (b) => b.bandwidth ?? 0), sight: scaled(buildings, (b) => b.sight),
+  time: scaled(buildings, (b) => b.buildTime), sight: scaled(buildings, (b) => b.sight),
 };
 const hull = (x: { hp: number; shield?: number }) => (x.shield ? `${x.hp}＋${x.shield} 護盾` : `${x.hp}`);
 const cost = (x: { data: number; compute?: number }) => (x.compute ? `${x.data} 數據＋${x.compute} 算力` : `${x.data} 數據`);
@@ -94,6 +96,7 @@ function unitFacts(u: Unit): Fact[] {
 }
 function buildingFacts(b: Building): Fact[] {
   const f: Fact[] = [{ label: "占地", value: `${b.w} × ${b.h} 格` }];
+  if (b.bandwidth) f.push({ label: "供給頻寬", value: String(b.bandwidth) });
   if (b.field) f.push({ label: b.faction === "analyticals" ? "建造力場半徑" : "空間相關場半徑", value: `${b.field} 格` });
   if (b.calibration) f.push({ label: "校正場半徑", value: `${b.calibration} 格` });
   if (b.produces.length) f.push({ label: "生產", value: b.produces.map(nameOf).join("、") });
@@ -122,7 +125,6 @@ const buildingDossier = (b: Building): Dossier => ({
   tags: [ROLE[b.role], `${b.w} × ${b.h} 格`],
   bars: [
     buildingScale.hull(b, "結構", hull(b)),
-    buildingScale.band(b, "供給頻寬", String(b.bandwidth ?? 0)),
     buildingScale.time(b, "建造時間", `${b.buildTime} 秒`),
     buildingScale.sight(b, "視野", `${b.sight} 格`),
     buildingScale.cost(b, "造價", cost(b)),
@@ -131,6 +133,34 @@ const buildingDossier = (b: Building): Dossier => ({
   lines: b.role === "hall" ? linesOf(b.faction as FactionId, "command") : [],
   note: codexNotes[b.id], drawing: drawings[b.id], tiles: [b.w, b.h],
 });
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+/** Cast, effect and aftermath, from the rules of the game. */
+function phasesOf(faction: FactionId): Fact[] {
+  const u = codex.ultimates[faction], { DARCY, THM, SQUAD, ENKF } = codex.rules;
+  const cast = u.charge ? `耗用 ${u.charge} 點蒸餾充能` : `耗用 ${u.compute} 算力`;
+  return {
+    analyticals: [
+      { label: "施放", value: `${cast}，展開半徑 ${u.radius} 格的共鳴場。` },
+      { label: `${DARCY.duration} 秒內`, value: `場中我軍受到的傷害有 ${pct(DARCY.stored)} 延後結算，斷層上只有 ${pct(DARCY.storedOnFault)}。` },
+      { label: "結束", value: `累積傷害的 ${pct(DARCY.released)} 化為波前反震敵軍，上限 ${DARCY.waveCap} 點；我軍再承受其中的 ${pct(DARCY.settled)}。` },
+    ],
+    numerics: [
+      { label: "施放", value: `${cast}，選定半徑 ${u.radius} 格的目標區。` },
+      { label: `${THM.duration} 秒內`, value: `全軍不積 CFL 熱度，攻城車射速提高 ${pct(THM.rate - 1)}；目標區敵方建築每秒損失 ${THM.damage} 點結構，敵軍減速 ${pct(1 - THM.speedFactor)}。` },
+      { label: "結束", value: `受過加速的攻城車停火 ${THM.recompile} 秒，重新編譯。` },
+    ],
+    agents: [
+      { label: "施放", value: `${cast}，${SQUAD.telegraph} 秒後空投抵達。` },
+      { label: `${SQUAD.lifetime} 秒內`, value: `${SQUAD.boxes} 台蒸餾體與 1 台校正核心作戰，免疫幻覺，蒸餾回饋加倍。` },
+      { label: "結束", value: "空投部隊全數解散，不會留在場上。" },
+    ],
+    stochastics: [
+      { label: "施放", value: `${cast}，影響全場。` },
+      { label: `${ENKF.duration} 秒內`, value: `全軍傷害固定為 ${ENKF.damage} 倍、移速提高 ${pct(ENKF.speed - 1)}，受到的濺射傷害也增加 ${pct(ENKF.splash - 1)}。` },
+      { label: "結束", value: `湧群減速 ${ENKF.reset} 秒。` },
+    ],
+  }[faction];
+}
 function ultimateDossier(faction: FactionId): Dossier {
   const u = codex.ultimates[faction];
   return {
@@ -141,7 +171,7 @@ function ultimateDossier(faction: FactionId): Dossier {
       { label: "作用半徑", value: u.radius ? `${u.radius} 格` : "全場" },
       { label: "所需建築", value: nameOf(u.building) },
     ],
-    lines: [codex.lines[faction].launch as VoicedLine], note: codexUltimates[faction],
+    lines: [codex.lines[faction].launch as VoicedLine], note: codexUltimates[faction], phases: phasesOf(faction),
   };
 }
 

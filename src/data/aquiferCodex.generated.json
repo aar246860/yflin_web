@@ -2047,7 +2047,8 @@
     {
      "x": 24,
      "y": 19,
-     "label": "校正站 1"
+     "label": "校正站 1",
+     "left": true
     },
     {
      "x": 33,
@@ -2177,7 +2178,8 @@
     {
      "x": 28,
      "y": 30.5,
-     "label": "老井 甲"
+     "label": "老井 甲",
+     "left": true
     },
     {
      "x": 36,
@@ -2187,7 +2189,8 @@
     {
      "x": 25,
      "y": 18.5,
-     "label": "老井 丙"
+     "label": "老井 丙",
+     "left": true
     },
     {
      "x": 39,
@@ -2423,7 +2426,8 @@
     {
      "x": 31,
      "y": 22,
-     "label": "等向"
+     "label": "等向",
+     "left": true
     },
     {
      "x": 20,
@@ -2547,7 +2551,8 @@
     {
      "x": 20,
      "y": 20,
-     "label": "測點乙"
+     "label": "測點乙",
+     "left": true
     },
     {
      "x": 10,
@@ -2557,7 +2562,8 @@
     {
      "x": 31,
      "y": 24,
-     "label": "主井"
+     "label": "主井",
+     "left": true
     }
    ],
    "scenes": [
@@ -2698,7 +2704,8 @@
    "clay": true,
    "fault": true,
    "water": false,
-   "rock": true
+   "rock": true,
+   "bridges": []
   },
   "river": {
    "w": 64,
@@ -2708,7 +2715,21 @@
    "clay": true,
    "fault": false,
    "water": true,
-   "rock": true
+   "rock": true,
+   "bridges": [
+    [
+     26,
+     10,
+     7,
+     4
+    ],
+    [
+     31,
+     34,
+     7,
+     4
+    ]
+   ]
   },
   "fault": {
    "w": 64,
@@ -2718,7 +2739,8 @@
    "clay": true,
    "fault": true,
    "water": false,
-   "rock": true
+   "rock": true,
+   "bridges": []
   }
  },
  "drawings": {

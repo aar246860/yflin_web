@@ -21,7 +21,7 @@ const papers = publications as unknown as PublicationRecordLike[];
 const paper = (id: string) => {
   const p = papers.find((x) => x.id === id || getPublicationFeature(x)?.id === id);
   if (!p) throw new Error(`Codex: no publication "${id}"`);
-  return { note: id, href: `${base}publications/${getPublicationFeature(p)?.id ?? p.id}/`, title: p.title.en, venue: getPublicationVenue(p), year: p.year };
+  return { note: id, href: `${base}publications/${getPublicationFeature(p)?.id ?? p.id}/`, title: p.title.en.replace(/``/g, "“").replace(/''/g, "”"), venue: getPublicationVenue(p), year: p.year };
 };
 const face = (family: string, file: string, weight: string) => `@font-face{font-family:"${family}";src:url("${media}fonts/${file}.woff2") format("woff2");font-weight:${weight};font-display:swap}`;
 const fonts = face("Codex Ming", "codex-ming", "400 700") + face("Codex Ming", "codex-ming-title", "800 900") + face("Codex TC", "codex-tc", "400 700") + face("Codex Digits", "codex-digits", "300 800");
@@ -40,8 +40,9 @@ const schema = {
 
 <BaseLayout title="《AQUIFER WARS》圖鑑與故事檔案" description={description} current="game" canonicalPath="/aquifer-wars-codex/" image={`${media}film/hero-1600.webp`} pageClass="codex-page" lang="zh-Hant" chineseChrome schema={schema}>
   <Fragment slot="head">
+    <noscript><style is:inline>.cx-panel[hidden] { display: block !important; } .cx .cx-tabs { display: none; }</style></noscript>
     <style is:inline set:html={fonts}></style>
-    <link rel="preload" as="font" type="font/woff2" href={`${media}fonts/codex-ming.woff2`} crossorigin />
+    {["codex-ming-title", "codex-tc"].map((f) => <link rel="preload" as="font" type="font/woff2" href={`${media}fonts/${f}.woff2`} crossorigin />)}
     <link rel="preload" as="image" type="image/webp" href={`${media}film/hero-1600.webp`} imagesrcset={`${media}film/hero-1600.webp 1600w, ${media}film/hero-2560.webp 2560w`} imagesizes="100vw" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
   </Fragment>
 
@@ -68,11 +69,14 @@ const schema = {
     </section>
 
     <section class="cx-preface" aria-labelledby="cx-preface-t">
-      <div data-cx-in><h2 id="cx-preface-t">這裡的物理是比喻。</h2><CodexContrast /></div>
+      <div data-cx-in><h2 id="cx-preface-t"><span>這裡的物理</span><span>是比喻。</span></h2><CodexContrast /></div>
       <div data-cx-in>
-        <p>《AQUIFER WARS》把四種真實的地下水計算方法改寫成四個陣營。瀏覽器版為了能即時對戰，做了大幅簡化：每口井只有一個 0 到 100 的水位，斷層與河川都是固定規則。</p>
+        <p>《AQUIFER WARS》把四種真實的地下水計算方法改寫成四個陣營。瀏覽器版為了能即時對戰，做了大幅簡化：每口井只有一個 0 到 100 的水位，斷層與河川只套用固定的遊戲規則。</p>
         <p>遊戲沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。每份檔案都會寫明理論本身怎麼說，以及遊戲簡化了什麼。</p>
-        <nav aria-label="本頁內容"><a href="#codex">派系圖鑑<span>4 派、12 單位、20 建築、4 王牌</span></a><a href="#chronicle">六關紀事<span>劇情預設封印，可逐關解密</span></a></nav>
+        <nav aria-label="本頁內容">
+          <a href="#codex"><img src={`${media}plate/sanctum-640.webp`} width="640" height="512" loading="lazy" decoding="async" alt="" /><span><strong>派系圖鑑</strong>4 派、12 單位、20 建築、4 王牌</span></a>
+          <a href="#chronicle"><img src={`${media}film/chronicle.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" /><span><strong>六關紀事</strong>劇情預設封印，可逐關解密</span></a>
+        </nav>
       </div>
     </section>
 
@@ -153,7 +157,7 @@ const schema = {
       </div>
       <div class="cx-bar" data-cx-bar>
         <nav aria-label="關卡">{codex.chapters.map((c, i) => <a href={`#ch-${c.id}`} data-cx-goto={c.id}><b>{i + 1}</b><span>{c.title}</span></a>)}</nav>
-        <button type="button" class="cx-allseal" data-cx-all aria-pressed="false"><span class="cx-allseal__shut">一鍵解密</span><span class="cx-allseal__open">重新封印</span></button>
+        <button type="button" class="cx-allseal" data-cx-all aria-pressed="false"><span class="cx-allseal__shut">一鍵解密<small>（含結局）</small></span><span class="cx-allseal__open">重新封印</span></button>
       </div>
       <p class="visually-hidden" role="status" data-cx-status></p>
       <div class="cx-line" data-cx-line>

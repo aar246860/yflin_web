@@ -95,9 +95,9 @@
 }
 
 /* Way into /aquifer-wars-codex/ */
-.aw .aw-codex { position: relative; display: block; margin-top: 14px; color: var(--aw-ink); text-decoration: none; --cut: 26px; }
+.aw .aw-codex { position: relative; display: flow-root; margin-top: 14px; color: var(--aw-ink); text-decoration: none; --cut: 26px; }
 .aw-codex__body, .aw-codex::before { clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-.aw-codex::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, #7fb6c4, #29424f 40%, #8d7bb8); }
+.aw-codex::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, #9fd3df, #5d8796 38%, #7c8fb0 66%, #b39be6); }
 .aw-codex__body { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(340px, 31vw, 440px); margin: 1px; background: #03090d; overflow: hidden; }
 .aw-codex img { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 64%; height: 100%; object-fit: cover; object-position: 50% 40%; mask: linear-gradient(90deg, transparent, #000 34%); transition: scale .8s var(--ease-emphasized); }
 .aw-codex__text { display: grid; justify-items: start; gap: .7rem; width: min(47%, 31rem); padding: clamp(1.4rem, 3vw, 2.8rem); padding-right: 0; }

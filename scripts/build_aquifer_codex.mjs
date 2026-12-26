@@ -149,6 +149,13 @@ for (const id of ["standard", "river", "fault"]) {
   const c = (r) => [(r.tx + r.w / 2) * S, (r.ty + r.h / 2) * S];
   // The marks of the briefing are in whole tiles; one that means a well sits on its middle.
   for (const ch of chapters) if (ch.map === id) for (const k of ch.marks) for (const r of wells) { const x = r.tx + r.w / 2, y = r.ty + r.h / 2; if (Math.hypot(x - k.x, y - k.y) < 1.2) Object.assign(k, { x, y }); }
+  // Its label stands on the side where it hides fewer wells. Sizes in tiles, as the map is shown on a desktop.
+  for (const ch of chapters) if (ch.map === id) for (const k of ch.marks) {
+    const far = 2.6 + [...k.label].length * 1.35, hidden = (side) => [...wells, ...nodes, ...ch.marks.filter((o) => o !== k).map((o) => ({ tx: o.x, ty: o.y, w: 0, h: 0 }))].filter((r) => { const x = (r.tx + r.w / 2 - k.x) * side, y = r.ty + r.h / 2 - k.y; return x > 0.8 && x < far && Math.abs(y) < 1.7; }).length + (k.x + side * far > MAP_W || k.x + side * far < 0 ? 9 : 0)
+      // On a phone the labels are twice as wide.
+      + 1.5 * ch.marks.filter((o) => o !== k && (o.x - k.x) * side > 0.8 && (o.x - k.x) * side < far * 2 && Math.abs(o.y - k.y) < 3).length;
+    if (hidden(-1) < hidden(1)) k.left = true;
+  }
   let g = "";
   for (let x = 0; x <= MAP_W; x += 8) g += `M${x * S} 0V${H}`;
   for (let y = 0; y <= MAP_H; y += 8) g += `M0 ${y * S}H${W}`;
@@ -156,19 +163,21 @@ for (const id of ["standard", "river", "fault"]) {
   const clay = outline(m.terrain, [CLAY], 0.5, 0.8), fault = has(FAULT) ? outline(m.terrain, [FAULT], 0.5, 0.7) : "";
   const water = has(WATER) ? [0.5, 0.74, 0.93].map((l, i) => `<path d="${outline(m.terrain, [WATER, BRIDGE], l, 1)}" fill="${["#0e4a5e", "#12607a", "#177793"][i]}" fill-opacity="${[0.75, 0.6, 0.55][i]}" stroke="#8fe3f2" stroke-opacity="${[0.75, 0.3, 0.2][i]}" stroke-width="${i ? 1 : 1.8}"/>`).join("") : "";
   const bridges = m.bridges.map(([x, y, w, h]) => `<rect x="${x * S - 4}" y="${y * S}" width="${w * S + 8}" height="${h * S}" fill="#1c2b31" stroke="#cfe3ea" stroke-opacity=".7" stroke-width="1.5"/><path d="${Array.from({ length: w }, (_, i) => `M${(x + i + 0.5) * S} ${y * S + 5}v${h * S - 10}`).join("")}" stroke="#cfe3ea" stroke-opacity=".28"/>`).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>`
+  const spots = nodes.map((r) => { const [x, y] = c(r); return `<path d="M${x} ${y - 11}l11 11-11 11-11-11z" fill="#0a161d" stroke="#e8c98a" stroke-width="1.6"/><path d="M${x} ${y - 4}l4 4-4 4-4-4z" fill="#e8c98a"/>`; }).join("")
+    + wells.map((r) => { const [x, y] = c(r); return `<circle cx="${x}" cy="${y}" r="${r.rich ? 9 : 7}" fill="#071219" stroke="#a9ecf5" stroke-width="${r.rich ? 2 : 1.4}"/><circle cx="${x}" cy="${y}" r="${r.rich ? 4 : 2.4}" fill="#a9ecf5"/>`; }).join("");
+  const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>`;
+  // The fault has a sheet of its own: the published map of the story leaves it out.
+  if (fault) writeFileSync(join(media, "map", `${id}-fault.svg`), `${open}<pattern id="f" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#ff9f6b" stroke-opacity=".8" stroke-width="2.2"/></pattern></defs>`
+    + `<path d="${fault}" fill="#ff7d3f" fill-opacity=".1"/><path d="${fault}" fill="url(#f)" stroke="#ffab7d" stroke-opacity=".85" stroke-width="1.6"/>${spots}</svg>`);
+  const svg = open
     + `<radialGradient id="b" cx=".5" cy=".46" r=".75"><stop offset="0" stop-color="#0d2029"/><stop offset="1" stop-color="#050d13"/></radialGradient>`
-    + `<pattern id="c" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M1 3h6M9 9h6" stroke="#c9b48a" stroke-opacity=".42" stroke-width="1.3"/></pattern>`
-    + `<pattern id="f" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#ff9f6b" stroke-opacity=".8" stroke-width="2.2"/></pattern></defs>`
+    + `<pattern id="c" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M1 3h6M9 9h6" stroke="#c9b48a" stroke-opacity=".42" stroke-width="1.3"/></pattern></defs>`
     + `<rect width="${W}" height="${H}" fill="url(#b)"/><path d="${g}" stroke="#9fc4d1" stroke-opacity=".09" fill="none"/>`
     + `<path d="${clay}" fill="#c9b48a" fill-opacity=".06"/><path d="${clay}" fill="url(#c)" stroke="#c9b48a" stroke-opacity=".34" stroke-dasharray="2 5"/>`
-    + (fault ? `<path d="${fault}" fill="#ff7d3f" fill-opacity=".1"/><path d="${fault}" fill="url(#f)" stroke="#ffab7d" stroke-opacity=".85" stroke-width="1.6"/>` : "")
-    + water + rock + bridges
-    + nodes.map((r) => { const [x, y] = c(r); return `<path d="M${x} ${y - 11}l11 11-11 11-11-11z" fill="#0a161d" stroke="#e8c98a" stroke-width="1.6"/><path d="M${x} ${y - 4}l4 4-4 4-4-4z" fill="#e8c98a"/>`; }).join("")
-    + wells.map((r) => { const [x, y] = c(r); return `<circle cx="${x}" cy="${y}" r="${r.rich ? 9 : 7}" fill="#071219" stroke="#a9ecf5" stroke-width="${r.rich ? 2 : 1.4}"/><circle cx="${x}" cy="${y}" r="${r.rich ? 4 : 2.4}" fill="#a9ecf5"/>`; }).join("")
+    + water + rock + bridges + spots
     + "</svg>";
   writeFileSync(join(media, "map", `${id}.svg`), svg);
-  maps[id] = { w: MAP_W, h: MAP_H, wells: wells.length, nodes: nodes.length, clay: has(CLAY), fault: has(FAULT), water: has(WATER), rock: has(ROCK) };
+  maps[id] = { w: MAP_W, h: MAP_H, wells: wells.length, nodes: nodes.length, clay: has(CLAY), fault: has(FAULT), water: has(WATER), rock: has(ROCK), bridges: m.bridges };
 }
 
 // ---- drawings -----------------------------------------------------------------------------------

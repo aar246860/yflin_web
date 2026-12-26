@@ -9,15 +9,15 @@ const times = [60, 500, 4200];
 ---
 
 <figure class="cx-contrast">
-  <svg viewBox="0 0 540 360" fill="none" role="img" aria-label="上圖：真實含水層的水頭隨位置與時間連續變化，兩口抽水井的洩降互相影響。下圖：遊戲裡每口井各有一個零到一百的水位，彼此沒有水流。">
+  <p>真實：水頭隨位置與時間變化</p>
+  <svg viewBox="0 10 540 160" fill="none" role="img" aria-label="真實含水層的水頭隨位置與時間連續變化，兩口抽水井的洩降互相影響。">
     <path d={`${line(times[2])}V168H0Z`} fill="#0d4252" fill-opacity=".62" />
     <path d={`M0 ${top}H540`} stroke="#b8dbe3" stroke-opacity=".5" stroke-dasharray="3 6" />
     {times.map((t, i) => <path d={line(t)} stroke="#8fe0ee" stroke-opacity={0.3 + i * 0.33} stroke-width={i === 2 ? 2.4 : 1.4} />)}
     <path d="M0 168H540" stroke="#b8dbe3" stroke-opacity=".35" />
-    {[...wells, idle].map((w) => <path d={`M${w.x - 5} 24V168M${w.x + 5} 24V168`} stroke="#e6eef1" stroke-opacity=".75" stroke-width="1.3" />)}
-    {[...wells, idle].map((w) => <><rect x={w.x - 13} y="226" width="26" height="104" fill="#0a1a22" stroke="#b8dbe3" stroke-opacity=".5" /><rect x={w.x - 13} y={330 - w.level * 1.04} width="26" height={w.level * 1.04} fill="#3fa9bd" /><text x={w.x + 24} y="332" class="cx-contrast__n">{w.level}</text></>)}
-    <text x="0" y="14">真實：水頭隨位置與時間變化</text>
-    <text x="0" y="206">遊戲：一口井一個數字</text>
+    {[...wells, idle].map((w) => <path d={`M${w.x - 5} 12V168M${w.x + 5} 12V168`} stroke="#e6eef1" stroke-opacity=".75" stroke-width="1.3" />)}
   </svg>
+  <p>遊戲：一口井一個數字</p>
+  <ul>{[...wells, idle].map((w) => <li style={`--x:${((w.x / 540) * 100).toFixed(2)}%;--level:${w.level}%`}><i></i><b>{w.level}</b></li>)}</ul>
   <figcaption>示意圖，數字為舉例。虛線是抽水前的水頭，三條線依序是抽水後的三個時間。</figcaption>
 </figure>
