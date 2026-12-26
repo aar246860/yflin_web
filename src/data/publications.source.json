@@ -5,6 +5,9 @@
       "year": 2026,
       "month": 2,
       "venue": "Stochastic Environmental Research and Risk Assessment",
+      "volume": "40",
+      "issue": "4",
+      "articleNumber": "70",
       "title": {
         "zh-TW": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts",
         "en": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts"
@@ -21,13 +24,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1007/s00477-026-03194-2",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.csite.2026.107695": {
       "year": 2026,
       "month": 1,
       "venue": "Case Studies in Thermal Engineering",
+      "volume": "78",
+      "articleNumber": "107695",
       "title": {
         "zh-TW": "Analytical Modeling of Grout Heat Storage Effects in Thermal Response Tests: Toward Faster and More Reliable Parameter Estimation",
         "en": "Analytical Modeling of Grout Heat Storage Effects in Thermal Response Tests: Toward Faster and More Reliable Parameter Estimation"
@@ -44,13 +51,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.csite.2026.107695",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2026.134913": {
       "year": 2026,
       "month": 1,
       "venue": "Journal of Hydrology",
+      "volume": "667",
+      "articleNumber": "134913",
       "title": {
         "zh-TW": "Lagging Theory for Periodic Hydraulic Head Signals in Aquifers",
         "en": "Lagging Theory for Periodic Hydraulic Head Signals in Aquifers"
@@ -67,13 +78,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.134913",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2025.134525": {
       "year": 2026,
       "month": 1,
       "venue": "Journal of Hydrology",
+      "volume": "664",
+      "articleNumber": "134525",
       "title": {
         "zh-TW": "Reply to the Comment by Anderson and Bakker on ``Faulty Assumptions: Groundwater Modeling Through Anisotropic Fault Zones'' by Lin and Lin (2025)",
         "en": "Reply to the Comment by Anderson and Bakker on ``Faulty Assumptions: Groundwater Modeling Through Anisotropic Fault Zones'' by Lin and Lin (2025)"
@@ -90,13 +105,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2025.134525",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.advwatres.2025.105155": {
       "year": 2025,
       "month": 12,
       "venue": "Advances in Water Resources",
+      "volume": "206",
+      "articleNumber": "105155",
       "title": {
         "zh-TW": "Simplified Theoretical Analyses of Lagging Darcy Flow and Land Subsidence in a Groundwater Pumping System of Three Horizontal Layers: An Elastic Thin Plate Approach",
         "en": "Simplified Theoretical Analyses of Lagging Darcy Flow and Land Subsidence in a Groundwater Pumping System of Three Horizontal Layers: An Elastic Thin Plate Approach"
@@ -113,13 +132,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2025.105155",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2025.133151": {
       "year": 2025,
       "month": 10,
       "venue": "Journal of Hydrology",
+      "volume": "659",
+      "articleNumber": "133151",
       "title": {
         "zh-TW": "Rethinking Aquifer Characterization: Insights from Lagging Models",
         "en": "Rethinking Aquifer Characterization: Insights from Lagging Models"
@@ -136,13 +159,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2025.133151",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2025.134040": {
       "year": 2025,
       "month": 8,
       "venue": "Journal of Hydrology",
+      "volume": "663",
+      "articleNumber": "134040",
       "title": {
         "zh-TW": "Integrating Stream Storage and Lagging Effects in Analytical Models for Stream Depletion Prediction",
         "en": "Integrating Stream Storage and Lagging Effects in Analytical Models for Stream Depletion Prediction"
@@ -159,13 +186,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2025.134040",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.advwatres.2025.104977": {
       "year": 2025,
       "month": 7,
       "venue": "Advances in Water Resources",
+      "volume": "201",
+      "articleNumber": "104977",
       "title": {
         "zh-TW": "Image-Well Solution for Island Aquifers with Pumping, Recharge, and Complex Coastlines",
         "en": "Image-Well Solution for Island Aquifers with Pumping, Recharge, and Complex Coastlines"
@@ -182,13 +213,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2025.104977",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2024wr039810": {
       "year": 2025,
       "month": 7,
       "venue": "Water Resources Research",
+      "volume": "61",
+      "issue": "8",
+      "articleNumber": "e2024WR039810",
       "title": {
         "zh-TW": "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion",
         "en": "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion"
@@ -205,13 +241,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2024WR039810",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2025.132720": {
       "year": 2025,
       "month": 6,
       "venue": "Journal of Hydrology",
+      "volume": "653",
+      "articleNumber": "132720",
       "title": {
         "zh-TW": "Faulty Assumptions: Groundwater Modeling Through Anisotropic Fault Zones",
         "en": "Faulty Assumptions: Groundwater Modeling Through Anisotropic Fault Zones"
@@ -228,13 +268,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2025.132720",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2025.133454": {
       "year": 2025,
       "month": 5,
       "venue": "Journal of Hydrology",
+      "volume": "661",
+      "articleNumber": "133454",
       "title": {
         "zh-TW": "Analytical Framework for Fast Identification of Hydrogeological Boundaries and Aquifer Parameters in Confined Aquifers",
         "en": "Analytical Framework for Fast Identification of Hydrogeological Boundaries and Aquifer Parameters in Confined Aquifers"
@@ -251,13 +295,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2025.133454",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2024.132657": {
       "year": 2025,
       "month": 5,
       "venue": "Journal of Hydrology",
+      "volume": "652",
+      "articleNumber": "132657",
       "title": {
         "zh-TW": "Tidal Signal Propagation in Coastal Aquifers Considering Semi-Permeable Boundaries and Partial Penetration Effects",
         "en": "Tidal Signal Propagation in Coastal Aquifers Considering Semi-Permeable Boundaries and Partial Penetration Effects"
@@ -274,13 +322,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2024.132657",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2024wr038724": {
       "year": 2025,
       "month": 3,
       "venue": "Water Resources Research",
+      "volume": "61",
+      "issue": "3",
+      "articleNumber": "e2024WR038724",
       "title": {
         "zh-TW": "Improving Water Table Kinematic Conditions with Unsaturated Flow Insights",
         "en": "Improving Water Table Kinematic Conditions with Unsaturated Flow Insights"
@@ -297,13 +350,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2024WR038724",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2025.132955": {
       "year": 2025,
       "month": 2,
       "venue": "Journal of Hydrology",
+      "volume": "658",
+      "articleNumber": "132955",
       "title": {
         "zh-TW": "Reply to the discussion by Lv and Qian of “A simple analytical solution for organic contaminant diffusion through a geomembrane to unsaturated soil liner: Considering the sorption effect and Robin-type boundary” by Lin and Yeh (2020)",
         "en": "Reply to the discussion by Lv and Qian of “A simple analytical solution for organic contaminant diffusion through a geomembrane to unsaturated soil liner: Considering the sorption effect and Robin-type boundary” by Lin and Yeh (2020)"
@@ -320,13 +377,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2025.132955",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.3390/math13050725": {
       "year": 2025,
       "month": 2,
       "venue": "Mathematics",
+      "volume": "13",
+      "issue": "5",
+      "articleNumber": "725",
       "title": {
         "zh-TW": "Solving Inverse Wave Problems Using Spacetime Radial Basis Functions in Neural Networks",
         "en": "Solving Inverse Wave Problems Using Spacetime Radial Basis Functions in Neural Networks"
@@ -343,13 +405,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.3390/math13050725",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.29974/jtae.202409_70(3).0003": {
       "year": 2024,
       "month": 9,
       "venue": "農業工程學報 / Journal of Taiwan Agricultural Engineering",
+      "volume": "70",
+      "issue": "3",
+      "pages": "29–36",
       "title": {
         "zh-TW": "Re-Derivation of The High-Permeability Wellbore Skin Effect Conditions",
         "en": "Re-Derivation of The High-Permeability Wellbore Skin Effect Conditions"
@@ -366,13 +433,16 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "volumeNote": "Volume and issue are part of the DOI. Pages come from the publication list of the author; the DOI is not in Crossref."
       }
     },
     "10.1016/j.jhydrol.2024.131824": {
       "year": 2024,
       "month": 9,
       "venue": "Journal of Hydrology",
+      "volume": "641",
+      "articleNumber": "131824",
       "title": {
         "zh-TW": "Theoretical Evaluation of High-Permeability Wellbore Skin Effect on Aquifer Response under Pumping",
         "en": "Theoretical Evaluation of High-Permeability Wellbore Skin Effect on Aquifer Response under Pumping"
@@ -389,13 +459,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2024.131824",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1002/htj.23140": {
       "year": 2024,
       "month": 7,
       "venue": "Heat Transfer",
+      "volume": "53",
+      "issue": "8",
+      "pages": "4448–4467",
       "title": {
         "zh-TW": "Application of the Image-Well Method for Transient Borehole Thermal Energy Storage Systems with Complex Boundaries",
         "en": "Application of the Image-Well Method for Transient Borehole Thermal Energy Storage Systems with Complex Boundaries"
@@ -412,13 +487,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1002/htj.23140",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2023wr036747": {
       "year": 2024,
       "month": 6,
       "venue": "Water Resources Research",
+      "volume": "60",
+      "issue": "6",
+      "articleNumber": "e2023WR036747",
       "title": {
         "zh-TW": "Analysis of Groundwater Time Series with Limited Pumping Information in Unconfined Aquifer: Response Function Based on Lagging Theory",
         "en": "Analysis of Groundwater Time Series with Limited Pumping Information in Unconfined Aquifer: Response Function Based on Lagging Theory"
@@ -435,13 +515,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2023WR036747",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1111/gwat.13425": {
       "year": 2024,
       "month": 6,
       "venue": "Groundwater",
+      "volume": "62",
+      "issue": "6",
+      "pages": "904–919",
       "title": {
         "zh-TW": "Semi-Analytical Modeling of Transient Stream Drawdown and Depletion in Response to Aquifer Pumping",
         "en": "Semi-Analytical Modeling of Transient Stream Drawdown and Depletion in Response to Aquifer Pumping"
@@ -458,13 +543,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1111/gwat.13425",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.advwatres.2024.104692": {
       "year": 2024,
       "month": 5,
       "venue": "Advances in Water Resources",
+      "volume": "187",
+      "articleNumber": "104692",
       "title": {
         "zh-TW": "Analytical Methodology for Determining the Extent of Pumped Freshwater Lenses in Recharge-Limited, Circular Islands",
         "en": "Analytical Methodology for Determining the Extent of Pumped Freshwater Lenses in Recharge-Limited, Circular Islands"
@@ -481,13 +570,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2024.104692",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2023wr035291": {
       "year": 2024,
       "month": 2,
       "venue": "Water Resources Research",
+      "volume": "60",
+      "issue": "2",
+      "articleNumber": "e2023WR035291",
       "title": {
         "zh-TW": "Advanced Analytical Model for Interpreting Oscillatory Pumping Tests With Wellbore Skin and Rate-Dependent Skin Effects",
         "en": "Advanced Analytical Model for Interpreting Oscillatory Pumping Tests With Wellbore Skin and Rate-Dependent Skin Effects"
@@ -504,13 +598,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2023WR035291",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2024.130856": {
       "year": 2024,
       "month": 2,
       "venue": "Journal of Hydrology",
+      "volume": "633",
+      "articleNumber": "130856",
       "title": {
         "zh-TW": "Estimating Spatiotemporal Pumping Amounts Using Multiple Signal Decomposition Methods",
         "en": "Estimating Spatiotemporal Pumping Amounts Using Multiple Signal Decomposition Methods"
@@ -527,13 +625,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2024.130856",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1002/hyp.14976": {
       "year": 2023,
       "month": 9,
       "venue": "Hydrological Processes",
+      "volume": "37",
+      "issue": "10",
+      "articleNumber": "e14976",
       "title": {
         "zh-TW": "Analytical Study of Dual-Porosity Coastal Aquifer with Generalized Nonlinear Water Transfer Term",
         "en": "Analytical Study of Dual-Porosity Coastal Aquifer with Generalized Nonlinear Water Transfer Term"
@@ -550,13 +653,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1002/hyp.14976",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2023.129873": {
       "year": 2023,
       "month": 7,
       "venue": "Journal of Hydrology",
+      "volume": "624",
+      "articleNumber": "129873",
       "title": {
         "zh-TW": "Estimating Hydrogeological Parameters at Groundwater Level Observation Wells Without Pumping Well Information",
         "en": "Estimating Hydrogeological Parameters at Groundwater Level Observation Wells Without Pumping Well Information"
@@ -573,13 +680,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2023.129873",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2023.129709": {
       "year": 2023,
       "month": 5,
       "venue": "Journal of Hydrology",
+      "volume": "623",
+      "articleNumber": "129709",
       "title": {
         "zh-TW": "A Novel Framework for Spatiotemporal Groundwater Pumping Process Estimation Based on Data-Driven Approaches",
         "en": "A Novel Framework for Spatiotemporal Groundwater Pumping Process Estimation Based on Data-Driven Approaches"
@@ -596,13 +707,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2023.129709",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2023.129432": {
       "year": 2023,
       "month": 4,
       "venue": "Journal of Hydrology",
+      "volume": "620",
+      "articleNumber": "129432",
       "title": {
         "zh-TW": "A Temporally Relaxed Theory of Physically or Chemically Non-Equilibrium Solute Transport in Heterogeneous Porous Media",
         "en": "A Temporally Relaxed Theory of Physically or Chemically Non-Equilibrium Solute Transport in Heterogeneous Porous Media"
@@ -619,13 +734,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2023.129432",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1111/gwat.13295": {
       "year": 2023,
       "month": 1,
       "venue": "Groundwater",
+      "volume": "61",
+      "issue": "2",
+      "pages": "203–214",
       "title": {
         "zh-TW": "Effects of Soil Type and Thermal Boundary on Predicting Temperature Profiles and Groundwater Fluxes",
         "en": "Effects of Soil Type and Thermal Boundary on Predicting Temperature Profiles and Groundwater Fluxes"
@@ -642,13 +762,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1111/gwat.13295",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.29974/jtae.202212_68(4).0002": {
       "year": 2022,
       "month": 12,
       "venue": "農業工程學報 / Journal of Taiwan Agricultural Engineering",
+      "volume": "68",
+      "issue": "4",
+      "pages": "35–43",
       "title": {
         "zh-TW": "Estimation of Rainfall Infiltration Rates by New Heat Transfer Models and Subsurface Temperature Profiles",
         "en": "Estimation of Rainfall Infiltration Rates by New Heat Transfer Models and Subsurface Temperature Profiles"
@@ -665,13 +790,16 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "volumeNote": "Volume and issue are part of the DOI. Pages come from the publication list of the author; the DOI is not in Crossref."
       }
     },
     "10.1016/j.jhydrol.2022.128672": {
       "year": 2022,
       "month": 12,
       "venue": "Journal of Hydrology",
+      "volume": "615",
+      "articleNumber": "128672",
       "title": {
         "zh-TW": "Well Hydraulics in Wedge-Shaped Aquifer: Unsteady Darcian Flow Model Revisited by Lagging Theory",
         "en": "Well Hydraulics in Wedge-Shaped Aquifer: Unsteady Darcian Flow Model Revisited by Lagging Theory"
@@ -688,13 +816,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2022.128672",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2022.127920": {
       "year": 2022,
       "month": 7,
       "venue": "Journal of Hydrology",
+      "volume": "610",
+      "articleNumber": "127920",
       "title": {
         "zh-TW": "Analytical Solution for Estimating Transient Vertical Groundwater Flux from Temperature-Depth Profiles",
         "en": "Analytical Solution for Estimating Transient Vertical Groundwater Flux from Temperature-Depth Profiles"
@@ -711,13 +843,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2022.127920",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2021wr031368": {
       "year": 2022,
       "month": 3,
       "venue": "Water Resources Research",
+      "volume": "58",
+      "issue": "3",
+      "articleNumber": "e2021WR031368",
       "title": {
         "zh-TW": "A Semi-Analytical Solution for Slug Test by Considering Near-Well Formation Damage and Nonlinear Flow",
         "en": "A Semi-Analytical Solution for Slug Test by Considering Near-Well Formation Damage and Nonlinear Flow"
@@ -734,13 +871,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2021WR031368",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2020wr029186": {
       "year": 2021,
       "month": 7,
       "venue": "Water Resources Research",
+      "volume": "57",
+      "issue": "8",
+      "articleNumber": "e2020WR029186",
       "title": {
         "zh-TW": "An Analytical Model With a Generalized Nonlinear Water Transfer Term for the Flow in Dual-Porosity Media Induced by Constant-Rate Pumping in a Leaky Fractured Aquifer",
         "en": "An Analytical Model With a Generalized Nonlinear Water Transfer Term for the Flow in Dual-Porosity Media Induced by Constant-Rate Pumping in a Leaky Fractured Aquifer"
@@ -757,13 +899,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2020WR029186",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2020.124873": {
       "year": 2020,
       "month": 7,
       "venue": "Journal of Hydrology",
+      "volume": "586",
+      "articleNumber": "124873",
       "title": {
         "zh-TW": "A Simple Analytical Solution for Organic Contaminant Diffusion Through a Geomembrane to Unsaturated Soil Liner: Considering the Sorption Effect and Robin-Type Boundary",
         "en": "A Simple Analytical Solution for Organic Contaminant Diffusion Through a Geomembrane to Unsaturated Soil Liner: Considering the Sorption Effect and Robin-Type Boundary"
@@ -780,13 +926,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2020.124873",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2019wr026352": {
       "year": 2020,
       "month": 3,
       "venue": "Water Resources Research",
+      "volume": "56",
+      "issue": "4",
+      "articleNumber": "e2019WR026352",
       "title": {
         "zh-TW": "New Analytical Models for Flow Induced by Pumping in a Stream-Aquifer System: A New Robin Boundary Condition Reflecting Joint Effect of Streambed Width and Storage",
         "en": "New Analytical Models for Flow Induced by Pumping in a Stream-Aquifer System: A New Robin Boundary Condition Reflecting Joint Effect of Streambed Width and Storage"
@@ -803,13 +954,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2019WR026352",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2019.124395": {
       "year": 2020,
       "month": 2,
       "venue": "Journal of Hydrology",
+      "volume": "581",
+      "articleNumber": "124395",
       "title": {
         "zh-TW": "New Analytical Model for Constant-Head Pumping: Considering Rate-Dependent Factor at Well Screen",
         "en": "New Analytical Model for Constant-Head Pumping: Considering Rate-Dependent Factor at Well Screen"
@@ -826,13 +981,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2019.124395",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2019wr024966": {
       "year": 2019,
       "month": 8,
       "venue": "Water Resources Research",
+      "volume": "55",
+      "issue": "8",
+      "pages": "7379–7399",
       "title": {
         "zh-TW": "Analytical Model for Heat Transfer Accounting for Both Conduction and Dispersion in Aquifers with a Robin-Type Boundary Condition at the Injection Well",
         "en": "Analytical Model for Heat Transfer Accounting for Both Conduction and Dispersion in Aquifers with a Robin-Type Boundary Condition at the Injection Well"
@@ -849,13 +1009,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2019WR024966",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1029/2018wr023893": {
       "year": 2019,
       "month": 4,
       "venue": "Water Resources Research",
+      "volume": "55",
+      "issue": "5",
+      "pages": "3925–3940",
       "title": {
         "zh-TW": "Analysis of Unconfined Flow Induced by Constant Rate Pumping Based on the Lagging Theory",
         "en": "Analysis of Unconfined Flow Induced by Constant Rate Pumping Based on the Lagging Theory"
@@ -872,13 +1037,18 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1029/2018WR023893",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1002/2017wr021115": {
       "year": 2017,
       "month": 9,
       "venue": "Water Resources Research",
+      "volume": "53",
+      "issue": "10",
+      "pages": "8500–8511",
       "title": {
         "zh-TW": "A Lagging Model for Describing Drawdown Induced by a Constant-Rate Pumping in a Leaky Confined Aquifer",
         "en": "A Lagging Model for Describing Drawdown Induced by a Constant-Rate Pumping in a Leaky Confined Aquifer"
@@ -895,13 +1065,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1002/2017WR021115",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.advwatres.2017.05.018": {
       "year": 2017,
       "month": 6,
       "venue": "Advances in Water Resources",
+      "volume": "107",
+      "pages": "525–534",
       "title": {
         "zh-TW": "An Analytical Model for Flow Induced by a Constant-Head Pumping in a Leaky Unconfined Aquifer System with Considering Unsaturated Flow",
         "en": "An Analytical Model for Flow Induced by a Constant-Head Pumping in a Leaky Unconfined Aquifer System with Considering Unsaturated Flow"
@@ -918,13 +1092,17 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2017.05.018",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1016/j.jhydrol.2016.07.028": {
       "year": 2016,
       "month": 7,
       "venue": "Journal of Hydrology",
+      "volume": "540",
+      "pages": "1162–1175",
       "title": {
         "zh-TW": "A General Analytical Model for Pumping Tests in Radial Finite Two-Zone Confined Aquifers with Robin-Type Outer Boundary",
         "en": "A General Analytical Model for Pumping Tests in Radial Finite Two-Zone Confined Aquifers with Robin-Type Outer Boundary"
@@ -941,7 +1119,9 @@
       "provenance": {
         "source": "existing-published-catalogue",
         "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue."
+        "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2016.07.028",
+        "volumeVerifiedOn": "2026-12-26"
       }
     },
     "10.1007/s00477-026-03356-2": {

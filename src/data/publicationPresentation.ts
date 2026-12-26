@@ -16,6 +16,7 @@ export type PublicationRecordLike = {
   readonly studentContribution?: boolean;
   readonly volume?: string | number | null;
   readonly issue?: string | number | null;
+  readonly pages?: string | null;
   readonly articleNumber?: string | number | null;
   readonly dates?: {
     readonly online?: PublicationDate | null;
@@ -140,6 +141,7 @@ export function getPublicationVenue(publication: PublicationRecordLike): string 
     publication.volume != null && publication.volume !== "" ? `Vol. ${publication.volume}` : undefined,
     publication.issue != null && publication.issue !== "" ? `Issue ${publication.issue}` : undefined,
     publication.articleNumber != null && publication.articleNumber !== "" ? `Article ${publication.articleNumber}` : undefined,
+    publication.pages ? `pp. ${publication.pages}` : undefined,
   ];
   return details.filter(Boolean).join(" · ");
 }

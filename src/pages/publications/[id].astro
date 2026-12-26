@@ -23,6 +23,7 @@ const index = papers.findIndex(p => p.id === paper.id);
 const adjacent = [papers.at(index - 1)!, papers[(index + 1) % papers.length]];
 const authors = citationAuthors(paper.authors);
 const doiUrl = paper.publicRecord;
+const [firstPage, lastPage] = "pages" in paper && paper.pages ? paper.pages.split("–") : [];
 const { film } = getVisualStatus(paper);
 const summary = getPlainLanguage(paper);
 const dates = getPublicationDateLabels(paper);
@@ -46,6 +47,8 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <meta name="citation_doi" content={paper.doi} />
     {paper.volume && <meta name="citation_volume" content={String(paper.volume)} />}
     {paper.issue && <meta name="citation_issue" content={String(paper.issue)} />}
+    {firstPage && <meta name="citation_firstpage" content={firstPage} />}
+    {lastPage && <meta name="citation_lastpage" content={lastPage} />}
   </Fragment>
   <article class="publication-feature">
     <header class="shell feature-header">
