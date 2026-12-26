@@ -32,7 +32,7 @@ export function mountTactileUI(
             transform: `translateY(${16 * k}px)`,
           };
         });
-        const reveal = photo.animate(frames, { duration: 480 });
+        const reveal = photo.querySelector("picture")!.animate(frames, { duration: 480 });
         reveals.set(photo, reveal);
         reveal.onfinish = () => {
           reveals.delete(photo);

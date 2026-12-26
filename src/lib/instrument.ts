@@ -6,7 +6,7 @@ const lockTarget = "[data-topic], .tool-filter-panel__button, [data-roster-filte
 
 export function mountInstrument(signal: AbortSignal) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = matchMedia("(max-width: 1120px)");
+  const narrow = matchMedia("(max-width: 1180px)");
   const header = document.querySelector<HTMLElement>("#masthead")!;
   const menu = header.querySelector<HTMLButtonElement>(".menu-switch")!;
   const links = header.querySelector<HTMLElement>(".nav-links")!;
@@ -53,29 +53,41 @@ export function mountInstrument(signal: AbortSignal) {
       ], { duration: beat.flash + beat.hold, delay: beat.hold, fill: "backwards", easing: out }));
     }
   }
+  // The sheet covers the page, so everything behind it leaves the tab order while it is open.
+  const behind = [main, document.querySelector<HTMLElement>(".site-footer"), document.querySelector<HTMLElement>(".skip-main")];
   function menuState(open: boolean) {
+    if (open === header.hasAttribute("data-open")) return;
     menu.setAttribute("aria-expanded", String(open));
     header.toggleAttribute("data-open", open);
-    if (open && !reduced.matches) {
-      stop();
-      track(links.animate([{clipPath:"inset(0 0 100% 0)",translate:"0 -8px"},{clipPath:"inset(0)",translate:"0 0"}],{duration:360,easing:out}));
-    }
+    behind.forEach(el => el?.toggleAttribute("inert", open));
+    if (open) links.scrollTop = 0;
   }
   header.dataset.ready = "";
   menu.addEventListener("click", () => menuState(!header.hasAttribute("data-open")), {signal});
   narrow.addEventListener("change", () => menuState(false), {signal});
+  links.addEventListener("click", e => {
+    if (e.target instanceof Element && e.target.closest("a")) menuState(false);
+  }, {signal});
+  signal.addEventListener("abort", () => menuState(false), {once:true});
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && header.hasAttribute("data-open")) {
       menuState(false);
       menu.focus();
     }
+    // "/" goes to the search field of this page, or to the search page.
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    const at = e.target as HTMLElement;
+    if (at.isContentEditable || at.matches("input,textarea,select") || document.querySelector("dialog[open]")) return;
+    e.preventDefault();
+    const field = main.querySelector<HTMLInputElement>("input[data-shortcut]");
+    if (!field) return header.querySelector<HTMLAnchorElement>("[data-search-link]")!.click();
+    field.focus({preventScroll: true});
+    field.select();
+    field.scrollIntoView({block: "center", behavior: reduced.matches ? "instant" : "smooth"});
   }, {signal});
-  function outside(e: Event) {
-    if (!header.contains(e.target as Node) && header.hasAttribute("data-open")) menuState(false);
-  }
-  document.addEventListener("focusin", outside, {signal});
-  document.addEventListener("pointerdown", outside, {signal});
-  links.addEventListener("click", () => menuState(false), {signal});
+  const settleHeader = () => header.toggleAttribute("data-scrolled", scrollY > 24);
+  addEventListener("scroll", settleHeader, {passive: true, signal});
+  settleHeader();
 
   main.addEventListener("click", e => {
     if (reduced.matches || !(e.target instanceof Element)) return;

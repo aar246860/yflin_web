@@ -14,7 +14,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <span>Conceptual 3D visualization</span>
     </figcaption>
     <div class="film-controls">
-    <button class="specimen__pulse" type="button" aria-label="Pulse Pumping"><i aria-hidden="true"></i>Pulse Pumping</button>
+    <button class="specimen__pulse" type="button"><i aria-hidden="true"></i>Pulse pumping</button>
     <button type="button" class="film-back" hidden>Return to film</button>
     <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
     </div>
@@ -22,6 +22,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
   <div class="home-shell research-hero__content">
     <div class="research-hero__copy">
+      <p class="hero-identity"><strong>Lin Groundwater Hydraulics Group</strong><span>Directed by Ying-Fan Lin</span><span>Department of Civil Engineering, Chung Yuan Christian University</span></p>
       <h1 id="home-title">How does <em>groundwater</em> <span>respond to</span> pumping?</h1>
       <p class="research-hero__lede">
         We develop analytical solutions and use numerical models and field observations to study groundwater flow and heat transport.
@@ -30,13 +31,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         <a class="research-hero__button research-hero__button--solid" href={withBase("/projects/")}>
           Explore the research <span aria-hidden="true">→</span>
         </a>
-        <a class="research-hero__button research-hero__button--line" href={withBase("/collaborate/")}>
-          Discuss a collaboration
+        <a class="research-hero__button research-hero__button--line" href={withBase("/publications/")}>
+          Publications
         </a>
+        <a class="hero-more" href={withBase("/collaborate/")}>Discuss a collaboration</a>
       </div>
-      <p class="research-hero__note">
-        Lin Groundwater Hydraulics Group · Directed by Ying-Fan Lin
-      </p>
     </div>
 
   </div>

@@ -86,8 +86,6 @@ const homeSchema = [
 >
   <HomeResearchHero />
 
-  <GameShowcase />
-
   <section class="home-section home-programs" aria-labelledby="programs-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
@@ -148,19 +146,6 @@ const homeSchema = [
       <div class="home-publication-list">
         {selectedPublications.map((publication) => (
           <article>
-            <div class="home-publication-list__copy">
-              <p class="home-publication-list__meta">
-                <time datetime={String(publication?.year)}>{publication?.year}</time>
-                <span>{publication?.venue}</span>
-              </p>
-              <h3>{publication?.title.en}</h3>
-              <p class="home-publication-list__citation">{publication?.authors}</p>
-              {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
-              <p class="home-publication-list__links">
-                {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
-                <a href={withBase(`/publications/#publication-${publication?.id}`)}>Paper details</a>
-              </p>
-            </div>
             {publication && (() => {
               const visual = getVisualStatus(publication);
               return publication.id === "2025-07-8" ? (
@@ -181,6 +166,19 @@ const homeSchema = [
                 </figure>
               ) : null;
             })()}
+            <div class="home-publication-list__copy">
+              <p class="home-publication-list__meta">
+                <time datetime={String(publication?.year)}>{publication?.year}</time>
+                <span>{publication?.venue}</span>
+              </p>
+              <h3>{publication?.title.en}</h3>
+              <p class="home-publication-list__citation">{publication?.authors}</p>
+              {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
+              <p class="home-publication-list__links">
+                {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
+                <a href={withBase(`/publications/#publication-${publication?.id}`)}>Paper details</a>
+              </p>
+            </div>
           </article>
         ))}
       </div>
@@ -191,6 +189,8 @@ const homeSchema = [
     <FeaturedResearchFilms />
     <PapersRereviewedFeature />
   </div>
+
+  <GameShowcase />
 
   <section class="home-section home-team" aria-labelledby="team-title">
     <div class="home-shell">
@@ -207,7 +207,7 @@ const homeSchema = [
           </p>
           <CurrentMemberRoster />
           <h3 class="home-alumni-title">Alumni</h3>
-          <ul aria-label="Alumni">
+          <ul class="home-alumni" aria-label="Alumni">
             {members.alumniMembers.map((member) => (
               <li>
                 <strong>{member.name.en}</strong>

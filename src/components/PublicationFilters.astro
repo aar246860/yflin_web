@@ -1,42 +1,77 @@
 ---
-interface Props { years: number[]; topics: string[] }
-const { years, topics } = Astro.props;
+interface Props { years: number[]; topics: [string, string][]; total: number }
+const { years, topics, total } = Astro.props;
 ---
 
 <div class="filters" hidden data-publication-filters data-pagefind-ignore>
-  <label>
-    Search publications
-    <input type="search" placeholder="Title, author, journal, year or topic" autocomplete="off" />
+  <label class="query">
+    <span>Search publications</span>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.75"/><path d="m13 13 4.5 4.5" stroke-linecap="round"/></svg>
+    <input type="search" data-shortcut placeholder="Title, author, journal, year or topic" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+    <kbd aria-hidden="true">/</kbd>
   </label>
-  <label>
-    Year
+  <label class="pick">
+    <span>Year</span>
     <select name="year">
       <option value="">All years</option>
       {years.map(year => <option value={year}>{year}</option>)}
     </select>
   </label>
-  <label>
-    Topic
+  <label class="pick">
+    <span>Topic</span>
     <select name="topic">
       <option value="">All topics</option>
-      {topics.map(topic => <option value={topic}>{topic === "data-ai" ? "Data and AI" : topic.replaceAll("-", " ")}</option>)}
+      {topics.map(([value, name]) => <option {value}>{name}</option>)}
     </select>
   </label>
-  <div class="tool-filter-panel__controls" role="group" aria-label="Publication type">
+  <div class="types" role="group" aria-label="Publication type">
     {Object.entries({ "": "All", featured: "Featured", video: "With video" }).map(([value, label]) => (
-      <button type="button" class="tool-filter-panel__button" value={value}
-        aria-pressed={value === "" ? "true" : "false"}>{label}</button>
+      <button type="button" value={value} aria-pressed={value === "" ? "true" : "false"}>{label}</button>
     ))}
   </div>
-  <div class="results">
-    <span role="status" aria-live="polite"></span>
+  <p class="results">
+    <span role="status" aria-live="polite">Showing {total} of {total} publications</span>
     <button type="button" data-reset>Reset</button>
-  </div>
+  </p>
 </div>
 
 <script>
-  function normalize(value: string) {
-    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-‐‑–—]/g, " ");
+  const fold = (value: string) =>
+    value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-‐‑–—]/g, " ");
+
+  /** Marks every term in the visible rows without touching their markup. */
+  function highlight(rows: HTMLElement[], terms: string[]) {
+    if (!("highlights" in CSS)) return;
+    CSS.highlights.delete("paper-match");
+    const useful = terms.filter(term => term.length > 1);
+    if (!useful.length) return;
+    const ranges: Range[] = [];
+    for (const row of rows) {
+      for (const field of row.querySelectorAll("h3, .authors, .venue")) {
+        const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          // Folding can change the length of a character, so keep a map back to the source.
+          let text = "";
+          const at: number[] = [];
+          [...node.data].reduce((offset, char) => {
+            const folded = fold(char);
+            for (let i = 0; i < folded.length; i++) at.push(offset);
+            text += folded;
+            return offset + char.length;
+          }, 0);
+          at.push(node.data.length);
+          for (const term of useful) {
+            for (let i = text.indexOf(term); i >= 0; i = text.indexOf(term, i + term.length)) {
+              const range = new Range();
+              range.setStart(node, at[i]);
+              range.setEnd(node, at[i + term.length]);
+              ranges.push(range);
+            }
+          }
+        }
+      }
+    }
+    CSS.highlights.set("paper-match", new Highlight(...ranges));
   }
 
   function mountFilters() {
@@ -46,8 +81,14 @@ const { years, topics } = Astro.props;
     const [year, topic] = [...root.querySelectorAll("select")];
     const types = [...root.querySelectorAll<HTMLButtonElement>("[aria-pressed]")];
     const count = root.querySelector<HTMLElement>('[role="status"]')!;
-    const rows = [...document.querySelectorAll<HTMLElement>("[data-publication-archive] article")]
-      .map(row => ({ row, text: normalize(row.dataset.search!) }));
+    const reset = root.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const archive = document.querySelector<HTMLElement>("[data-publication-archive]")!;
+    const groups = [...archive.querySelectorAll<HTMLElement>("[data-year-group]")];
+    const rows = [...archive.querySelectorAll<HTMLElement>("article")]
+      .map(row => ({ row, text: fold(row.dataset.search!) }));
+    const empty = archive.querySelector<HTMLElement>("[data-no-match]")!;
+    const emptyText = empty.querySelector<HTMLElement>("[data-no-match-text]")!;
+    const widen = empty.querySelector<HTMLButtonElement>("[data-widen]")!;
 
     const params = new URLSearchParams(location.search);
     input.value = params.get("q") ?? "";
@@ -56,24 +97,47 @@ const { years, topics } = Astro.props;
       if (select.selectedIndex < 0) select.selectedIndex = 0;
     }
     let type = types.find(button => button.value === params.get("type"))?.value ?? "";
+    const termsOf = () => fold(input.value).split(/\s+/).filter(Boolean);
 
     function apply() {
-      const terms = normalize(input.value).split(/\s+/).filter(Boolean);
-      let matches = 0;
+      const terms = termsOf();
+      const shown: HTMLElement[] = [];
+      let textOnly = 0;
       for (const { row, text } of rows) {
-        const visible = (!year.value || row.dataset.year === year.value)
+        const inText = terms.every(term => text.includes(term));
+        if (inText) textOnly++;
+        const visible = inText
+          && (!year.value || row.dataset.year === year.value)
           && (!topic.value || row.dataset.topic === topic.value)
-          && (!type || row.hasAttribute("data-" + type))
-          && terms.every(term => text.includes(term));
+          && (!type || row.hasAttribute("data-" + type));
         row.hidden = !visible;
-        if (visible) matches++;
+        if (visible) shown.push(row);
       }
+      for (const group of groups) group.hidden = !group.querySelector("article:not([hidden])");
       for (const button of types) button.setAttribute("aria-pressed", String(button.value === type));
-      count.textContent = `Showing ${matches} of ${rows.length} publications`;
+      const label = `Showing ${shown.length} of ${rows.length} publications`;
+      if (count.textContent !== label) count.textContent = label;
+      reset.disabled = !(terms.length || year.value || topic.value || type);
+      highlight(shown, terms);
+
+      empty.hidden = shown.length > 0;
+      if (empty.hidden) return;
+      const filters = [year.value, topic.value && topic.selectedOptions[0].text, type && types.find(b => b.value === type)!.textContent].filter(Boolean);
+      const quoted = `“${input.value.trim()}”`;
+      // Offer the smallest step that brings papers back.
+      widen.hidden = !(terms.length && filters.length && textOnly);
+      if (!widen.hidden) {
+        emptyText.textContent = `${textOnly === 1 ? "One paper matches" : textOnly + " papers match"} ${quoted} outside ${filters.join(", ")}.`;
+        widen.textContent = `Search all papers for ${quoted}`;
+      } else {
+        emptyText.textContent = terms.length
+          ? `Nothing in the titles, authors, journals or topics contains ${quoted}. Try a shorter word or a co-author’s family name.`
+          : `No paper combines ${filters.join(", ")}.`;
+      }
     }
 
-    function update() {
-      apply();
+    let retry = 0;
+    function remember() {
       const url = new URL(location.href);
       const q = input.value.trim();
       for (const [key, value] of Object.entries({ year: year.value, topic: topic.value, type, q })) {
@@ -81,10 +145,33 @@ const { years, topics } = Astro.props;
         else url.searchParams.delete(key);
       }
       if (url.hash && document.getElementById(url.hash.slice(1))?.hidden) url.hash = "";
-      history.replaceState(history.state, "", url);
+      clearTimeout(retry);
+      // Safari refuses more than 100 history changes in half a minute.
+      try { history.replaceState(history.state, "", url); }
+      catch { retry = window.setTimeout(remember, 1000); }
+    }
+    function update() {
+      const stuck = archive.getBoundingClientRect().top < root!.getBoundingClientRect().bottom - 1;
+      apply();
+      remember();
+      // Fewer rows would leave the reader below the results, so bring the first one into view.
+      if (stuck) scrollBy({ top: archive.getBoundingClientRect().top - root!.getBoundingClientRect().bottom, behavior: "instant" });
+    }
+    function clear() {
+      year.value = "";
+      topic.value = "";
+      type = "";
+      input.value = "";
+      update();
     }
 
     input.addEventListener("input", update);
+    input.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      if (input.value) { input.value = ""; update(); }
+      else input.blur();
+    });
     topic.addEventListener("change", update);
     year.addEventListener("change", update);
     for (const button of types) {
@@ -93,15 +180,18 @@ const { years, topics } = Astro.props;
         update();
       });
     }
-    root.querySelector("[data-reset]")!.addEventListener("click", () => {
+    reset.addEventListener("click", () => { clear(); input.focus({ preventScroll: true }); });
+    empty.querySelector("[data-reset-all]")!.addEventListener("click", () => { clear(); input.focus({ preventScroll: true }); });
+    widen.addEventListener("click", () => {
       year.value = "";
       topic.value = "";
       type = "";
-      input.value = "";
       update();
+      input.focus({ preventScroll: true });
     });
     apply();
     root.hidden = false;
+    new ResizeObserver(() => archive.parentElement!.style.setProperty("--bar-h", root.offsetHeight + "px")).observe(root);
   }
 
   document.addEventListener("astro:page-load", mountFilters);
@@ -110,47 +200,45 @@ const { years, topics } = Astro.props;
 
 <style>
   .filters:not([hidden]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    gap: .65rem 1.5rem;
-    align-items: end;
-    border-block: 1px solid var(--rule);
-    padding-top: 1.4rem;
-    margin-top: 1.25rem;
+    position: sticky; top: var(--header-h); z-index: 6;
+    display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem minmax(9rem, 12.5rem) auto; gap: .75rem;
+    margin-top: 1.75rem; padding-block: .85rem .55rem;
+    background: var(--page); border-bottom: 1px solid var(--rule-strong);
   }
-  label { font-size: .85rem; font-weight: 650; display: grid; gap: .45rem; min-width: 0; }
-  input, select {
-    background-color: var(--surface);
-    border: 1px solid var(--rule-strong);
-    border-radius: 3px;
-    color: var(--text);
-    min-height: 44px;
-    font: 400 1rem var(--font-sans);
-    width: 100%;
-    min-width: 0;
+  .query { position: relative; min-width: 0; }
+  label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .query svg { position: absolute; left: .9rem; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none; }
+  kbd { position: absolute; right: .7rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--rule-strong); border-radius: 3px; font: 400 .8rem/1 var(--font-mono); color: var(--text-muted); pointer-events: none; }
+  input:is(:focus, :not(:placeholder-shown)) + kbd { display: none; }
+  input, select { width: 100%; min-width: 0; min-height: 46px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background-color: var(--surface); color: var(--text); font: 400 1rem/1.3 var(--font-sans); transition: border-color .16s var(--ease-standard); }
+  input { padding: 0 .8rem 0 2.6rem; }
+  input::placeholder { color: var(--text-muted); opacity: 1; }
+  select { padding: 0 2rem 0 .8rem; appearance: none; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23455b68' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .8rem center; background-size: 12px 8px; cursor: pointer; }
+  .types { display: flex; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); overflow: clip; }
+  .types button { min-height: 44px; padding: 0 .95rem; font: 500 .9rem/1.2 var(--font-sans); color: var(--text-muted); cursor: pointer; transition: background-color .16s var(--ease-standard), color .16s var(--ease-standard); }
+  .types button + button { border-left: 1px solid var(--rule); }
+  .types button[aria-pressed="true"] { background: var(--action-ink); color: var(--surface); }
+  .results { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin: 0; font: 400 .9rem/1.4 var(--font-sans); color: var(--text-muted); }
+  [data-reset] { min-height: 36px; padding-inline: .5rem; margin-right: -.5rem; font: 500 .9rem/1.4 var(--font-sans); color: var(--action-ink); text-decoration: underline; cursor: pointer; }
+  [data-reset]:disabled { visibility: hidden; }
+  :is(button, input, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+  .types button:focus-visible { outline-offset: -3px; }
+  .types button[aria-pressed="true"]:focus-visible { outline-color: var(--surface); }
+  @media (hover: hover) {
+    :is(input, select):hover { border-color: var(--action-ink); }
+    .types button:not([aria-pressed="true"]):hover { background: var(--page-depth); color: var(--text); }
   }
-  select { min-width: 8rem; }
-  button { min-height: 44px; transition: none; }
-  .tool-filter-panel__button { flex: 0 0 auto; }
-  button[aria-pressed="true"] {
-    background: var(--action-ink);
-    border-color: var(--action-ink);
-    color: var(--surface);
-    text-decoration: underline;
-    text-underline-offset: .24em;
-  }
-  :is(button, input, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .results { display: flex; justify-content: space-between; align-items: center; grid-column: 1/-1; color: var(--text-muted); font-size: .9rem; }
-  [data-reset] { color: var(--action-ink); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+  :global(::highlight(paper-match)) { background: #b7ebf4; color: #092434; }
   @media (max-width: 1080px) {
-    .filters:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; }
-    .tool-filter-panel__controls { grid-column: 1/-1; }
+    .filters:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
+    .query { grid-column: 1 / -1; }
   }
   @media (max-width: 760px) {
-    .filters:not([hidden]) { grid-template-columns: 1fr 1.6fr; gap: .65rem; }
-    label:first-child { grid-column: 1/-1; }
-    select { min-width: 0; text-overflow: ellipsis; }
-    .tool-filter-panel__controls { gap: .4rem; }
-    .tool-filter-panel__button { flex: 1 0 auto; padding-inline: .65rem; font-size: .82rem; }
+    .filters:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding-block: .65rem .25rem; }
+    .types { grid-column: 1 / -1; }
+    .types button { flex: 1; padding-inline: .5rem; }
+    kbd { display: none; }
+    [data-reset] { min-height: 44px; }
   }
+  @media (max-width: 760px), (max-height: 640px) { .filters:not([hidden]) { position: static; } }
 </style>

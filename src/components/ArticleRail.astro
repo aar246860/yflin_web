@@ -1,0 +1,87 @@
+---
+// Beside a reading page: its dates, its topics, and its sections.
+interface Props {
+  headings?: { depth: number; slug: string; text: string }[];
+  date?: Date;
+  updated?: Date;
+  tags?: string[];
+}
+const { headings = [], date, updated, tags = [] } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+const iso = (value: Date) => value.toISOString().slice(0, 10);
+const changed = date && updated && iso(updated) !== iso(date);
+---
+<aside class="rail">
+  <div class="rail__in">
+    {sections.length > 1 && (
+      <Fragment>
+        <nav class="rail__toc" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ol>
+        </nav>
+        <details class="rail__fold">
+          <summary>On this page</summary>
+          <ol>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ol>
+        </details>
+      </Fragment>
+    )}
+    <dl>
+      {date && <div><dt>Published</dt><dd><time datetime={iso(date)}>{iso(date)}</time></dd></div>}
+      {changed && <div><dt>Updated</dt><dd><time datetime={iso(updated)}>{iso(updated)}</time></dd></div>}
+      {tags.length > 0 && <div><dt>Topics</dt><dd>{tags.join(", ")}</dd></div>}
+    </dl>
+  </div>
+</aside>
+
+<style>
+  .rail { min-width: 0; }
+  .rail__in { display: grid; gap: 1.75rem; }
+  strong, dt { display: block; font: 500 .82rem/1.5 var(--font-sans); color: var(--text-muted); }
+  ol { list-style: none; margin: .5rem 0 0; padding: 0; border-left: 1px solid var(--rule); }
+  a { display: block; padding: .38rem 0 .38rem 1rem; margin-left: -1px; border-left: 2px solid transparent; font: 400 .9rem/1.4 var(--font-sans); color: var(--text-muted); transition: color .16s var(--ease-standard), border-color .16s var(--ease-standard); }
+  a[aria-current] { color: var(--text); border-color: var(--action-ink); }
+  dl { display: grid; gap: .85rem; margin: 0; }
+  dd { margin: .1rem 0 0; font: 400 .9rem/1.5 var(--font-sans); color: var(--text); }
+  time { font: inherit !important; letter-spacing: 0 !important; }
+  .rail__fold { display: none; }
+  @media (hover: hover) { a:hover { color: var(--action-ink); } }
+  @media (min-width: 1000px) {
+    .rail__in { position: sticky; top: calc(var(--header-h) + 2rem); max-height: calc(100svh - var(--header-h) - 3rem); overflow-y: auto; }
+  }
+  @media (max-width: 999px) {
+    .rail__toc { display: none; }
+    .rail__fold { display: block; order: 1; border-block: var(--rule-hair); }
+    summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; list-style: none; font: 500 1rem/1.4 var(--font-sans); cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--action-ink); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .2s var(--ease-standard); }
+    .rail__fold[open] summary::after { rotate: 225deg; translate: 0 3px; }
+    .rail__fold ol { margin: 0 0 1rem; }
+    .rail__in { padding-bottom: .5rem; }
+    dl { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; }
+    a { min-height: 44px; display: flex; align-items: center; }
+  }
+</style>
+
+<script>
+  let stop: AbortController | undefined;
+  document.addEventListener("astro:page-load", () => {
+    stop?.abort();
+    const fold = document.querySelector<HTMLDetailsElement>(".rail__fold");
+    fold?.addEventListener("click", (event) => { if ((event.target as Element).closest("a")) fold.open = false; });
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".rail__toc a")];
+    const heads = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    if (!links.length) return;
+    const job = (stop = new AbortController());
+    let frame = 0;
+    const mark = () => {
+      frame = 0;
+      let index = 0;
+      heads.forEach((head, i) => { if (head && head.getBoundingClientRect().top < innerHeight * .35) index = i; });
+      if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) index = links.length - 1;
+      links.forEach((link, i) => i === index ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+    };
+    addEventListener("scroll", () => { frame ||= requestAnimationFrame(mark); }, { passive: true, signal: job.signal });
+    mark();
+  });
+  document.addEventListener("astro:before-swap", () => stop?.abort());
+</script>

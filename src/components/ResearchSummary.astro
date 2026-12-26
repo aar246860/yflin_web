@@ -5,6 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { activityPhotos, conferenceTeamPhoto } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import PaperPlate from "./PaperPlate.astro";
+import Phrase from "./Phrase.astro";
 import GameShowcase from "./GameShowcase.astro";
 const studies = {water:"2025-07-8",lag:"2017-09-39",uncertainty:"2025-10-6",thermal:"2024-07-18"};
 
@@ -30,7 +31,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 >
   <CinemaPlate scene="summary" {zh}>
         <a class="summary-language" href={withBase(summaryPaths[otherLang])} hreflang={otherLang} lang={otherLang}>{zh ? "English" : "繁體中文"}</a>
-        <h1>{zh ? "林穎凡地下水水力學研究團隊" : "Lin Groundwater Hydraulics Group"}</h1>
+        <h1>{zh ? <Phrase text="林穎凡地下水水力學研究團隊" /> : "Lin Groundwater Hydraulics Group"}</h1>
         <p class="zh-lede">
           {zh ? "我們結合解析解、數值模擬與現地觀測，研究抽水造成的水位降深、含水層的延遲反應，以及含水層中的熱傳。" : "We combine analytical solutions, numerical simulations, and field observations to study pumping-induced drawdown, delayed hydraulic response, and heat transport in aquifers."}
         </p>
@@ -48,7 +49,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           <article>
             <span>{program.number}</span>
             <div>
-              <h3>{zh ? program.zh.title : program.title}</h3>
+              <h3>{zh ? <Phrase text={program.zh.title} /> : program.title}</h3>
               <p>{zh ? program.zh.description : program.description}</p>
               <a href={withBase(program.link)}>{zh ? "深入了解" : "Explore this topic"} <span aria-hidden="true">→</span></a>
             </div>
@@ -65,7 +66,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <div class="zh-shell">
       <h2 id="zh-team-title">{zh ? "研究團隊" : "Research group"}</h2>
       <p class="zh-lede zh-lede--small">{zh ? "團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
-      <CurrentMemberRoster bilingual lang={lang} />
+      <div class="zh-roster"><CurrentMemberRoster bilingual lang={lang} /></div>
       <div class="zh-photos">
         <figure>
         <img src={withBase(conferenceTeamPhoto.src)} alt={zh ? "團隊成員在年會會場外合影。" : "Group members outside the JpGU 2026 venue."} width={conferenceTeamPhoto.width} height={conferenceTeamPhoto.height} loading="lazy" />
@@ -82,7 +83,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <div class="zh-shell zh-cta">
       <div>
         <p class="zh-kicker">{zh ? "研究合作" : "Collaboration"}</p>
-        <h2>{zh ? "歡迎就抽水試驗、熱響應試驗及地下水流動研究與我們合作。" : "We welcome collaborations on pumping tests, thermal response tests, and groundwater flow."}</h2>
+        <h2>{zh ? <Phrase text="歡迎就抽水試驗、熱響應試驗及地下水流動研究與我們合作。" /> : "We welcome collaborations on pumping tests, thermal response tests, and groundwater flow."}</h2>
       </div>
       <a class="zh-button zh-button--dark" href={withBase("/collaborate/")}>{zh ? "聯絡研究團隊" : "Contact the group"}</a>
     </div>
@@ -92,7 +93,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 <style is:global>
   .summary-language { display: inline-block; margin-block-end: 1rem; color: var(--action-ink); text-decoration: underline; text-underline-offset: .18em; }
   html[lang="zh-Hant"] .zh-summary :is(h1,h2,h3) { line-height: 1.3; letter-spacing: normal; }
-  .zh-shell { margin: 0 auto; width: min(1180px, calc(100% - 3rem)); }
+  .zh-shell { margin-inline: auto; width: var(--measure); }
   .zh-hero { background: var(--page); border-bottom: 1px solid var(--rule); padding: 5rem 0; }
   .zh-hero__grid { align-items: center; display: grid; gap: 4rem; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .zh-kicker { color: var(--action-ink); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; margin: 0 0 1rem; }
@@ -115,11 +116,14 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   .zh-programs h3 { margin: 0 0 0.3rem; }
   .zh-programs p { color: var(--text-muted); line-height: 1.7; margin: 0 0 0.65rem; }
   .zh-programs a { color: var(--action-ink); font-size: 0.88rem; font-weight: 750; }
-  .zh-photos { display: grid; gap: 0.8rem; grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; }
+  .zh-roster { margin-top: 2.5rem; }
+  .zh-photos { display: grid; gap: 0.8rem; grid-template-columns: 2fr 1fr 1fr; margin-top: 2.5rem; }
+  .zh-photos figure:first-child { grid-row: span 2; display: flex; flex-direction: column; }
+  .zh-photos figure:first-child img { flex: 1; min-height: 0; }
   .zh-photos figure { margin: 0; }
   .zh-photos img { aspect-ratio: 1 / 1; display: block; height: auto; object-fit: cover; width: 100%; }
   .zh-cta { align-items: end; display: grid; gap: 2rem; grid-template-columns: 1fr auto; }
   .zh-cta h2 { max-width: 780px; }
-  @media (max-width: 800px) { .zh-shell { width: min(100% - 2rem, 720px); } .zh-hero__grid, .zh-cta { grid-template-columns: 1fr; } .zh-photos { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 800px) { .zh-hero__grid, .zh-cta { grid-template-columns: 1fr; } .zh-photos { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 500px) { .zh-section { padding: 4.5rem 0; } .zh-photos { grid-template-columns: 1fr; } }
 </style>

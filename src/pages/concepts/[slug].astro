@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleRail from "../../components/ArticleRail.astro";
 import EvidenceBadge from "../../components/EvidenceBadge.astro";
 import CollaborationCTA from "../../components/CollaborationCTA.astro";
 import LaggingPumpingTestDemo from "../../components/research/LaggingPumpingTestDemo.astro";
@@ -14,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const rootUrl = siteRoot(Astro.site);
 const pagePath = `/concepts/${entry.id}/`;
 const pageUrl = absoluteUrl(pagePath, Astro.site);
@@ -55,10 +56,7 @@ const conceptSchema = [
 >
   <article class:list={["article", { "lagging-concept": entry.id === "lagging-theory" }]}>
     <header>
-      <div class="tag-row">
-        <EvidenceBadge level={entry.data.evidenceLevel} />
-        {entry.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
+      <EvidenceBadge level={entry.data.evidenceLevel} />
       <h1>{entry.data.title}</h1>
       <p class="lede">{entry.data.subtitle}</p>
     </header>
@@ -70,8 +68,11 @@ const conceptSchema = [
         <p>For field interpretation, start with the <a href="#minimum-tests">technical validation checklist</a>.</p>
       </nav>
     )}
-    <div class="article-body">
-      <Content />
+    <div class="article-grid">
+      <ArticleRail {headings} date={entry.data.date} updated={entry.data.updated} tags={entry.data.tags} />
+      <div class="article-body">
+        <Content />
+      </div>
     </div>
   </article>
   {entry.id === "lagging-theory" && <LaggingPumpingTestDemo />}
@@ -85,30 +86,12 @@ const conceptSchema = [
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
-  .lagging-reading-paths {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 2rem 0;
-  }
-  .lagging-reading-paths > a {
-    display: grid;
-    align-content: start;
-    gap: 0.5rem;
-    border: 1px solid currentColor;
-    border-radius: 0.5rem;
-    padding: 1rem;
-    text-decoration: none;
-  }
-  .lagging-reading-paths > a:hover,
-  .lagging-reading-paths > a:focus-visible {
-    text-decoration: underline;
-  }
-  .lagging-reading-paths span { font-size: 0.875rem; }
-  .lagging-reading-paths strong { font-weight: 600; }
-  .lagging-reading-paths p { grid-column: 1 / -1; margin: 0; }
-  .lagging-reading-paths p a { text-decoration: underline; }
-  @media (max-width: 640px) {
-    .lagging-reading-paths { grid-template-columns: 1fr; gap: 0.75rem; }
-  }
+  .lagging-reading-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--grid-gap); margin-bottom: 3rem; }
+  .lagging-reading-paths > a { display: grid; align-content: start; gap: .5rem; padding: 1rem 0 1.25rem; border-top: 2px solid var(--action-ink); }
+  .lagging-reading-paths span { font: 400 .8rem/1.5 var(--font-mono); color: var(--action-ink); }
+  .lagging-reading-paths strong { font: 480 1.3rem/1.2 var(--font-serif); letter-spacing: -.015em; }
+  .lagging-reading-paths p { grid-column: 1 / -1; padding-top: 1rem; border-top: var(--rule-hair); }
+  .lagging-reading-paths p a { color: var(--action-ink); text-decoration: underline; }
+  @media (hover: hover) { .lagging-reading-paths > a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } }
+  @media (max-width: 640px) { .lagging-reading-paths { grid-template-columns: 1fr; } }
 </style>

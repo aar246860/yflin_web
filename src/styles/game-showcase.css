@@ -1,17 +1,17 @@
 /* Styles of components/GameShowcase.astro. They are written into the page beside the section, so they never hold back the first screen. */
 .aw {
   --aw-ice: #b8dbe3; --aw-ink: #f2f6f7; --aw-soft: #c5d3da;
-  --aw-margin: max(4.5vw, calc((100vw - 1284px) / 2));
+  --aw-margin: var(--page-margin);
   --aw-sans: var(--font-sans); --aw-serif: var(--font-serif); --aw-mono: var(--font-mono);
   position: relative; color: var(--aw-ink);
-  background: linear-gradient(#1c3342, #091621 min(26rem, 40%), #091621 calc(100% - 22rem), #1c3342);
+  background: #091621;
 }
 .aw:lang(zh-Hant) {
   --aw-sans: "Inter Variable", "Showcase TC", "PingFang TC", "Noto Sans TC", sans-serif;
   --aw-serif: "Newsreader Variable", "Showcase TC", "PingFang TC", "Noto Sans TC", sans-serif;
   --aw-mono: "JetBrains Mono", "Showcase TC", "PingFang TC", "Noto Sans TC", monospace;
 }
-.aw--light { padding-block: 7.5rem 7rem; background: linear-gradient(var(--page), #9babb5 2.8rem, #415563 4.6rem, #091621 8rem, #091621 calc(100% - 7rem), #415563 calc(100% - 4rem), #9babb5 calc(100% - 2rem), var(--page-depth)); }
+.aw--light { padding-block: clamp(3rem, 6vw, 5rem); }
 .aw h2, .aw h3, .aw h4, .aw p { margin: 0; color: inherit; max-width: none; }
 
 /* Main visual: a cut window that opens to the full width while the section is held in place. */

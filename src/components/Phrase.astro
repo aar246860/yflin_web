@@ -1,0 +1,6 @@
+---
+import { phrases } from "../lib/phrase";
+interface Props { text: string }
+const pieces = phrases(Astro.props.text);
+---
+<span class="phrase">{pieces.map((piece, i) => <Fragment>{i > 0 && <wbr />}{piece}</Fragment>)}</span>

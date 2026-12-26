@@ -86,15 +86,24 @@
   --action-hover: color-mix(in srgb, var(--action-ink) 72%, var(--palette-water-mid));
   --stage-rule: color-mix(in srgb, var(--on-stage) 22%, transparent);
 
-  --font-serif: "Newsreader Variable", Georgia, serif;
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --editorial-radius: 3px;
-  --editorial-section: clamp(5rem, 10vw, 9rem);
+  --font-serif: "Newsreader Variable", "Noto Serif TC Web", Georgia, serif;
+  --font-sans: "Inter Variable", "Noto Sans TC Web", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans TC Web", ui-monospace, monospace;
+  /* One grid for every page: header, heroes, sections and footer share these edges. */
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --measure: min(1284px, calc(100% - 2 * var(--gutter)));
+  --page-margin: max(var(--gutter), calc((100% - 1284px) / 2));
+  --grid-gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  --header-h: 76px;
+  --sticky-header-anchor-offset: calc(var(--header-h) + 1rem);
+  --editorial-radius: 4px;
+  --editorial-section: clamp(4.5rem, 8.5vw, 8rem);
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
+/* The site carries its own Chinese faces (styles/cjk.css), so no system font sets Chinese text. */
 :lang(zh-Hant) {
-  --font-serif: "Newsreader Variable", "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PingFang TC", "Microsoft JhengHei", serif;
-  --font-sans: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Newsreader Variable", "Noto Serif TC Web", "Noto Sans TC Web", "Noto Serif TC", "Songti TC", serif;
+  --font-sans: "Inter Variable", "Noto Sans TC Web", "Noto Sans TC", "PingFang TC", sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans TC Web", "Noto Sans TC", "PingFang TC", monospace;
 }

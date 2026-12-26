@@ -36,7 +36,7 @@ try {
   };
   await p.goto(base+"/",{waitUntil:"domcontentloaded"});
   if(width===390) {
-    await q(".menu-switch").click();await expect(q("#site-links a")).toHaveCount(8);
+    await q(".menu-switch").click();await expect(q("#site-links a")).toHaveCount(10);
     await expect(q("#site-links")).toBeVisible();
     await p.waitForTimeout(400);
     await shot("navigation");await p.keyboard.press("Escape");

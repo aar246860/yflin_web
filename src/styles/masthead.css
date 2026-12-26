@@ -1,0 +1,123 @@
+/* Site header, menu sheet and footer. The only place where they are styled. */
+#masthead {
+  position:sticky;top:0;z-index:60;color:var(--on-stage);background:var(--stage);
+  border-bottom:var(--keyline);view-transition-name:lab-nav;
+}
+#masthead .nav {display:flex;align-items:center;width:var(--measure);min-height:var(--header-h);margin-inline:auto;gap:1.25rem}
+#masthead .brand {display:grid;grid-template-columns:38px auto;align-items:center;column-gap:12px;row-gap:3px;min-height:48px;margin-right:auto;color:var(--on-stage)}
+#masthead .well-mark {grid-row:1/3;width:38px;color:var(--ice)}
+#masthead .brand strong {align-self:end;font:500 1.27rem/1 var(--font-serif);letter-spacing:-.018em;white-space:nowrap}
+#masthead .brand span {align-self:start;font:400 .69rem/1.35 var(--font-mono);letter-spacing:.03em;color:var(--on-stage-muted)}
+#masthead .brand :lang(zh-Hant),#masthead:lang(zh-Hant) .brand strong {letter-spacing:.02em}
+#masthead .nav-links,#masthead .nav-group {display:flex;align-items:center}
+#masthead .nav-group {gap:clamp(.95rem,1.5vw,1.5rem)}
+#masthead .nav-group--more {margin-left:clamp(.95rem,1.5vw,1.5rem);padding-left:clamp(.95rem,1.5vw,1.5rem);background:linear-gradient(var(--stage-edge),var(--stage-edge)) 0 50%/1px 18px no-repeat}
+#masthead .nav-links a {
+  position:relative;display:flex;align-items:center;min-height:44px;white-space:nowrap;
+  font:500 .875rem/1.3 var(--font-sans);letter-spacing:-.006em;color:var(--on-stage-muted);transition:color .16s var(--ease-standard);
+}
+#masthead .nav-links a::after {
+  content:"";position:absolute;inset:auto 0 7px;height:1px;background:var(--ice);
+  transform:scaleX(0);transform-origin:right;transition:transform .28s var(--ease-emphasized);
+}
+#masthead .nav-links a[aria-current] {color:var(--on-stage)}
+#masthead .nav-links a[aria-current]::after {transform:scaleX(1)}
+#masthead .nav-search {display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;margin-left:-.5rem;color:var(--on-stage-muted);transition:color .16s var(--ease-standard)}
+@media(hover:hover) {
+  #masthead .nav-links a:hover,#masthead .nav-search:hover {color:var(--on-stage)}
+  #masthead .nav-links a:hover::after {transform:scaleX(1);transform-origin:left}
+}
+#masthead .menu-switch {display:none}
+#masthead :is(a,button):focus-visible {outline:2px solid var(--ice);outline-offset:3px;border-radius:2px;box-shadow:none}
+/* The mark already leads home on a wide screen. */
+@media(min-width:1181px) {#masthead .nav-links a[data-key="home"] {display:none}}
+
+/* Over the hero film the header is clear, then turns solid once the page moves. */
+.research-home #masthead {position:fixed;inset:0 0 auto;border-bottom:0;background:none}
+.research-home #masthead::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--stage);border-bottom:var(--keyline);opacity:0;transition:opacity .26s var(--ease-standard)}
+.research-home #masthead:is([data-scrolled],[data-open],:not([data-ready]))::before {opacity:1}
+
+@media(max-width:1180px) {
+  #masthead .nav {gap:.25rem}
+  #masthead .brand {grid-template-columns:32px auto;column-gap:10px}
+  #masthead .well-mark {width:32px}
+  #masthead .brand strong {font-size:clamp(1rem,4.6vw,1.2rem)}
+  #masthead .nav-search {margin:0}
+  /* Without scripts the links stay on the page, below the mark. */
+  #masthead:not([data-ready]) .nav {flex-wrap:wrap;padding-block:.5rem}
+  #masthead:not([data-ready]) :is(.nav-links,.nav-group) {flex-wrap:wrap;margin:0;padding:0;border:0;gap:0 1rem}
+  #masthead:not([data-ready]) .nav-links {order:3;width:100%}
+
+  #masthead[data-ready] .menu-switch {
+    display:flex;align-items:center;gap:.6rem;min-height:44px;margin-right:-10px;padding:0 10px;
+    border:0;background:none;color:var(--on-stage);font:500 .9rem var(--font-sans);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  #masthead .menu-switch path {transform-box:view-box;transform-origin:11px 11px;transition:transform .3s var(--ease-emphasized)}
+  #masthead[data-open] .menu-switch path:first-child {transform:rotate(45deg) translateY(4px)}
+  #masthead[data-open] .menu-switch path:last-child {transform:rotate(-45deg) translateY(-4px)}
+  /* The sheet fills the screen. Its links sit low, within reach of a thumb. */
+  #masthead[data-ready] .nav-links {
+    position:absolute;top:100%;left:0;right:0;height:calc(100dvh - var(--header-h));
+    display:flex;flex-direction:column;align-items:stretch;overflow-y:auto;overscroll-behavior:contain;
+    padding:1.5rem var(--gutter) max(1.75rem,env(safe-area-inset-bottom));background:var(--stage);
+    visibility:hidden;opacity:0;
+    transition:opacity .18s var(--ease-standard),visibility 0s .18s;
+  }
+  #masthead[data-ready] .nav-group {flex-direction:column;align-items:stretch;gap:0}
+  #masthead[data-ready] .nav-group:first-child {margin-top:auto}
+  #masthead[data-ready] .nav-links a {
+    min-height:56px;border-top:var(--keyline);color:var(--on-stage);font:430 1.62rem/1.15 var(--font-serif);letter-spacing:-.018em;
+    opacity:0;transform:translateY(14px);transition:opacity .16s var(--ease-standard),transform .16s var(--ease-standard);
+  }
+  #masthead:lang(zh-Hant)[data-ready] .nav-group:first-child a {font-size:1.38rem;letter-spacing:.02em}
+  #masthead[data-ready] .nav-links a::after {content:none}
+  #masthead[data-ready] .nav-links a[aria-current] {color:var(--ice)}
+  #masthead[data-ready] .nav-links a[aria-current]::before {content:"";width:7px;height:7px;margin-right:.75rem;border-radius:50%;background:currentColor}
+  #masthead[data-ready] .nav-group--more {flex-direction:row;gap:0 1.6rem;margin:0;padding:.75rem 0 0;background:none;border:0;border-top:var(--keyline)}
+  #masthead[data-ready] .nav-group--more a {min-height:48px;border:0;font:500 1rem/1.3 var(--font-sans);letter-spacing:0;color:var(--on-stage-muted)}
+  #masthead[data-ready] .nav-language {margin-left:auto}
+  #masthead[data-open] .nav-links {visibility:visible;opacity:1;transition:opacity .22s var(--ease-standard)}
+  #masthead[data-open] .nav-links a {opacity:1;transform:none;transition:opacity .34s var(--ease-standard) calc(40ms + var(--i)*22ms),transform .46s var(--ease-emphasized) calc(40ms + var(--i)*22ms)}
+  html:has(#masthead[data-open]) {overflow:hidden}
+}
+@media(max-width:300px) {
+  #masthead .well-mark,#masthead .nav-search {display:none}
+  #masthead .brand {grid-template-columns:auto}
+  #masthead .brand strong {white-space:normal}
+}
+
+/* Footer */
+.site-footer {margin:0;padding:clamp(3.5rem,6vw,5.5rem) 0 1.5rem;color:var(--on-stage);background:var(--stage);border-top:var(--keyline)}
+.foot {width:var(--measure);margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));column-gap:var(--grid-gap);row-gap:2.75rem}
+.foot-lead strong {display:block;max-width:12em;font:430 clamp(1.9rem,2.7vw,2.6rem)/1.08 var(--font-serif);letter-spacing:-.026em;text-wrap:balance}
+.foot-lead strong:lang(zh-Hant) {max-width:none;font-weight:560;font-size:clamp(1.6rem,2.3vw,2.15rem);line-height:1.4;letter-spacing:.02em;word-break:keep-all}
+.foot-lead p {max-width:36ch;margin:1rem 0 1.25rem;font:400 .94rem/1.6 var(--font-sans);color:var(--on-stage-muted)}
+.foot-lead p:lang(zh-Hant) {line-height:1.8}
+.foot-mail {display:inline-flex;align-items:center;min-height:44px;font:500 1rem/1.4 var(--font-sans);color:var(--ice);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:var(--stage-edge)}
+.foot-group strong {display:block;padding-bottom:.7rem;font:500 .82rem/1.5 var(--font-sans);color:var(--on-stage-muted)}
+.foot-group ul {list-style:none;margin:0;padding:0}
+.foot-group a {display:flex;align-items:center;min-height:36px;font:400 .97rem/1.4 var(--font-sans);color:var(--on-stage)}
+.foot-base {width:var(--measure);margin:clamp(3rem,5vw,4.5rem) auto 0;padding-top:1rem;border-top:var(--keyline);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0 2rem;font:400 .84rem/1.55 var(--font-sans);color:var(--on-stage-muted)}
+.foot-base > a,.campus-credits summary {display:flex;align-items:center;min-height:44px;cursor:pointer}
+.campus-credits {flex:0 1 auto;max-width:26rem}
+.campus-credits p {margin:0 0 .75rem;font:inherit;color:inherit}
+.campus-credits p a {text-decoration:underline;text-underline-offset:.2em}
+.foot-top {color:var(--on-stage)}
+.foot-top span {margin-left:.45rem;transition:transform .24s var(--ease-emphasized)}
+@media(hover:hover) {
+  .foot-group a:hover,.foot-base > a:hover,.campus-credits summary:hover {color:var(--ice);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+  .foot-mail:hover {text-decoration-color:currentColor}
+  .foot-top:hover span {transform:translateY(-3px)}
+}
+.site-footer :is(a,summary):focus-visible {outline:2px solid var(--ice);outline-offset:3px;border-radius:2px;box-shadow:none}
+@media(max-width:980px) {
+  .foot {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-lead {grid-column:1/-1}
+}
+@media(max-width:640px) {
+  .foot {grid-template-columns:1fr 1fr}
+  .foot-group a {min-height:44px}
+  .foot-group:last-child ul {display:grid;grid-template-columns:1fr 1fr;column-gap:var(--grid-gap)}
+  .foot-group:last-child {grid-column:1/-1}
+  .foot-base {flex-direction:column}
+}

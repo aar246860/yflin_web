@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EvidenceBadge from "../../components/EvidenceBadge.astro";
+import ArticleRail from "../../components/ArticleRail.astro";
 import GiscusComments from "../../components/GiscusComments.astro";
 import { absoluteUrl, siteRoot } from "../../lib/seo";
 
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const rootUrl = siteRoot(Astro.site);
 const pagePath = `/field-notes/${entry.id}/`;
 const pageUrl = absoluteUrl(pagePath, Astro.site);
@@ -41,15 +42,15 @@ const noteSchema = {
 >
   <article class="article">
     <header>
-      <div class="tag-row">
-        <EvidenceBadge level={entry.data.evidenceLevel} />
-        {entry.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
+      <EvidenceBadge level={entry.data.evidenceLevel} />
       <h1>{entry.data.title}</h1>
       <p class="lede">{entry.data.subtitle}</p>
     </header>
-    <div class="article-body">
-      <Content />
+    <div class="article-grid">
+      <ArticleRail {headings} date={entry.data.date} updated={entry.data.updated} tags={entry.data.tags} />
+      <div class="article-body">
+        <Content />
+      </div>
     </div>
   </article>
   <GiscusComments pageTitle={entry.data.title} />

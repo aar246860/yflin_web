@@ -26,9 +26,11 @@ const labels: Record<string, string> = {
 </div>
 
 <style>
-  #current-members-title { font: inherit; font-weight: 650; margin: 0 0 .6rem; }
+  #current-members-title { font: 600 1rem/1.5 var(--font-sans); letter-spacing: 0; margin: 0 0 .6rem; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: .65rem 0; border-top: 1px solid var(--rule, #c8cbd1); }
-  small { display: inline-block; font-size: .88em; font-weight: 400; margin-inline-start: .25em; }
-  li span { color: var(--text-soft, #52606b); font-size: .87rem; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem 1rem; padding: .85rem 0; border-top: 1px solid var(--rule, #c8cbd1); }
+  strong { font: 500 1.06rem/1.4 var(--font-sans); color: var(--text); }
+  small { display: inline-block; margin-inline-start: .35em; font-size: .92em; font-weight: 400; color: var(--text-muted); }
+  span { font: 400 .9rem/1.5 var(--font-sans); color: var(--text-muted); }
+  p { grid-column: 1 / -1; max-width: 60ch; font-size: .94rem; line-height: 1.6; }
 </style>

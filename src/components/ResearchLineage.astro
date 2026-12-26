@@ -23,12 +23,21 @@ const items = [
 ];
 ---
 
-<div class="lineage">
+<ol class="lineage">
   {items.map((item) => (
-    <article class="lineage-item">
-      <span class="eyebrow">{item.year}</span>
+    <li>
+      <span>{item.year.replace("-", "–")}</span>
       <h3>{item.title}</h3>
       <p>{item.text}</p>
-    </article>
+    </li>
   ))}
-</div>
+</ol>
+
+<style>
+  .lineage { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr); column-gap: var(--grid-gap); align-items: baseline; padding-block: 1.6rem; border-top: 1px solid var(--rule-strong); }
+  span { font: 430 1.35rem/1.2 var(--font-serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; color: var(--action-ink); }
+  h3 { margin: 0; font: 470 1.5rem/1.18 var(--font-serif); letter-spacing: -.018em; }
+  p { max-width: 62ch; font-size: 1rem; line-height: 1.65; }
+  @media (max-width: 860px) { li { grid-template-columns: minmax(0, 1fr); row-gap: .5rem; } }
+</style>
