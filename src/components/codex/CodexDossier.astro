@@ -1,0 +1,116 @@
+---
+// The opened file of one unit, building or ultimate. It waits in a <template>, so its pictures load only when somebody opens it.
+import type { Dossier } from "../../lib/codex-model";
+import { codexPapers } from "../../data/aquiferCodexNotes";
+
+interface Props { file: Dossier; media: string; papers: { note: string; href: string; title: string; venue: string; year: number }[]; factionName: string; /** The building that unlocks an ultimate. */ house?: Dossier }
+const { file, media, papers, factionName, house } = Astro.props;
+const { drawing: d, note } = file;
+const tile = (px: number) => (px / 32).toFixed(1);
+const views = d ? ([["side", "側視", 0, 2], ["front", "正視", 1, 2], ["plan", "俯視", 0, 1]] as const).map(([id, label, a, b]) => ({ id, label, w: d.views[id][0], h: d.views[id][1], across: tile(d.size[a]), up: tile(d.size[b]) })) : [];
+const wide = Math.max(...views.map((v) => v.w), 1);
+const W = 1200, H = 960;
+const at = ([x, y]: number[]) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
+const mid = (from: number[], to: number[]) => [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+const spoken = file.lines.filter((l) => l.voice);
+const invented = file.faction === "analyticals" || file.faction === "stochastics";
+---
+
+<article class="cx-file" data-faction={file.faction}>
+  <div class="cx-file__see">
+    {file.kind === "ultimate" ? (
+      <figure class="cx-film">
+        <img src={`${media}film/ultimate-${file.faction}.webp`} width="1920" height="1080" alt="" decoding="async" />
+        <figcaption>3D 開場影片畫面，用來表現王牌的意象，並非遊戲內畫面。</figcaption>
+        {house && <a class="cx-house" href={`#${house.id}`} data-cx-turn={house.id}><img src={`${media}plate/${house.id}-640.webp`} width="640" height="512" alt="" decoding="async" /><span><small>解鎖建築</small><strong>{house.name}</strong><span>{house.text}</span></span></a>}
+      </figure>
+    ) : (
+      <>
+        <figure class="cx-scan" data-cx-scan style="--cut:100%">
+          <div class="cx-scan__frame">
+            <img src={`${media}draft/${file.id}.svg`} width={W} height={H} alt={`${file.name}的戰術線圖`} decoding="async" />
+            {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[0], d.corners[1]))}>{file.tiles[0]} 格</span>}
+            {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[1], d.corners[2]))}>{file.tiles[1]} 格</span>}
+            {file.radius && d?.out && <span class="cx-mark cx-mark--out" style={at(d.out)}>碰撞半徑 {file.radius.toFixed(2)} 格</span>}
+            <img class="cx-scan__render" src={`${media}plate/${file.id}.webp`} width={W} height={H} alt={`${file.name}的 3D 模型算繪圖`} decoding="async" />
+            <i class="cx-scan__beam" aria-hidden="true"></i>
+            <input type="range" min="0" max="100" value="100" aria-label="拖曳比較實體與戰術線圖" data-cx-cut />
+          </div>
+          <figcaption><button type="button" data-cx-to="100" aria-pressed="true">實體</button><button type="button" data-cx-to="0" aria-pressed="false">線圖</button>
+            <span>{file.id === "swarm" ? "圖中為 7 隻，三視圖為單隻。" : "拖曳畫面可逐段比對。"}</span></figcaption>
+        </figure>
+        <div class="cx-views" aria-label="三視圖">
+          {views.map((v) => (
+            <figure style={`--w:${(v.w / wide).toFixed(4)}`}>
+              <div><img src={`${media}draft/${file.id}-${v.id}.svg`} width={v.w} height={v.h} alt={`${file.name}${v.label}圖`} decoding="async" /><b class="cx-dim cx-dim--x">{v.across}</b><b class="cx-dim cx-dim--y">{v.up}</b></div>
+              <figcaption>{v.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="cx-small">尺寸由遊戲模型量得，單位為戰場格（1 格 = 32 像素）。遊戲沒有定義一格等於幾公尺。</p>
+      </>
+    )}
+  </div>
+
+  <div class="cx-file__read">
+    <header>
+      {file.bust && <img class="cx-file__face" src={`${media}bust/${file.id}-480.webp`} width="480" height="513" alt="" decoding="async" />}
+      <div>
+        <p class="cx-tags">{[factionName, ...file.tags].map((x) => <span>{x}</span>)}</p>
+        <h2 id="cx-file-title" tabindex="-1">{file.name}</h2>
+        <p class="cx-file__say">{file.text}</p>
+      </div>
+    </header>
+
+    {file.bars.length > 0 && (
+      <section class="cx-spec">
+        <h3>規格</h3>
+        <dl class="cx-bars">
+          {file.bars.map((b) => (
+            <div style={`--v:${b.share.toFixed(4)};--m:${b.median.toFixed(4)}`}><dt>{b.label}</dt><dd><i aria-hidden="true"></i><b>{b.value}</b></dd></div>
+          ))}
+        </dl>
+        <p class="cx-small">長條滿格為全部 {file.kind === "unit" ? "12 個單位" : "20 座建築"}中的最大值，白色刻度是中位數。</p>
+      </section>
+    )}
+    <dl class="cx-facts">{file.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+
+    <section class="cx-edge">
+      <h3>物理假設與失效邊界</h3>
+      <div><h4>成立條件</h4><p>{note.best}</p></div>
+      <div class="cx-edge__fail"><h4>失效邊界</h4><p>{note.fails}</p></div>
+    </section>
+
+    {file.lines.length > 0 && (
+      <section class="cx-lines">
+        <h3>通訊紀錄</h3>
+        <ul>
+          {file.lines.map((l) => (
+            <li>
+              <q>{l.text}</q>
+              {l.voice && <button type="button" data-cx-voice={`${media}voice/${l.voice}`} aria-label={`試聽：${l.text}`}><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i><span>試聽</span></button>}
+            </li>
+          ))}
+        </ul>
+        {spoken.length > 0 && <p class="cx-small">語音為 AI 生成，唸的是{invented ? "遊戲自創語言" : "英語"}，不是逐字對應字幕。</p>}
+      </section>
+    )}
+
+    <section class="cx-theory">
+      <h3>對應的水文理論</h3>
+      <h4>{note.theory.name}</h4>
+      <p>{note.theory.text}</p>
+      <p class="cx-theory__game"><b>遊戲裡的簡化</b>{note.game}</p>
+    </section>
+
+    <section class="cx-papers">
+      <h3>背後的真實研究</h3>
+      <ul>
+        {papers.map((p) => (
+          <li><a href={p.href}><span>{p.year}</span><strong lang="en">{p.title}</strong><em lang="en">{p.venue}</em><small>{codexPapers[p.note]}</small></a></li>
+        ))}
+      </ul>
+      <p class="cx-small">論文與本條目只有主題關聯，遊戲沒有使用論文的模式或數據。</p>
+    </section>
+  </div>
+</article>

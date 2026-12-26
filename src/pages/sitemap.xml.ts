@@ -22,6 +22,7 @@ const staticPages = [
   "/team/",
   ...Object.values(summaryPaths),
   "/games/wbwwb/",
+  "/aquifer-wars-codex/",
   "/xiaolin/",
   "/xiaolin/game-room/",
   "/xiaolin/journal/",
