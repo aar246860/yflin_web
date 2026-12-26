@@ -20,10 +20,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   </div>
   <div class="team-direction__body">
     <div class="team-direction__identity">
-      <span class="team-direction__monogram" aria-hidden="true">YL</span>
       <div>
         <p class="team-label">Principal investigator</p>
-        <h3>{principalInvestigator.name.en}</h3>
+        <h3><a href={withBase("/about/")}>{principalInvestigator.name.en}</a></h3>
       </div>
     </div>
     <div class="team-direction__statement">

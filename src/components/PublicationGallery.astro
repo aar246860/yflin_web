@@ -64,7 +64,7 @@ const cards = papers.flatMap(paper => {
   header, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
   header { justify-content: space-between; margin-bottom: 1.25rem; }
   h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.1; text-wrap: pretty; }
-  h2 { font-size: clamp(2rem, 3.4vw, 3rem); scroll-margin-top: var(--sticky-header-anchor-offset); }
+  h2 { font-size: var(--step-5); scroll-margin-top: var(--sticky-header-anchor-offset); }
   .papers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 1.75rem; }
   article { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-items: start; }
   article :global(.screen) { display: block; position: relative; border: 1px solid var(--rule); background: var(--surface-strong); }
@@ -72,18 +72,18 @@ const cards = papers.flatMap(paper => {
   video { width: 100%; height: auto; display: block; aspect-ratio: 16/9; }
   article :global(.screen) span {
     background: var(--action-ink); color: var(--surface); padding: .35rem .6rem;
-    position: absolute; bottom: .5rem; left: .5rem; font: 500 .7rem var(--font-mono);
+    position: absolute; bottom: .5rem; left: .5rem; font: 500 var(--step--1) var(--font-sans);
   }
   article :global(.screen) span::before { content: ""; display: inline-block; border-left: .5rem solid currentColor; border-block: .3rem solid transparent; margin-right: .4rem; }
-  p, dt { font: 400 .73rem/1.5 var(--font-mono); color: var(--action-ink); }
+  p, dt { font: 400 var(--step--1)/1.5 var(--font-sans); color: var(--action-ink); }
   p { padding-block: 1.2rem .65rem; }
-  h3 { font-size: clamp(1.35rem, 1.8vw, 1.65rem); }
+  h3 { font-size: var(--step-4); }
   dl { margin-block: 1rem; display: grid; grid-template-columns: auto 1fr; gap: .5rem .8rem; }
   dt { padding-top: .15rem; }
-  dd { margin: 0; color: var(--text-muted); font: 400 .92rem/1.5 var(--font-sans); }
-  .actions { border-top: 1px solid var(--rule); padding-top: .75rem; font: 600 .85rem var(--font-sans); }
+  dd { margin: 0; color: var(--text-muted); font: 400 var(--step-0)/1.5 var(--font-sans); }
+  .actions { border-top: 1px solid var(--rule); padding-top: .75rem; font: 600 var(--step--1) var(--font-sans); }
   button, .actions a { min-height: 44px; color: var(--action-ink); text-decoration: underline; text-underline-offset: .22em; }
-  button { font: 500 .85rem var(--font-sans); cursor: pointer; }
+  button { font: 500 var(--step--1) var(--font-sans); cursor: pointer; }
   .actions a { display: inline-flex; align-items: center; }
   :is(a,button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   @media (max-width: 990px) {

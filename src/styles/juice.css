@@ -10,7 +10,7 @@
 .research-home .svc-photo img {transition:transform .55s var(--ease);}
 .research-home .svc-photo:hover img {transform:scale(1.025);}
 .research-home .cinema-tile {background:var(--stage);border:1px solid color-mix(in srgb,var(--on-stage-accent) 50%,var(--stage-edge));}
-.research-home .cinema-tile__duration {text-transform:uppercase;letter-spacing:.09em;background:color-mix(in srgb,var(--stage) 86%,transparent);color:var(--on-stage);}
+.research-home .cinema-tile__duration {background:color-mix(in srgb,var(--stage) 86%,transparent);color:var(--on-stage);}
 .research-home .cinema-tile:hover .cinema-tile__duration {color:var(--surface-strong);background:var(--action-ink);}
 .research-home .home-collaborate {background:var(--stage);color:var(--on-stage);padding-block:clamp(3rem,6vw,6rem);}
 .research-home .home-collaborate__grid {grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;}

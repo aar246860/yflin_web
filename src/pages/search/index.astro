@@ -42,6 +42,11 @@ const starts = ["pumping test", "tidal", "thermal response", "skin effect", "unc
     projects: "Projects", glossary: "Glossary", training: "Training", explainers: "Explainer", games: "Game",
   };
   const page = 10;
+  // Words that visitors type for pages which name the same thing differently.
+  const aliases: Record<string, string> = {
+    cv: "Ying-Fan Lin profile", biography: "Ying-Fan Lin profile", professor: "Ying-Fan Lin profile", "林穎凡": "Ying-Fan Lin profile",
+    contact: "collaboration", email: "collaboration", join: "students training", updates: "research notes",
+  };
 
   document.addEventListener("astro:page-load", () => {
     const target = document.querySelector<HTMLElement>("#search[data-engine]");
@@ -95,7 +100,7 @@ const starts = ["pumping test", "tidal", "thermal response", "skin effect", "unc
       const slow = setTimeout(() => { if (id === run && !list.childElementCount) state.textContent = "Searching…"; }, 180);
       try {
         engine ??= import(/* @vite-ignore */ target.dataset.engine!);
-        const found = await (await engine).search(query);
+        const found = await (await engine).search(aliases[query.toLowerCase()] ?? query);
         clearTimeout(slow);
         if (id !== run) return;
         hits = found.results;
@@ -148,19 +153,19 @@ const starts = ["pumping test", "tidal", "thermal response", "skin effect", "unc
   #main-content .finder h1 { margin: 0 0 1.75rem; }
   .finder__field { position: relative; display: block; }
   .finder__field svg { position: absolute; left: 0; top: 50%; translate: 0 -50%; color: var(--action-ink); }
-  .finder__field input { width: 100%; min-height: 72px; padding: 0 0 0 2.75rem; border: 0; border-bottom: 2px solid var(--text); border-radius: 0; background: none; color: var(--text); font: 430 clamp(1.4rem, 2.6vw, 2.1rem)/1.2 var(--font-serif); letter-spacing: -.015em; }
+  .finder__field input { width: 100%; min-height: 72px; padding: 0 0 0 2.75rem; border: 0; border-bottom: 2px solid var(--text); border-radius: 0; background: none; color: var(--text); font: 430 var(--step-4)/1.2 var(--font-serif); letter-spacing: -.015em; }
   .finder__field input::placeholder { color: var(--text-muted); opacity: 1; }
   :root body .finder__field input:focus-visible { outline: 0; box-shadow: none; border-color: #0083bc; }
-  .finder__state { min-height: 1.6em; margin-top: 1rem; font-size: .95rem; }
-  .finder__starts { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.4rem; font-size: 1rem; color: var(--text-muted); }
+  .finder__state { min-height: 1.6em; margin-top: 1rem; font-size: var(--step-0); }
+  .finder__starts { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.4rem; font-size: var(--step-1); color: var(--text-muted); }
   .finder__starts[hidden] { display: none; }
-  .finder__starts button { min-height: 44px; color: var(--action-ink); font: 500 1rem/1.4 var(--font-sans); text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+  .finder__starts button { min-height: 44px; color: var(--action-ink); font: 500 var(--step-1)/1.4 var(--font-sans); text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
   #pf-results { list-style: none; margin: 1rem 0 2rem; padding: 0; }
   #pf-results li { border-top: var(--rule-hair); }
   #pf-results a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--grid-gap); padding-block: 1.25rem 1.35rem; }
-  #pf-results span { grid-row: span 2; padding-top: .3rem; font: 400 .88rem/1.5 var(--font-sans); color: var(--text-muted); }
-  #pf-results strong { font: 480 1.36rem/1.22 var(--font-serif); letter-spacing: -.014em; text-wrap: pretty; }
-  #pf-results p { max-width: 72ch; margin-top: .4rem; font-size: .96rem; line-height: 1.6; }
+  #pf-results span { grid-row: span 2; padding-top: .3rem; font: 400 var(--step-0)/1.5 var(--font-sans); color: var(--text-muted); }
+  #pf-results strong { font: 480 var(--step-3)/1.22 var(--font-serif); letter-spacing: -.014em; text-wrap: pretty; }
+  #pf-results p { max-width: 72ch; margin-top: .4rem; font-size: var(--step-0); line-height: 1.6; }
   #pf-results mark { background: #b7ebf4; color: #092434; }
   #pf-results a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; }
   @media (hover: hover) { #pf-results a:hover strong { color: var(--action-ink); text-decoration: underline; text-decoration-thickness: 1px; } }

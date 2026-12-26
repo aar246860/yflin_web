@@ -99,9 +99,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 </BaseLayout>
 <style>
   .brief-essentials{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-block:2.6rem}
-  .brief-essentials h2{margin:.75rem 0;font-size:clamp(2rem,3vw,3.1rem)}
+  .brief-essentials h2{margin:.75rem 0;font-size:var(--step-5)}
   .brief-essentials li{border-bottom:var(--rule-hair);padding:.68rem 0;list-style:none}
-  .brief-essentials li span{color:var(--action-ink);font:400 .87rem var(--font-mono);margin-right:1.5rem}
-  .brief-tags{font-size:.88rem;color:var(--text-muted);margin-top:1rem}
+  .brief-essentials li span{color:var(--action-ink);font:400 var(--step--1) var(--font-sans);margin-right:1.5rem}
+  .brief-tags{font-size:var(--step-0);color:var(--text-muted);margin-top:1rem}
   @media(max-width:740px){.brief-essentials{grid-template-columns:1fr}}
 </style>

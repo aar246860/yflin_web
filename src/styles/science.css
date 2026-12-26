@@ -2,27 +2,27 @@
 .publications-archive #main-content .gallery {padding-block:1.6rem 4rem}
 .publications-archive .gallery .study-head {margin:0;padding:1.65rem 0}
 #main-content .gallery #film-gallery {font-size:clamp(2.2rem,4.4vw,4.45rem);margin:0;scroll-margin-top:0}
-.study-switch {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.55rem 1.4rem;position:sticky;z-index:8;top:var(--header-h);background:var(--stage-raised);border-block:1px solid var(--stage-edge);color:var(--on-stage)}
+.study-switch {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.55rem 1.4rem;background:var(--stage-raised);border-block:1px solid var(--stage-edge);color:var(--on-stage)}
 #main-content .study-switch nav {display:flex;align-items:center;gap:clamp(1rem,3vw,3rem);flex-wrap:wrap}
 #main-content .study-switch :is(button,a) {display:inline-flex;align-items:center;color:var(--on-stage);font:470 .92rem/1.2 var(--font-sans);text-decoration:none;min-height:44px}
-#main-content .study-switch a span {font:400 .78rem var(--font-mono);color:var(--on-stage-accent);margin-right:.65rem}
+#main-content .study-switch a span {font:400 .78rem var(--font-sans);color:var(--on-stage-accent);margin-right:.65rem}
 #main-content .study-switch [hidden] {display:none}
 #main-content .study-switch :is(a,button):hover {text-decoration:underline}
-#main-content .study-switch button {gap:.6rem;border:1px solid var(--stage-edge);padding:0 .9rem;border-radius:3px;font-size:.85rem;cursor:pointer}
+#main-content .study-switch button {gap:.6rem;border:1px solid var(--stage-edge);padding:0 .9rem;border-radius:var(--radius);font-size:.85rem;cursor:pointer}
 .study-switch button::before {content:"";display:block;width:8px;height:12px;border-inline:2px solid var(--on-stage-accent)}
 [data-preview-paused] .study-switch button::before {width:0;height:0;border:6px solid transparent;border-left:9px solid var(--on-stage-accent);border-right:0}
 #main-content .sci-stage {
   --sci-paper:#f7f9f8;--sci-ink:#183746;--sci-accent:#006e89;--sci-grid:#c0d0d5;--sci-muted:#486271;
   background:var(--sci-paper);color:var(--sci-ink);position:relative;
-  border:1px solid var(--sci-grid);box-shadow:0 16px 30px -24px rgb(9 40 59 / .26);
-  scroll-margin-top:calc(var(--header-h) + 66px);container-type:inline-size;
+  border:1px solid var(--sci-grid);
+  scroll-margin-top:calc(var(--header-h) + 1rem);container-type:inline-size;
 }
-#main-content .sci-stage+ .sci-stage {margin-top:clamp(2.5rem,5vw,4.5rem)}
+#main-content .sci-stage ~ .sci-stage {margin-top:clamp(2.5rem,5vw,4.5rem)}
 #main-content .sci-title {display:flex;align-items:center;justify-content:flex-start;gap:1.4rem;padding:1.3rem 1.6rem;margin:0;color:var(--sci-ink);border:0;flex-wrap:nowrap}
 #main-content .sci-numeral {font:430 3.2rem/1 var(--font-serif);letter-spacing:-.04em;color:var(--sci-accent);align-self:center;border-right:1px solid var(--sci-grid);padding:.15em .42em 0 0}
 #main-content .sci-title :is(h2,h3) {font:480 clamp(1.7rem,3.3cqw,2.6rem)/1.04 var(--font-serif);letter-spacing:-.027em;margin:0;color:var(--sci-ink);text-wrap:pretty}
-#main-content .sci-title p,#main-content .sci-pane figcaption,#main-content .sci-value span,#main-content .sci-cite>span {font:400 .76rem/1.45 var(--font-mono);text-transform:none;letter-spacing:0;margin:.34rem 0 0;padding:0;color:var(--sci-muted)}
-.sci-stage output,.sci-stage [data-pane-note] {font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+#main-content .sci-title p,#main-content .sci-pane figcaption,#main-content .sci-value span,#main-content .sci-cite>span {font:400 .76rem/1.45 var(--font-sans);margin:.34rem 0 0;padding:0;color:var(--sci-muted)}
+.sci-stage output,.sci-stage [data-pane-note] {font-family:var(--font-sans);font-variant-numeric:tabular-nums}
 .sci-value {margin-left:auto;text-align:right;white-space:nowrap;display:grid}
 .sci-value strong {font:400 clamp(1.55rem,2.6cqw,2.15rem)/1.18 var(--font-mono);letter-spacing:-.046em;color:var(--sci-accent)}
 .sci-panes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--sci-grid);position:relative}
@@ -58,7 +58,7 @@
 .sci-stage input[type=range]::-moz-range-thumb {background:var(--fill);width:15px;height:15px;border-radius:50%;border:0}
 #main-content .sci-acts {display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:stretch;border-bottom:1px solid var(--sci-grid)}
 #main-content .sci-acts button {cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.82em;min-height:48px;padding:.7rem .25rem;font:520 .95rem/1.2 var(--font-sans);color:var(--sci-ink);border-bottom:2px solid transparent;background:#eef3f3}
-.sci-acts button span {font:400 .78rem/1.2 var(--font-mono);color:var(--sci-muted)}
+.sci-acts button span {font:400 .78rem/1.2 var(--font-sans);color:var(--sci-muted)}
 #main-content .sci-acts button+button {border-left:1px solid var(--sci-grid)}
 #main-content .sci-acts button:is([aria-current=step],:hover) {border-bottom-color:var(--sci-accent);color:var(--sci-accent);background:#dfedf0}
 #main-content .sci-story {font:440 1.09rem/1.5 var(--font-sans);letter-spacing:-.01em;padding:1.2rem 1.6rem;margin:0;min-height:5.7rem;color:var(--sci-ink);max-width:88ch;text-wrap:pretty}
@@ -73,7 +73,7 @@
 #main-content .sci-notes {margin:0}
 .sci-notes summary {font:500 .89rem/44px var(--font-sans);cursor:pointer;color:var(--sci-accent)}
 #main-content .sci-notes p {font:400 1rem/1.62 var(--font-sans);max-width:78ch;color:var(--text);padding:0;margin:0}
-.sci-notes small {display:block;margin:.7rem 0 1.5rem;font:400 .8rem/1.6 var(--font-mono)}
+.sci-notes small {display:block;margin:.7rem 0 1.5rem;font:400 .8rem/1.6 var(--font-sans)}
 .sci-equation,.sci-notes math {font-size:1.25rem;text-align:center;margin:.6rem 0 1.2rem;font-family:Cambria Math,Georgia,serif}
 #main-content .sci-stage footer {display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:1rem 1.6rem;border-top:1px solid var(--sci-grid);background:#e9eff1}
 .sci-cite {display:grid;gap:.4rem;max-width:60ch;flex:1 1 22rem}
@@ -138,3 +138,4 @@
   #main-content .sci-stage footer {padding:.9rem;gap:.75rem}
   #main-content .sci-links {gap:.1rem .75rem}
 }
+#main-content .study-switch h2 {margin:0;font:500 var(--step-1)/1.4 var(--font-sans);letter-spacing:0;color:var(--on-stage)}

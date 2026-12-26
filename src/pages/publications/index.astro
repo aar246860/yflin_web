@@ -137,7 +137,7 @@ const retrospectivePublicationId = "2016-07-41";
         questions shaped the next stage of the research.
       </p>
       <a class="publications-rereview__link" href={withBase("/papers-re-reviewed/")}>
-        Open the series <span aria-hidden="true">→</span>
+        Open the series<span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <a
@@ -176,7 +176,6 @@ const retrospectivePublicationId = "2016-07-41";
     --publications-rereview-link-gap: 0.5rem;
     --publications-rereview-link-padding: 0.28rem;
     --publications-rereview-episode-gap: 0.8rem;
-    --publications-rereview-poster-shadow: 0.8rem 0.9rem 0 rgb(var(--text-rgb) / 0.1);
     --publications-rereview-caption-size: 0.78rem;
     --publications-rereview-caption-leading: 1.5;
     --publications-rereview-label-size: 0.68rem;
@@ -219,7 +218,7 @@ const retrospectivePublicationId = "2016-07-41";
   }
   .publications-rereview__episode img {
     aspect-ratio: 9 / 16;
-    box-shadow: var(--publications-rereview-poster-shadow);
+    border: 1px solid var(--rule);
     display: block;
     height: auto;
     object-fit: cover;
@@ -233,8 +232,6 @@ const retrospectivePublicationId = "2016-07-41";
     color: var(--signal-measured-strong);
     display: block;
     font-size: var(--publications-rereview-label-size);
-    letter-spacing: var(--publications-rereview-label-spacing);
-    text-transform: uppercase;
   }
   .publications-rereview__link:hover,
   .publications-rereview__link:focus-visible,
@@ -282,7 +279,7 @@ const retrospectivePublicationId = "2016-07-41";
   .globe-head { display: flow-root; padding-top: var(--editorial-section); color: var(--on-stage); background: var(--stage); }
   .globe-head p { max-width: 60ch; margin-block: .75rem 1.75rem; color: var(--on-stage-muted); }
   .no-match { max-width: 46rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
-  .no-match h3 { font-size: 1.85rem; }
+  .no-match h3 { font-size: var(--step-4); }
   .no-match p { margin-top: .75rem; }
   .no-match div { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
   :is(a,summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }

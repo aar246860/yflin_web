@@ -1,6 +1,5 @@
 ---
 import CinemaPlate from "../CinemaPlate.astro";
-import { conferenceTeamPhoto } from "../../data/groupSite";
 
 interface Props {
   graduatesCount: number;
@@ -8,16 +7,6 @@ interface Props {
 }
 
 const { graduatesCount, publicationCount } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
-const imageVariant = (width: number, extension: "avif" | "webp") =>
-  conferenceTeamPhoto.src.replace(/\.jpg$/i, `-${width}.${extension}`);
-const imageSrcset = (extension: "avif" | "webp") =>
-  [640, 960, 1440]
-    .map((width) => `${withBase(imageVariant(width, extension))} ${width}w`)
-    .join(", ");
 ---
 
 <CinemaPlate scene="people">
@@ -31,21 +20,10 @@ const imageSrcset = (extension: "avif" | "webp") =>
 
 <section class="team-proof" aria-label="Group overview">
   <div class="shell team-evidence">
-  <picture class="team-portrait">
-    <source type="image/avif" srcset={imageSrcset("avif")} sizes="(min-width: 720px) 38vw,100vw" />
-    <source type="image/webp" srcset={imageSrcset("webp")} sizes="(min-width: 720px) 38vw,100vw" />
-    <img
-      src={withBase(conferenceTeamPhoto.src)}
-      alt="Members of the groundwater research group outside the JpGU 2026 conference venue."
-      width={conferenceTeamPhoto.width}
-      height={conferenceTeamPhoto.height}
-      loading="lazy"
-    />
-  </picture>
   <div class="team-proof__grid">
     <div>
       <strong>{graduatesCount}</strong>
-      <span>graduate students</span>
+      <span>graduated members, listed below with their projects</span>
     </div>
     <div>
       <strong>{publicationCount}</strong>
@@ -59,8 +37,7 @@ const imageSrcset = (extension: "avif" | "webp") =>
   </div>
 </section>
 <style>
-  .team-evidence{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);align-items:center;gap:4vw;padding-block:2.1rem}
-  .team-portrait img{width:100%;height:auto;display:block;border:1px solid var(--rule);padding:5px;background:var(--surface)}
+  .team-evidence{padding-block:.5rem}
   .team-proof__grid>div{flex-direction:column}
-  @media(max-width:740px){.team-evidence{grid-template-columns:1fr}.team-proof__grid>div{flex-direction:row}}
+  @media(max-width:740px){.team-proof__grid>div{flex-direction:row}}
 </style>

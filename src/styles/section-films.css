@@ -25,17 +25,17 @@
 }
 #main-content .film-stage .research-hero__content{position:relative;z-index:2;max-width:46%;width:586px}
 .research-home #main-content .film-stage #home-title{
-  font:410 clamp(3.4rem,min(6.53vw,10.2svh),6.5rem)/.94 var(--font-serif);
+  font:410 var(--step-6)/.94 var(--font-serif);
   letter-spacing:-.047em;max-width:11.65ch;text-wrap:balance;color:#f2f6f7;margin:0
 }
 .research-home #main-content #home-title em{display:block;color:var(--film-ice);font-weight:410;letter-spacing:-.045em}
 #main-content .film-stage .research-hero__lede{
-  margin:22px 0 0;font:400 clamp(1rem,1.25vw,1.125rem)/1.59 var(--font-sans);max-width:492px;
+  margin:22px 0 0;font:400 var(--step-1)/1.59 var(--font-sans);max-width:492px;
   letter-spacing:-.009em;color:#c5d0d7;text-wrap:balance
 }
-#main-content .film-stage .hero-identity{margin:0 0 1.6rem;max-width:none;color:#c5d0d7;font:400 .94rem/1.5 var(--font-sans)}
+#main-content .film-stage .hero-identity{margin:0 0 1.6rem;max-width:none;color:#c5d0d7;font:400 var(--step-0)/1.5 var(--font-sans)}
 #main-content .hero-identity span{display:block;text-wrap:balance}
-#main-content .hero-identity strong{display:block;font:500 1.06rem/1.5 var(--font-sans);letter-spacing:-.006em;color:#f2f6f7}
+#main-content .hero-identity strong{display:block;font:500 var(--step-1)/1.5 var(--font-sans);letter-spacing:-.006em;color:#f2f6f7}
 
 
 #main-content .film-stage .research-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:28px 0 0}
@@ -44,10 +44,10 @@
 #main-content .hero-profiles a:hover{text-decoration-color:currentColor}
 #main-content .film-stage .research-hero__button{
   min-height:50px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;gap:22px;
-  border:1px solid #d1e6ed70;border-radius:3px;color:#f4f8fb;font:520 .875rem/1.2 var(--font-sans);background:transparent;
+  border:1px solid #d1e6ed70;border-radius:var(--radius);color:#f4f8fb;font:520 var(--step-0)/1.2 var(--font-sans);background:transparent;
   transition:background-color .25s var(--ease-standard),color .25s var(--ease-standard)
 }
-#main-content .film-stage .research-hero__button span{font-size:20px;font-weight:350}
+#main-content .film-stage .research-hero__button span{font-size:var(--step-2);font-weight:350}
 #main-content .film-stage .research-hero__button--solid,
 #main-content .film-stage .research-hero__button:hover{background:#d1e6e9;border-color:#d1e6e9;color:#0c212c;text-decoration:none}
 #main-content .film-stage .research-hero__button--solid:hover{background:#a3cdd6}
@@ -75,17 +75,17 @@
 .mineral {margin:0 0 clamp(1.5rem,3vw,3rem);border-top:1px solid #516672}
 .mineral-meta {padding-block:.4rem;color:#c2d5dd}
 .mineral-cards {display:flex;gap:3px;min-height:clamp(276px,24vw,368px)}
-#main-content .mineral-cards button:focus-visible {outline:3px solid #c8dce8;outline-offset:2px;z-index:2}
-#main-content .mineral .mineral-caption {min-height:3.65rem;max-width:none;margin:0;padding:1rem 0 0;font:420 1.02rem/1.45 var(--font-sans);color:#d6e0e7}
+#main-content .mineral-cards button:focus-visible {outline:2px solid #c8dce8;outline-offset:3px;z-index:2}
+#main-content .mineral .mineral-caption {min-height:3.65rem;max-width:none;margin:0;padding:1rem 0 0;font:420 var(--step-1)/1.45 var(--font-sans);color:#d6e0e7}
 #main-content .mineral-cards button {position:relative;isolation:isolate;min-width:0;flex:1;background:#07131b;color:#ecf3f6;text-align:left;cursor:pointer;border:0;border-bottom:3px solid #243945;display:flex;flex-direction:column;transition:flex .55s var(--ease-standard);justify-content:end;padding:0;overflow:hidden}
 #main-content .mineral-cards button[aria-pressed=true] {flex:2.4;border-color:#9cbfc9}
 .mineral-cards video {position:absolute;z-index:-2;inset:0;pointer-events:none;width:100%;height:100%;object-fit:cover;object-position:55% center}
 .mineral-cards button::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#040d15 0%,#040d1585 32%,transparent 64%)}
-.mineral-cards span{display:flex;align-items:baseline;min-height:4.4rem;gap:.62rem;padding:.8rem .9rem;font:460 clamp(1.1rem,1.58vw,1.5rem)/1.1 var(--font-serif)}
-.mineral-cards small{font:.71rem var(--font-mono);color:#a5cdd7}
+.mineral-cards span{display:flex;align-items:baseline;min-height:4.4rem;gap:.62rem;padding:.8rem .9rem;font:460 var(--step-3)/1.1 var(--font-serif)}
+.mineral-cards small{font:var(--step--1) var(--font-sans);color:#a5cdd7}
 @media(max-width:1120px) {
   #main-content .film-stage .research-hero__button {padding:.6rem .9rem;gap:.5rem}
-  .research-home #main-content .film-stage #home-title {font-size:clamp(3.3rem,6.4vw,4.5rem)}
+  .research-home #main-content .film-stage #home-title {font-size:var(--step-5)}
   #main-content .film-stage .research-hero__content {max-width:51%}
   .research-home #main-content .film-stage .specimen :is(img,video) {object-position:58% center}
   #main-content .film-stage .specimen-key{top:92px}
@@ -93,10 +93,10 @@
 @media(max-width:980px){
   .mineral-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(160px,34vw,280px)}
   #main-content .mineral-cards button:last-child{grid-column:1/-1}
-  .mineral-cards span{padding:.6rem .55rem;gap:.32rem;font-size:1.12rem;min-height:3.7rem;align-items:end;text-shadow:0 1px 4px #02080c}
+  .mineral-cards span{padding:.6rem .55rem;gap:.32rem;font-size:var(--step-1);min-height:3.7rem;align-items:end;text-shadow:0 1px 4px #02080c}
   .mineral-cards span small{align-self:end;padding-bottom:.15rem}
   .mineral-cards button::after{background:linear-gradient(0deg,#020c14 0%,#020c14c9 22%,transparent 58%)}
-  #main-content .mineral .mineral-caption {font-size:.97rem;min-height:5.1rem}
+  #main-content .mineral .mineral-caption {font-size:var(--step-0);min-height:5.1rem}
 }
 @media(max-width:740px){
   .research-home #main-content .film-stage{align-items:start;min-height:max(795px,100svh);padding:calc(var(--header-h) + 1.6rem) var(--film-margin) 21rem}
@@ -104,19 +104,19 @@
   .research-home #main-content .film-stage .specimen::after,.research-home #main-content .film-stage .specimen[data-ready]::after{
     background:linear-gradient(180deg,#03090d 40%,rgb(3 9 13/.88) 49%,transparent 61%,transparent 82%,#091621 100%)}
   #main-content .film-stage .research-hero__content{max-width:100%;width:100%}
-  .research-home #main-content .film-stage #home-title{font-size:clamp(2.54rem,11.95vw,4.6rem);max-width:16ch;line-height:.989}
+  .research-home #main-content .film-stage #home-title{font-size:var(--step-5);max-width:16ch;line-height:.989}
   .research-home #main-content #home-title em{display:block}
   .film-stage #home-title span{white-space:nowrap}
   .research-home #main-content .film-stage .specimen[data-ready]::after{
     background:linear-gradient(#03090d 40%,#03090dda 51%,#03090d70 58%,transparent 68% 81%,#091621)
   }
   #main-content .film-stage .film-controls {bottom:max(18px,env(safe-area-inset-bottom))}
-  #main-content .film-stage .research-hero__lede{font-size:.98rem;line-height:1.47;margin-top:1rem;text-wrap:pretty}
+  #main-content .film-stage .research-hero__lede{font-size:var(--step-1);line-height:1.47;margin-top:1rem;text-wrap:pretty}
   #main-content .film-stage .research-hero__actions{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .6rem;margin-top:1.25rem}
   #main-content .film-stage .research-hero__button span{display:none}
-  #main-content .film-stage .hero-identity{margin-bottom:1rem;font-size:.86rem;line-height:1.45}
-  #main-content .hero-identity strong{font-size:.98rem}
-  #main-content .film-stage .research-hero__button{padding:5px 10px;gap:.5rem;min-height:48px;font-size:.92rem;text-align:center}
+  #main-content .film-stage .hero-identity{margin-bottom:1rem;font-size:var(--step--1);line-height:1.45}
+  #main-content .hero-identity strong{font-size:var(--step-1)}
+  #main-content .film-stage .research-hero__button{padding:5px 10px;gap:.5rem;min-height:48px;font-size:var(--step-0);text-align:center}
     #main-content .film-controls{gap:1rem}
   #main-content .film-controls .film-back{position:absolute;bottom:3.15rem;right:0;white-space:nowrap;color:#edf6f9;text-shadow:0 1px 4px #000}
   #main-content .film-stage .specimen[data-ready] .specimen-key {bottom:7.35rem}

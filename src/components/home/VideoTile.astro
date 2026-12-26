@@ -4,12 +4,14 @@ interface Props {
   duration: string; default?: boolean; print?: boolean;
 }
 const {src,poster,artwork,captions,label,duration,default: captionsOn,print} = Astro.props;
+// These two folders hold upright films; the window takes their shape before the file loads.
+const tall = /\/videos\/(featured|re-reviewed)\//.test(src);
 ---
 <a class:list={["cinema-tile", {"cinema-tile--print": print}]} href={src}
   aria-label={`Play · ${label} · ${duration}`} aria-haspopup="dialog" data-video-tile data-poster={poster}
-  data-captions={captions} data-captions-on={captionsOn || undefined}>
+  data-tall={tall || undefined} data-captions={captions} data-captions-on={captionsOn || undefined}>
   <img src={import.meta.env.BASE_URL.replace(/\/$/,'') + "/media/home-cinema/" + artwork + ".webp"} loading="lazy" decoding="async" alt="" width="800" height="450"/>
   <span class="cinema-tile__corners" aria-hidden="true"></span>
   <span class="cinema-tile__play" aria-hidden="true"></span>
-  <time class="cinema-tile__duration" aria-hidden="true">Play · {duration}</time>
+  <time class="cinema-tile__duration" aria-hidden="true">{duration.replace(/^0/, "")}</time>
 </a>

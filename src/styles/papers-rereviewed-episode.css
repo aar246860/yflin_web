@@ -16,7 +16,7 @@
 }
 
 .episode__index {
-  border-top: 3px solid var(--palette-warm);
+  border-top: 1px solid var(--rule-strong);
   color: rgb(var(--text-rgb) / 0.66);
   font-size: var(--rereview-index-size);
   line-height: var(--rereview-index-leading);
@@ -69,7 +69,6 @@
 .episode__film video {
   aspect-ratio: 9 / 16;
   background: var(--signal-model);
-  box-shadow: var(--rereview-film-shadow);
   display: block;
   height: auto;
   width: 100%;
@@ -139,7 +138,7 @@
 }
 
 .episode blockquote {
-  border-left: var(--rereview-quote-border) solid var(--palette-warm);
+  border-left: 2px solid var(--action-ink);
   margin: 0 0 var(--space-20);
   padding: var(--rereview-quote-padding-block) 0 var(--rereview-quote-padding-block)
     var(--rereview-quote-padding-inline);
@@ -157,10 +156,8 @@
 .episode blockquote footer {
   color: rgb(var(--text-rgb) / 0.66);
   font-size: var(--rereview-quote-credit-size);
-  font-weight: 800;
-  letter-spacing: var(--rereview-quote-credit-spacing);
+  font-weight: 500;
   margin-top: var(--rereview-quote-credit-margin);
-  text-transform: uppercase;
 }
 
 .episode__afterword {
@@ -175,10 +172,10 @@
 }
 
 .episode__links a {
-  border-bottom: 2px solid var(--palette-warm);
+  border-bottom: 1px solid var(--rule-strong);
   color: var(--text);
   font-size: var(--rereview-link-size);
-  font-weight: 800;
+  font-weight: 500;
   padding-bottom: var(--rereview-link-padding);
   text-decoration: none;
 }
@@ -190,16 +187,14 @@
 
 .episode__links a:focus-visible {
   outline: var(--rereview-focus-width) solid var(--focus);
-  outline-offset: var(--rereview-focus-offset);
+  outline-offset: 3px;
 }
 
 .episode .rereview-kicker {
-  color: var(--palette-numerical);
+  color: var(--action-ink);
   font-size: var(--type-label);
-  font-weight: 800;
-  letter-spacing: var(--rereview-kicker-spacing);
+  font-weight: 500;
   margin: 0 0 var(--rereview-kicker-margin);
-  text-transform: uppercase;
 }
 
 .episode .sr-only {

@@ -32,26 +32,21 @@ const url=import.meta.env.BASE_URL.replace(/\/$/,"")+"/media/plates/"+scene+".we
 #main-content .cinema-plate__wrap {position:relative;padding-block:clamp(4.5rem,6.3vw,7rem);margin:auto}
 #main-content .cinema-plate__copy {width:51%;max-width:43rem}
 #main-content .cinema-plate h1 {
-  font:425 clamp(3.3rem,5.8vw,6.6rem)/1.01 var(--font-serif);letter-spacing:-.04em;
+  font:425 var(--step-6)/1.01 var(--font-serif);letter-spacing:-.04em;
   margin:.55rem 0 1.35rem;max-width:16ch;text-wrap:balance;color:#f0f6f8
 }
-#main-content .cinema-plate[data-plate="updates"] h1 {font-size:clamp(2.6rem,4vw,4.7rem);max-width:23ch;line-height:1.05}
-#main-content .cinema-plate[data-plate="summary"] h1 {font-size:clamp(3rem,5vw,5.1rem)}
-#main-content .cinema-plate[data-plate="people"] h1 {font-size:clamp(4.8rem,7vw,7.25rem)}
 #main-content .cinema-plate h1:lang(zh-Hant) {line-height:1.28;letter-spacing:0;max-width:9em}
-#main-content .cinema-plate p {margin:0;color:#d3dfe5;font:430 clamp(1rem,1.28vw,1.16rem)/1.65 var(--font-sans);max-width:49ch;text-wrap:pretty}
+#main-content .cinema-plate p {margin:0;color:#d3dfe5;font:430 var(--step-1)/1.65 var(--font-sans);max-width:49ch;text-wrap:pretty}
 #main-content .cinema-plate :is(.eyebrow,.summary-language,.team-kicker,.xiaolin-kicker) {
-  display:inline-flex;align-items:center;gap:.6rem;font:450 .81rem/1.6 var(--font-mono);
-  margin:0 0 .7rem;color:#bcd8e2;letter-spacing:.055em
+  display:inline-flex;align-items:center;gap:.6rem;font:450 var(--step--1)/1.6 var(--font-sans);
+  margin:0 0 .7rem;color:#bcd8e2
 }
-#main-content .cinema-plate__key {position:absolute;top:1.85rem;right:calc((100% - var(--measure))/2);font:.7rem/1.4 var(--font-mono);text-transform:uppercase;color:#e2f2f7;letter-spacing:.11em;text-shadow:0 1px 4px #000,0 0 9px #000}
-#main-content .cinema-plate__key::after {content:"";position:absolute;inset:-1.35rem -1rem;z-index:-1;background:radial-gradient(ellipse at 60% 50%,#000b,transparent 70%)}
-#main-content .cinema-plate__key::before {content:"";display:inline-block;width:2.5rem;margin-right:.7rem;border-bottom:1px solid #aec4ce80;vertical-align:middle}
+#main-content .cinema-plate__key {position:absolute;top:1.75rem;right:calc((100% - var(--measure))/2);font:400 var(--step--1)/1.4 var(--font-sans);color:#c5d7de;text-shadow:0 1px 4px #000}
 #main-content .cinema-plate :is(.zh-actions,.xiaolin-room-actions,.research-hero__actions){display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem}
 #main-content .cinema-plate :is(.zh-actions,.xiaolin-room-actions,.research-hero__actions) a {
   display:inline-flex;justify-content:center;align-items:center;min-height:46px;max-width:100%;padding:.68rem 1rem;
-  background:#07121c9e;color:var(--on-stage);border:1px solid #8fa5af8c;border-radius:3px;
-  white-space:normal;font:500 .88rem/1.35 var(--font-sans);text-align:center;
+  background:#07121c9e;color:var(--on-stage);border:1px solid #8fa5af8c;border-radius:var(--radius);
+  white-space:normal;font:500 var(--step-0)/1.35 var(--font-sans);text-align:center;
 }
 #main-content .cinema-plate :is(.zh-actions,.xiaolin-room-actions,.research-hero__actions) :is(a:first-child,a:hover){color:#0a1c28;background:#d1e6e9;text-decoration:none}
 #main-content .cinema-plate a:focus-visible{outline-color:white}
@@ -68,11 +63,9 @@ const url=import.meta.env.BASE_URL.replace(/\/$/,"")+"/media/plates/"+scene+".we
   #main-content .cinema-plate__copy{width:100%}
   #main-content .cinema-plate > img{inset:auto 0 0;height:clamp(286px,68vw,440px);object-position:70% 52%;mask-image:linear-gradient(transparent 0%,black 34%)}
   #main-content .cinema-plate::before{background:linear-gradient(0deg,#091621 0%,transparent 13%),linear-gradient(#03080c calc(100% - clamp(226px,56vw,326px)),transparent calc(100% - clamp(145px,35vw,206px)))}
-  #main-content .cinema-plate[data-plate] h1 {font-size:clamp(2.58rem,10vw,3.9rem);max-width:17ch;margin:.2rem 0 1rem}
-  #main-content .cinema-plate[data-plate="updates"] h1{font-size:clamp(2.05rem,8.7vw,3.3rem);max-width:24ch}
   #main-content .cinema-plate h1:lang(zh-Hant){max-width:8em}
-  #main-content .cinema-plate__key{bottom:1rem;top:auto;font-size:.675rem;letter-spacing:.07em}
-  #main-content .cinema-plate :is(.zh-actions,.xiaolin-room-actions,.research-hero__actions) a {font-size:.822rem;padding:.58rem .75rem}
-  #main-content .cinema-plate p {font-size:.975rem;line-height:1.56}
+  #main-content .cinema-plate__key{bottom:1rem;top:auto}
+  #main-content .cinema-plate :is(.zh-actions,.xiaolin-room-actions,.research-hero__actions) a {font-size:var(--step--1);padding:.58rem .75rem}
+  #main-content .cinema-plate p {font-size:var(--step-1);line-height:1.56}
 }
 </style>

@@ -44,14 +44,14 @@
 
 .team-hero__content h1 {
   color: inherit;
-  font-size: clamp(2.8rem, 6.4vw, 6rem);
+  font-size: var(--step-6);
   line-height: 1.02;
   max-width: 940px;
 }
 
 .team-hero__content > p:last-child {
   color: rgb(var(--surface-strong-rgb) / 0.86);
-  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  font-size: var(--step-2);
   line-height: 1.65;
   max-width: 710px;
 }
@@ -85,12 +85,12 @@
 .team-proof strong {
   color: var(--signal-measured-strong);
   font-family: var(--font-serif);
-  font-size: 2.35rem;
+  font-size: var(--step-5);
 }
 
 .team-proof span {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--step--1);
   line-height: 1.4;
 }
 
@@ -137,7 +137,7 @@
   }
 
   .team-proof strong {
-    font-size: 1.8rem;
+    font-size: var(--step-4);
   }
 
 }

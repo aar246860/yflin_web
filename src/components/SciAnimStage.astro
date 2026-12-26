@@ -16,12 +16,12 @@ const {film}=getVisualStatus(paper);
 const plate=publicationPlates[id];
 const cover=plate ? plateImage(id,plate.number).asset : figures.find(f=>f[0]===id)?.[1];
 const number=String([...pilotIds,...experiments.map(m=>m.id)].indexOf(id)+1).padStart(2,"0");
-const Heading=detail?"h2":"h3";
+const Heading="h3";
 ---
 <article class="sci-stage" id={"study-"+id} data-sci={id} data-scene={item.scene} data-standalone={detail||undefined}
   aria-labelledby={"sci-title-"+id}>
   <header class="sci-title">
-    <span class="sci-numeral" aria-hidden="true">{number}</span>
+    {!detail&&<span class="sci-numeral" aria-hidden="true">{number}</span>}
     <div><Heading id={"sci-title-"+id}>{item.heading}</Heading>
       <p>{item.note}</p></div>
     <output class="sci-value" aria-live="off"><span data-metric></span><strong data-reading></strong></output>
@@ -44,8 +44,8 @@ const Heading=detail?"h2":"h3";
       <output data-stamp aria-live="off"></output>
     </div>
     <nav class="sci-acts" aria-label="Animation chapters">
-      {item.acts.map((act,i)=><button type="button" data-act={i} aria-label={"Act "+(i+1)+" — "+act}>
-        <span>Act {i+1}</span>{act}</button>)}
+      {item.acts.map((act,i)=><button type="button" data-act={i} aria-label={"Step "+(i+1)+": "+act}>
+        <span>Step {i+1}</span>{act}</button>)}
     </nav>
     <p class="sci-story" aria-live="polite">{item.story[0]}</p>
     <div class="sci-controls">

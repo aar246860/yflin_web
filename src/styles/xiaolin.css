@@ -21,13 +21,11 @@
   color: var(--xiaolin-accent);
   display: flex;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-weight: 800;
   gap: 0.65rem;
-  letter-spacing: 0.08em;
   margin: 0;
-  text-transform: uppercase;
 }
 
 .xiaolin-pulse {
@@ -44,7 +42,7 @@
   align-items: stretch;
   background: var(--xiaolin-paper);
   border: 1px solid var(--xiaolin-line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
   margin-top: 2rem;
@@ -62,7 +60,7 @@
 .xiaolin-entry-head h1 {
   color: var(--xiaolin-ink);
   font-family: var(--font-serif);
-  font-size: 4.7rem;
+  font-size: var(--step-6);
   letter-spacing: 0;
   line-height: 0.98;
   margin: 1.2rem 0 0;
@@ -71,7 +69,7 @@
 
 .xiaolin-lede {
   color: var(--xiaolin-muted);
-  font-size: 1.18rem;
+  font-size: var(--step-2);
   line-height: 1.65;
   margin: 1.5rem 0 0;
   max-width: 48ch;
@@ -113,14 +111,14 @@
 .xiaolin-hero-art figcaption {
   background: var(--xiaolin-ink);
   color: #f6fbf9;
-  font-size: 0.8rem;
+  font-size: var(--step--1);
   line-height: 1.4;
   padding: 0.9rem 1rem;
 }
 
 .xiaolin-section-head h2 {
   color: var(--xiaolin-ink);
-  font-size: 2.1rem;
+  font-size: var(--step-4);
   letter-spacing: 0;
   line-height: 1.14;
   margin: 0;
@@ -163,7 +161,7 @@
 .xiaolin-featured h3 {
   color: var(--xiaolin-ink);
   font-family: var(--font-serif);
-  font-size: 3rem;
+  font-size: var(--step-5);
   line-height: 1.05;
   margin: 1.2rem 0;
   max-width: 15ch;
@@ -192,7 +190,7 @@
   box-shadow: 0.7rem 0.8rem 0 rgb(24 56 59 / 0.08);
   color: #5f302d;
   font-family: "Segoe Print", "Bradley Hand", cursive;
-  font-size: 1.25rem;
+  font-size: var(--step-2);
   line-height: 1.55;
   margin: 1rem 2.5rem 1rem 0;
   padding: 2rem;
@@ -226,8 +224,8 @@
 
 .xiaolin-note-list time {
   color: var(--xiaolin-accent);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
 }
 
 .xiaolin-note-list span:not(.xiaolin-list-arrow) {
@@ -237,17 +235,17 @@
 
 .xiaolin-note-list strong {
   color: var(--xiaolin-ink);
-  font-size: 1.05rem;
+  font-size: var(--step-1);
 }
 
 .xiaolin-note-list small {
   color: var(--xiaolin-muted);
-  font-size: 0.9rem;
+  font-size: var(--step-0);
 }
 
 .xiaolin-list-arrow {
   color: var(--xiaolin-accent);
-  font-size: 1.2rem;
+  font-size: var(--step-2);
   transition: transform 160ms ease;
 }
 
@@ -266,15 +264,15 @@
 }
 
 .xiaolin-entry-head h1 {
-  font-size: 4.2rem;
+  font-size: var(--step-6);
   max-width: 16ch;
 }
 
 .xiaolin-entry-date {
   color: var(--xiaolin-muted);
   display: flex;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -303,7 +301,7 @@
 
 .xiaolin-entry .article-body {
   color: var(--xiaolin-ink);
-  font-size: 1.08rem;
+  font-size: var(--step-1);
   line-height: 1.85;
   max-width: 680px;
 }
@@ -324,7 +322,7 @@
 .xiaolin-entry-return a {
   color: var(--xiaolin-accent);
   display: inline-block;
-  font-size: 0.84rem;
+  font-size: var(--step--1);
   font-weight: 800;
   line-height: 1.6;
 }
@@ -385,7 +383,7 @@
 
   .xiaolin-hero h1,
   .xiaolin-entry-head h1 {
-    font-size: 3rem;
+    font-size: var(--step-5);
   }
 
   .xiaolin-hero h1 {
@@ -395,7 +393,7 @@
   }
 
   .xiaolin-entry-head h1 {
-    font-size: clamp(2.35rem, 12vw, 2.75rem);
+    font-size: var(--step-6);
     hyphens: none;
     max-width: 100%;
     overflow-wrap: anywhere;
@@ -403,13 +401,13 @@
   }
 
   .xiaolin-page:lang(zh) .xiaolin-entry-head h1 {
-    font-size: 2.35rem;
+    font-size: var(--step-5);
     line-break: strict;
     text-wrap: balance;
   }
 
   .xiaolin-section-head h2 {
-    font-size: 1.65rem;
+    font-size: var(--step-4);
   }
 
   .xiaolin-section-head {
@@ -426,11 +424,11 @@
   }
 
   .xiaolin-featured h3 {
-    font-size: 2rem;
+    font-size: var(--step-4);
   }
 
   .xiaolin-handwritten {
-    font-size: 1.02rem;
+    font-size: var(--step-1);
     margin: 0 1rem 1rem;
     padding: 1.25rem;
   }

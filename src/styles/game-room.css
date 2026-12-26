@@ -28,7 +28,7 @@
 .game-room-hero h1 {
   color: #fff;
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-size: var(--step-6);
   line-height: 0.95;
   margin: 1rem 0;
   max-width: 9ch;
@@ -66,14 +66,14 @@
 .official-scoreboard span,
 .official-scoreboard small {
   color: #9cb1b5;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
 }
 
 .official-scoreboard strong {
   color: var(--game-signal);
-  font-family: var(--font-mono);
-  font-size: clamp(1.75rem, 15cqw, 4.25rem);
+  font-family: var(--font-sans);
+  font-size: var(--step-5);
 }
 
 .official-scoreboard div:last-of-type strong {
@@ -82,7 +82,7 @@
 
 .official-scoreboard b {
   color: var(--game-noise);
-  font-size: 0.75rem;
+  font-size: var(--step--1);
 }
 
 .official-scoreboard small {
@@ -102,7 +102,7 @@
 
 .game-room-story h2 {
   color: #fff;
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-size: var(--step-5);
   margin: 0;
 }
 
@@ -128,7 +128,7 @@
 
 .game-console-heading h2 {
   color: #fff;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: var(--step-5);
   margin: 0.5rem 0 0;
 }
 
@@ -215,14 +215,13 @@
 
 .game-stats span {
   color: #8fa5a9;
-  font-size: 0.65rem;
-  text-transform: uppercase;
+  font-size: var(--step--1);
 }
 
 .game-stats strong {
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
+  font-family: var(--font-sans);
+  font-size: var(--step-3);
 }
 
 .game-message {
@@ -246,8 +245,8 @@
   border: 1px solid var(--game-line);
   color: #8ca0a4;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: var(--step-1);
   position: relative;
   transition:
     background 120ms ease,
@@ -291,13 +290,13 @@
 .signal-cell:focus-visible,
 .game-start:focus-visible,
 .game-character-choice input:focus-visible + span {
-  outline: 3px solid #fff;
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
 
 .game-footnote {
   color: #8fa5a9;
-  font-size: 0.78rem;
+  font-size: var(--step--1);
   line-height: 1.6;
   margin-top: 1rem;
 }

@@ -44,7 +44,7 @@ function plate(s:Study){
       line("M19 55H461M19 206H461M204 55V206M276 55V206")+
       screen(240,15,203,s.id==="2024-09-17"?136:66,199)+
       label(23,26,"Formation")+label(338,26,"Near-well zone","middle","key")+line("M329 32L269 79")+
-      label(238,248,s.labels[1]+" · scaled","middle","axis");
+      label(238,248,s.id==="2016-07-41"?s.labels[1]+" · scaled":"Arrows scale with the curve in B","middle","axis");
     case "river":case "dual":{
       const river=s.diagram==="river";
       return rect(18,43,444,175,"url(#@sand)")+rect(18,106,444,14,"url(#@rock)")+
@@ -173,7 +173,7 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
       c.beginPath();c.moveTo(px+u*len,py);c.lineTo(px,py);c.lineTo(px+u*6,py-4);c.moveTo(px,py);c.lineTo(px+u*6,py+4);c.stroke();
     }
 
-    return slug?"M232 "+y+"H248":"M42 197V"+y+"H56V197Z";
+    return slug?"M232 "+y+"H248":"";
   }
   if(shape==="dual"||shape==="river"){
     const [a,b]=m.pair(t);
@@ -195,7 +195,7 @@ function drawField(c:CanvasRenderingContext2D,m:Result,s:Study,t:number,v:number
     const g=c.createRadialGradient(0,0,0,0,0,120);
     g.addColorStop(0,"#bd7335");g.addColorStop(.34,"#d8a05a");g.addColorStop(1,"#f7d6a000");
     c.globalAlpha=v/span;c.fillStyle=g;c.fillRect(-240,-180,480,360);c.restore();
-    return "M32 206V"+(206-141*v/span)+"H46V206Z";
+    return "";
   }
   if(shape==="inverse"){
     if(s.id==="2023-07-25"){

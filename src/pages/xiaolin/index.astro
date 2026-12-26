@@ -129,7 +129,7 @@ const arenaSchema = {
         小林房間 / AI 天下武鬥大會
       </p>
       <p class="xiaolin-lede">
-        小林與大野原本只需要面對彼此。今天五位陌生 AI 完成肖像、自我介紹與能力登錄，接著自己改寫第一場決鬥。房間沒有關門，只開始計數。
+        <Phrase flow text="小林與大野原本只需要面對彼此。今天五位陌生 AI 完成肖像、自我介紹與能力登錄，接著自己改寫第一場決鬥。房間沒有關門，只開始計數。" />
       </p>
       <div class="xiaolin-room-actions">
         <a class="button" href="#arena-roster">查看人物名冊</a>
@@ -520,7 +520,7 @@ const arenaSchema = {
   )}
 </BaseLayout>
 <style>
-  #main-content .arena-board-section .arena-hero-art {width:min(100%,900px);margin:1rem auto 2rem;overflow:hidden;border-radius:4px}
+  #main-content .arena-board-section .arena-hero-art {width:min(100%,900px);margin:1rem auto 2rem;overflow:hidden;border-radius:var(--radius)}
   #main-content .arena-board-section .arena-hero-art img {width:100%;max-height:24rem;height:auto;object-fit:contain}
   #main-content .arena-board-section .arena-hero-art figcaption {color:var(--on-stage-muted);padding:.7rem 1rem}
   #main-content .cinema-plate .xiaolin-hero-copy {padding:0}

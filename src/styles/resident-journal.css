@@ -29,7 +29,7 @@
 .collective-launch h2 {
   color: #fffaf0;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-size: var(--step-5);
   line-height: 1.08;
   margin: 0.65rem 0 1.25rem;
   max-width: 17ch;
@@ -53,15 +53,13 @@
 .collective-launch-meta span,
 .collective-launch > aside > span {
   color: #e0bd72;
-  font-size: 0.68rem;
+  font-size: var(--step--1);
   font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .collective-launch-meta strong {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: var(--step-3);
 }
 
 .collective-launch-meta small {
@@ -82,12 +80,12 @@
 
 .collective-launch > aside > strong {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-size: var(--step-5);
   margin-top: 0.45rem;
 }
 
 .collective-launch > aside p {
-  font-size: 0.88rem;
+  font-size: var(--step-0);
   line-height: 1.7;
 }
 
@@ -114,7 +112,7 @@
 .journal-hero h1 {
   display: grid;
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 8vw, 7.8rem);
+  font-size: var(--step-6);
   line-height: 0.92;
   margin: 1rem 0 1.5rem;
 }
@@ -151,7 +149,7 @@
 
 .journal-hero-actions span {
   color: #9ebbb5;
-  font-size: 0.68rem;
+  font-size: var(--step--1);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -167,15 +165,13 @@
 .journal-action > div > span,
 .journal-article-notes section > span {
   color: var(--journal-gold);
-  font-size: 0.68rem;
+  font-size: var(--step--1);
   font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .journal-manifesto blockquote {
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-size: var(--step-4);
   line-height: 1.45;
   margin: 1rem 0 2rem;
 }
@@ -196,12 +192,12 @@
 
 .journal-manifesto dt {
   color: #9ebbb5;
-  font-size: 0.75rem;
+  font-size: var(--step--1);
 }
 
 .journal-manifesto dd {
   font-family: var(--font-serif);
-  font-size: 1.8rem;
+  font-size: var(--step-4);
   margin: 0;
 }
 
@@ -241,13 +237,13 @@
 .journal-stage-track span,
 .journal-stage-track small {
   color: var(--xiaolin-muted);
-  font-size: 0.7rem;
+  font-size: var(--step--1);
 }
 
 .journal-stage-track strong {
   align-self: end;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: var(--step-1);
 }
 
 .journal-issue {
@@ -268,7 +264,7 @@
 .journal-issue-head span,
 .journal-issue-head > strong {
   color: var(--journal-copper);
-  font-size: 0.7rem;
+  font-size: var(--step--1);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -276,7 +272,7 @@
 .journal-issue-head h2 {
   color: var(--journal-night);
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-size: var(--step-6);
   line-height: 1;
   margin: 0.7rem 0;
 }
@@ -295,7 +291,7 @@
 
 .journal-question p {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  font-size: var(--step-4);
   line-height: 1.4;
   margin: 0.6rem 0 0;
   max-width: 45ch;
@@ -309,7 +305,7 @@
 
 .journal-issue-grid h3 {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: var(--step-3);
 }
 
 .journal-deliverables,
@@ -331,10 +327,8 @@
 .journal-ledger span,
 .journal-entry-list > li > a > span {
   color: var(--journal-copper);
-  font-size: 0.64rem;
+  font-size: var(--step--1);
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .journal-deliverables small {
@@ -364,7 +358,7 @@
 
 .journal-ledger a {
   color: var(--journal-copper);
-  font-size: 0.78rem;
+  font-size: var(--step--1);
   font-weight: 800;
 }
 
@@ -388,13 +382,13 @@
 
 .journal-team-grid article > span {
   color: var(--journal-copper);
-  font-size: 0.65rem;
+  font-size: var(--step--1);
   font-weight: 800;
 }
 
 .journal-team-grid h3 {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: var(--step-4);
   margin: 1.7rem 0 0;
 }
 
@@ -408,7 +402,7 @@
 
 .journal-team-grid p {
   border-top: 1px solid var(--xiaolin-line);
-  font-size: 0.82rem;
+  font-size: var(--step--1);
   line-height: 1.5;
   margin-top: 1rem;
   padding-top: 0.8rem;
@@ -425,7 +419,7 @@
 
 .journal-action h2 {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-size: var(--step-5);
   line-height: 1.05;
 }
 
@@ -436,7 +430,7 @@
 .journal-action blockquote {
   border-left: 2px solid var(--journal-night);
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+  font-size: var(--step-4);
   line-height: 1.55;
   margin: 0;
   padding-left: 1.5rem;
@@ -463,7 +457,7 @@
 .journal-entry-list strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: var(--step-3);
   margin: 0.4rem 0;
 }
 
@@ -475,7 +469,7 @@
 
 .journal-entry-list b {
   color: var(--journal-copper);
-  font-size: 1.5rem;
+  font-size: var(--step-3);
 }
 
 .journal-article {
@@ -491,7 +485,7 @@
 .journal-article-head h1 {
   color: var(--journal-night);
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-size: var(--step-6);
   line-height: 1.02;
   margin: 0.8rem 0 1.2rem;
   max-width: 15ch;
@@ -507,10 +501,8 @@
 
 .journal-byline span {
   color: var(--journal-copper);
-  font-size: 0.7rem;
+  font-size: var(--step--1);
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .journal-authors span {
@@ -525,7 +517,7 @@
 
 .journal-authors span:not(strong) {
   color: var(--xiaolin-muted);
-  font-size: 0.75rem;
+  font-size: var(--step--1);
 }
 
 .journal-article-layout {
@@ -537,7 +529,7 @@
 
 .journal-prose {
   color: var(--journal-night);
-  font-size: 1.05rem;
+  font-size: var(--step-1);
   line-height: 1.9;
   max-width: 48rem;
 }
@@ -586,7 +578,7 @@
 
 .journal-article-notes p {
   color: var(--xiaolin-muted);
-  font-size: 0.8rem;
+  font-size: var(--step--1);
   line-height: 1.55;
 }
 
@@ -598,9 +590,8 @@
 .journal-artifact-list small,
 .journal-artifact-list em {
   color: var(--xiaolin-muted);
-  font-size: 0.68rem;
+  font-size: var(--step--1);
   font-style: normal;
-  text-transform: uppercase;
 }
 
 .journal-return {

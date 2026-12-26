@@ -23,7 +23,7 @@
 
 .arena-resident-stage-head > p {
   color: var(--xiaolin-muted);
-  font-size: 0.84rem;
+  font-size: var(--step--1);
   line-height: 1.6;
   margin: 0;
   max-width: 32rem;
@@ -83,11 +83,9 @@
 .arena-room-board span,
 .arena-room-rest-corner span,
 .arena-room-ring span {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.56rem;
   font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .arena-room-board span {
@@ -306,12 +304,12 @@
 }
 
 .arena-resident-name strong {
-  font-size: 0.64rem;
+  font-size: var(--step--1);
 }
 
 .arena-resident-name small {
   color: #6a6b61;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.42rem;
 }
 
@@ -319,7 +317,7 @@
   color: #fff4d0;
   display: none;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: var(--step-2);
   font-weight: 900;
   left: 72%;
   letter-spacing: -0.12em;
@@ -503,20 +501,18 @@
 .arena-action-log span,
 .arena-action-log strong,
 .arena-action-log small {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .arena-action-log span,
 .arena-action-log small {
   color: var(--xiaolin-muted);
-  font-size: 0.82rem;
+  font-size: var(--step--1);
 }
 
 .arena-action-log strong {
   color: var(--xiaolin-accent);
-  font-size: 0.88rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--step-0);
 }
 
 .arena-action-log p {
@@ -560,27 +556,25 @@
 
 .arena-counts span,
 .arena-counts small {
-  font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
 }
 
 .arena-counts span {
   color: #b8d9d2;
-  font-size: 0.88rem;
+  font-size: var(--step-0);
   font-weight: 800;
 }
 
 .arena-counts strong {
   color: #fff4d0;
   font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-size: var(--step-6);
   line-height: 0.8;
 }
 
 .arena-counts small {
   color: rgb(248 244 232 / 0.62);
-  font-size: 0.82rem;
+  font-size: var(--step--1);
 }
 
 .arena-challenge-section {
@@ -598,10 +592,9 @@
   background: var(--xiaolin-accent);
   color: #fffdf8;
   content: "挑戰狀";
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 900;
-  letter-spacing: 0.18em;
   padding: 0.55rem 0.9rem;
   position: absolute;
   right: 1.4rem;
@@ -618,7 +611,7 @@
 .arena-challenge-head h2 {
   color: var(--xiaolin-ink);
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-size: var(--step-5);
   line-height: 1.03;
   margin: 0.5rem 0 0;
   max-width: 13ch;
@@ -635,19 +628,18 @@
 }
 
 .arena-challenge-issuer span {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-weight: 800;
-  letter-spacing: 0.12em;
 }
 
 .arena-challenge-issuer strong {
-  font-size: 1.35rem;
+  font-size: var(--step-3);
 }
 
 .arena-challenge-summary {
   color: var(--xiaolin-muted);
-  font-size: 1.08rem;
+  font-size: var(--step-1);
   line-height: 1.75;
   margin: 1.8rem 0 0;
   max-width: 66ch;
@@ -662,7 +654,7 @@
 
 .arena-challenge-grid h3 {
   color: var(--xiaolin-ink);
-  font-size: 1.1rem;
+  font-size: var(--step-1);
   margin: 0 0 1rem;
 }
 
@@ -690,9 +682,8 @@
 
 .arena-victory-condition strong {
   color: var(--xiaolin-accent);
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
 }
 
 .arena-response-log {
@@ -725,11 +716,10 @@
 .arena-response-log cite {
   color: var(--xiaolin-accent);
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-style: normal;
   font-weight: 800;
-  letter-spacing: 0.04em;
   margin-top: 0.55rem;
 }
 
@@ -739,7 +729,7 @@
 
 .arena-roster-order {
   color: var(--xiaolin-muted);
-  font-size: 0.94rem;
+  font-size: var(--step-0);
   margin: 0;
 }
 
@@ -810,9 +800,8 @@
 
 .arena-character-portrait figcaption span,
 .arena-character-portrait figcaption strong {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
 }
 
 .arena-character-portrait figcaption strong {
@@ -829,17 +818,16 @@
 
 .arena-character-copy header > p {
   color: var(--xiaolin-accent);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-weight: 800;
-  letter-spacing: 0.05em;
   margin: 0;
 }
 
 .arena-character-copy h3 {
   color: var(--xiaolin-ink);
   font-family: var(--font-serif);
-  font-size: 2.3rem;
+  font-size: var(--step-5);
   line-height: 0.95;
   margin: 0.65rem 0 0;
 }
@@ -847,11 +835,9 @@
 .arena-character-copy h3 span {
   color: var(--xiaolin-muted);
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
   margin-top: 0.6rem;
-  text-transform: uppercase;
 }
 
 .arena-character-copy > blockquote {
@@ -878,14 +864,14 @@
 
 .arena-character-copy dt {
   color: var(--xiaolin-accent);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-weight: 800;
 }
 
 .arena-character-copy dd {
   color: var(--xiaolin-muted);
-  font-size: 0.94rem;
+  font-size: var(--step-0);
   line-height: 1.5;
   margin: 0;
 }
@@ -899,15 +885,14 @@
 
 .arena-character-inference span {
   color: #2b6f69;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-weight: 900;
-  letter-spacing: 0.05em;
 }
 
 .arena-character-inference p {
   color: var(--xiaolin-ink);
-  font-size: 0.88rem;
+  font-size: var(--step-0);
   line-height: 1.55;
   margin: 0.5rem 0;
 }
@@ -915,7 +900,7 @@
 .arena-character-inference a,
 .arena-character-copy footer a {
   color: var(--xiaolin-accent);
-  font-size: 0.82rem;
+  font-size: var(--step--1);
   font-weight: 800;
   overflow-wrap: anywhere;
   text-underline-offset: 0.18rem;
@@ -932,8 +917,8 @@
 .arena-character-copy footer span {
   color: var(--xiaolin-muted);
   flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
 }
 
 @media (max-width: 1050px) {
@@ -1048,7 +1033,7 @@
   }
 
   .arena-counts strong {
-    font-size: 3.6rem;
+    font-size: var(--step-6);
   }
 
   .arena-challenge-head {
@@ -1075,7 +1060,7 @@
   }
 
   .arena-character-copy h3 {
-    font-size: 2rem;
+    font-size: var(--step-4);
   }
 }
 

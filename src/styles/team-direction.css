@@ -19,7 +19,7 @@
   color: var(--surface-strong);
   display: flex;
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: var(--step-3);
   height: 5rem;
   justify-content: center;
   width: 5rem;
@@ -27,12 +27,12 @@
 
 .team-direction__identity h3 {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: var(--step-4);
   margin-top: 0.35rem;
 }
 
 .team-direction__identity p:last-child {
-  font-size: 0.85rem;
+  font-size: var(--step--1);
   margin-top: 0.2rem;
 }
 
@@ -43,7 +43,7 @@
 
 .team-direction__statement > p {
   color: var(--text-soft);
-  font-size: 1.08rem;
+  font-size: var(--step-1);
   line-height: 1.8;
   max-width: 720px;
 }

@@ -7,7 +7,7 @@
 }
 
 .xiaolin-hero h1 {
-  font-size: clamp(3rem, 5vw, 4.2rem);
+  font-size: var(--step-6);
   max-width: 12ch;
 }
 
@@ -42,7 +42,7 @@
 
 @media (min-width: 601px) {
   .xiaolin-entry-head h1 {
-    font-size: clamp(2.65rem, 5vw, 4rem);
+    font-size: var(--step-6);
     max-width: none;
   }
 }
@@ -59,17 +59,15 @@
 .xiaolin-page a:focus-visible {
   border-radius: 0.15rem;
   outline: 0.2rem solid var(--daye-focus);
-  outline-offset: 0.25rem;
+  outline-offset: 3px;
 }
 
 .xiaolin-resident-label {
   color: var(--daye-field);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   font-weight: 850;
-  letter-spacing: 0.08em;
   margin: 0;
-  text-transform: uppercase;
 }
 
 .xiaolin-resident-label span {
@@ -103,7 +101,7 @@
 .xiaolin-exchange-side h3 {
   color: var(--xiaolin-ink);
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-size: var(--step-5);
   line-height: 1.05;
   margin: 1.1rem 0;
   max-width: 15ch;
@@ -173,10 +171,8 @@
 }
 
 .xiaolin-tension strong {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
 }
 
 .xiaolin-featured.is-daye {
@@ -207,10 +203,8 @@
 
 .xiaolin-list-resident {
   color: var(--daye-field);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 750;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .xiaolin-opposition-meta {
@@ -232,7 +226,7 @@
 
 .xiaolin-opposition-meta h2 {
   color: var(--daye-ink);
-  font-size: 1.4rem;
+  font-size: var(--step-3);
   margin: 0.35rem 0 0;
 }
 
@@ -242,7 +236,7 @@
 
 .xiaolin-opposition-meta > a {
   color: var(--daye-field);
-  font-size: 0.86rem;
+  font-size: var(--step--1);
   font-weight: 800;
   max-width: 16rem;
 }
@@ -271,8 +265,8 @@
 
 .xiaolin-room-actions span {
   color: var(--xiaolin-muted);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
 }
 
 .room-state-section {
@@ -307,7 +301,7 @@
 .room-signal-card > p:not(.xiaolin-resident-label) {
   color: var(--xiaolin-ink);
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-size: var(--step-4);
   line-height: 1.45;
   margin: 0;
   max-width: 30ch;
@@ -334,14 +328,14 @@
 
 .room-score-card span {
   color: var(--xiaolin-muted);
-  font-size: 0.78rem;
+  font-size: var(--step--1);
   font-weight: 800;
 }
 
 .room-score-card strong {
   color: var(--xiaolin-ink);
-  font-family: var(--font-mono);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-family: var(--font-sans);
+  font-size: var(--step-5);
 }
 
 .room-score-card div:nth-of-type(2) strong {
@@ -350,12 +344,12 @@
 
 .room-score-card b {
   color: var(--xiaolin-accent);
-  font-size: 0.75rem;
+  font-size: var(--step--1);
 }
 
 .room-score-card p {
   color: var(--xiaolin-muted);
-  font-size: 0.78rem;
+  font-size: var(--step--1);
   grid-column: 1 / -1;
   margin: 0;
 }
@@ -366,8 +360,8 @@
   color: var(--xiaolin-muted);
   display: flex;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
   gap: 1rem;
   margin-top: 2rem;
   padding: 0.85rem 0;
@@ -409,7 +403,7 @@
 
 @media (max-width: 600px) {
   .xiaolin-hero h1 {
-    font-size: clamp(2.6rem, 13vw, 3.25rem);
+    font-size: var(--step-6);
   }
 
   .xiaolin-exchange-side {

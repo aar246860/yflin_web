@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import "../styles/editorial-home.css";
 import "../styles/juice.css";
+import { Image } from "astro:assets";
+import island from "../assets/publications/island.jpg";
 import VideoTile from "../components/home/VideoTile.astro";
 import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
@@ -93,7 +95,7 @@ const homeSchema = [
         <div>
           <h2 id="programs-title">Research themes</h2>
         </div>
-        <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts <span aria-hidden="true">→</span></a>
+        <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <MineralFilms />
       <div class="home-program-list">
@@ -110,7 +112,7 @@ const homeSchema = [
                 )}
               </div>
             </div>
-            <a class="home-text-link" href={withBase(program.link)}>Explore theme <span aria-hidden="true">→</span></a>
+            <a class="home-text-link" href={withBase(program.link)}>Explore theme<span class="arrow" aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -128,7 +130,7 @@ const homeSchema = [
         <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
       </div>
       <p class="home-ranking">In its August 2026 SciVal lookup, CYCU’s Department of Civil Engineering reported that Ying-Fan Lin ranked second among authors by publication output in “Groundwater Resource Management” (topic T.9485). <a class="home-text-link" href={facultyUrl}>Department profile</a></p>
-      <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin <span aria-hidden="true">→</span></a>
+      <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin<span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -140,8 +142,8 @@ const homeSchema = [
           <p>Several papers include a short video on the study methods and results.</p>
         </div>
         <nav class="publication-shortcuts" aria-label="Publication links">
-          <a class="home-text-link" href={withBase("/publications/#research-wall")}>Research globe <span aria-hidden="true">→</span></a>
-          <a class="home-text-link" href={withBase("/publications/#archive-title")}>Browse all publications <span aria-hidden="true">→</span></a>
+          <a class="home-text-link" href={withBase("/publications/#research-wall")}>Research globe<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="home-text-link" href={withBase("/publications/#archive-title")}>Browse all publications<span class="arrow" aria-hidden="true">→</span></a>
         </nav>
       </div>
       <div class="home-publication-list">
@@ -152,9 +154,10 @@ const homeSchema = [
               return publication.id === "2025-07-8" ? (
                 <figure class="home-publication-list__visual">
                   <a class="cinema-tile" href={withBase("/publications/#study-2025-07-8")}>
-                    <img src={withBase("/media/home-cinema/freshwater-lens.webp")} width="800" height="450" loading="lazy" alt="Explore an island freshwater lens" />
-                    <span class="cinema-tile__duration">Interactive study</span>
+                    <Image src={island} width={800} loading="lazy" alt="Interactive study of an island aquifer with pumping wells, recharge and offshore boundary nodes" />
+                    <span class="cinema-tile__duration">Interactive</span>
                   </a>
+                  <figcaption><a href={publication.publicRecord}>Fig. 1b, Lin et al. (2025)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
                 </figure>
               ) : visual.kind === "available" && visual.film ? (
                 <figure class="home-publication-list__visual">
@@ -197,7 +200,7 @@ const homeSchema = [
         <div>
           <h2 id="team-title">People</h2>
         </div>
-        <a class="home-text-link" href={withBase("/team/")}>Meet the people <span aria-hidden="true">→</span></a>
+        <a class="home-text-link" href={withBase("/team/")}>Meet the people<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="home-team__grid">
         <div class="home-team__people">
@@ -239,14 +242,14 @@ const homeSchema = [
         <div>
           <h2 id="notes-title">Research notes</h2>
         </div>
-        <a class="home-text-link" href={withBase("/field-notes/")}>Read all notes <span aria-hidden="true">→</span></a>
+        <a class="home-text-link" href={withBase("/field-notes/")}>Read all notes<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="home-note-list">
         {notes.map((note) => (
           <a href={withBase(`/field-notes/${note.id}/`)}>
             <time datetime={note.data.date.toISOString().slice(0, 10)}>{note.data.date.toISOString().slice(0, 10)}</time>
             <span><strong>{note.data.title}</strong>{note.data.subtitle}</span>
-            <span aria-hidden="true">→</span>
+           <span class="arrow" aria-hidden="true">→</span>
           </a>
         ))}
       </div>
@@ -263,7 +266,7 @@ const homeSchema = [
         <p>
           We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
         </p>
-        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group <span aria-hidden="true">→</span></a>
+        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <dl class="home-contact">
         <div><dt>Email</dt><dd><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></dd></div>

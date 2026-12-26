@@ -1,7 +1,5 @@
 const time = (s: number) =>
-  [Math.floor(s / 60), Math.floor(s % 60)]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
+  Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
 export function mountCinema(root: HTMLElement, signal: AbortSignal) {
   const dialog = root.querySelector<HTMLDialogElement>(".cinema-dialog")!;
@@ -23,7 +21,7 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
   };
   const syncTime = () => {
     if (!Number.isFinite(video.duration)) return;
-    clock.value = time(video.currentTime);
+    clock.value = time(video.currentTime) + " / " + time(video.duration);
     seek.max = String(video.duration);
     seek.value = String(video.currentTime);
     seek.setAttribute(
@@ -38,7 +36,7 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
     video.replaceChildren();
     video.load();
     seek.value = "0";
-    clock.value = "00:00";
+    clock.value = "0:00";
   };
   dialog.addEventListener(
     "close",
@@ -90,8 +88,7 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
     "volumechange",
     () => {
       mute.setAttribute("aria-pressed", String(video.muted));
-      mute.textContent = video.muted ? "Unmute" : "Mute";
-      mute.setAttribute("aria-label", mute.textContent);
+      mute.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
     },
     { signal },
   );
@@ -128,6 +125,7 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
           title.textContent =
             tile.closest("article,section")?.querySelector("h3,h2")
               ?.textContent ?? tile.ariaLabel;
+          dialog.toggleAttribute("data-tall", tile.hasAttribute("data-tall"));
           video.replaceChildren();
           video.poster = tile.dataset.poster!;
           video.src = tile.href;

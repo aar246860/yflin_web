@@ -1,6 +1,5 @@
 <header class="rereview-hero">
   <div class="rereview-shell">
-    <p class="rereview-kicker">A retrospective research series</p>
     <h1>My Papers,<br /><em>Re-reviewed.</em></h1>
     <p class="rereview-deck">
       Published work should survive more than peer review. In this series, I return to my own papers, keep the
@@ -10,45 +9,10 @@
 </header>
 
 <style>
-  .rereview-shell {
-    margin-inline: auto;
-    width: var(--measure);
-  }
-
-  .rereview-hero {
-    background: var(--group-wax);
-    border-bottom: 1px solid rgb(var(--text-rgb) / 0.16);
-    padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
-  }
-
-  .rereview-kicker {
-    color: var(--action-ink);
-    font: 400 .82rem/1.5 var(--font-mono);
-    letter-spacing: .04em;
-    margin: 0 0 .9rem;
-    text-transform: uppercase;
-  }
-
-  .rereview-hero h1 {
-    color: var(--text);
-    font-family: var(--font-serif);
-    font-size: clamp(3rem, 6.4vw, 6rem);
-    font-weight: 440;
-    letter-spacing: -.032em;
-    line-height: 1;
-    margin: 0;
-  }
-
-  .rereview-hero h1 em {
-    color: var(--palette-warm);
-    font-style: normal;
-  }
-
-  .rereview-deck {
-    color: rgb(var(--text-rgb) / 0.72);
-    font-size: 1.15rem;
-    line-height: var(--leading-body);
-    margin: 1.75rem 0 0;
-    max-width: 58ch;
-  }
+  .rereview-shell { margin-inline: auto; width: var(--measure); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  :global(#main-content) .rereview-hero { padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem); color: var(--on-stage); background: var(--stage); }
+  :global(#main-content) .rereview-hero h1 { margin: 0; font: 430 var(--step-6)/1.02 var(--font-serif); letter-spacing: -.035em; color: var(--on-stage); }
+  :global(#main-content) .rereview-hero h1 em { color: var(--ice); font-style: normal; }
+  :global(#main-content) .rereview-deck { margin: 0 0 .4rem; max-width: 56ch; font-size: var(--step-1); line-height: 1.65; color: var(--on-stage-muted); }
+  @media (max-width: 860px) { .rereview-shell { grid-template-columns: minmax(0, 1fr); } }
 </style>

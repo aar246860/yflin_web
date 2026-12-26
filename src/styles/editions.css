@@ -4,7 +4,7 @@
 .research-home .home-section {position:relative;border-top:var(--rule-hair)}
 .research-home .home-program {transition:background-color .42s var(--ease)}
 .research-home .home-program:hover {background:var(--page-depth)}
-.research-home .home-program__number {color:var(--action-ink);font-size:1rem}
+.research-home .home-program__number {color:var(--action-ink);font-size:var(--step-1)}
 .research-home #main-content .cinema-tile--print img {filter:none;mix-blend-mode:normal}
 .research-home #main-content .cinema-tile--print::before {background:none}
 @media(prefers-reduced-motion:no-preference) {

@@ -1,10 +1,10 @@
 .team-closing {
-  align-items: end;
-  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+  align-items: start;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
 .team-closing h2 {
-  font-size: clamp(2.2rem, 4.8vw, 4.25rem);
+  font-size: var(--step-5);
   margin-top: 0.7rem;
 }
 

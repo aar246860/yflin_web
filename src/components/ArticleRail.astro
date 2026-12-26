@@ -36,12 +36,12 @@ const changed = date && updated && iso(updated) !== iso(date);
 <style>
   .rail { min-width: 0; }
   .rail__in { display: grid; gap: 1.75rem; }
-  strong, dt { display: block; font: 500 .82rem/1.5 var(--font-sans); color: var(--text-muted); }
+  strong, dt { display: block; font: 500 var(--step--1)/1.5 var(--font-sans); color: var(--text-muted); }
   ol { list-style: none; margin: .5rem 0 0; padding: 0; border-left: 1px solid var(--rule); }
-  a { display: block; padding: .38rem 0 .38rem 1rem; margin-left: -1px; border-left: 2px solid transparent; font: 400 .9rem/1.4 var(--font-sans); color: var(--text-muted); transition: color .16s var(--ease-standard), border-color .16s var(--ease-standard); }
+  a { display: block; padding: .38rem 0 .38rem 1rem; margin-left: -1px; border-left: 2px solid transparent; font: 400 var(--step-0)/1.4 var(--font-sans); color: var(--text-muted); transition: color .16s var(--ease-standard), border-color .16s var(--ease-standard); }
   a[aria-current] { color: var(--text); border-color: var(--action-ink); }
   dl { display: grid; gap: .85rem; margin: 0; }
-  dd { margin: .1rem 0 0; font: 400 .9rem/1.5 var(--font-sans); color: var(--text); }
+  dd { margin: .1rem 0 0; font: 400 var(--step-0)/1.5 var(--font-sans); color: var(--text); }
   time { font: inherit !important; letter-spacing: 0 !important; }
   .rail__fold { display: none; }
   @media (hover: hover) { a:hover { color: var(--action-ink); } }
@@ -51,7 +51,7 @@ const changed = date && updated && iso(updated) !== iso(date);
   @media (max-width: 999px) {
     .rail__toc { display: none; }
     .rail__fold { display: block; order: 1; border-block: var(--rule-hair); }
-    summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; list-style: none; font: 500 1rem/1.4 var(--font-sans); cursor: pointer; }
+    summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; list-style: none; font: 500 var(--step-1)/1.4 var(--font-sans); cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--action-ink); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .2s var(--ease-standard); }
     .rail__fold[open] summary::after { rotate: 225deg; translate: 0 3px; }
