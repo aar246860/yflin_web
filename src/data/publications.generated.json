@@ -1,12 +1,105 @@
 [
   {
     "year": 2027,
+    "month": 2,
+    "venue": "Journal of Hydrology",
+    "volume": "683",
+    "articleNumber": "136928",
+    "title": {
+      "en": "Bayesian regionalization of Lagging Darcy parameters from confined aquifer pumping tests",
+      "zh-TW": "Bayesian regionalization of Lagging Darcy parameters from confined aquifer pumping tests"
+    },
+    "authors": "Ying-Fan Lin*",
+    "doi": "10.1016/j.jhydrol.2026.136928",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "dates": {
+      "online": null,
+      "issue": {
+        "value": "2027-02",
+        "precision": "month",
+        "source": "crossref",
+        "sourceUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136928"
+      }
+    },
+    "provenance": {
+      "source": "crossref-and-author-list",
+      "url": "https://doi.org/10.1016/j.jhydrol.2026.136928",
+      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136928",
+      "verifiedOn": "2026-12-26",
+      "identity": {
+        "method": "exact-orcid",
+        "orcid": "0000-0002-4853-3944"
+      }
+    },
+    "id": "2027-lagging-regionalization",
+    "primaryTheme": "lagging-theory",
+    "secondaryTags": [
+      "Bayesian regionalization",
+      "pumping tests"
+    ],
+    "concepts": [
+      "transformation-uncertainty",
+      "well-hydraulics"
+    ],
+    "publicRecord": "https://doi.org/10.1016/j.jhydrol.2026.136928",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2027,
+    "month": 1,
+    "venue": "Advances in Water Resources",
+    "volume": "219",
+    "articleNumber": "105588",
+    "title": {
+      "en": "Analytical derivation of effective lagging parameters from storage redistribution in two-layer aquifers",
+      "zh-TW": "Analytical derivation of effective lagging parameters from storage redistribution in two-layer aquifers"
+    },
+    "authors": "Ying-Fan Lin*, Jun-Hong Lin",
+    "doi": "10.1016/j.advwatres.2026.105588",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "dates": {
+      "online": null,
+      "issue": {
+        "value": "2027-01",
+        "precision": "month",
+        "source": "crossref",
+        "sourceUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105588"
+      }
+    },
+    "provenance": {
+      "source": "crossref-and-author-list",
+      "url": "https://doi.org/10.1016/j.advwatres.2026.105588",
+      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105588",
+      "verifiedOn": "2026-12-26",
+      "identity": {
+        "method": "exact-orcid",
+        "orcid": "0000-0002-4853-3944"
+      }
+    },
+    "id": "2027-two-layer-lagging-parameters",
+    "primaryTheme": "lagging-theory",
+    "secondaryTags": [
+      "two-layer aquifers",
+      "storage redistribution"
+    ],
+    "concepts": [
+      "well-hydraulics"
+    ],
+    "publicRecord": "https://doi.org/10.1016/j.advwatres.2026.105588",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2027,
     "venue": "Advances in Water Resources",
     "title": {
       "en": "Coastal aquifer heterogeneity revealed through tidal tomography",
       "zh-TW": "Coastal aquifer heterogeneity revealed through tidal tomography"
     },
-    "authors": "Ying-Fan Lin, Barret L. Kurylyk",
+    "authors": "Ying-Fan Lin*, Barret L. Kurylyk",
     "doi": "10.1016/j.advwatres.2026.105579",
     "status": "published",
     "publicationType": "journal-article",
@@ -47,104 +140,48 @@
   },
   {
     "year": 2026,
-    "month": 10,
+    "month": 12,
     "venue": "Journal of Hydrology",
+    "articleNumber": "137073",
     "title": {
-      "en": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution",
-      "zh-TW": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution"
+      "en": "Forcing-Dependent Identifiability of Groundwater Memory Under Pumping and Barometric Loading",
+      "zh-TW": "Forcing-Dependent Identifiability of Groundwater Memory Under Pumping and Barometric Loading"
     },
-    "authors": "Zi-Yan Chou, Jui-Pin Tsai, Bo-Tsen Wang, Chia-Hao Chang, Ying-Fan Lin, Tian-Chyi Jim Yeh",
-    "doi": "10.1016/j.jhydrol.2026.136291",
+    "authors": "Ying-Fan Lin*, Chien-Chung Ke, Nai-Chin Chen, Hui-Yu Wen, Tzu-Hua Lai",
+    "doi": "10.1016/j.jhydrol.2026.137073",
     "status": "published",
     "publicationType": "journal-article",
     "version": "version-of-record",
-    "volume": "679",
-    "articleNumber": "136291",
     "dates": {
       "online": null,
       "issue": {
-        "value": "2026-10",
+        "value": "2026-12",
         "precision": "month",
         "source": "crossref",
-        "sourceUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136291"
+        "sourceUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.137073"
       }
     },
     "provenance": {
-      "source": "crossref-and-publisher",
-      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022169426013880",
-      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136291",
-      "verifiedOn": "2026-10-01",
+      "source": "crossref-and-author-list",
+      "url": "https://doi.org/10.1016/j.jhydrol.2026.137073",
+      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.137073",
+      "verifiedOn": "2026-12-26",
       "identity": {
         "method": "exact-orcid",
         "orcid": "0000-0002-4853-3944"
       }
     },
-    "issue": "Part B",
-    "id": "2026-hydraulic-tomography",
-    "primaryTheme": "data-ai",
+    "id": "2026-forcing-dependent-memory",
+    "primaryTheme": "lagging-theory",
     "secondaryTags": [
-      "hydraulic tomography",
-      "deep learning",
-      "permeability evolution"
+      "groundwater memory",
+      "barometric loading"
     ],
     "concepts": [
-      "data-ai",
+      "transformation-uncertainty",
       "well-hydraulics"
     ],
-    "publicRecord": "https://doi.org/10.1016/j.jhydrol.2026.136291",
-    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
-  },
-  {
-    "year": 2026,
-    "month": 10,
-    "venue": "Stochastic Environmental Research and Risk Assessment",
-    "title": {
-      "en": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods",
-      "zh-TW": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods"
-    },
-    "authors": "Hwa-Lung Yu, Ting-An Lin, Hua-Ting Tseng, Ying-Fan Lin",
-    "doi": "10.1007/s00477-026-03356-2",
-    "status": "published",
-    "publicationType": "journal-article",
-    "version": "version-of-record",
-    "volume": "40",
-    "articleNumber": "230",
-    "dates": {
-      "online": {
-        "value": "2026-09-18",
-        "precision": "day",
-        "source": "publisher",
-        "sourceUrl": "https://link.springer.com/article/10.1007/s00477-026-03356-2"
-      },
-      "issue": {
-        "value": "2026-10",
-        "precision": "month",
-        "source": "crossref",
-        "sourceUrl": "https://api.crossref.org/works/10.1007/s00477-026-03356-2"
-      }
-    },
-    "provenance": {
-      "source": "crossref-and-publisher",
-      "url": "https://link.springer.com/article/10.1007/s00477-026-03356-2",
-      "crossrefUrl": "https://api.crossref.org/works/10.1007/s00477-026-03356-2",
-      "verifiedOn": "2026-10-01",
-      "identity": {
-        "method": "exact-orcid",
-        "orcid": "0000-0002-4853-3944"
-      }
-    },
-    "issue": "10",
-    "id": "2026-hydrofacies-bme-svm",
-    "primaryTheme": "data-ai",
-    "secondaryTags": [
-      "hydrofacies modeling",
-      "Bayesian maximum entropy",
-      "support vector machine"
-    ],
-    "concepts": [
-      "data-ai"
-    ],
-    "publicRecord": "https://doi.org/10.1007/s00477-026-03356-2",
+    "publicRecord": "https://doi.org/10.1016/j.jhydrol.2026.137073",
     "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
   },
   {
@@ -196,13 +233,115 @@
   },
   {
     "year": 2026,
-    "month": 9,
+    "month": 8,
+    "venue": "Journal of Hydrology",
+    "title": {
+      "en": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution",
+      "zh-TW": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution"
+    },
+    "authors": "Zi-Yan Chou, Jui-Pin Tsai*, Bo-Tsen Wang, Chia-Hao Chang, Ying-Fan Lin, Tian-Chyi Jim Yeh",
+    "doi": "10.1016/j.jhydrol.2026.136291",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "volume": "679",
+    "articleNumber": "136291",
+    "dates": {
+      "online": null,
+      "issue": {
+        "value": "2026-10",
+        "precision": "month",
+        "source": "crossref",
+        "sourceUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136291"
+      }
+    },
+    "provenance": {
+      "source": "crossref-and-publisher",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022169426013880",
+      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136291",
+      "verifiedOn": "2026-10-01",
+      "identity": {
+        "method": "exact-orcid",
+        "orcid": "0000-0002-4853-3944"
+      }
+    },
+    "issue": "Part B",
+    "id": "2026-hydraulic-tomography",
+    "primaryTheme": "data-ai",
+    "secondaryTags": [
+      "hydraulic tomography",
+      "deep learning",
+      "permeability evolution"
+    ],
+    "concepts": [
+      "data-ai",
+      "well-hydraulics"
+    ],
+    "publicRecord": "https://doi.org/10.1016/j.jhydrol.2026.136291",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "venue": "Stochastic Environmental Research and Risk Assessment",
+    "title": {
+      "en": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods",
+      "zh-TW": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods"
+    },
+    "authors": "Hwa-Lung Yu*, Ting-An Lin, Hua-Ting Tseng, Ying-Fan Lin*",
+    "doi": "10.1007/s00477-026-03356-2",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "volume": "40",
+    "articleNumber": "230",
+    "dates": {
+      "online": {
+        "value": "2026-09-18",
+        "precision": "day",
+        "source": "publisher",
+        "sourceUrl": "https://link.springer.com/article/10.1007/s00477-026-03356-2"
+      },
+      "issue": {
+        "value": "2026-10",
+        "precision": "month",
+        "source": "crossref",
+        "sourceUrl": "https://api.crossref.org/works/10.1007/s00477-026-03356-2"
+      }
+    },
+    "provenance": {
+      "source": "crossref-and-publisher",
+      "url": "https://link.springer.com/article/10.1007/s00477-026-03356-2",
+      "crossrefUrl": "https://api.crossref.org/works/10.1007/s00477-026-03356-2",
+      "verifiedOn": "2026-10-01",
+      "identity": {
+        "method": "exact-orcid",
+        "orcid": "0000-0002-4853-3944"
+      }
+    },
+    "issue": "10",
+    "id": "2026-hydrofacies-bme-svm",
+    "primaryTheme": "data-ai",
+    "secondaryTags": [
+      "hydrofacies modeling",
+      "Bayesian maximum entropy",
+      "support vector machine"
+    ],
+    "concepts": [
+      "data-ai"
+    ],
+    "publicRecord": "https://doi.org/10.1007/s00477-026-03356-2",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2026,
+    "month": 6,
     "venue": "Advances in Water Resources",
     "title": {
       "en": "Diagnosing apparent hydraulic memory in pressurized slug tests with a lagging theory framework",
       "zh-TW": "Diagnosing apparent hydraulic memory in pressurized slug tests with a lagging theory framework"
     },
-    "authors": "Ying-Fan Lin, Li-Chen Cheng",
+    "authors": "Ying-Fan Lin*, Li-Chen Cheng",
     "doi": "10.1016/j.advwatres.2026.105381",
     "status": "published",
     "publicationType": "journal-article",
@@ -243,59 +382,13 @@
   },
   {
     "year": 2026,
-    "month": 9,
-    "venue": "International Journal of Heat and Mass Transfer",
-    "title": {
-      "en": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework",
-      "zh-TW": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework"
-    },
-    "authors": "Ying-Fan Lin, Jun-Hong Lin",
-    "doi": "10.1016/j.ijheatmasstransfer.2026.128817",
-    "status": "published",
-    "publicationType": "journal-article",
-    "version": "version-of-record",
-    "volume": "265",
-    "articleNumber": "128817",
-    "dates": {
-      "online": null,
-      "issue": {
-        "value": "2026-09-01",
-        "precision": "day",
-        "source": "publisher",
-        "sourceUrl": "https://www.sciencedirect.com/science/article/abs/pii/S001793102600493X"
-      }
-    },
-    "provenance": {
-      "source": "crossref-and-publisher",
-      "url": "https://www.sciencedirect.com/science/article/abs/pii/S001793102600493X",
-      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.ijheatmasstransfer.2026.128817",
-      "verifiedOn": "2026-10-01",
-      "identity": {
-        "method": "exact-orcid",
-        "orcid": "0000-0002-4853-3944"
-      }
-    },
-    "id": "2026-random-thermal-interfaces",
-    "primaryTheme": "subsurface-energy",
-    "secondaryTags": [
-      "thermal interfaces",
-      "topology"
-    ],
-    "concepts": [
-      "subsurface-energy"
-    ],
-    "publicRecord": "https://doi.org/10.1016/j.ijheatmasstransfer.2026.128817",
-    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
-  },
-  {
-    "year": 2026,
-    "month": 9,
+    "month": 5,
     "venue": "International Communications in Heat and Mass Transfer",
     "title": {
       "en": "A general analytical model for the vertical heat transfer in subsurface porous media",
       "zh-TW": "A general analytical model for the vertical heat transfer in subsurface porous media"
     },
-    "authors": "Chia-Hao Chang, Ying-Fan Lin, Jui-Pin Tsai",
+    "authors": "Chia-Hao Chang, Ying-Fan Lin, Jui-Pin Tsai*",
     "doi": "10.1016/j.icheatmasstransfer.2026.111572",
     "status": "published",
     "publicationType": "journal-article",
@@ -336,12 +429,98 @@
   {
     "year": 2026,
     "month": 4,
+    "venue": "International Journal of Heat and Mass Transfer",
+    "title": {
+      "en": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework",
+      "zh-TW": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework"
+    },
+    "authors": "Ying-Fan Lin, Jun-Hong Lin*",
+    "doi": "10.1016/j.ijheatmasstransfer.2026.128817",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "volume": "265",
+    "articleNumber": "128817",
+    "dates": {
+      "online": null,
+      "issue": {
+        "value": "2026-09-01",
+        "precision": "day",
+        "source": "publisher",
+        "sourceUrl": "https://www.sciencedirect.com/science/article/abs/pii/S001793102600493X"
+      }
+    },
+    "provenance": {
+      "source": "crossref-and-publisher",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S001793102600493X",
+      "crossrefUrl": "https://api.crossref.org/works/10.1016/j.ijheatmasstransfer.2026.128817",
+      "verifiedOn": "2026-10-01",
+      "identity": {
+        "method": "exact-orcid",
+        "orcid": "0000-0002-4853-3944"
+      }
+    },
+    "id": "2026-random-thermal-interfaces",
+    "primaryTheme": "subsurface-energy",
+    "secondaryTags": [
+      "thermal interfaces",
+      "topology"
+    ],
+    "concepts": [
+      "subsurface-energy"
+    ],
+    "publicRecord": "https://doi.org/10.1016/j.ijheatmasstransfer.2026.128817",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2026,
+    "month": 3,
+    "venue": "Stochastic Environmental Research and Risk Assessment",
+    "volume": "40",
+    "issue": "4",
+    "articleNumber": "70",
+    "title": {
+      "zh-TW": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts",
+      "en": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts"
+    },
+    "authors": "Ying-Fan Lin*, Shiu-Shin Lin*",
+    "doi": "10.1007/s00477-026-03194-2",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "dates": {
+      "online": null,
+      "issue": null
+    },
+    "provenance": {
+      "source": "existing-published-catalogue",
+      "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
+      "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+      "crossrefUrl": "https://api.crossref.org/works/10.1007/s00477-026-03194-2",
+      "volumeVerifiedOn": "2026-12-26"
+    },
+    "primaryTheme": "transformation-uncertainty",
+    "secondaryTags": [
+      "black-box attribution",
+      "forecast interpretation"
+    ],
+    "studentContribution": false,
+    "id": "2026-02-1",
+    "concepts": [
+      "data-ai"
+    ],
+    "publicRecord": "https://doi.org/10.1007/s00477-026-03194-2",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2026,
+    "month": 3,
     "venue": "Applied Thermal Engineering",
     "title": {
-      "en": "Non-integer dimension modeling and sensitivity diagnostics for thermal response tests",
-      "zh-TW": "Non-integer dimension modeling and sensitivity diagnostics for thermal response tests"
+      "en": "Non-Integer Dimension Modeling and Sensitivity Diagnostics for Thermal Response Tests",
+      "zh-TW": "Non-Integer Dimension Modeling and Sensitivity Diagnostics for Thermal Response Tests"
     },
-    "authors": "Hao-Chu Chen, Ting-Hsuan Chang, Yueh-Chie Lee, Li-Chen Cheng, Hsiang-Wen Wang, Jui-Pin Tsai, Ying-Fan Lin",
+    "authors": "Hao-Chu Chen, Ting-Hsuan Chang, Yueh-Chie Lee, Li-Chen Cheng, Hsiang-Wen Wang, Jui-Pin Tsai*, Ying-Fan Lin*",
     "doi": "10.1016/j.applthermaleng.2026.130490",
     "status": "published",
     "publicationType": "journal-article",
@@ -378,46 +557,6 @@
       "subsurface-energy"
     ],
     "publicRecord": "https://doi.org/10.1016/j.applthermaleng.2026.130490",
-    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
-  },
-  {
-    "year": 2026,
-    "month": 2,
-    "venue": "Stochastic Environmental Research and Risk Assessment",
-    "volume": "40",
-    "issue": "4",
-    "articleNumber": "70",
-    "title": {
-      "zh-TW": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts",
-      "en": "A Spatially-Coherent Attribution Framework for Interpreting Black-Box Tropical Cyclone Intensity Forecasts"
-    },
-    "authors": "Ying-Fan Lin*, Shiu-Shin Lin*",
-    "doi": "10.1007/s00477-026-03194-2",
-    "status": "published",
-    "publicationType": "journal-article",
-    "version": "version-of-record",
-    "dates": {
-      "online": null,
-      "issue": null
-    },
-    "provenance": {
-      "source": "existing-published-catalogue",
-      "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-      "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
-      "crossrefUrl": "https://api.crossref.org/works/10.1007/s00477-026-03194-2",
-      "volumeVerifiedOn": "2026-12-26"
-    },
-    "primaryTheme": "transformation-uncertainty",
-    "secondaryTags": [
-      "black-box attribution",
-      "forecast interpretation"
-    ],
-    "studentContribution": false,
-    "id": "2026-02-1",
-    "concepts": [
-      "data-ai"
-    ],
-    "publicRecord": "https://doi.org/10.1007/s00477-026-03194-2",
     "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
   },
   {
@@ -623,6 +762,47 @@
   {
     "year": 2025,
     "month": 8,
+    "venue": "Water Resources Research",
+    "volume": "61",
+    "issue": "8",
+    "articleNumber": "e2024WR039810",
+    "title": {
+      "zh-TW": "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion",
+      "en": "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion"
+    },
+    "authors": "Wenguang Shi, Quanrong Wang, Ying-Fan Lin, Aohan Jin, Yingfan Zhao, Yanxin Wang, Chong Ma",
+    "doi": "10.1029/2024WR039810",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "dates": {
+      "online": null,
+      "issue": null
+    },
+    "provenance": {
+      "source": "existing-published-catalogue",
+      "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
+      "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+      "crossrefUrl": "https://api.crossref.org/works/10.1029/2024WR039810",
+      "volumeVerifiedOn": "2026-12-26"
+    },
+    "primaryTheme": "subsurface-energy",
+    "secondaryTags": [
+      "thermal dispersion",
+      "radial heat transport"
+    ],
+    "studentContribution": false,
+    "id": "2025-07-9",
+    "concepts": [
+      "subsurface-energy",
+      "well-hydraulics"
+    ],
+    "publicRecord": "https://doi.org/10.1029/2024WR039810",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2025,
+    "month": 8,
     "venue": "Journal of Hydrology",
     "volume": "663",
     "articleNumber": "134040",
@@ -698,47 +878,6 @@
       "well-hydraulics"
     ],
     "publicRecord": "https://doi.org/10.1016/j.advwatres.2025.104977",
-    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
-  },
-  {
-    "year": 2025,
-    "month": 7,
-    "venue": "Water Resources Research",
-    "volume": "61",
-    "issue": "8",
-    "articleNumber": "e2024WR039810",
-    "title": {
-      "zh-TW": "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion",
-      "en": "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion"
-    },
-    "authors": "Wenguang Shi, Quanrong Wang, Ying-Fan Lin, Aohan Jin, Yingfan Zhao, Yanxin Wang, Chong Ma",
-    "doi": "10.1029/2024WR039810",
-    "status": "published",
-    "publicationType": "journal-article",
-    "version": "version-of-record",
-    "dates": {
-      "online": null,
-      "issue": null
-    },
-    "provenance": {
-      "source": "existing-published-catalogue",
-      "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-      "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
-      "crossrefUrl": "https://api.crossref.org/works/10.1029/2024WR039810",
-      "volumeVerifiedOn": "2026-12-26"
-    },
-    "primaryTheme": "subsurface-energy",
-    "secondaryTags": [
-      "thermal dispersion",
-      "radial heat transport"
-    ],
-    "studentContribution": false,
-    "id": "2025-07-9",
-    "concepts": [
-      "subsurface-energy",
-      "well-hydraulics"
-    ],
-    "publicRecord": "https://doi.org/10.1029/2024WR039810",
     "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
   },
   {
@@ -1059,6 +1198,46 @@
   {
     "year": 2024,
     "month": 7,
+    "venue": "Groundwater",
+    "volume": "62",
+    "issue": "6",
+    "pages": "904–919",
+    "title": {
+      "zh-TW": "Semi-Analytical Modeling of Transient Stream Drawdown and Depletion in Response to Aquifer Pumping",
+      "en": "Semi-Analytical Modeling of Transient Stream Drawdown and Depletion in Response to Aquifer Pumping"
+    },
+    "authors": "Bwalya Malama*, Ying-Fan Lin, Kristopher L. Kuhlman",
+    "doi": "10.1111/gwat.13425",
+    "status": "published",
+    "publicationType": "journal-article",
+    "version": "version-of-record",
+    "dates": {
+      "online": null,
+      "issue": null
+    },
+    "provenance": {
+      "source": "existing-published-catalogue",
+      "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
+      "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
+      "crossrefUrl": "https://api.crossref.org/works/10.1111/gwat.13425",
+      "volumeVerifiedOn": "2026-12-26"
+    },
+    "primaryTheme": "analytical-well-hydraulics",
+    "secondaryTags": [
+      "stream depletion",
+      "semi-analytical model"
+    ],
+    "studentContribution": false,
+    "id": "2024-06-20",
+    "concepts": [
+      "well-hydraulics"
+    ],
+    "publicRecord": "https://doi.org/10.1111/gwat.13425",
+    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
+  },
+  {
+    "year": 2024,
+    "month": 7,
     "venue": "Heat Transfer",
     "volume": "53",
     "issue": "8",
@@ -1135,46 +1314,6 @@
       "well-hydraulics"
     ],
     "publicRecord": "https://doi.org/10.1029/2023WR036747",
-    "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
-  },
-  {
-    "year": 2024,
-    "month": 6,
-    "venue": "Groundwater",
-    "volume": "62",
-    "issue": "6",
-    "pages": "904–919",
-    "title": {
-      "zh-TW": "Semi-Analytical Modeling of Transient Stream Drawdown and Depletion in Response to Aquifer Pumping",
-      "en": "Semi-Analytical Modeling of Transient Stream Drawdown and Depletion in Response to Aquifer Pumping"
-    },
-    "authors": "Bwalya Malama*, Ying-Fan Lin, Kristopher L. Kuhlman",
-    "doi": "10.1111/gwat.13425",
-    "status": "published",
-    "publicationType": "journal-article",
-    "version": "version-of-record",
-    "dates": {
-      "online": null,
-      "issue": null
-    },
-    "provenance": {
-      "source": "existing-published-catalogue",
-      "url": "https://github.com/aar246860/yflin_web/blob/d06119238066c3c673892cc652e4995bc3e4383a/src/data/publications.generated.json",
-      "dateNote": "Legacy year/month retained; online and issue dates not distinguished in the original catalogue.",
-      "crossrefUrl": "https://api.crossref.org/works/10.1111/gwat.13425",
-      "volumeVerifiedOn": "2026-12-26"
-    },
-    "primaryTheme": "analytical-well-hydraulics",
-    "secondaryTags": [
-      "stream depletion",
-      "semi-analytical model"
-    ],
-    "studentContribution": false,
-    "id": "2024-06-20",
-    "concepts": [
-      "well-hydraulics"
-    ],
-    "publicRecord": "https://doi.org/10.1111/gwat.13425",
     "evidenceBoundary": "Public bibliographic record; interpretation details remain conditioned on the cited publication."
   },
   {

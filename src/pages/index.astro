@@ -19,7 +19,7 @@ import CurrentMemberRoster from "../components/team/CurrentMemberRoster.astro";
 import members from "../data/members.generated.json";
 import publications from "../data/publications.generated.json";
 import { getPlainLanguage, getVisualStatus } from "../data/publicationPresentation";
-import { publicationTally } from "../data/publicationTally";
+import { publicationTotals } from "../data/publicationTotals";
 import { activityPhotos } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import { canonicalAnswers } from "../data/canonicalAnswers";
@@ -127,7 +127,7 @@ const homeSchema = [
         <h2 id="evidence-title">The group’s research</h2>
       </div>
       <div class="home-proof__numbers" aria-label="Research overview">
-        <div><strong>{publicationTally.published + publicationTally.accepted}</strong><span>peer-reviewed papers · {publicationTally.published} published and {publicationTally.accepted} accepted, {publicationTally.asOf}</span></div>
+        <div><strong>{publicationTotals.all}</strong><span>peer-reviewed papers, {publicationTotals.asOf}</span></div>
         <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
         <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
       </div>

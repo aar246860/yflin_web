@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Phrase from "./Phrase.astro";
 import papers from "../data/publications.generated.json";
 import { getPublicationFeature, getPublicationVenue } from "../data/publicationPresentation";
+import { publicationTotals, withoutDoi } from "../data/publicationTotals";
+import { readableTitle } from "../lib/readable-title";
 import { splitAuthors } from "../data/authorNames";
 import { cvUpdated, interests, position, sections, type Text } from "../data/cv";
 import { absoluteUrl, cvPaths, facultyUrl, orcidUrl, siteRoot } from "../lib/seo";
@@ -12,7 +14,7 @@ const { lang } = Astro.props;
 const zh = lang === "zh-Hant";
 const t = (text: Text) => zh ? text.zh : text.en;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const list = papers.filter((paper) => ["published", "accepted"].includes(paper.status))
+const list = [...papers.filter((paper) => ["published", "accepted"].includes(paper.status)), ...withoutDoi]
   .sort((a, b) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0));
 const years = [...new Set(list.map((paper) => paper.year))];
 const former = list.filter((paper) => paper.authors.includes("Ye-Chen Lin")).map((paper) => paper.year);
@@ -65,7 +67,7 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
         <div>
           <h2 id="cv-papers">{zh ? "期刊論文" : "Journal articles"}</h2>
           <p>{zh
-            ? `共 ${list.length} 篇。粗體為林穎凡，星號為通訊作者。${span[0]} 至 ${span[1]} 年的論文以 Ye-Chen Lin 之名發表。`
+            ? `共 ${list.length} 篇，其中 ${publicationTotals.withoutDoi} 篇尚無 DOI。粗體為林穎凡，星號為通訊作者。${span[0]} 至 ${span[1]} 年的論文以 Ye-Chen Lin 之名發表。`
             : `${list.length} papers. Bold marks Ying-Fan Lin and an asterisk marks a corresponding author. Papers from ${span[0]} to ${span[1]} appeared under the name Ye-Chen Lin.`}</p>
         </div>
         <dl>
@@ -74,11 +76,17 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
               <dt>{year}</dt>
               <dd>
                 <ul lang="en">
-                  {list.filter((paper) => paper.year === year).map((paper) => (
+                  {list.filter((paper) => paper.year === year).map((paper) => "doi" in paper ? (
                     <li>
-                      <a href={`${base}publications/${getPublicationFeature(paper)?.id ?? paper.id}/`}>{paper.title.en}</a>
+                      <a href={`${base}publications/${getPublicationFeature(paper)?.id ?? paper.id}/`}>{readableTitle(paper.title.en)}</a>
                       <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
                       <span>{getPublicationVenue(paper)}{paper.status === "accepted" && " · Accepted"} · <a class="cv-doi" href={paper.publicRecord}>doi.org/{paper.doi}</a></span>
+                    </li>
+                  ) : (
+                    <li>
+                      {paper.title.en}
+                      <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
+                      <span>{paper.venue} · No DOI yet</span>
                     </li>
                   ))}
                 </ul>

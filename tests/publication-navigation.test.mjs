@@ -3,13 +3,16 @@ import { expect, test } from "@playwright/test";
 import { toBibTeX } from "../src/lib/bibtex.ts";
 
 const papers = JSON.parse(readFileSync("src/data/publications.generated.json", "utf8"));
+const withoutDoi = JSON.parse(readFileSync("src/data/publicationsWithoutDoi.json", "utf8"));
+const total = papers.length + withoutDoi.length;
 const films = JSON.parse(readFileSync("src/data/publicationFilms.generated.json", "utf8"));
 const directory = "publications/";
 const rows = ".publication-record";
 
 test("BibTeX has a unique legal key and populated fields for every paper", () => {
   const keys = new Set();
-  expect(papers).toHaveLength(49);
+  expect(papers).toHaveLength(52);
+  expect(total).toBe(54);
   for (const paper of papers) {
     const text = toBibTeX(paper);
     const key = text.match(/^@article\{([\w-]+),/)[1];
@@ -42,7 +45,7 @@ test("directory and gallery render the original citation for each paper", async 
 test("the full list and manual citations are readable without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto(directory);
-  await expect(page.locator(rows + ":visible")).toHaveCount(papers.length);
+  await expect(page.locator(rows + ":visible")).toHaveCount(total);
   await expect(page.locator("[data-publication-filters]")).toBeHidden();
   await page.locator(rows + " bibtex-citation summary").first().click();
   await expect(page.locator(rows + " bibtex-citation pre").first()).toBeVisible();
@@ -62,9 +65,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const visible = page.locator(rows + ":visible");
       async function verify(count) {
         await expect(visible).toHaveCount(count);
-        await expect(controls.getByRole("status")).toHaveText("Showing " + count + " of " + papers.length + " publications");
+        await expect(controls.getByRole("status")).toHaveText("Showing " + count + " of " + total + " publications");
       }
-      await verify(papers.length);
+      await verify(total);
       await controls.getByText("Featured").click();
       await verify(await page.locator(".representative-list li").count());
       await controls.getByText("With video").click();
@@ -94,13 +97,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(input).toHaveValue("Grout Wang");
       await verify(1);
       await controls.getByText("Reset").click();
-      await verify(papers.length);
+      await verify(total);
       await expect(year).toHaveValue("");
       await expect(topic).toHaveValue("");
       await expect(input).toHaveValue("");
       expect(new URL(page.url()).search).toBe("");
       await input.fill("Advances in Water Resources 2027");
-      await verify(1);
+      await verify(2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
     });
 
@@ -342,7 +345,7 @@ test("the research globe selects real papers, figures and matching videos", asyn
     await wall.locator("[data-step='-1']").click();
     await expect(wall.locator("h2")).toHaveText(matches.at(-1).title);
   }
-  await expect(page.locator(rows+":visible")).toHaveCount(papers.length);
+  await expect(page.locator(rows+":visible")).toHaveCount(total);
 });
 
 test("mobile globe selection and returning from a paper work with Astro navigation", async ({browser,baseURL}) => {
@@ -375,7 +378,9 @@ test("the paper figure view contains only cited art and preserves complete flat 
   const wall = page.locator("#research-wall");
   await expect(wall.locator('[data-topic="figures"]')).toHaveAttribute("aria-pressed", "true");
   const verified = await wall.evaluate(root => JSON.parse(root.dataset.globe).filter(p => p.figure));
-  expect(verified).toHaveLength(papers.length - 1);
+  // One reply shows its title block; three papers of December 2026 have no cited figure yet.
+  const plain = ["2027-lagging-regionalization", "2027-two-layer-lagging-parameters", "2026-forcing-dependent-memory"];
+  expect(verified).toHaveLength(papers.length - 1 - plain.length);
   await expect(wall.locator(".tile:not([hidden])")).toHaveCount(verified.length);
   await expect(wall.locator('.tile:is([data-kind="poster"],[data-kind="text"]):not([hidden])')).toHaveCount(0);
   const sources = new Set();
@@ -404,7 +409,8 @@ test("the paper figure view contains only cited art and preserves complete flat 
   await expect(wall).toHaveAttribute("data-selected", verified[0].id);
   await wall.locator('[data-topic="all"]').click();
   await expect(wall.locator(".tile:not([hidden])")).toHaveCount(papers.length);
-  await expect(wall.locator('.tile:is([data-kind="poster"],[data-kind="text"])')).toHaveCount(0);
+  await expect(wall.locator('.tile[data-kind="poster"]')).toHaveCount(0);
+  await expect(wall.locator('.tile[data-kind="text"]')).toHaveCount(plain.length);
 });
 
 test("the unillustrated reply uses its own title and the reader opens full plates", async ({ page }) => {

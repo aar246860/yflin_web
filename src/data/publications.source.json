@@ -3,7 +3,7 @@
   "records": {
     "10.1007/s00477-026-03194-2": {
       "year": 2026,
-      "month": 2,
+      "month": 3,
       "venue": "Stochastic Environmental Research and Risk Assessment",
       "volume": "40",
       "issue": "4",
@@ -220,7 +220,7 @@
     },
     "10.1029/2024wr039810": {
       "year": 2025,
-      "month": 7,
+      "month": 8,
       "venue": "Water Resources Research",
       "volume": "61",
       "issue": "8",
@@ -522,7 +522,7 @@
     },
     "10.1111/gwat.13425": {
       "year": 2024,
-      "month": 6,
+      "month": 7,
       "venue": "Groundwater",
       "volume": "62",
       "issue": "6",
@@ -1126,13 +1126,13 @@
     },
     "10.1007/s00477-026-03356-2": {
       "year": 2026,
-      "month": 10,
+      "month": 8,
       "venue": "Stochastic Environmental Research and Risk Assessment",
       "title": {
         "en": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods",
         "zh-TW": "An epistemic approach for three-dimensional hydrofacies modeling by Bayesian maximum entropy and support vector machine methods"
       },
-      "authors": "Hwa-Lung Yu, Ting-An Lin, Hua-Ting Tseng, Ying-Fan Lin",
+      "authors": "Hwa-Lung Yu*, Ting-An Lin, Hua-Ting Tseng, Ying-Fan Lin*",
       "doi": "10.1007/s00477-026-03356-2",
       "status": "published",
       "publicationType": "journal-article",
@@ -1167,13 +1167,13 @@
     },
     "10.1016/j.jhydrol.2026.136291": {
       "year": 2026,
-      "month": 10,
+      "month": 8,
       "venue": "Journal of Hydrology",
       "title": {
         "en": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution",
         "zh-TW": "Constrained stochastic data sampling for deep learning–based time-lapse hydraulic tomography under reactive-induced permeability evolution"
       },
-      "authors": "Zi-Yan Chou, Jui-Pin Tsai, Bo-Tsen Wang, Chia-Hao Chang, Ying-Fan Lin, Tian-Chyi Jim Yeh",
+      "authors": "Zi-Yan Chou, Jui-Pin Tsai*, Bo-Tsen Wang, Chia-Hao Chang, Ying-Fan Lin, Tian-Chyi Jim Yeh",
       "doi": "10.1016/j.jhydrol.2026.136291",
       "status": "published",
       "publicationType": "journal-article",
@@ -1203,13 +1203,13 @@
     },
     "10.1016/j.advwatres.2026.105381": {
       "year": 2026,
-      "month": 9,
+      "month": 6,
       "venue": "Advances in Water Resources",
       "title": {
         "en": "Diagnosing apparent hydraulic memory in pressurized slug tests with a lagging theory framework",
         "zh-TW": "Diagnosing apparent hydraulic memory in pressurized slug tests with a lagging theory framework"
       },
-      "authors": "Ying-Fan Lin, Li-Chen Cheng",
+      "authors": "Ying-Fan Lin*, Li-Chen Cheng",
       "doi": "10.1016/j.advwatres.2026.105381",
       "status": "published",
       "publicationType": "journal-article",
@@ -1238,13 +1238,13 @@
     },
     "10.1016/j.icheatmasstransfer.2026.111572": {
       "year": 2026,
-      "month": 9,
+      "month": 5,
       "venue": "International Communications in Heat and Mass Transfer",
       "title": {
         "en": "A general analytical model for the vertical heat transfer in subsurface porous media",
         "zh-TW": "A general analytical model for the vertical heat transfer in subsurface porous media"
       },
-      "authors": "Chia-Hao Chang, Ying-Fan Lin, Jui-Pin Tsai",
+      "authors": "Chia-Hao Chang, Ying-Fan Lin, Jui-Pin Tsai*",
       "doi": "10.1016/j.icheatmasstransfer.2026.111572",
       "status": "published",
       "publicationType": "journal-article",
@@ -1273,13 +1273,13 @@
     },
     "10.1016/j.ijheatmasstransfer.2026.128817": {
       "year": 2026,
-      "month": 9,
+      "month": 4,
       "venue": "International Journal of Heat and Mass Transfer",
       "title": {
         "en": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework",
         "zh-TW": "Topology-driven bridging and matrix-dominated blocking in random thermal interfaces: An interpretable framework"
       },
-      "authors": "Ying-Fan Lin, Jun-Hong Lin",
+      "authors": "Ying-Fan Lin, Jun-Hong Lin*",
       "doi": "10.1016/j.ijheatmasstransfer.2026.128817",
       "status": "published",
       "publicationType": "journal-article",
@@ -1308,13 +1308,13 @@
     },
     "10.1016/j.applthermaleng.2026.130490": {
       "year": 2026,
-      "month": 4,
+      "month": 3,
       "venue": "Applied Thermal Engineering",
       "title": {
-        "en": "Non-integer dimension modeling and sensitivity diagnostics for thermal response tests",
-        "zh-TW": "Non-integer dimension modeling and sensitivity diagnostics for thermal response tests"
+        "en": "Non-Integer Dimension Modeling and Sensitivity Diagnostics for Thermal Response Tests",
+        "zh-TW": "Non-Integer Dimension Modeling and Sensitivity Diagnostics for Thermal Response Tests"
       },
-      "authors": "Hao-Chu Chen, Ting-Hsuan Chang, Yueh-Chie Lee, Li-Chen Cheng, Hsiang-Wen Wang, Jui-Pin Tsai, Ying-Fan Lin",
+      "authors": "Hao-Chu Chen, Ting-Hsuan Chang, Yueh-Chie Lee, Li-Chen Cheng, Hsiang-Wen Wang, Jui-Pin Tsai*, Ying-Fan Lin*",
       "doi": "10.1016/j.applthermaleng.2026.130490",
       "status": "published",
       "publicationType": "journal-article",
@@ -1384,7 +1384,7 @@
         "en": "Coastal aquifer heterogeneity revealed through tidal tomography",
         "zh-TW": "Coastal aquifer heterogeneity revealed through tidal tomography"
       },
-      "authors": "Ying-Fan Lin, Barret L. Kurylyk",
+      "authors": "Ying-Fan Lin*, Barret L. Kurylyk",
       "doi": "10.1016/j.advwatres.2026.105579",
       "status": "published",
       "publicationType": "journal-article",
@@ -1406,6 +1406,110 @@
         "url": "https://authors.elsevier.com/sd/article/S0309-1708(26)00373-8",
         "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105579",
         "verifiedOn": "2026-12-10",
+        "identity": {
+          "method": "exact-orcid",
+          "orcid": "0000-0002-4853-3944"
+        }
+      }
+    },
+    "10.1016/j.jhydrol.2026.136928": {
+      "year": 2027,
+      "month": 2,
+      "venue": "Journal of Hydrology",
+      "volume": "683",
+      "articleNumber": "136928",
+      "title": {
+        "en": "Bayesian regionalization of Lagging Darcy parameters from confined aquifer pumping tests",
+        "zh-TW": "Bayesian regionalization of Lagging Darcy parameters from confined aquifer pumping tests"
+      },
+      "authors": "Ying-Fan Lin*",
+      "doi": "10.1016/j.jhydrol.2026.136928",
+      "status": "published",
+      "publicationType": "journal-article",
+      "version": "version-of-record",
+      "dates": {
+        "online": null,
+        "issue": {
+          "value": "2027-02",
+          "precision": "month",
+          "source": "crossref",
+          "sourceUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136928"
+        }
+      },
+      "provenance": {
+        "source": "crossref-and-author-list",
+        "url": "https://doi.org/10.1016/j.jhydrol.2026.136928",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136928",
+        "verifiedOn": "2026-12-26",
+        "identity": {
+          "method": "exact-orcid",
+          "orcid": "0000-0002-4853-3944"
+        }
+      }
+    },
+    "10.1016/j.advwatres.2026.105588": {
+      "year": 2027,
+      "month": 1,
+      "venue": "Advances in Water Resources",
+      "volume": "219",
+      "articleNumber": "105588",
+      "title": {
+        "en": "Analytical derivation of effective lagging parameters from storage redistribution in two-layer aquifers",
+        "zh-TW": "Analytical derivation of effective lagging parameters from storage redistribution in two-layer aquifers"
+      },
+      "authors": "Ying-Fan Lin*, Jun-Hong Lin",
+      "doi": "10.1016/j.advwatres.2026.105588",
+      "status": "published",
+      "publicationType": "journal-article",
+      "version": "version-of-record",
+      "dates": {
+        "online": null,
+        "issue": {
+          "value": "2027-01",
+          "precision": "month",
+          "source": "crossref",
+          "sourceUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105588"
+        }
+      },
+      "provenance": {
+        "source": "crossref-and-author-list",
+        "url": "https://doi.org/10.1016/j.advwatres.2026.105588",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.advwatres.2026.105588",
+        "verifiedOn": "2026-12-26",
+        "identity": {
+          "method": "exact-orcid",
+          "orcid": "0000-0002-4853-3944"
+        }
+      }
+    },
+    "10.1016/j.jhydrol.2026.137073": {
+      "year": 2026,
+      "month": 12,
+      "venue": "Journal of Hydrology",
+      "articleNumber": "137073",
+      "title": {
+        "en": "Forcing-Dependent Identifiability of Groundwater Memory Under Pumping and Barometric Loading",
+        "zh-TW": "Forcing-Dependent Identifiability of Groundwater Memory Under Pumping and Barometric Loading"
+      },
+      "authors": "Ying-Fan Lin*, Chien-Chung Ke, Nai-Chin Chen, Hui-Yu Wen, Tzu-Hua Lai",
+      "doi": "10.1016/j.jhydrol.2026.137073",
+      "status": "published",
+      "publicationType": "journal-article",
+      "version": "version-of-record",
+      "dates": {
+        "online": null,
+        "issue": {
+          "value": "2026-12",
+          "precision": "month",
+          "source": "crossref",
+          "sourceUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.137073"
+        }
+      },
+      "provenance": {
+        "source": "crossref-and-author-list",
+        "url": "https://doi.org/10.1016/j.jhydrol.2026.137073",
+        "crossrefUrl": "https://api.crossref.org/works/10.1016/j.jhydrol.2026.137073",
+        "verifiedOn": "2026-12-26",
         "identity": {
           "method": "exact-orcid",
           "orcid": "0000-0002-4853-3944"

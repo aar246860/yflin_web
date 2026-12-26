@@ -6,7 +6,7 @@ import { activityPhotos, conferenceTeamPhoto } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import PaperPlate from "./PaperPlate.astro";
 import Phrase from "./Phrase.astro";
-import papers from "../data/publications.generated.json";
+import { publicationTotals } from "../data/publicationTotals";
 import { publicationFeatures } from "../data/publicationFeatures";
 import GameShowcase from "./GameShowcase.astro";
 const studies = {water:"2025-07-8",lag:"2017-09-39",uncertainty:"2025-10-6",thermal:"2024-07-18"};
@@ -69,7 +69,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <div class="zh-shell">
       <div class="zh-papers__head">
         <h2 id="zh-papers-title">{zh ? "代表論文" : "Representative papers"}</h2>
-        <a href={withBase("/publications/")}>{zh ? `全部 ${papers.length} 篇論文（英文）` : `All ${papers.length} papers`}<span class="arrow" aria-hidden="true">→</span></a>
+        <a href={withBase("/publications/")}>{zh ? `全部 ${publicationTotals.all} 篇論文（英文）` : `All ${publicationTotals.all} papers`}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ol class="zh-papers">
         {publicationFeatures.map((paper) => (

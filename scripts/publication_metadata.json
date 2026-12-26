@@ -833,5 +833,61 @@
         "https://authors.elsevier.com/sd/article/S0309-1708(26)00373-8"
       ]
     }
+  },
+  "10.1016/j.jhydrol.2026.136928": {
+    "id": "2027-lagging-regionalization",
+    "primaryTheme": "lagging-theory",
+    "secondaryTags": [
+      "Bayesian regionalization",
+      "pumping tests"
+    ],
+    "concepts": [
+      "transformation-uncertainty",
+      "well-hydraulics"
+    ],
+    "review": {
+      "status": "approved",
+      "basis": "verified-bibliographic-addition",
+      "sources": [
+        "https://api.crossref.org/works/10.1016/j.jhydrol.2026.136928"
+      ]
+    }
+  },
+  "10.1016/j.advwatres.2026.105588": {
+    "id": "2027-two-layer-lagging-parameters",
+    "primaryTheme": "lagging-theory",
+    "secondaryTags": [
+      "two-layer aquifers",
+      "storage redistribution"
+    ],
+    "concepts": [
+      "well-hydraulics"
+    ],
+    "review": {
+      "status": "approved",
+      "basis": "verified-bibliographic-addition",
+      "sources": [
+        "https://api.crossref.org/works/10.1016/j.advwatres.2026.105588"
+      ]
+    }
+  },
+  "10.1016/j.jhydrol.2026.137073": {
+    "id": "2026-forcing-dependent-memory",
+    "primaryTheme": "lagging-theory",
+    "secondaryTags": [
+      "groundwater memory",
+      "barometric loading"
+    ],
+    "concepts": [
+      "transformation-uncertainty",
+      "well-hydraulics"
+    ],
+    "review": {
+      "status": "approved",
+      "basis": "verified-bibliographic-addition",
+      "sources": [
+        "https://api.crossref.org/works/10.1016/j.jhydrol.2026.137073"
+      ]
+    }
   }
 }

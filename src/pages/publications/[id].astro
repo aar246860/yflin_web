@@ -57,7 +57,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
       <span class="eyebrow">{publication ? "Representative publication" : "Journal article"}</span>
       <h1 id="paper-title">{paper.title.en}</h1>
       <p class="lede">{authors.join(", ")}</p>
-      <p class="paper-record">{getPublicationVenue(paper)} · {paper.year}{dates.filter((date) => date.value !== String(paper.year)).map((date) => <> · {date.label} <time datetime={date.dateTime}>{date.value}</time></>)}</p>
+      <p class="paper-record">{getPublicationVenue(paper)} · {paper.year}{dates.filter((date) => date.value !== String(paper.year)).map((date) => <> · {date.label}{" "}<time datetime={date.dateTime}>{date.value}</time></>)}</p>
       {summary && <p class="paper-summary">{summary}</p>}
       <a class="doi-link" href={doiUrl} rel="external">DOI {paper.doi}</a>
       <BibTeX {paper} />
@@ -171,6 +171,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   .publication-feature { padding-bottom: var(--space-20); }
   .feature-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-12); }
   .feature-header h1 { max-width: 960px; }
+  .paper-record time { font: inherit; }
   .back-link, .doi-link { width: fit-content; overflow-wrap: anywhere; }
   .back-link::before { content: "← "; }
   .paper-record { margin: 0; color: var(--text-muted); font-size: var(--step-0); }

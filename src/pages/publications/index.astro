@@ -9,7 +9,7 @@ import BibTeX from "../../components/BibTeX.astro";
 import PublicationFilters from "../../components/PublicationFilters.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import publications from "../../data/publications.generated.json";
-import { publicationTally } from "../../data/publicationTally";
+import { publicationTotals, withoutDoi } from "../../data/publicationTotals";
 import { publicationFeatures } from "../../data/publicationFeatures";
 import { topicKey, topicName, topicOrder } from "../../data/publicationTopics";
 import { splitAuthors } from "../../data/authorNames";
@@ -26,8 +26,8 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 const publicationMediaVersion = "20260721";
 const withMediaVersion = (path: string) => `${withBase(path)}?v=${publicationMediaVersion}`;
 const companionCount = allPublications.filter(pub => getCompanionFilm(pub)).length;
-const years = [...new Set(allPublications.map((pub) => pub.year))];
-const topics = topicOrder.map((key) => [key, topicName(key), allPublications.filter((pub) => topicKey(pub.primaryTheme) === key).length] as [string, string, number]);
+const years = [...new Set([...allPublications, ...withoutDoi].map((pub) => pub.year))];
+const topics = topicOrder.map((key) => [key, topicName(key), [...allPublications, ...withoutDoi].filter((pub) => topicKey(pub.primaryTheme) === key).length] as [string, string, number]);
 const formerName = allPublications.filter((pub) => /Ye.Chen Lin/.test(pub.authors)).map((pub) => pub.year);
 const retrospectivePublicationId = "2016-07-41";
 ---
@@ -38,7 +38,7 @@ const retrospectivePublicationId = "2016-07-41";
       <div class="shell intro__grid">
         <div>
           <h1>Publications</h1>
-          <p>As of {publicationTally.asOf}, Ying-Fan Lin reports {publicationTally.published} published papers and {publicationTally.accepted} additional papers accepted for publication.</p>
+          <p>As of {publicationTotals.asOf}, Ying-Fan Lin lists {publicationTotals.all} journal articles. {publicationTotals.withoutDoi} of them have no DOI yet.</p>
           <nav aria-label="Publication sections">
             <a href="#representative-papers">Representative papers</a>
             <a href="#film-gallery">Interactive studies</a>
@@ -53,14 +53,25 @@ const retrospectivePublicationId = "2016-07-41";
     </header>
     <section class="shell directory" aria-labelledby="archive-title">
       <h2 id="archive-title" class="sr-only">Publication index</h2>
-      <PublicationFilters {years} {topics} total={allPublications.length} />
+      <PublicationFilters {years} {topics} total={publicationTotals.all} />
       <p class="legend"><b>Bold</b> marks Ying-Fan Lin. Papers from {Math.min(...formerName)} to {Math.max(...formerName)} appeared under the name Ye-Chen Lin. An asterisk marks a corresponding author.</p>
       <div data-publication-archive>
         {years.map((year) => (
           <section class="year" data-year-group aria-label={String(year)}>
             <p class="year__mark" aria-hidden="true">{year}</p>
             <div>
-              {allPublications.filter((pub) => pub.year === year).map((pub) => {
+              {[...allPublications, ...withoutDoi].filter((pub) => pub.year === year).sort((a, b) => (b.month ?? 0) - (a.month ?? 0)).map((pub) => {
+                if (!("doi" in pub)) return (
+                  <article class="publication-record" id={`publication-${pub.id}`} data-year={pub.year} data-topic={topicKey(pub.primaryTheme)} data-without-doi
+                    data-search={[pub.title.en, pub.authors, "Ying-Fan Lin 林穎凡", pub.venue, pub.year, topicName(pub.primaryTheme)].join(" ")}>
+                    <h3>{pub.title.en}</h3>
+                    <p class="topic">{topicName(pub.primaryTheme)}</p>
+                    <div class="citation">
+                      <p class="authors">{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
+                      <p class="venue"><span>{pub.venue}</span><span>No DOI yet</span></p>
+                    </div>
+                  </article>
+                );
                 const feature = getPublicationFeature(pub);
                 const companion = getCompanionFilm(pub);
                 const visual = getVisualStatus(pub);
