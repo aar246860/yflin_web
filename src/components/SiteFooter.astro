@@ -1,4 +1,5 @@
 ---
+import Phrase from "./Phrase.astro";
 import { facultyUrl, orcidUrl, scopusUrl } from "../lib/seo";
 import arenaState from "../data/arenaState.json";
 
@@ -43,7 +44,7 @@ const profiles = [
 <footer class="site-footer" lang={zh ? "zh-Hant" : "en"}>
   <div class="foot">
     <section class="foot-lead">
-      <strong>{zh ? <Fragment>林穎凡<wbr />地下水水力學<wbr />研究團隊</Fragment> : "Lin Groundwater Hydraulics Group"}</strong>
+      <strong>{zh ? <Phrase text="林穎凡地下水水力學研究團隊" flow /> : "Lin Groundwater Hydraulics Group"}</strong>
       <p>{zh ? "解析井水力學、含水層試驗判釋與地下熱傳。" : "Analytical well hydraulics, aquifer test interpretation, and subsurface heat transport."}</p>
       <a class="foot-mail" href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a>
     </section>

@@ -1,8 +1,15 @@
 ---
 import { clauses } from "../lib/phrase";
-/** `flow` is for running text: it keeps words whole but fills each line. */
+/**
+ * Keeps Chinese words whole at line ends. Lines turn between the spans, so the
+ * text holds no extra characters and a screen reader hears one sentence.
+ * `flow` is for running text: it fills each line instead of turning at clauses.
+ */
 interface Props { text: string; flow?: boolean }
 const { text, flow = false } = Astro.props;
-const parts = flow ? [clauses(text).flat()] : clauses(text);
+const fit = (words: string[]) => {
+  const { length } = words.join("");
+  return flow || length > 14 ? undefined : length > 9 ? "clause clause--wide" : "clause";
+};
 ---
-<span class="phrase">{parts.map((pieces) => <span class:list={{ clause: !flow }}>{pieces.map((piece, i) => <Fragment>{i > 0 && <wbr />}{piece}</Fragment>)}</span>)}</span>
+<span class="phrase">{clauses(text).map((words) => <span class={fit(words)}>{words.map((word) => word.trim() ? <span class="word">{word}</span> : word)}</span>)}</span>

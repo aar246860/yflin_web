@@ -90,7 +90,7 @@
 .site-footer {margin:0;padding:clamp(3.5rem,6vw,5.5rem) 0 1.5rem;color:var(--on-stage);background:var(--stage);border-top:var(--keyline)}
 .foot {width:var(--measure);margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));column-gap:var(--grid-gap);row-gap:2.75rem}
 .foot-lead strong {display:block;max-width:12em;font:430 clamp(1.9rem,2.7vw,2.6rem)/1.08 var(--font-serif);letter-spacing:-.026em;text-wrap:balance}
-.foot-lead strong:lang(zh-Hant) {max-width:none;font-weight:560;font-size:clamp(1.6rem,2.3vw,2.15rem);line-height:1.4;letter-spacing:.02em;word-break:keep-all}
+.foot-lead strong:lang(zh-Hant) {max-width:none;font-weight:560;font-size:clamp(1.6rem,2.3vw,2.15rem);line-height:1.4;letter-spacing:.02em}
 .foot-lead p {max-width:36ch;margin:1rem 0 1.25rem;font:400 .94rem/1.6 var(--font-sans);color:var(--on-stage-muted)}
 .foot-lead p:lang(zh-Hant) {line-height:1.8}
 .foot-mail {display:inline-flex;align-items:center;min-height:44px;font:500 1rem/1.4 var(--font-sans);color:var(--ice);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:var(--stage-edge)}

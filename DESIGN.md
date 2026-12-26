@@ -10,9 +10,21 @@ The collaboration exhibit uses the CYCU and LSU cutouts with the original night 
 
 The tokens live in `src/styles/tokens.css`. Astro handles page transitions. The homepage releases its renderer, observers, media, and input handlers on navigation.
 
+## Craft pass (December 2026)
+
+These rules replace any older statement below that disagrees with them.
+
+- **One grid.** `--measure`, `--gutter` and `--grid-gap` in `src/styles/tokens.css` place the header, heroes, sections and footer on the same left and right edges. `.shell` is that measure. Do not add a page-specific `max-width` to a section.
+- **One place per part.** `masthead.css` holds the header, the menu sheet and the footer. `ledger.css` holds the ruled entries, columns and openings of the secondary pages. `craft.css` loads last and holds shared rhythm, buttons and the reading page. Change a rule where it lives instead of overriding it later.
+- **Rules, not boxes.** Text entries sit between hairlines. A box is for an instrument the reader operates or for a picture.
+- **Chinese type.** The site carries its own Noto Sans TC and Noto Serif TC cuts (`src/styles/cjk.css`, SIL OFL 1.1). After Chinese wording changes, build, run `scripts/subset_cjk_fonts.py` with the two source fonts, and build again. Set Chinese headings with `Phrase.astro`: they turn at punctuation first and never inside a term. Add new terms to `src/lib/phrase.ts`.
+- **Home order.** Hero, aquifer response, research themes, the group's research, selected publications, research videos, AQUIFER WARS, people, notes, collaboration.
+- **Publications order.** Globe, searchable index, interactive studies, representative papers, retrospective. The index groups records by year, highlights matches and keeps its state in the address. The globe and the filter bar take their space before scripts run.
+- **Motion.** State changes take 120 to 200 ms and the menu sheet 320 ms. Hover styles apply only to devices that hover. Pictures have a hard lower edge; there is no fade into the page.
+
 ## AQUIFER WARS showcase
 
-`GameShowcase.astro` follows the hero and the aquifer response on the home page, and the research themes on the summary pages. It opens the game in a new tab and never embeds it.
+`GameShowcase.astro` follows the research videos on the home page, and the research themes on the summary pages. It opens the game in a new tab and never embeds it.
 
 - Media near the viewport only: a silent 7.4 s loop and four 3 s previews, each under 1.5 MB. The loop pauses off screen and has its own pause control. Touch devices and reduced motion get still pictures in the cards; reduced motion also skips the scroll reveal and the loop.
 - The film window creates its player on opening and removes it on closing. The opening film streams from the game site; the two trailers are 720p files under 10 MB. Masters stay out of this repository.
