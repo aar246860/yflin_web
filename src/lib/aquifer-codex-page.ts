@@ -51,6 +51,15 @@ export function mountCodex(): void {
     const tab = (e.target as Element).closest<HTMLElement>("[role=tab]");
     if (tab) { show(tab.dataset.faction!, { soft: true }); address(tab.dataset.faction!); }
   }, { signal });
+  // The banner of the leaders leads to the same schools.
+  one("[data-cx-leaders]").addEventListener("click", (e) => {
+    const lead = (e.target as Element).closest<HTMLElement>("[data-cx-lead]");
+    if (!lead) return;
+    e.preventDefault();
+    show(lead.dataset.cxLead!, { focus: true });
+    address(lead.dataset.cxLead!);
+    scrollTo({ top: one(".cx-panels").getBoundingClientRect().top + scrollY - bar.offsetHeight - one(".site-header", document.documentElement).offsetHeight, behavior: calm.matches ? "instant" : "smooth" });
+  }, { signal });
   bar.addEventListener("keydown", (e) => {
     const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
     const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;

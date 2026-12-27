@@ -32,6 +32,8 @@ const glyphs: Record<string, string> = {
   agents: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9ZM12 1v4M12 19v4M1 12h4M19 12h4",
   stochastics: "M2 4v18h20M3 20C7 9 10 7 21 7M6 15h.01M9 9h.01M13 9h.01M17 5h.01",
 };
+/** Who leads a side, by the names of the story. */
+const leaders: Record<string, { name: string; title: string }> = Object.fromEntries([["analyticals", "eos"], ["numerics", "zhou"], ["agents", "null"], ["stochastics", "mist"]].map(([f, who]) => [f, codex.cast[who as keyof typeof codex.cast]]));
 const schema = {
   "@type": "CreativeWork", "@id": `${absoluteUrl("/aquifer-wars-codex/", Astro.site)}#codex`, name: "《AQUIFER WARS》圖鑑與故事檔案", description, inLanguage: "zh-Hant",
   about: { "@type": "VideoGame", name: "AQUIFER WARS", url: game }, creator: { "@id": `${siteRoot(Astro.site)}/#person` },
@@ -74,7 +76,7 @@ const schema = {
         <p>《AQUIFER WARS》把四種真實的地下水計算方法改寫成四個陣營。瀏覽器版為了能即時對戰，做了大幅簡化：每口井只有一個 0 到 100 的水位，斷層與河川只套用固定的遊戲規則。</p>
         <p>遊戲沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。每份檔案都會寫明理論本身怎麼說，以及遊戲簡化了什麼。</p>
         <nav aria-label="本頁內容">
-          <a href="#codex"><img src={`${media}plate/sanctum-640.webp`} width="640" height="512" loading="lazy" decoding="async" alt="" /><span><strong>派系圖鑑</strong>4 派、12 單位、20 建築、4 王牌</span></a>
+          <a href="#codex"><img src={`${base}media/aquifer-wars/codex-cast-768.webp`} width="768" height="432" loading="lazy" decoding="async" alt="" /><span><strong>派系圖鑑</strong>4 派、12 單位、20 建築、4 王牌</span></a>
           <a href="#chronicle"><img src={`${media}film/chronicle.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" /><span><strong>六關紀事</strong>劇情預設封印，可逐關解密</span></a>
         </nav>
       </div>
@@ -83,6 +85,14 @@ const schema = {
     <section class="cx-codex" id="codex" data-cx-codex data-faction="analyticals" aria-labelledby="cx-codex-t">
       <div class="cx-ambient" aria-hidden="true">{factions.map((f) => <CodexTexture faction={f.id} />)}</div>
       <h2 class="cx-codex__title" id="cx-codex-t" data-cx-in>派系圖鑑</h2>
+      <nav class="cx-leaders" aria-label="四派領袖" data-cx-in data-cx-leaders>
+        {factions.map((f) => (
+          <a href={`#${f.id}`} data-faction={f.id} data-cx-lead={f.id}>
+            <span class="cx-leader__art"><img src={`${media}leader/${f.id}.webp`} srcset={`${media}leader/${f.id}-480.webp 480w, ${media}leader/${f.id}.webp 960w`} sizes="(max-width: 740px) 46vw, 40vw" width="960" height="1200" loading="lazy" decoding="async" alt="" /></span>
+            <span class="cx-leader__text"><small>{f.name}</small><strong>{leaders[f.id].name}</strong><span>{leaders[f.id].title}</span></span>
+          </a>
+        ))}
+      </nav>
       <div class="cx-tabs" role="tablist" aria-label="選擇派系" data-cx-tabs>
         {factions.map((f, i) => (
           <button type="button" role="tab" id={`tab-${f.id}`} aria-controls={f.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-faction={f.id}>
@@ -93,7 +103,7 @@ const schema = {
 
       <div class="cx-panels">
         <div class="cx-stages" aria-hidden="true">
-          {factions.map((f) => { const [w, h] = { analyticals: [1500, 1268], numerics: [1360, 1150], agents: [1360, 1080], stochastics: [1300, 1080] }[f.id]; return <img data-cx-art={f.id} src={`${media}film/stage-${f.id}.webp`} width={w} height={h} loading="lazy" decoding="async" alt="" />; })}
+          {factions.map((f) => <img data-cx-art={f.id} src={`${media}film/stage-${f.id}.webp`} width="1800" height="1296" loading="lazy" decoding="async" alt="" />)}
         </div>
         {factions.map((f, i) => {
           const s = codexSchools[f.id];
@@ -106,7 +116,7 @@ const schema = {
                   <h3>{f.name}</h3>
                   <p class="cx-stage__lede">{s.lede}</p>
                   <p class="cx-stage__trait">{s.trait}</p>
-                  <figure class="cx-motto"><img src={`${media}bust/${f.commander}-480.webp`} width="480" height="513" loading="lazy" decoding="async" alt="" /><blockquote>{f.motto.text}</blockquote><figcaption>{hall.name}</figcaption></figure>
+                  <figure class="cx-motto"><img src={`${media}leader/${f.id}-prop.webp`} width="320" height="344" loading="lazy" decoding="async" alt="" /><blockquote>{f.motto.text}</blockquote><figcaption>{leaders[f.id].name}　{leaders[f.id].title}</figcaption></figure>
                 </div>
               </div>
 
