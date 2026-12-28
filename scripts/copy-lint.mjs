@@ -142,6 +142,7 @@ for (const full of site.read.flatMap((p) => walk(path.join(root, p)))) {
   if (!/\.(ts|tsx|astro|md|mdx|html)$/.test(file) || site.skip.some((s) => s.test(file))) continue;
   files += 1;
   const src = fs.readFileSync(full, "utf8"), seen = new Set();
+  if (/^draft: true\r?$/m.test(src) && /\.mdx?$/.test(file)) continue; // read once it is to be published
   for (const { text, at } of sentences(file, src)) {
     if (!prose(text)) continue;
     const line = src.slice(0, at).split("\n").length, key = `${line}:${text.trim()}`;
