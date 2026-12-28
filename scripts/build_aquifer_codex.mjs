@@ -1,11 +1,13 @@
 // Reads the public game AQUIFER WARS (read only) and writes what the codex page shows of it:
 //   src/data/aquiferCodex.generated.json      names, values, lines and scenes, word for word
+//   src/data/aquiferCodex.en.generated.json   the English that the game has for its names, descriptions and lines
 //   public/media/aquifer-codex/map/*.svg      the three battlefields, drawn from the terrain of the game
 //   public/media/aquifer-codex/voice/**       the recordings the game ships
 //
 //   node scripts/build_aquifer_codex.mjs <folder of the game> [folder with marks.json of the drawings]
 //
-// Nothing in the generated file is written by hand. What the page adds in its own words is in src/data/aquiferCodexNotes.ts.
+// Nothing in the generated files is written by hand. What the page adds in its own words is in src/data/aquiferCodexNotes.ts,
+// and in English, with the translated campaign, in src/data/aquiferCodexNotes.en.ts.
 import { build } from "esbuild";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,7 +26,10 @@ const load = async (path) => {
 };
 
 const data = await load("src/data/index.ts");
-const { SCRIPTS, LAUNCH } = await load("src/comms/lines.ts");
+const { SCRIPTS, LAUNCH, paged } = await load("src/comms/lines.ts");
+const { DATA } = await load("src/i18n/en.data.ts");
+const { LINES } = await load("src/i18n/en.lines.ts");
+const { EN } = await load("src/i18n/en.ts");
 const { CAST, NAMED } = await load("src/campaign/cast.ts");
 const { createLayout } = await load("src/map/mapData.ts");
 const { MAP_W, MAP_H, Terrain } = await load("src/engine/constants.ts");
@@ -43,6 +48,22 @@ const buildings = Object.values(data.BUILDINGS).map((b) => ({
 const ultimates = Object.fromEntries(Object.entries(data.ULTIMATES).map(([f, u]) => [f, pick(u, ["name", "short", "building", "cooldown", "compute", "charge", "radius", "text"])]));
 const rules = pick(data, ["SHIELD", "CFL", "OOD", "DISTILL", "VARIANCE", "NOISE", "CORRELATION", "ENKF", "DARCY", "THM", "SQUAD", "CHARGE", "AQUIFER", "SUBSIDENCE", "REFLECT", "AIRBORNE", "KARST", "GRAPH", "TIDE", "BRAID"]);
 
+/** The English of the game for one of its texts. One that it leaves in Chinese stops the generator. */
+const english = (text) => {
+  const found = DATA[text] ?? LINES[text] ?? EN[text] ?? (/\p{Script=Han}/u.test(text) ? undefined : text);
+  if (found === undefined) throw new Error(`The game has no English for "${text}"`);
+  return found;
+};
+const inEnglish = (o, keys) => Object.fromEntries(keys.filter((k) => o[k]).map((k) => [k, english(o[k])]));
+/** What is said comes in pages, and so does its English. */
+const spoken = (text) => paged(text).pages.map(english).join(" ");
+const en = {
+  units: Object.fromEntries(units.map((u) => [u.id, { ...inEnglish(u, ["name", "blurb"]), ...(u.skill ? { skill: inEnglish(u.skill, ["name", "text"]) } : {}), ...(u.research ? { research: inEnglish(u.research, ["plain"]) } : {}) }])),
+  buildings: Object.fromEntries(buildings.map((b) => [b.id, inEnglish(b, ["name", "blurb"])])),
+  ultimates: Object.fromEntries(Object.entries(ultimates).map(([f, u]) => [f, inEnglish(u, ["name", "text"])])),
+  lines: {},
+};
+
 // ---- lines and recordings -----------------------------------------------------------------------
 const plain = (t) => t.replaceAll("|", "");
 /** The moods that the page quotes. Every character in the generated file goes into the fonts, so the others stay out. */
@@ -56,7 +77,9 @@ for (const [faction, ranks] of Object.entries(SCRIPTS)) {
   for (const f of files) { copyFileSync(join(from, f), join(to, f)); recordings++; }
   const voice = (id) => (files.has(`${id}.mp3`) ? { voice: `${faction}/${id}.mp3` } : {});
   lines[faction] = { launch: { text: plain(LAUNCH[faction]), ...voice("launch") } };
+  en.lines[faction] = { launch: spoken(LAUNCH[faction]) };
   for (const [rank, parts] of Object.entries(ranks)) {
+    en.lines[faction][rank] = Object.fromEntries(SHOWN.map((part) => [part, parts[part].map(spoken)]));
     lines[faction][rank] = Object.fromEntries(Object.entries(parts).filter(([part]) => SHOWN.includes(part)).map(([part, texts]) => [part, texts.map((t, i) => ({ text: plain(t), ...voice(`${rank}-${part}-${i + 1}`) }))]));
   }
 }
@@ -101,6 +124,8 @@ for (const { id, title, place } of MISSIONS) {
   });
 }
 const cast = Object.fromEntries(Object.entries(CAST).map(([k, c]) => [k, pick(c, ["name", "title", "callsign", "faction", "bust", "light"])]));
+// The titles as the opening film of the game has them. Observer Lin Che appears in the campaign only: his name is in the notes.
+en.cast = Object.fromEntries(Object.entries({ eos: "議長", zhou: "工頭", mist: "加密訊號", null: "首席架構師" }).map(([k, title]) => [k, inEnglish({ name: CAST[k].name, title }, ["name", "title"])]));
 
 // ---- maps ---------------------------------------------------------------------------------------
 const S = 20, W = MAP_W * S, H = MAP_H * S; // 20 units of the drawing are one tile
@@ -189,4 +214,5 @@ const drawings = marksFile ? JSON.parse(readFileSync(marksFile, "utf8")) : JSON.
 
 const order = ["analyticals", "numerics", "agents", "stochastics"];
 writeFileSync(out, `${JSON.stringify({ tile: 32, factions: order.map((id) => ({ id, name: data.FACTION_NAME[id] })), units, buildings, ultimates, rules, lines, cast, named: pick(NAMED, ["name", "title"]), chapters, maps, drawings }, null, 1)}\n`);
+writeFileSync(join(root, "src/data/aquiferCodex.en.generated.json"), `${JSON.stringify(en, null, 1)}\n`);
 console.log(`${units.length} units, ${buildings.length} buildings, ${chapters.length} chapters, ${recordings} recordings, 3 maps`);

@@ -1,16 +1,16 @@
 ---
 // The opened file of one unit, building or ultimate. It waits in a <template>, so its pictures load only when somebody opens it.
-import type { Dossier } from "../../lib/codex-model";
-import { codex } from "../../lib/codex-model";
-import { codexPapers, codexSources } from "../../data/aquiferCodexNotes";
+import { modelOf, type Dossier, type Lang } from "../../lib/codex-model";
+import { codexSources } from "../../data/aquiferCodexNotes";
 
-interface Props { file: Dossier; media: string; papers: { note: string; href: string; title: string; venue: string; year: number; doi?: string }[]; factionName: string; /** The building that unlocks an ultimate. */ house?: Dossier }
-const { file, media, papers, factionName, house } = Astro.props;
+interface Props { lang: Lang; file: Dossier; media: string; papers: { note: string; href: string; title: string; venue: string; year: number; doi?: string }[]; factionName: string; /** The building that unlocks an ultimate. */ house?: Dossier }
+const { lang, file, media, papers, factionName, house } = Astro.props;
+const { t, codex, notes } = modelOf(lang), newTab = t("（在新分頁開啟）", " (opens in a new tab)");
 const { drawing: d, note } = file;
 const tile = (px: number) => (px / 32).toFixed(1);
 // A machine drives along x; a building turns its long side to the reader.
-const names = file.kind === "building" ? ["正視", "側視"] : ["側視", "正視"];
-const views = d ? ([["side", names[0], 0, 2], ["front", names[1], 1, 2], ["plan", "俯視", 0, 1]] as const).map(([id, label, a, b]) => ({ id, label, w: d.views[id][0], h: d.views[id][1], across: tile(d.size[a]), up: tile(d.size[b]) })) : [];
+const names = file.kind === "building" ? [t("正視", "Front"), t("側視", "Side")] : [t("側視", "Side"), t("正視", "Front")];
+const views = d ? ([["side", names[0], 0, 2], ["front", names[1], 1, 2], ["plan", t("俯視", "Top"), 0, 1]] as const).map(([id, label, a, b]) => ({ id, label, w: d.views[id][0], h: d.views[id][1], across: tile(d.size[a]), up: tile(d.size[b]) })) : [];
 const wide = Math.max(...views.map((v) => v.w), 1);
 const W = 1200, H = 960;
 const at = ([x, y]: number[]) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
@@ -28,35 +28,35 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
       <>
       <figure class="cx-film">
         <img src={`${media}film/ultimate-${file.faction}.webp`} width="1920" height="1080" alt="" decoding="async" />
-        <figcaption>3D 開場影片畫面，用來表現王牌的意象，並非遊戲內畫面。</figcaption>
+        <figcaption>{t("畫面取自 3D 開場影片。", "Still from the 3D opening film.")}</figcaption>
       </figure>
-        {house && <a class="cx-house" href={`#${house.id}`} data-cx-turn={house.id}><img src={`${media}plate/${house.id}-640.webp`} width="640" height="512" alt="" decoding="async" /><span><small>解鎖建築</small><strong>{house.name}</strong><span>{house.text}</span></span></a>}
+        {house && <a class="cx-house" href={`#${house.id}`} data-cx-turn={house.id}><img src={`${media}plate/${house.id}-640.webp`} width="640" height="512" alt="" decoding="async" /><span><small>{t("解鎖建築", "Unlocked by")}</small><strong>{house.name}</strong><span>{house.text}</span></span></a>}
         <ol class="cx-phases">{file.phases?.map((p) => <li><b>{p.label}</b><span>{p.value}</span></li>)}</ol>
       </>
     ) : (
       <>
         <figure class="cx-scan" data-cx-scan style="--cut-at:100%" data-end>
           <div class="cx-scan__frame">
-            <img src={`${media}draft/${file.id}.svg`} width={W} height={H} alt={`${file.name}的戰術線圖`} decoding="async" />
-            {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[0], d.corners[1]))}>{file.tiles[0]} 格</span>}
-            {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[1], d.corners[2]))}>{file.tiles[1]} 格</span>}
-            {file.radius && d?.out && <span class="cx-mark cx-mark--out" style={at(d.out)}>碰撞半徑 {file.radius.toFixed(2)} 格</span>}
-            <img class="cx-scan__render" src={`${media}plate/${file.id}.webp`} width={W} height={H} alt={`${file.name}的 3D 模型算繪圖`} decoding="async" />
+            <img src={`${media}draft/${file.id}.svg`} width={W} height={H} alt={t(`${file.name}的戰術線圖`, `Line drawing of the ${file.name}`)} decoding="async" />
+            {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[0], d.corners[1]))}>{t(`${file.tiles[0]} 格`, `${file.tiles[0]} tiles`)}</span>}
+            {file.tiles && d?.corners && <span class="cx-mark" style={at(mid(d.corners[1], d.corners[2]))}>{t(`${file.tiles[1]} 格`, `${file.tiles[1]} tiles`)}</span>}
+            {file.radius && d?.out && <span class="cx-mark cx-mark--out" style={at(d.out)}>{t(`碰撞半徑 ${file.radius.toFixed(2)} 格`, `Collision radius ${file.radius.toFixed(2)} tiles`)}</span>}
+            <img class="cx-scan__render" src={`${media}plate/${file.id}.webp`} width={W} height={H} alt={t(`${file.name}的 3D 模型算繪圖`, `Rendering of the 3D model of the ${file.name}`)} decoding="async" />
             <i class="cx-scan__beam" aria-hidden="true"></i>
-            <input type="range" min="0" max="100" value="100" aria-label="拖曳比較實體與戰術線圖" data-cx-cut />
+            <input type="range" min="0" max="100" value="100" aria-label={t("拖曳比較實體與戰術線圖", "Drag to compare the rendering with the line drawing")} data-cx-cut />
           </div>
-          <figcaption><button type="button" data-cx-to="100" aria-pressed="true">實體</button><button type="button" data-cx-to="0" aria-pressed="false">線圖</button>
-            <span>{file.id === "swarm" ? "圖中為 7 隻，三視圖為單隻。" : "拖曳畫面可逐段比對。"}</span></figcaption>
+          <figcaption><button type="button" data-cx-to="100" aria-pressed="true">{t("實體", "Model")}</button><button type="button" data-cx-to="0" aria-pressed="false">{t("線圖", "Drawing")}</button>
+            <span>{file.id === "swarm" ? t("圖中為 7 隻，三視圖為單隻。", "The picture shows 7 of them, the three views a single one.") : t("拖曳畫面可逐段比對。", "Drag across the picture to compare.")}</span></figcaption>
         </figure>
-        <div class="cx-views" aria-label="三視圖">
+        <div class="cx-views" aria-label={t("三視圖", "Three views")}>
           {views.map((v) => (
             <figure style={`--w:${(v.w / wide).toFixed(4)}`}>
-              <div><img src={`${media}draft/${file.id}-${v.id}.svg`} width={v.w} height={v.h} alt={`${file.name}${v.label}圖`} decoding="async" /><b class="cx-dim cx-dim--x">{v.across}</b><b class="cx-dim cx-dim--y">{v.up}</b></div>
+              <div><img src={`${media}draft/${file.id}-${v.id}.svg`} width={v.w} height={v.h} alt={t(`${file.name}${v.label}圖`, `${v.label} view of the ${file.name}`)} decoding="async" /><b class="cx-dim cx-dim--x">{v.across}</b><b class="cx-dim cx-dim--y">{v.up}</b></div>
               <figcaption>{v.label}</figcaption>
             </figure>
           ))}
         </div>
-        <p class="cx-small">尺寸由遊戲模型量得，單位為戰場格（1 格 = 32 像素）。遊戲沒有定義一格等於幾公尺。</p>
+        <p class="cx-small">{t("尺寸由遊戲模型量得，單位為戰場格（1 格 = 32 像素）。", "Dimensions are measured on the game model, in tiles of the battlefield (1 tile = 32 pixels).")}</p>
       </>
     )}
   </div>
@@ -73,57 +73,57 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
 
     {file.bars.length > 0 && (
       <section class="cx-spec">
-        <h3>規格</h3>
+        <h3>{t("規格", "Specifications")}</h3>
         <dl class="cx-bars">
           {file.bars.map((b) => (
             <div style={`--v:${b.share.toFixed(4)};--m:${b.median.toFixed(4)}`}><dt>{b.label}</dt><dd><i aria-hidden="true"></i><b>{b.value}</b></dd></div>
           ))}
         </dl>
-        <p class="cx-small">長條滿格為全部 {file.kind === "unit" ? `${codex.units.length} 個單位` : `${codex.buildings.length} 座建築`}中的最大值，白色刻度是中位數。</p>
+        <p class="cx-small">{file.kind === "unit" ? t(`長條滿格為全部 ${codex.units.length} 個單位中的最大值，白色刻度是中位數。`, `A full bar is the largest value of all ${codex.units.length} units; the white tick marks the median.`) : t(`長條滿格為全部 ${codex.buildings.length} 座建築中的最大值，白色刻度是中位數。`, `A full bar is the largest value of all ${codex.buildings.length} buildings; the white tick marks the median.`)}</p>
       </section>
     )}
     {file.skill && <p class="cx-theory__game cx-skill"><b>{file.skill.name}</b>{file.skill.text}</p>}
     <dl class="cx-facts">{file.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
 
     <section class="cx-edge">
-      <h3>物理假設與失效邊界</h3>
-      <div><h4>成立條件</h4><p><b>理論</b>{note.theory.holds}</p><p><b>戰場</b>{note.best}</p></div>
-      <div class="cx-edge__fail"><h4>失效邊界</h4><p><b>理論</b>{note.theory.breaks}</p><p><b>戰場</b>{note.fails}</p></div>
+      <h3>{t("物理假設與失效邊界", "Physical assumptions and limits")}</h3>
+      <div><h4>{t("成立條件", "Where it holds")}</h4><p><b>{t("理論", "Theory")}</b>{note.theory.holds}</p><p><b>{t("戰場", "Battlefield")}</b>{note.best}</p></div>
+      <div class="cx-edge__fail"><h4>{t("失效邊界", "Where it fails")}</h4><p><b>{t("理論", "Theory")}</b>{note.theory.breaks}</p><p><b>{t("戰場", "Battlefield")}</b>{note.fails}</p></div>
     </section>
 
     {file.lines.length > 0 && (
       <section class="cx-lines">
-        <h3>通訊紀錄</h3>
+        <h3>{t("通訊紀錄", "Comms log")}</h3>
         <ul>
           {file.lines.map((l) => (
             <li>
               <q>{l.text}</q>
-              {l.voice && <button type="button" data-cx-voice={`${media}voice/${l.voice}`} aria-label={`試聽：${l.text}`}><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i><span>試聽</span></button>}
-              {!l.voice && spoken.length > 0 && <small>無錄音</small>}
+              {l.voice && <button type="button" data-cx-voice={`${media}voice/${l.voice}`} aria-label={t(`試聽：${l.text}`, `Listen: ${l.text}`)}><i aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></i><span>{t("試聽", "Listen")}</span></button>}
+              {!l.voice && spoken.length > 0 && <small>{t("無錄音", "No recording")}</small>}
             </li>
           ))}
         </ul>
-        {file.sharedLines && <p class="cx-small">遊戲裡，同派的戰術與攻城單位共用這組台詞。</p>}
-        {spoken.length > 0 && <p class="cx-small">語音為 AI 生成，唸的是{invented ? "遊戲自創語言" : "英語"}，不是逐字對應字幕。</p>}
+        {file.sharedLines && <p class="cx-small">{t("遊戲裡，同派的戰術與攻城單位共用這組台詞。", "In the game, the tactical and siege units of a faction share these lines.")}</p>}
+        {spoken.length > 0 && <p class="cx-small">{invented ? t("語音為 AI 生成，唸的是遊戲自創語言；字幕是中文台詞。", "The AI-generated voices speak a language invented for the game; the captions give the lines in English.") : t("語音為 AI 生成，唸的是英語；字幕是中文台詞。", "The AI-generated voices speak English; the captions keep close to the recordings.")}</p>}
       </section>
     )}
 
     <section class="cx-theory">
-      <h3>對應的水文理論</h3>
+      <h3>{t("對應的水文理論", "The hydrology behind it")}</h3>
       <h4>{note.theory.name}</h4>
       <p>{note.theory.text}</p>
-      <p class="cx-theory__game"><b>遊戲裡的簡化</b>{note.game}</p>
+      <p class="cx-theory__game"><b>{t("在遊戲裡", "In the game")}</b>{note.game}</p>
     </section>
 
     <section class="cx-papers">
-      <h3>背後的真實研究</h3>
-      <p class="cx-small">{origin && "標「設計取材」的論文啟發了這個單位的玩法，其餘為"}依主題挑選的站內論文，供延伸閱讀。遊戲沒有使用這些論文的模式或數據。</p>
+      <h3>{t("相關研究", "Related research")}</h3>
+      <p class="cx-small">{origin ? t("標「設計取材」的論文啟發了這個單位的玩法，其餘依主題從本站論文挑選，供延伸閱讀。", "The paper marked “Design source” inspired how this unit plays. The others were chosen by topic from the publications on this site for further reading.") : t("依主題從本站論文挑選，供延伸閱讀。", "Chosen by topic from the publications on this site for further reading.")}</p>
       <ul>
         {origin && theirs && (
-          <li><a href={`https://doi.org/${origin.doi}`} target="_blank" rel="noopener noreferrer"><span>{origin.cite.match(/\((\d{4})\)/)![1]}</span><strong lang="en">{theirs.title}</strong><em lang="en">{origin.cite.split(" (")[0]}, {theirs.venue}</em><small><b>設計取材</b>{origin.plain}<span class="visually-hidden">（在新分頁開啟）</span></small></a></li>
+          <li><a href={`https://doi.org/${origin.doi}`} target="_blank" rel="noopener noreferrer"><span>{origin.cite.match(/\((\d{4})\)/)![1]}</span><strong lang="en">{theirs.title}</strong><em lang="en">{origin.cite.split(" (")[0]}, {theirs.venue}</em><small><b>{t("設計取材", "Design source")}</b>{origin.plain}<span class="visually-hidden">{newTab}</span></small></a></li>
         )}
         {papers.map((p) => (
-          <li><a href={p.href}><span>{p.year}</span><strong lang="en">{p.title}</strong><em lang="en">{p.venue}</em><small>{origin && p.doi === origin.doi && <b>設計取材</b>}{codexPapers[p.note]}</small></a></li>
+          <li><a href={p.href}><span>{p.year}</span><strong lang="en">{p.title}</strong><em lang="en">{p.venue}</em><small>{origin && p.doi === origin.doi && <b>{t("設計取材", "Design source")}</b>}{notes.papers[p.note]}</small></a></li>
         ))}
       </ul>
     </section>

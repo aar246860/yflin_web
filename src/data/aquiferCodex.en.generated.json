@@ -1,0 +1,492 @@
+{
+ "units": {
+  "probe": {
+   "name": "Element Probe",
+   "blurb": "Gathers resources. Can leave as soon as a building is placed."
+  },
+  "theis": {
+   "name": "Theis Vanguard",
+   "blurb": "Instant beam without delay. The core of the early and middle game."
+  },
+  "mirror": {
+   "name": "Image-Well Summoner",
+   "blurb": "Boundary wall: blocks movement, absorbs fire and sends 40% of the damage back.",
+   "research": {
+    "plain": "Put an image well on the far side of a boundary, and groundwater can be worked out with a formula."
+   }
+  },
+  "tide": {
+   "name": "Lag Machine",
+   "blurb": "Pushes enemies apart and, 1 s later, pulls them all into one spot. Follow up with splash.",
+   "skill": {
+    "name": "Rise and Ebb",
+    "text": "Pushes enemies outward, then pulls them all into the middle after 1 s. Every enemy caught adds damage."
+   },
+   "research": {
+    "plain": "When water levels rise and fall, flow lags one step behind pressure, so the swings arrive smaller and later."
+   }
+  },
+  "rover": {
+   "name": "Grid Rover",
+   "blurb": "Gathers, stays on site to build, and repairs machines and buildings in the field."
+  },
+  "upwind": {
+   "name": "Upwind Trooper",
+   "blurb": "Implicit mode: half speed, 35% less damage taken."
+  },
+  "mesh": {
+   "name": "Refined-Mesh Ram",
+   "blurb": "In siege mode: range 9.5 tiles with splash, and 22 CFL heat per shot."
+  },
+  "karst": {
+   "name": "Karst Borer",
+   "blurb": "Sends pressurized groundwater along the ground; it bursts out and throws a whole group into the air for 1 s.",
+   "skill": {
+    "name": "Karst Burst",
+    "text": "Pressure runs underground to the target and throws enemies up for 1 s. In the air they cannot act and take +50% damage."
+   },
+   "research": {
+    "plain": "When storm water fills an underground conduit, the pressure lifts the ground above by a tiny amount."
+   }
+  },
+  "crawler": {
+   "name": "Crawler Agent",
+   "blurb": "Gathers and builds. Keeps stealing Compute within 4 tiles of enemy buildings."
+  },
+  "blackbox": {
+   "name": "Black-Box Agent",
+   "blurb": "Cheap and strong. Firing outside a calibration zone builds up hallucination; at 100 it runs wild for 2.5 s."
+  },
+  "pinn": {
+   "name": "Conservation Guard",
+   "blurb": "Its calibration ring of 5.5 tiles clears hallucination from friends. +25% damage to analytical shields."
+  },
+  "graph": {
+   "name": "Graph Node",
+   "blurb": "Its arc jumps between enemies that stand close, up to four in a row.",
+   "skill": {
+    "name": "Chain Mark",
+    "text": "Marks an enemy. When it falls, arcs hit the enemies next to it, and the mark lives on in them."
+   },
+   "research": {
+    "plain": "Join observation wells into a graph, and a neural network can work out where a substance came from."
+   }
+  },
+  "seed": {
+   "name": "Random Seed",
+   "blurb": "Gathers Data. To build, it mutates into the building and is used up."
+  },
+  "swarm": {
+   "name": "Monte Carlo Swarm",
+   "blurb": "Fast melee swarm, hatched in pairs. Hits add noise fog: target attack speed -15% for 2 s. Takes 50% less splash damage; deals 45% less to analytical shields."
+  },
+  "lurker": {
+   "name": "Kriging Ambusher",
+   "blurb": "Burrowed: invisible, cannot move, spikes hit every enemy in a line. Enemies up to 4 tiles beyond its sight show as hot spots."
+  },
+  "braid": {
+   "name": "Braider",
+   "blurb": "Water splits underground and hits everyone along its paths.",
+   "skill": {
+    "name": "Braided Stream",
+    "text": "The paths show first; then water runs down them, splitting into two and four, and hits enemies on the way."
+   },
+   "research": {
+    "plain": "Groundwater keeps splitting into preferred paths and leaves places that it never reaches."
+   }
+  }
+ },
+ "buildings": {
+  "axiom": {
+   "name": "Hall of Axioms",
+   "blurb": "Headquarters. Takes in resources, trains Element Probes and gives 10 Bandwidth."
+  },
+  "boundary": {
+   "name": "Boundary Tower",
+   "blurb": "Gives 8 Bandwidth and a building field with a radius of 6 tiles."
+  },
+  "analyticExtractor": {
+   "name": "Compute Tower",
+   "blurb": "Stands on a compute node and yields Compute."
+  },
+  "darcy": {
+   "name": "Darcy Gate",
+   "blurb": "Barracks. Trains Theis Vanguards and Image-Well Summoners."
+  },
+  "sanctum": {
+   "name": "Memory Kernel Sanctum",
+   "blurb": "Ultimate building, one at a time. Unlocks Lagging Darcy Resonance."
+  },
+  "command": {
+   "name": "Command Station",
+   "blurb": "Headquarters. Takes in resources, trains Grid Rovers and gives 10 Bandwidth."
+  },
+  "server": {
+   "name": "Distributed Server",
+   "blurb": "Gives 8 Bandwidth."
+  },
+  "refinery": {
+   "name": "Compute Refinery",
+   "blurb": "Stands on a compute node and yields Compute."
+  },
+  "fvm": {
+   "name": "Finite-Volume Works",
+   "blurb": "Barracks. Trains Upwind Troopers and Refined-Mesh Rams."
+  },
+  "thmFoundry": {
+   "name": "THM Coupled Foundry",
+   "blurb": "Ultimate building, one at a time. Unlocks Fully Implicit Consolidation."
+  },
+  "datalake": {
+   "name": "Data Lake Hub",
+   "blurb": "Headquarters. Trains Crawler Agents, gives 10 Bandwidth and a calibration zone with a radius of 8 tiles."
+  },
+  "tokenCache": {
+   "name": "Token Cache",
+   "blurb": "Gives 8 Bandwidth and an OOD calibration zone with a radius of 7 tiles. Build it toward the front."
+  },
+  "featureWell": {
+   "name": "Feature Well",
+   "blurb": "Stands on a compute node and yields Compute."
+  },
+  "proxyPrinter": {
+   "name": "Surrogate Printer",
+   "blurb": "Barracks. Quickly prints Black-Box Agents and Conservation Guards."
+  },
+  "orchestrator": {
+   "name": "Agent Orchestrator Hub",
+   "blurb": "Ultimate building, one at a time. Unlocks Neural Operator Zero-Shot Orchestration and has a calibration zone with a radius of 8 tiles."
+  },
+  "prior": {
+   "name": "Prior Hive",
+   "blurb": "Headquarters. Trains Random Seeds, gives 10 Bandwidth and a spatial correlation field with a radius of 8 tiles."
+  },
+  "variogram": {
+   "name": "Variogram Node",
+   "blurb": "Gives 8 Bandwidth and a spatial correlation field with a radius of 6 tiles. Inside it, our units move 15% faster and dodge 15% of single-target ranged attacks."
+  },
+  "sampler": {
+   "name": "Stochastic Sampler",
+   "blurb": "Stands on a compute node and yields Compute."
+  },
+  "spawner": {
+   "name": "Monte Carlo Pool",
+   "blurb": "Barracks. Hatches Monte Carlo Swarms and Kriging Ambushers."
+  },
+  "assimilator": {
+   "name": "Bayesian Assimilation Core",
+   "blurb": "Ultimate building, one at a time. Unlocks EnKF Global Data Assimilation."
+  }
+ },
+ "ultimates": {
+  "analyticals": {
+   "name": "Lagging Darcy Resonance",
+   "text": "For 5 s, 70% of the damage to our units in the field is delayed (40% on a fault). Half of it then strikes back as a wave."
+  },
+  "numerics": {
+   "name": "Fully Implicit Consolidation",
+   "text": "For 8 s, no CFL heat and rams fire 20% faster. In the target area, enemy buildings lose 22 structure per second and enemies slow by 45%."
+  },
+  "agents": {
+   "name": "Neural Operator Zero-Shot Orchestration",
+   "text": "After 1.2 s, drops 3 distilled agents and 1 calibration core for 12 s. They never hallucinate and distill twice as much."
+  },
+  "stochastics": {
+   "name": "EnKF Global Data Assimilation",
+   "text": "For 9 s, all damage is fixed at 1.5 times, speed +20%, and 7 tiles around known well fields are lit. Splash damage taken +30%; swarms slow for 2.5 s afterwards."
+  }
+ },
+ "lines": {
+  "analyticals": {
+   "launch": "Lagging Darcy, resonate!",
+   "worker": {
+    "ready": [
+     "Station ready.",
+     "Head is steady.",
+     "Probe online."
+    ],
+    "attack": [
+     "Plumb bob it is.",
+     "Disturbing the head."
+    ],
+    "annoyed": [
+     "Keep poking and steady state is over.",
+     "I am one element. Integrate me first.",
+     "With every click I differentiate."
+    ]
+   },
+   "line": {
+    "ready": [
+     "Theis, standing by.",
+     "Well function ready.",
+     "Initial conditions?"
+    ],
+    "attack": [
+     "Substitute target!",
+     "Begin drawdown!",
+     "By W(u), break!"
+    ],
+    "annoyed": [
+     "No faults, please. I am homogeneous.",
+     "So many clicks. A step test?",
+     "Infinite aquifer, finite patience."
+    ]
+   },
+   "tactical": {
+    "ready": [
+     "Image wells aligned.",
+     "My image is with me.",
+     "I hold the boundary."
+    ],
+    "attack": [
+     "Superpose, now!",
+     "Image strikes back!"
+    ],
+    "annoyed": [
+     "Stop poking. My image feels it.",
+     "Four clicks on me make eight for us.",
+     "With enough bounds I am infinitely many."
+    ]
+   },
+   "command": {
+    "ready": [
+     "The Hall listens.",
+     "Boundaries approved.",
+     "Deriving."
+    ],
+    "attack": [
+     "In theorem we trust.",
+     "A solution must exist."
+    ],
+    "annoyed": [
+     "Clean boundaries give closed forms.",
+     "Do not rush me. Proofs never stretch.",
+     "This is obvious, left as an exercise."
+    ]
+   }
+  },
+  "numerics": {
+   "launch": "Implicit lock. Consolidate!",
+   "worker": {
+    "ready": [
+     "Ready to dig.",
+     "Tools on board.",
+     "Field crew here."
+    ],
+    "attack": [
+     "Meet my drill bit!",
+     "Counts as drilling!"
+    ],
+    "annoyed": [
+     "Waiting on concrete. What about you?",
+     "Helmet, not button. Stop knocking.",
+     "One more click, one safety report."
+    ]
+   },
+   "line": {
+    "ready": [
+     "Reporting in.",
+     "Scheme locked.",
+     "Time step set."
+    ],
+    "attack": [
+     "Upwind, open fire!",
+     "First order will do!",
+     "Roll over 'em!"
+    ],
+    "annoyed": [
+     "Numerical diffusion, not bad aim.",
+     "One cell at a time. No rush.",
+     "Don't ask. We're building a Jacobian."
+    ]
+   },
+   "tactical": {
+    "ready": [
+     "In position.",
+     "Mesh is refined.",
+     "Barrel temp normal."
+    ],
+    "attack": [
+     "Loaded and locked!",
+     "Fine mesh, hit it!",
+     "Solve the domain!"
+    ],
+    "annoyed": [
+     "Any faster and the CFL blows up!",
+     "Any finer and it ends next year.",
+     "Don't pat the barrel. It's at 90 degrees."
+    ]
+   },
+   "command": {
+    "ready": [
+     "Command copies.",
+     "All servers up.",
+     "Waiting on you."
+    ],
+    "attack": [
+     "Iterate, all lines!",
+     "Full compute!"
+    ],
+    "annoyed": [
+     "Clicking won't speed convergence.",
+     "Want it accurate, or want it today?",
+     "Sir, this one is out of memory."
+    ]
+   }
+  },
+  "agents": {
+   "launch": "Zero-Shot Orchestration deploy now!",
+   "worker": {
+    "ready": [
+     "Crawler loaded.",
+     "Pipeline clear.",
+     "Awaiting prompt."
+    ],
+    "attack": [
+     "Extract features.",
+     "Forced scrape!"
+    ],
+    "annoyed": [
+     "Too many requests. Try again later.",
+     "I read the terms. Probably.",
+     "Your clicks are now training data."
+    ]
+   },
+   "line": {
+    "ready": [
+     "Black box online.",
+     "Weights loaded.",
+     "99 percent sure."
+    ],
+    "attack": [
+     "Start distilling!",
+     "Maximize output!",
+     "Target classified!"
+    ],
+    "annoyed": [
+     "No hallucination. Highly creative OOD interpolation.",
+     "From their wrecks come new weights...",
+     "Don't ask me why. I can't explain it."
+    ]
+   },
+   "tactical": {
+    "ready": [
+     "Constraints active.",
+     "Residuals at zero.",
+     "Physics loss normal."
+    ],
+    "attack": [
+     "Physics penalty!",
+     "Conserve or pay!"
+    ],
+    "annoyed": [
+     "Clicks are not conserved. Nor I.",
+     "I make sure they talk no nonsense.",
+     "In my loss function one term is you."
+    ]
+   },
+   "command": {
+    "ready": [
+     "Hub connected.",
+     "All agents report.",
+     "Enter a task."
+    ],
+    "attack": [
+     "All agents, run!",
+     "Parallel inference!"
+    ],
+    "annoyed": [
+     "Ask me again, and the answer changes.",
+     "Your quota is nearly used up.",
+     "As a model, I have endless patience."
+    ]
+   }
+  },
+  "stochastics": {
+   "launch": "Assimilate all, converge!",
+   "worker": {
+    "ready": [
+     "Seeds are sown.",
+     "Randomness set.",
+     "Awaiting mutation."
+    ],
+    "attack": [
+     "Roll the dice!",
+     "Small samples bite!"
+    ],
+    "annoyed": [
+     "Another seed, another result.",
+     "Don't sample yet. Not converged.",
+     "What will I be? It depends on luck."
+    ]
+   },
+   "line": {
+    "ready": [
+     "Swarms, gather.",
+     "Sample size is ample.",
+     "Realization 10,000."
+    ],
+    "attack": [
+     "Large numbers, go!",
+     "Sample them all!",
+     "Drown the mean!"
+    ],
+    "annoyed": [
+     "Weak alone, but we are Monte Carlo.",
+     "Our hit rate is in the 95% interval. ...probably.",
+     "Did you click me or my copy?"
+    ]
+   },
+   "tactical": {
+    "ready": [
+     "Listening.",
+     "Variogram fitted.",
+     "I know where they are."
+    ],
+    "attack": [
+     "Spikes, interpolate!",
+     "Best, unbiased!"
+    ],
+    "annoyed": [
+     "Hush. Interpolating you.",
+     "Nugget effect: do not come close.",
+     "The farther away, the less related."
+    ]
+   },
+   "command": {
+    "ready": [
+     "Prior established.",
+     "Awaiting data.",
+     "Field is stable."
+    ],
+    "attack": [
+     "Assimilate all!",
+     "Ensemble, converge!"
+    ],
+    "annoyed": [
+     "Your observation is a bit noisy.",
+     "I saw that coming, 50 percent sure.",
+     "No data can save a bad prior."
+    ]
+   }
+  }
+ },
+ "cast": {
+  "eos": {
+   "name": "Eos",
+   "title": "Speaker of the Council"
+  },
+  "zhou": {
+   "name": "Korr",
+   "title": "Rig Commander"
+  },
+  "mist": {
+   "name": "The Grey Mist",
+   "title": "Encrypted signal"
+  },
+  "null": {
+   "name": "Null",
+   "title": "Chief Architect"
+  }
+ }
+}

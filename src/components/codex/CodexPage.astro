@@ -1,0 +1,219 @@
+---
+// The codex and chronicle of the browser game AQUIFER WARS, in Chinese or in English. Both addresses show this one page.
+// Values and quoted lines come from aquiferCodex.generated.json (scripts/build_aquifer_codex.mjs); explanations from aquiferCodexNotes.ts and aquiferCodexNotes.en.ts.
+import "../../styles/aquifer-codex.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodexChapter from "./CodexChapter.astro";
+import CodexDossier from "./CodexDossier.astro";
+import CodexContrast from "./CodexContrast.astro";
+import CodexTexture from "./CodexTexture.astro";
+import { codexSchoolNamesEn } from "../../data/aquiferCodexNotes.en";
+import publications from "../../data/publications.generated.json";
+import { getPublicationFeature, getPublicationVenue, type PublicationRecordLike } from "../../data/publicationPresentation";
+import { modelOf, type Lang } from "../../lib/codex-model";
+import { absoluteUrl, siteRoot } from "../../lib/seo";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props, zh = lang === "zh";
+const { t, codex, notes, factions, dossiers } = modelOf(lang);
+const here = zh ? "/aquifer-wars-codex/" : "/aquifer-wars-codex/en/", there = zh ? "/aquifer-wars-codex/en/" : "/aquifer-wars-codex/";
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+const media = `${base}media/aquifer-codex/`;
+const game = "https://aar246860.github.io/aquifer-wars/";
+const papers = publications as unknown as PublicationRecordLike[];
+/** A paper of the site by its own id or by that of its research note. An id that is not there stops the build. */
+const paper = (id: string) => {
+  const p = papers.find((x) => x.id === id || getPublicationFeature(x)?.id === id);
+  if (!p) throw new Error(`Codex: no publication "${id}"`);
+  return { note: id, href: `${base}publications/${getPublicationFeature(p)?.id ?? p.id}/`, title: p.title.en.replace(/``/g, "“").replace(/''/g, "”"), venue: getPublicationVenue(p), year: p.year, doi: p.doi };
+};
+const face = (family: string, file: string, weight: string) => `@font-face{font-family:"${family}";src:url("${media}fonts/${file}.woff2") format("woff2");font-weight:${weight};font-display:swap}`;
+// The English page writes in the faces that every page of the site has, and needs the digits only.
+const fonts = (zh ? face("Codex Ming", "codex-ming", "400 700") + face("Codex Ming", "codex-ming-title", "800 900") + face("Codex TC", "codex-tc", "400 700") : "") + face("Codex Digits", "codex-digits", "300 800");
+const title = t("《AQUIFER WARS》圖鑑與故事檔案", "AQUIFER WARS: Codex and Story Files");
+const description = t(`《AQUIFER WARS》四大派系、${codex.units.length} 個單位、${codex.buildings.length} 座建築與六關劇情的解密檔案，並連結背後的地下水研究。`, `The four factions, ${codex.units.length} units, ${codex.buildings.length} buildings, and six story missions of AQUIFER WARS, with the groundwater research behind them.`);
+const newTab = t("（在新分頁開啟）", " (opens in a new tab)");
+/** Name and title of a leader, on one line. */
+const signed = (x: { name: string; title: string }) => `${x.name}${t("　", ", ")}${x.title}`;
+const glyphs: Record<string, string> = {
+  analyticals: "M2 4v18h20M4 5c1 9 5 13 17 14M4 12c2 5 7 7 17 8",
+  numerics: "M2 21 8 4l7 9 8-7-4 15ZM2 21l13-8 4 8M8 4l15 2",
+  agents: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9ZM12 1v4M12 19v4M1 12h4M19 12h4",
+  stochastics: "M2 4v18h20M3 20C7 9 10 7 21 7M6 15h.01M9 9h.01M13 9h.01M17 5h.01",
+};
+/** Who leads a side, by the names of the story. */
+const leaders: Record<string, { name: string; title: string }> = Object.fromEntries([["analyticals", "eos"], ["numerics", "zhou"], ["agents", "null"], ["stochastics", "mist"]].map(([f, who]) => [f, codex.cast[who as keyof typeof codex.cast]]));
+const schema = {
+  "@type": "CreativeWork", "@id": `${absoluteUrl(here, Astro.site)}#codex`, name: title, description, inLanguage: zh ? "zh-Hant" : "en",
+  about: { "@type": "VideoGame", name: "AQUIFER WARS", url: game }, creator: { "@id": `${siteRoot(Astro.site)}/#person` },
+};
+---
+
+<BaseLayout title={title} description={description} current="game" canonicalPath={here} translatedPath={there} image="/media/aquifer-codex/film/hero-1600.webp" pageClass="codex-page" lang={zh ? "zh-Hant" : "en"} chineseChrome={zh} schema={schema}>
+  <Fragment slot="head">
+    <noscript><style is:inline>@layer theme { .cx-panel[hidden] { display: block !important; } } .cx .cx-tabs { display: none; }</style></noscript>
+    <style is:inline set:html={fonts}></style>
+    {zh && ["codex-ming-title", "codex-tc"].map((f) => <link rel="preload" as="font" type="font/woff2" href={`${media}fonts/${f}.woff2`} crossorigin />)}
+    <link rel="preload" as="image" type="image/webp" href={`${media}film/hero-1600.webp`} imagesrcset={`${media}film/hero-1600.webp 1600w, ${media}film/hero-2560.webp 2560w`} imagesizes="100vw" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+  </Fragment>
+
+  <div class="cx" data-cx data-listen={t("試聽", "Listen")} data-stop={t("停止", "Stop")} data-mute={t("無法播放", "Cannot play")} data-opened={t("六關劇情已全部解密", "All six missions are open")} data-sealed={t("六關劇情已重新封印", "All six missions are sealed again")}>
+    <section class="cx-hero" aria-labelledby="cx-title">
+      <div class="cx-hero__art" data-cx-drift>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset={`${media}film/hero-tall.webp`} />
+          <img src={`${media}film/hero-1600.webp`} srcset={`${media}film/hero-1600.webp 1600w, ${media}film/hero-2560.webp 2560w`} sizes="100vw" width="2560" height="1440" fetchpriority="high"
+            alt={t("地下洞窟的水面被一道光柱擊穿，形成漩渦。左側是解析解派的青金儀環，光柱兩旁是綠色機群與紫色晶體，右側是數值解派的橘色鑽掘車。", "A shaft of light breaks through the water of an underground cavern and turns it into a whirlpool. On the left stand the teal and gold rings of the Analyticals, beside the light green machines and purple crystals, and on the right the orange drilling rig of the Numerics.")} />
+        </picture>
+        <i class="cx-hero__beam" aria-hidden="true"></i>
+        <canvas class="cx-hero__motes" data-cx-motes aria-hidden="true"></canvas>
+      </div>
+      <div class="cx-hero__copy">
+        <p class="cx-hero__game">AQUIFER WARS<span>{t("前線觀測官　地下含水層解密檔案", "Frontline Observer: declassified aquifer files")}</span></p>
+        <h1 id="cx-title"><span>{t("含水層只有一座，", "One aquifer.")}</span>{t("", " ")}<span>{t("解法有四派。", "Four ways to solve it.")}</span></h1>
+        <div class="cx-actions">
+          <a class="cx-button cx-button--solid" href={game} target="_blank" rel="noopener noreferrer"><span>{t("前往遊玩《AQUIFER WARS》", "Play AQUIFER WARS")}<span class="visually-hidden">{newTab}</span></span></a>
+          <a class="cx-button" href={base}><span>{t("返回個人學術首頁", "Back to the academic site")}</span></a>
+          <a class="cx-textlink" href={`${game}?mode=spectate`} target="_blank" rel="noopener noreferrer">{t("看電腦對戰", "Watch the computer play")}<span class="visually-hidden">{newTab}</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cx-preface" aria-labelledby="cx-preface-t">
+      <div data-cx-in><h2 id="cx-preface-t"><span>{t("四種算法，", "Four methods,")}</span>{t("", " ")}<span>{t("四個陣營。", "four factions.")}</span></h2><CodexContrast t={t} /></div>
+      <div data-cx-in>
+        <p>{t("《AQUIFER WARS》把四種計算地下水的方法寫成四個陣營：解析解、數值解、機器學習與序率方法。四派在同一座含水層上爭奪資源。", "AQUIFER WARS turns four ways of calculating groundwater into four factions: analytical solutions, numerical models, machine learning, and stochastic methods. All four compete for the resources of one aquifer.")}</p>
+        <p>{t("標準模式為每口井記錄一個 0 到 100 的水位，每秒回補 2，河岸的井回補 5。一名工兵抽水，每秒取走 1.4；6 格內的鄰井跟著下降，離得越近降得越多，各處抽水的影響可以相加。水位低於 50，每趟搬回的數據會逐漸減少，最低剩一半。", "In standard mode, every well keeps a water level between 0 and 100. It recovers by 2 per second, or by 5 on a riverbank. One worker pumping takes 1.4 per second; wells within 6 tiles drop as well, the nearer the more, and the effects of all pumping add up. Below a level of 50, each trip brings home less Data, down to half the usual load.")}</p>
+        <p>{t("自由對戰與觀戰可以改選「真實 PDE 水文模式」，逐格求解二維地下水流與黏土壓密。本頁以標準模式為準，教學與戰役也採用標準模式。每份檔案依序列出規格、適用與失效的條件、對應的水文理論，以及它在遊戲裡的作用。", "Skirmishes and watched matches can switch to Computed Flow (PDE), which solves two-dimensional groundwater flow and clay compaction cell by cell. This page describes standard mode, which the tutorial and the campaign use too. Each file gives the specifications, the conditions under which a method holds or fails, the theory behind it, and what it does in the game.")}</p>
+        <nav aria-label={t("本頁內容", "On this page")}>
+          <a href="#codex"><img src={`${base}media/aquifer-wars/codex-cast-768.webp`} width="768" height="432" loading="lazy" decoding="async" alt="" /><span><strong>{t("派系圖鑑", "Faction codex")}</strong>{t(`4 派、${codex.units.length} 單位、${codex.buildings.length} 建築、4 王牌`, `4 factions, ${codex.units.length} units, ${codex.buildings.length} buildings, 4 ultimates`)}</span></a>
+          <a href="#chronicle"><img src={`${media}film/chronicle.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" /><span><strong>{t("六關紀事", "Six missions")}</strong>{t("劇情預設封印，可逐關解密", "The story is sealed; open it mission by mission")}</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="cx-codex" id="codex" data-cx-codex data-faction="analyticals" aria-labelledby="cx-codex-t">
+      <div class="cx-ambient" aria-hidden="true">{factions.map((f) => <CodexTexture faction={f.id} />)}</div>
+      <h2 class="cx-codex__title" id="cx-codex-t" data-cx-in>{t("派系圖鑑", "Faction codex")}</h2>
+      <nav class="cx-leaders" aria-label={t("四派領袖", "Leaders of the four factions")} data-cx-in data-cx-leaders>
+        {factions.map((f) => (
+          <a href={`#${f.id}`} data-faction={f.id} data-cx-lead={f.id}>
+            <span class="cx-leader__art"><img src={`${media}leader/${f.id}.webp`} srcset={`${media}leader/${f.id}-480.webp 480w, ${media}leader/${f.id}.webp 960w`} sizes="(max-width: 740px) 46vw, 40vw" width="960" height="1200" loading="lazy" decoding="async" alt="" /></span>
+            <span class="cx-leader__text"><small>{f.name}</small><strong>{leaders[f.id].name}</strong><span>{leaders[f.id].title}</span></span>
+          </a>
+        ))}
+      </nav>
+      <div class="cx-tabs" role="tablist" aria-label={t("選擇派系", "Choose a faction")} data-cx-tabs>
+        {factions.map((f, i) => (
+          <button type="button" role="tab" id={`tab-${f.id}`} aria-controls={f.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-faction={f.id}>
+            <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={glyphs[f.id]} /></svg><b>{f.name}</b><small>{notes.schools[f.id].method}</small></span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cx-panels">
+        <div class="cx-stages" aria-hidden="true">
+          {factions.map((f) => <img data-cx-art={f.id} src={`${media}film/stage-${f.id}.webp`} width="1800" height="1296" loading="lazy" decoding="async" alt="" />)}
+        </div>
+        {factions.map((f, i) => {
+          const s = notes.schools[f.id];
+          const [hall, ...rest] = f.buildings;
+          return (
+            <div class="cx-panel" role="tabpanel" id={f.id} aria-labelledby={`tab-${f.id}`} data-faction={f.id} data-cx-panel hidden={i > 0}>
+              <div class="cx-stage">
+                <div class="cx-stage__copy">
+                  <p class="cx-stage__en" lang="en">{zh ? codexSchoolNamesEn[f.id] : s.method}</p>
+                  <h3>{f.name}</h3>
+                  <p class="cx-stage__lede">{s.lede}</p>
+                  <p class="cx-stage__trait">{s.trait}</p>
+                  <figure class="cx-motto"><img src={`${media}leader/${f.id}-prop.webp`} width="320" height="344" loading="lazy" decoding="async" alt="" /><blockquote>{f.motto.text}</blockquote><figcaption>{signed(leaders[f.id])}</figcaption></figure>
+                </div>
+              </div>
+
+              <h4 class="cx-row-title">{t("作戰單位", "Units")}</h4>
+              <div class="cx-units">
+                {f.units.map((u) => (
+                  <a class="cx-unit" href={`#${u.id}`} data-cx-open={u.id} data-cx-tilt aria-haspopup="dialog">
+                    <span class="cx-unit__body">
+                      <img class="cx-unit__face" src={`${media}bust/${u.id}.webp`} srcset={`${media}bust/${u.id}-480.webp 480w, ${media}bust/${u.id}.webp 928w`} sizes="(max-width: 740px) 92vw, (max-width: 1100px) 46vw, 24vw" width="928" height="992" loading="lazy" decoding="async" alt="" />
+                      <span class="cx-unit__machine"><img src={`${media}plate/${u.id}.webp`} srcset={`${media}plate/${u.id}-640.webp 640w, ${media}plate/${u.id}.webp 1200w`} sizes="(max-width: 740px) 92vw, (max-width: 1100px) 58vw, 31vw" width="1200" height="960" loading="lazy" decoding="async" alt="" /></span>
+                      <span class="cx-unit__text"><small>{u.tags[0]}</small><strong>{u.name}</strong><span>{u.text}</span></span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+
+              <a class="cx-ultimate" href={`#${f.ultimate.id}`} data-cx-open={f.ultimate.id} aria-haspopup="dialog">
+                <img src={`${media}film/ultimate-${f.id}.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" />
+                <span><small>{t("王牌", "Ultimate")}</small><strong>{f.ultimate.name}</strong><span>{f.ultimate.text}</span></span>
+              </a>
+
+              <h4 class="cx-row-title">{t("建築", "Buildings")}</h4>
+              <div class="cx-buildings">
+                {[hall, ...rest].map((b, k) => (
+                  <a class:list={["cx-plan", { "cx-plan--hall": k === 0 }]} href={`#${b.id}`} data-cx-open={b.id} aria-haspopup="dialog">
+                    <span class="cx-plan__see">
+                      <img src={`${media}draft/${b.id}.svg`} width="1200" height="960" loading="lazy" decoding="async" alt="" />
+                      <img class="cx-plan__render" src={`${media}plate/${b.id}-640.webp`} srcset={`${media}plate/${b.id}-640.webp 640w, ${media}plate/${b.id}.webp 1200w`} sizes={k === 0 ? "(max-width: 740px) 92vw, 50vw" : "(max-width: 740px) 46vw, 24vw"} width="1200" height="960" loading="lazy" decoding="async" alt="" />
+                    </span>
+                    <span class="cx-plan__text"><small>{b.tags.join(t("　", ", "))}</small><strong>{b.name}</strong>{k === 0 && <span>{b.text}</span>}</span>
+                  </a>
+                ))}
+              </div>
+              <p class="cx-texture-note">{s.texture}</p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="cx-chronicle" id="chronicle" data-cx-chronicle aria-labelledby="cx-chronicle-t">
+      <div class="cx-chronicle__head">
+        <img src={`${media}film/chronicle.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" />
+        <div data-cx-in>
+          <h2 id="cx-chronicle-t">{t("前線觀測官", "Frontline Observer")}<br />{t("六關紀事", "Six missions")}</h2>
+          <p>{t("解析解派觀測官林澈奉命拆除三座鑽塔，卻發現公告圖和地下的讀數對不起來。以下對話全部摘自遊戲劇本。每關先給簡報；轉折與結局另外封存，由你決定何時打開。", "Lin Che, an observer of the Analyticals, is ordered to tear down three drilling towers and finds that the public map does not match the readings underground. The dialogue below comes from the game’s script. The campaign itself is in Chinese; the English here was translated for this page. Each mission starts with its briefing. Its turn and its ending stay sealed until you open them.")}</p>
+        </div>
+      </div>
+      <div class="cx-bar" data-cx-bar>
+        <nav aria-label={t("關卡", "Missions")}>{codex.chapters.map((c, i) => <a href={`#ch-${c.id}`} data-cx-goto={c.id}><b>{i + 1}</b><span>{c.title}</span></a>)}</nav>
+        <button type="button" class="cx-allseal" data-cx-all aria-pressed="false"><span class="cx-allseal__shut">{t("一鍵解密", "Open all")}<small>{t("（含結局）", " (with the ending)")}</small></span><span class="cx-allseal__open">{t("重新封印", "Seal again")}</span></button>
+      </div>
+      <p class="visually-hidden" role="status" data-cx-status></p>
+      <div class="cx-line" data-cx-line>
+        {codex.chapters.map((c, i) => <CodexChapter lang={lang} index={i} media={media} paper={paper(notes.chapters[c.id].paper)} />)}
+      </div>
+    </section>
+
+    <section class="cx-end" aria-labelledby="cx-end-t">
+      <img src={`${media}film/outro.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" />
+      <div>
+        <h2 id="cx-end-t">{t("下一口井，", "The next well")}<br />{t("換你決定怎麼算。", "is yours to work out.")}</h2>
+        <div class="cx-actions">
+          <a class="cx-button cx-button--solid" href={game} target="_blank" rel="noopener noreferrer"><span>{t("前往遊玩《AQUIFER WARS》", "Play AQUIFER WARS")}<span class="visually-hidden">{newTab}</span></span></a>
+          <a class="cx-button" href={`${base}publications/`}><span>{t("瀏覽全部論文", "Browse all publications")}</span></a>
+          <a class="cx-textlink" href={base}>{t("返回個人學術首頁", "Back to the academic site")}</a>
+        </div>
+        <p class="cx-credit">{t("本作品用於呈現地下水物理概念與不同建模方法的取捨；實際工程評估仍應依據現地水文地質調查進行。", "This simulation illustrates groundwater concepts and trade-offs among modeling approaches; site-specific engineering design relies on field hydrogeological investigations.")}</p>
+        <p class="cx-credit">{t("頭像與領袖圖以 AI 生圖繪製，頭像再製成遊戲裡的 3D 模型。機體與場景由程式產生的 3D 模型算繪，線圖取自同一批模型。角色語音為 AI 生成。標題使用源樣明體（GenYoMin2），內文使用 Noto Sans TC，數字使用 Oxanium，皆依 SIL OFL 1.1 授權並經子集化。", "Portraits and leader images were made with AI image generation, and the portraits were then turned into the 3D models of the game. Machines and scenes are rendered from 3D models generated by code, and the line drawings come from the same models. Character voices are AI-generated. Headings are set in Newsreader, text in Inter, and numbers in Oxanium, all under the SIL OFL 1.1.")}</p>
+      </div>
+    </section>
+
+    <dialog class="cx-dialog" data-cx-dialog data-lenis-prevent aria-labelledby="cx-file-title">
+      <div class="cx-dialog__bar">
+        <button type="button" data-cx-step="-1"><span class="visually-hidden">{t("上一份：", "Previous file: ")}</span><i aria-hidden="true">←</i><span data-cx-name></span></button>
+        <button type="button" data-cx-step="1"><span class="visually-hidden">{t("下一份：", "Next file: ")}</span><span data-cx-name></span><i aria-hidden="true">→</i></button>
+        <button type="button" class="cx-dialog__close" data-cx-close aria-label={t("關閉檔案", "Close file")}><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" /></svg></button>
+      </div>
+      <div class="cx-dialog__page" data-cx-page tabindex="-1"></div>
+    </dialog>
+    {dossiers.map((d) => (
+      <template id={`file-${d.id}`} data-cx-file={d.id} data-name={d.name}><CodexDossier lang={lang} file={d} media={media} papers={d.note.papers.map(paper)} house={d.kind === "ultimate" ? dossiers.find((h) => h.name === d.tags[1]) : undefined} factionName={factions.find((f) => f.id === d.faction)!.name} /></template>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountCodex } from "../../lib/aquifer-codex-page";
+  document.addEventListener("astro:page-load", mountCodex);
+</script>
