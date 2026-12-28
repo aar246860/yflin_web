@@ -1,11 +1,20 @@
 ---
+import T from "../T.astro";
+import { say, type Lang } from "../../lib/i18n";
+import members from "../../data/members.generated.json";
 import type { TeamPublicationHighlight } from "../../data/teamShowcase";
 
 interface Props {
+  lang: Lang;
   publications: TeamPublicationHighlight[];
 }
 
-const { publications } = Astro.props;
+const { lang, publications } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const people = [...members.currentMembers, ...members.alumniMembers];
+/** Chinese name from the member list, else the printed name. */
+const nameOf = (name: string) => zh ? people.find((person) => person.name.en === name)?.name["zh-TW"] ?? name : name;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -15,11 +24,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 <section class="shell team-section" aria-labelledby="publication-title">
   <div class="team-section__heading team-section__heading--split">
     <div>
-      <p class="team-kicker">Published papers</p>
-      <h2 id="publication-title">Student work in peer-reviewed journals</h2>
+      <p class="team-kicker">{t({ en: "Published papers", zh: "已發表論文" })}</p>
+      <h2 id="publication-title"><T {lang} en="Student work in peer-reviewed journals" zh="學生參與的期刊論文" heading /></h2>
     </div>
     <p>
-      Each entry links to the published paper.
+      <T {lang} en="Each entry links to the published paper." zh="各項皆連結至已發表的論文。" />
     </p>
   </div>
 
@@ -31,11 +40,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
           href={`https://doi.org/${publication.doi}`}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Open ${publication.title} via DOI`}
+          aria-label={t({ en: `Open ${publication.title} via DOI`, zh: `以 DOI 開啟論文：${publication.title}` })}
         >
           <img
             src={withBase(publication.cover)}
-            alt={`First page of ${publication.title}.`}
+            alt={t({ en: `First page of ${publication.title}.`, zh: `論文首頁：${publication.title}` })}
             width={publication.coverWidth}
             height={publication.coverHeight}
             loading="lazy"
@@ -44,19 +53,19 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         </a>
         <div class="team-publication__copy">
           <div class="team-publication__meta">
-            <time datetime={publication.date}>{publication.dateLabel}</time>
-            <span>{publication.venue}</span>
+            <time datetime={publication.date}>{t(publication.dateLabel)}</time>
+            <span lang={zh ? "en" : undefined}>{publication.venue}</span>
             <span>{publication.volume}</span>
           </div>
-          <h3>{publication.title}</h3>
-          <p class="team-publication__authors">{publication.authors}</p>
-          <p class="team-publication__plain">{publication.plainLanguage}</p>
+          <h3 lang={zh ? "en" : undefined}>{publication.title}</h3>
+          <p class="team-publication__authors" lang={zh ? "en" : undefined}>{publication.authors}</p>
+          <p class="team-publication__plain"><T {lang} {...publication.plainLanguage} /></p>
           <div class="team-publication__footer">
             <a href={`https://doi.org/${publication.doi}`} target="_blank" rel="noreferrer">
               DOI: {publication.doi}
             </a>
             <p>
-              Group contributors: <strong>{publication.teamContributors.join(", ")}</strong>
+              {t({ en: "Group contributors: ", zh: "團隊作者：" })}<strong>{publication.teamContributors.map(nameOf).join(t({ en: ", ", zh: "、" }))}</strong>
             </p>
           </div>
         </div>
@@ -64,6 +73,6 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     ))}
   </div>
   <p class="team-publication-note">
-    Author names follow the published articles.
+    <T {lang} en="Author names follow the published articles." zh="作者姓名依發表論文所載。" />
   </p>
 </section>

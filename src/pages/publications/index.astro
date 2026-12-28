@@ -8,6 +8,10 @@ import VideoDialog from "../../components/home/VideoDialog.astro";
 import BibTeX from "../../components/BibTeX.astro";
 import PublicationFilters from "../../components/PublicationFilters.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import T from "../../components/T.astro";
+import Venue from "../../components/Venue.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
+import { pagePairs } from "../../lib/seo";
 import publications from "../../data/publications.generated.json";
 import { publicationTotals, withoutDoi } from "../../data/publicationTotals";
 import { publicationFeatures } from "../../data/publicationFeatures";
@@ -16,6 +20,15 @@ import { splitAuthors } from "../../data/authorNames";
 import { readableTitle } from "../../lib/readable-title";
 import { studentPublicationIds } from "../../data/groupSite";
 import { getCompanionFilm, getPlainLanguage, getPublicationDateLabels, getPublicationFeature, getPublicationVenue, getVisualStatus } from "../../data/publicationPresentation";
+import { dateLabelsZh, plainLanguageZh, venueZh } from "../../data/publicationZh";
+
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
+// Titles, authors and journals stay in English on the Chinese page.
+const en = zh ? "en" : undefined;
 
 const isStudentInvolved = (id: string) => studentPublicationIds.includes(id);
 const allPublications = publications.filter((pub) => ["published", "accepted"].includes(pub.status)).sort(
@@ -27,23 +40,23 @@ const publicationMediaVersion = "20260721";
 const withMediaVersion = (path: string) => `${withBase(path)}?v=${publicationMediaVersion}`;
 const companionCount = allPublications.filter(pub => getCompanionFilm(pub)).length;
 const years = [...new Set([...allPublications, ...withoutDoi].map((pub) => pub.year))];
-const topics = topicOrder.map((key) => [key, topicName(key), [...allPublications, ...withoutDoi].filter((pub) => topicKey(pub.primaryTheme) === key).length] as [string, string, number]);
+const topics = topicOrder.map((key) => [key, topicName(key, lang), [...allPublications, ...withoutDoi].filter((pub) => topicKey(pub.primaryTheme) === key).length] as [string, string, number]);
 const formerName = allPublications.filter((pub) => /Ye.Chen Lin/.test(pub.authors)).map((pub) => pub.year);
 const retrospectivePublicationId = "2016-07-41";
 ---
 
-<BaseLayout title="Publications by Research Concept" description="Publications by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer test interpretation, transformation uncertainty, and subsurface energy." current="publications" pageClass="publications-archive">
+<BaseLayout title={t({ en: "Publications by Research Concept", zh: "論文著作與研究主題" })} description={t({ en: "Publications by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer test interpretation, transformation uncertainty, and subsurface energy.", zh: "林穎凡的論文著作，主題包括解析井水力學、延遲理論、含水層試驗判釋、轉換不確定性與地下熱能。" })} current="publications" {lang} canonicalPath={pagePairs.publications[lang]} pageClass="publications-archive">
   <div data-publication-hub>
     <header class="intro">
       <div class="shell intro__grid">
         <div>
-          <h1>Publications</h1>
-          <p>As of {publicationTotals.asOf}, Ying-Fan Lin lists {publicationTotals.all} journal articles. {publicationTotals.withoutDoi} of them have no DOI yet.</p>
-          <nav aria-label="Publication sections">
-            <a href="#representative-papers">Representative papers</a>
-            <a href="#film-gallery">Interactive studies</a>
-            <a href="#research-wall">Research globe</a>
-            <a href="#rereview-title">Retrospective</a>
+          <h1>{t({ en: "Publications", zh: "論文著作" })}</h1>
+          <p><T {lang} en={`As of ${publicationTotals.asOf.en}, Ying-Fan Lin lists ${publicationTotals.all} journal articles. ${publicationTotals.withoutDoi} of them have no DOI yet.`} zh={`截至 ${publicationTotals.asOf.zh}，林穎凡列出 ${publicationTotals.all} 篇期刊論文，其中 ${publicationTotals.withoutDoi} 篇尚無 DOI。`} /></p>
+          <nav aria-label={t({ en: "Publication sections", zh: "論文頁章節" })}>
+            <a href="#representative-papers">{t({ en: "Representative papers", zh: "代表論文" })}</a>
+            <a href="#film-gallery">{t({ en: "Interactive studies", zh: "互動研究" })}</a>
+            <a href="#research-wall">{t({ en: "Research globe", zh: "研究地球儀" })}</a>
+            <a href="#rereview-title">{t({ en: "Retrospective", zh: "論文回顧" })}</a>
           </nav>
         </div>
         <a class="intro__globe" href="#research-wall" tabindex="-1" aria-hidden="true">
@@ -52,9 +65,11 @@ const retrospectivePublicationId = "2016-07-41";
       </div>
     </header>
     <section class="shell directory" aria-labelledby="archive-title">
-      <h2 id="archive-title" class="sr-only">Publication index</h2>
-      <PublicationFilters {years} {topics} total={publicationTotals.all} />
-      <p class="legend"><b>Bold</b> marks Ying-Fan Lin. Papers from {Math.min(...formerName)} to {Math.max(...formerName)} appeared under the name Ye-Chen Lin. An asterisk marks a corresponding author.</p>
+      <h2 id="archive-title" class="sr-only">{t({ en: "Publication index", zh: "論文索引" })}</h2>
+      <PublicationFilters {lang} {years} {topics} total={publicationTotals.all} />
+      <p class="legend">{zh
+        ? <><b>粗體</b>為林穎凡。{Math.min(...formerName)} 至 {Math.max(...formerName)} 年的論文以 <span lang="en">Ye-Chen Lin</span> 之名發表。星號表示通訊作者。各篇論文的介紹頁為英文。</>
+        : <><b>Bold</b> marks Ying-Fan Lin. Papers from {Math.min(...formerName)} to {Math.max(...formerName)} appeared under the name Ye-Chen Lin. An asterisk marks a corresponding author.</>}</p>
       <div data-publication-archive>
         {years.map((year) => (
           <section class="year" data-year-group aria-label={String(year)}>
@@ -63,50 +78,52 @@ const retrospectivePublicationId = "2016-07-41";
               {[...allPublications, ...withoutDoi].filter((pub) => pub.year === year).sort((a, b) => (b.month ?? 0) - (a.month ?? 0)).map((pub) => {
                 if (!("doi" in pub)) return (
                   <article class="publication-record" id={`publication-${pub.id}`} data-year={pub.year} data-topic={topicKey(pub.primaryTheme)} data-without-doi
-                    data-search={[pub.title.en, pub.authors, "Ying-Fan Lin 林穎凡", pub.venue, pub.year, topicName(pub.primaryTheme)].join(" ")}>
-                    <h3>{pub.title.en}</h3>
-                    <p class="topic">{topicName(pub.primaryTheme)}</p>
+                    data-search={[pub.title.en, pub.authors, "Ying-Fan Lin 林穎凡", pub.venue, pub.year, topicName(pub.primaryTheme), topicName(pub.primaryTheme, "zh-Hant")].join(" ")}>
+                    <h3 lang={en}>{pub.title.en}</h3>
+                    <p class="topic">{topicName(pub.primaryTheme, lang)}</p>
                     <div class="citation">
-                      <p class="authors">{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
-                      <p class="venue"><span>{pub.venue}</span><span>No DOI yet</span></p>
+                      <p class="authors" lang={en}>{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
+                      <p class="venue"><span lang={en}><Venue text={pub.venue} /></span><span>{t({ en: "No DOI yet", zh: "尚無 DOI" })}</span></p>
                     </div>
                   </article>
                 );
                 const feature = getPublicationFeature(pub);
                 const companion = getCompanionFilm(pub);
                 const visual = getVisualStatus(pub);
-                const summary = getPlainLanguage(pub);
+                const summary = getPlainLanguage(pub) && (zh ? plainLanguageZh(pub.id) : getPlainLanguage(pub));
                 const details = withBase(`/publications/${feature?.id ?? pub.id}/`);
-                const dates = getPublicationDateLabels(pub);
+                const dates = zh ? dateLabelsZh(pub) : getPublicationDateLabels(pub);
                 return (
                   <article class="publication-record" id={pub.id === "tidal-tomography" ? pub.id : `publication-${pub.id}`}
                     data-year={pub.year} data-topic={topicKey(pub.primaryTheme)}
                     data-featured={feature ? "" : undefined} data-video={companion ? "" : undefined}
-                    data-search={[readableTitle(pub.title.en), pub.authors, "Ying-Fan Lin 林穎凡", pub.venue, pub.year, topicName(pub.primaryTheme), ...pub.secondaryTags].join(" ")}>
-                    <h3><a href={details}>{readableTitle(pub.title.en)}</a></h3>
-                    <p class="topic">{topicName(pub.primaryTheme)}</p>
+                    data-search={[readableTitle(pub.title.en), pub.authors, "Ying-Fan Lin 林穎凡", pub.venue, pub.year, topicName(pub.primaryTheme), topicName(pub.primaryTheme, "zh-Hant"), ...pub.secondaryTags].join(" ")}>
+                    <h3 lang={en}><a href={details}>{readableTitle(pub.title.en)}</a></h3>
+                    <p class="topic">{topicName(pub.primaryTheme, lang)}</p>
                     <div class="citation">
-                      <p class="authors">{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
+                      <p class="authors" lang={en}>{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
                       <p class="venue">
-                        <span>{getPublicationVenue(pub)}</span>
-                        {pub.status === "accepted" && <span>Accepted</span>}
+                        {zh
+                          ? <span><span lang="en">{pub.venue}</span>{venueZh(pub)}</span>
+                          : <span>{getPublicationVenue(pub)}</span>}
+                        {pub.status === "accepted" && <span>{t({ en: "Accepted", zh: "已接受" })}</span>}
                         {dates.map((date) => <span>{date.label} <time datetime={date.dateTime}>{date.value}</time></span>)}
-                        {isStudentInvolved(pub.id) && <span>With graduate students</span>}
+                        {isStudentInvolved(pub.id) && <span>{t({ en: "With students", zh: "學生參與" })}</span>}
                       </p>
                     </div>
                     <div class="links">
                       {pub.publicRecord && <a href={pub.publicRecord} rel="external">DOI</a>}
-                      <BibTeX paper={pub} compact />
-                      {pub.id === "tidal-tomography" && <a href={pub.provenance.url} rel="external">Read the article</a>}
-                      {(isPilot(pub.id)||lookup(pub.id)) && <a data-study-link={pub.id} href={(isPilot(pub.id)?"":details)+"#study-"+pub.id}>Interactive model</a>}
-                      {visual.film && <PublicationVideoLink src={withMediaVersion(visual.film.video)}
+                      <BibTeX {lang} paper={pub} compact />
+                      {pub.id === "tidal-tomography" && <a href={pub.provenance.url} rel="external">{t({ en: "Read the article", zh: "閱讀論文" })}</a>}
+                      {(isPilot(pub.id)||lookup(pub.id)) && <a data-study-link={pub.id} href={(isPilot(pub.id)?"":details)+"#study-"+pub.id}>{isPilot(pub.id) ? t({ en: "Interactive model", zh: "互動模式" }) : t({ en: "Interactive model", zh: "互動模式（英文）" })}</a>}
+                      {visual.film && <PublicationVideoLink {lang} src={withMediaVersion(visual.film.video)}
                         title={pub.title.en} poster={withMediaVersion(visual.film.poster)}
                         captions={visual.film.captions && withMediaVersion(visual.film.captions)}
-                        default={visual.film.id !== "2025-10-6"}>Video</PublicationVideoLink>}
-                      {feature && <a href={details}>Research note</a>}
-                      {pub.id === retrospectivePublicationId && <a href={withBase("/papers-re-reviewed/")}>Retrospective</a>}
-                      {pub.id === "tidal-tomography" && <a href={withBase("/collaborate/")}>Discuss a similar dataset</a>}
-                      {summary && <details><summary>In plain language</summary><p>{summary}</p></details>}
+                        default={visual.film.id !== "2025-10-6"}>{t({ en: "Video", zh: "影片（英文）" })}</PublicationVideoLink>}
+                      {feature && <a href={details}>{t({ en: "Research note", zh: "研究短文（英文）" })}</a>}
+                      {pub.id === retrospectivePublicationId && <a href={href("/papers-re-reviewed/")}>{t({ en: "Retrospective", zh: "回顧（英文）" })}</a>}
+                      {pub.id === "tidal-tomography" && <a href={href("/collaborate/")}>{t({ en: "Discuss a similar dataset", zh: "討論類似資料" })}</a>}
+                      {summary && <details><summary>{t({ en: "In plain language", zh: "白話說明" })}</summary><p><T {lang} en={summary} zh={summary} /></p></details>}
                     </div>
                   </article>
                 );
@@ -115,56 +132,54 @@ const retrospectivePublicationId = "2016-07-41";
           </section>
         ))}
         <div class="no-match" data-no-match hidden>
-          <h3>No papers match these filters.</h3>
+          <h3>{t({ en: "No papers match these filters.", zh: "沒有符合篩選條件的論文。" })}</h3>
           <p data-no-match-text></p>
           <div>
             <button type="button" class="btn btn--solid" data-widen hidden></button>
-            <button type="button" class="btn" data-reset-all>Show all {allPublications.length} papers</button>
+            <button type="button" class="btn" data-reset-all>{t({ en: `Show all ${publicationTotals.all} papers`, zh: `顯示全部 ${publicationTotals.all} 篇` })}</button>
           </div>
         </div>
       </div>
     </section>
     <div class="globe-head"><div class="shell">
-      <h2 id="globe-title">Research globe</h2>
-      <p>The same {allPublications.length} papers, arranged by their figures. Drag the globe, or choose a topic to highlight it.</p>
+      <h2 id="globe-title">{t({ en: "Research globe", zh: "研究地球儀" })}</h2>
+      <p><T {lang} en={`The ${allPublications.length} papers with a DOI, arranged by their figures. Drag the globe, or choose a topic to highlight it.`} zh={`有 DOI 的 ${allPublications.length} 篇論文，依圖片排列。可拖曳地球儀，或選擇主題以突顯相關論文。`} /></p>
     </div></div>
-    <ResearchGlobe papers={allPublications} />
-    <PublicationGallery papers={allPublications} />
-    <VideoDialog />
+    <ResearchGlobe {lang} papers={allPublications} />
+    <PublicationGallery {lang} papers={allPublications} />
+    <VideoDialog {lang} />
   </div>
   <section class="shell section" aria-labelledby="representative-papers">
-    <h2 id="representative-papers">Representative papers</h2>
+    <h2 id="representative-papers">{t({ en: "Representative papers", zh: "代表論文" })}</h2>
     <ul class="representative-list">
-      {publicationFeatures.map((paper) => <li><a href={withBase(`/publications/${paper.id}/`)}>{paper.title}</a> · <em>{paper.venue}</em> ({paper.year})</li>)}
+      {publicationFeatures.map((paper) => <li lang={en}><a href={withBase(`/publications/${paper.id}/`)}>{paper.title}</a> · <em>{paper.venue}</em> ({paper.year})</li>)}
     </ul>
   </section>
   <section class="shell section publications-rereview" aria-labelledby="rereview-title">
     <div class="publications-rereview__copy">
-      <span class="eyebrow">Retrospective series</span>
-      <h2 id="rereview-title">My Papers, Re-reviewed</h2>
+      <span class="eyebrow">{t({ en: "Retrospective series", zh: "論文回顧系列" })}</span>
+      <h2 id="rereview-title"><T {lang} en="My Papers, Re-reviewed" zh="重新審查自己的論文" heading /></h2>
       <p>
-        Published papers remain part of the formal record. This companion series returns to selected studies with
-        later evidence and experience: what still holds, what I would test differently, and which unanswered
-        questions shaped the next stage of the research.
+        <T {lang} en="Published papers remain part of the formal record. This companion series returns to selected studies with later evidence and experience: what still holds, what I would test differently, and which unanswered questions shaped the next stage of the research." zh="已發表的論文仍是正式紀錄。這個系列以後來的證據與經驗重看部分研究：哪些結果仍成立、哪些試驗會改變做法，以及哪些未解的問題影響了後續研究。" />
       </p>
-      <a class="publications-rereview__link" href={withBase("/papers-re-reviewed/")}>
-        Open the series<span class="arrow" aria-hidden="true">→</span>
+      <a class="publications-rereview__link" href={href("/papers-re-reviewed/")}>
+        {t({ en: "Open the series", zh: "前往系列（英文）" })}<span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <a
       class="publications-rereview__episode"
-      href={withBase("/papers-re-reviewed/")}
-      aria-label="View the retrospective on groundwater flow in a coastal aquifer"
+      href={href("/papers-re-reviewed/")}
+      aria-label={t({ en: "View the retrospective on groundwater flow in a coastal aquifer", zh: "閱讀沿海含水層地下水流論文的回顧（英文）" })}
     >
       <img
         src={withBase("/videos/re-reviewed/2016-general-model/reviewer-3-2016.webp")}
-        alt="Annotated first page of the 2016 analytical aquifer model, marked A general model"
+        alt={t({ en: "Annotated first page of the 2016 analytical aquifer model, marked A general model", zh: "2016 年含水層解析模式論文的首頁，加註「A general model」" })}
         width="720"
         height="1280"
         loading="lazy"
         decoding="async"
       />
-      <span><strong>Groundwater flow in a coastal aquifer</strong></span>
+      <span><strong>{t({ en: "Groundwater flow in a coastal aquifer", zh: "沿海含水層的地下水流（英文）" })}</strong></span>
     </a>
   </section>
 </BaseLayout>

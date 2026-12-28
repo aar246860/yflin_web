@@ -15,7 +15,6 @@ const staticPages = [
   "/services/groundwater-decision-reliability-audit/",
   ...Object.values(pagePairs).flatMap((pair) => Object.values(pair)),
   "/games/wbwwb/",
-  "/aquifer-wars-codex/",
   "/xiaolin/",
   "/xiaolin/game-room/",
   "/xiaolin/journal/",

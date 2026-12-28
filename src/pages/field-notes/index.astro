@@ -2,7 +2,22 @@
 import { getCollection } from "astro:content";
 import CinemaPlate from "../../components/CinemaPlate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+import T from "../../components/T.astro";
+import { linker, say, type Lang, type Text } from "../../lib/i18n";
+import { pagePairs } from "../../lib/seo";
+
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
+// The notes are in English, so the Chinese index says so beside the kind of each note.
+const kinds: Record<string, Text> = {
+  essay: { en: "essay", zh: "短文（英文）" },
+  "method-note": { en: "method note", zh: "方法筆記（英文）" },
+  "collaboration-brief": { en: "collaboration brief", zh: "合作簡介（英文）" },
+};
+const kindOf = (type: string) => t(kinds[type] ?? { en: type.replaceAll("-", " "), zh: "筆記（英文）" });
 
 const notes = (await getCollection("field-notes", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -10,26 +25,28 @@ const notes = (await getCollection("field-notes", ({ data }) => !data.draft)).so
 ---
 
 <BaseLayout
-  title="Field Notes"
-  description="Short notes on delayed aquifer response in pumping tests, thermal response tests, and shallow geothermal design."
+  title={t({ en: "Field Notes", zh: "研究筆記" })}
+  description={t({ en: "Short notes on delayed aquifer response in pumping tests, thermal response tests, and shallow geothermal design.", zh: "關於抽水試驗、熱響應試驗與淺層地熱設計中含水層延遲反應的短文。" })}
   current="field-notes"
+  {lang}
+  canonicalPath={pagePairs.notes[lang]}
 >
-  <CinemaPlate scene="updates">
-    <h1>Research notes</h1>
+  <CinemaPlate scene="updates" {zh}>
+    <h1><T {lang} en="Research notes" zh="研究筆記" heading /></h1>
     <p class="lede">
-      Short notes on delayed aquifer response, transformation uncertainty, thermal response tests, and research practice.
+      <T {lang} en="Short notes on delayed aquifer response, transformation uncertainty, thermal response tests, and research practice." zh="短文內容包括含水層的延遲反應、轉換不確定性、熱響應試驗與研究實務。" />
     </p>
   </CinemaPlate>
   <section class="shell section">
     <ol class="note-timeline">
       {notes.map(({id,data}) => <li>
-        <a href={base + "/field-notes/" + id + "/"}>
+        <a href={href("/field-notes/" + id + "/")}>
           <time datetime={data.date.toISOString()}>{data.date.toISOString().slice(0,10)}</time>
           <div>
-            <h2>{data.title}</h2>
-            <p>{data.subtitle}</p>
+            <h2 lang={zh ? "en" : undefined}>{data.title}</h2>
+            <p><T {lang} en={data.subtitle} zh={data.summaryZh} /></p>
           </div>
-          <span>{data.noteType.replaceAll("-", " ")} ↗</span>
+          <span>{kindOf(data.noteType)} ↗</span>
         </a>
       </li>)}
     </ol>

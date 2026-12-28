@@ -1,50 +1,57 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ResearchLineage from "../../components/ResearchLineage.astro";
-import { absoluteUrl, siteRoot, orcidUrl, scopusUrl, facultyUrl } from "../../lib/seo";
+import T from "../../components/T.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
+import { absoluteUrl, pagePairs, siteRoot, orcidUrl, scopusUrl, facultyUrl } from "../../lib/seo";
 
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
 const rootUrl = siteRoot(Astro.site);
-const profileUrl = absoluteUrl("/about/", Astro.site);
+const profileUrl = absoluteUrl(pagePairs.about[lang], Astro.site);
 const profileSchema = {
   "@type": "ProfilePage",
   "@id": `${profileUrl}#profile`,
   url: profileUrl,
   mainEntity: { "@id": `${rootUrl}/#person` },
 };
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <BaseLayout
-  title="About Ying-Fan Lin"
-  description="Profile of Ying-Fan Lin, who studies analytical well hydraulics, Lagging Theory, transformation uncertainty, and subsurface energy."
+  title={t({ en: "About Ying-Fan Lin", zh: "關於林穎凡" })}
+  description={t({ en: "Profile of Ying-Fan Lin, who studies analytical well hydraulics, Lagging Theory, transformation uncertainty, and subsurface energy.", zh: "林穎凡的簡介。研究領域為解析井水力學、延遲理論、轉換不確定性與地下熱能。" })}
   current="about"
-  canonicalPath="/about/"
+  {lang}
+  canonicalPath={pagePairs.about[lang]}
   type="profile"
   schema={profileSchema}
 >
   <section class="shell section about">
     <header>
-      <h1>Ying-Fan Lin <span lang="zh-Hant">林穎凡</span></h1>
-      <p class="about__place">Assistant Professor<br />Department of Civil Engineering, Chung Yuan Christian University</p>
+      <h1>{zh ? "林穎凡" : "Ying-Fan Lin"} <span lang={zh ? "en" : "zh-Hant"}>{zh ? "Ying-Fan Lin" : "林穎凡"}</span></h1>
+      <p class="about__place">{t({ en: "Assistant Professor", zh: "助理教授" })}<br />{t({ en: "Department of Civil Engineering, Chung Yuan Christian University", zh: "中原大學土木工程學系" })}</p>
       <ul class="about__links">
         <li><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></li>
-        <li><a href={`${base}cv/`}>Curriculum vitae</a></li>
-        <li><a href={facultyUrl}>CYCU faculty profile</a></li>
+        <li><a href={href("/cv/")}>{t({ en: "Curriculum vitae", zh: "履歷" })}</a></li>
+        <li><a href={facultyUrl}>{t({ en: "CYCU faculty profile", zh: "中原大學系所師資頁面" })}</a></li>
         <li><a href={orcidUrl}>ORCID 0000-0002-4853-3944</a></li>
-        <li><a href={scopusUrl}>Scopus author profile</a></li>
-        <li><a href={`${base}publications/`}>Publications</a></li>
+        <li><a href={scopusUrl}>{t({ en: "Scopus author profile", zh: "Scopus 作者頁面" })}</a></li>
+        <li><a href={href("/publications/")}>{t({ en: "Publications", zh: "論文著作" })}</a></li>
       </ul>
     </header>
     <div>
-      <h2>Groundwater flux and hydraulic gradient can respond at different rates.</h2>
+      <h2><T {lang} en="Groundwater flux and hydraulic gradient can respond at different rates." zh="地下水通量與水力梯度的反應速率可以不同。" heading /></h2>
       <p>
-        Dr. Ying-Fan Lin develops analytical, numerical, and data-driven methods for estimating aquifer properties from transient field observations and interpreting delayed hydraulic response. His work builds on analytical well hydraulics, with particular attention to pumping tests whose timing or amplitude departs from classical solutions, and to how the choice of model affects engineering decisions.
+        <T {lang} en="Dr. Ying-Fan Lin develops analytical, numerical, and data-driven methods for estimating aquifer properties from transient field observations and interpreting delayed hydraulic response. His work builds on analytical well hydraulics, with particular attention to pumping tests whose timing or amplitude departs from classical solutions, and to how the choice of model affects engineering decisions." zh="林穎凡博士發展解析、數值與資料驅動方法，由暫態的現地觀測推估含水層參數，並判釋延遲的水力反應。研究以解析井水力學為基礎，特別關注時間或振幅偏離古典解的抽水試驗，以及模式選擇對工程決策的影響。" />
       </p>
     </div>
   </section>
   <section class="shell section chronology">
-    <h2>Research chronology</h2>
-    <ResearchLineage />
+    <h2>{t({ en: "Research chronology", zh: "研究年表" })}</h2>
+    <ResearchLineage {lang} />
   </section>
 </BaseLayout>
 

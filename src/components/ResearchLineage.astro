@@ -1,24 +1,28 @@
 ---
-const items = [
+import T from "./T.astro";
+import type { Lang, Text } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items: { year: string; title: Text; text: Text }[] = [
   {
     year: "2016-2020",
-    title: "Analytical well hydraulics and boundary physics",
-    text: "Exact and semi-analytical solutions for pumping, Robin-type boundaries, solute diffusion, heat transport, and near-well effects.",
+    title: { en: "Analytical well hydraulics and boundary physics", zh: "解析井水力學與邊界物理" },
+    text: { en: "Exact and semi-analytical solutions for pumping, Robin-type boundaries, solute diffusion, heat transport, and near-well effects.", zh: "推導抽水、Robin 型邊界、溶質擴散、熱傳與近井效應的解析解與半解析解。" },
   },
   {
     year: "2017-2026",
-    title: "Lagging Theory and asynchronous hydraulic response",
-    text: "Studies of asynchrony between flux and gradient, later extended to free-surface drainage, periodic hydraulic head, subsidence, and field time series.",
+    title: { en: "Lagging Theory and asynchronous hydraulic response", zh: "延遲理論與非同步水力反應" },
+    text: { en: "Studies of asynchrony between flux and gradient, later extended to free-surface drainage, periodic hydraulic head, subsidence, and field time series.", zh: "研究通量與梯度的非同步反應，後續延伸至自由水面排水、週期性水頭、地層下陷與現地時間序列。" },
   },
   {
     year: "2024-2026",
-    title: "Transformation uncertainty",
-    text: "Studies of how the choice of interpretation model affects the estimated parameters and the engineering designs based on them.",
+    title: { en: "Transformation uncertainty", zh: "轉換不確定性" },
+    text: { en: "Studies of how the choice of interpretation model affects the estimated parameters and the engineering designs based on them.", zh: "研究判釋模式的選擇如何影響參數推估值，以及依此進行的工程設計。" },
   },
   {
     year: "2026+",
-    title: "Subsurface thermal systems and shallow geothermal energy",
-    text: "Applications to thermal response tests, shallow geothermal systems, and industrial planning for water and energy.",
+    title: { en: "Subsurface thermal systems and shallow geothermal energy", zh: "地下熱傳與淺層地熱" },
+    text: { en: "Applications to thermal response tests, shallow geothermal systems, and industrial planning for water and energy.", zh: "應用於熱響應試驗、淺層地熱系統，以及產業的用水與能源規劃。" },
   },
 ];
 ---
@@ -27,8 +31,8 @@ const items = [
   {items.map((item) => (
     <li>
       <span>{item.year.replace("-", "–")}</span>
-      <h3>{item.title}</h3>
-      <p>{item.text}</p>
+      <h3><T {lang} {...item.title} heading /></h3>
+      <p><T {lang} {...item.text} /></p>
     </li>
   ))}
 </ol>

@@ -1,22 +1,26 @@
 ---
 import { Button } from "@/components/starwind/button";
+import T from "../T.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
 
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang);
+const href = linker(lang);
 ---
 
 <section class="shell team-section team-closing" aria-labelledby="team-closing-title">
   <div>
-    <p class="team-kicker">Work with the group</p>
-    <h2 id="team-closing-title">Bring a groundwater response that the usual interpretation does not explain.</h2>
+    <p class="team-kicker">{t({ en: "Work with the group", zh: "與團隊合作" })}</p>
+    <h2 id="team-closing-title"><T {lang} en="Bring a groundwater response that the usual interpretation does not explain." zh="歡迎帶來慣用判釋無法解釋的地下水反應" heading /></h2>
   </div>
   <div>
     <p>
-      A good starting point is a measured response, the test conditions, and the decision that depends on the interpretation.
+      <T {lang} en="A good starting point is a measured response, the test conditions, and the decision that depends on the interpretation." zh="建議先提供實測反應、試驗條件，以及需要依判釋結果做出的決定。" />
     </p>
-    <Button href={withBase("/collaborate/")} variant="default">Start a technical conversation</Button>
-    <p>Students interested in this research can write to <a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a>. The <a href={withBase("/training/")}>training page</a> gives students a shared starting point.</p>
+    <Button href={href("/collaborate/")} variant="default">{t({ en: "Start a technical conversation", zh: "開始技術討論" })}</Button>
+    <p>{lang === "zh-Hant"
+      ? <>對這些研究有興趣的學生，請來信 <a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a>。學生可由<a href={href("/training/")}>研究訓練（英文）</a>頁面開始準備。</>
+      : <>Students interested in this research can write to <a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a>. The <a href={href("/training/")}>training page</a> gives students a shared starting point.</>}</p>
   </div>
 </section>

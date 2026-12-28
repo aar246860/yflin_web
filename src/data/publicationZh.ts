@@ -1,3 +1,5 @@
+import { getPublicationDateLabels, type PublicationRecordLike } from "./publicationPresentation";
+
 /**
  * Chinese texts for the paper list, the globe and the interactive figures. Titles, authors and journals stay in English.
  * The English texts are in publicationPresentation.ts, publicationFeatures.ts, publicationPlates.ts and lib/publication-art.ts.
@@ -118,3 +120,15 @@ const missing = (what: string, id: string) => {
 export const plainLanguageZh = (id: string) => plain[id] ?? missing("summary", id) ?? "";
 export const headingsZh = (id: string) => headings[id] ?? missing("heading", id);
 export const figureAltZh = (id: string, companion = false) => figures[id]?.[companion ? 1 : 0] ?? missing("figure description", id);
+
+/** The same facts as getPublicationDateLabels and getPublicationVenue, in Chinese form. The journal name is printed by the page. */
+export const dateLabelsZh = (paper: PublicationRecordLike) => getPublicationDateLabels(paper).map(({ label, dateTime }) => {
+  const [year, month, day] = dateTime.split("-").map(Number);
+  return { label: label === "Online" ? "線上發表" : "刊期", value: `${year} 年${month ? ` ${month} 月` : ""}${day ? ` ${day} 日` : ""}`, dateTime };
+});
+export const venueZh = ({ volume, issue, articleNumber, pages }: PublicationRecordLike) => [
+  volume && `第 ${volume} 卷`,
+  issue && `第 ${issue} 期`,
+  articleNumber && `文章編號 ${articleNumber}`,
+  pages && `頁 ${pages}`,
+].filter(Boolean).map((part) => ` · ${part}`).join("");

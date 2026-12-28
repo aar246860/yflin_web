@@ -1,41 +1,45 @@
 ---
-interface Props { years: number[]; topics: [string, string, number][]; total: number }
-const { years, topics, total } = Astro.props;
+import { say, type Lang } from "../lib/i18n";
+interface Props { lang: Lang; years: number[]; topics: [string, string, number][]; total: number }
+const { lang, years, topics, total } = Astro.props;
+const t = say(lang);
 ---
 
 <div class="filters" data-publication-filters data-pagefind-ignore>
   <label class="query">
-    <span>Search publications</span>
+    <span>{t({ en: "Search publications", zh: "搜尋論文" })}</span>
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.75"/><path d="m13 13 4.5 4.5" stroke-linecap="round"/></svg>
-    <input type="search" data-shortcut placeholder="Title, author, journal, year or topic" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+    <input type="search" data-shortcut placeholder={t({ en: "Title, author, journal, year or topic", zh: "標題、作者、期刊、年份或主題" })} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
     <kbd aria-hidden="true">/</kbd>
   </label>
   <label class="pick">
-    <span>Year</span>
+    <span>{t({ en: "Year", zh: "年份" })}</span>
     <select name="year">
-      <option value="">All years</option>
+      <option value="">{t({ en: "All years", zh: "所有年份" })}</option>
       {years.map(year => <option value={year}>{year}</option>)}
     </select>
   </label>
   <label class="pick">
-    <span>Topic</span>
+    <span>{t({ en: "Topic", zh: "主題" })}</span>
     <select name="topic">
-      <option value="">All topics</option>
+      <option value="">{t({ en: "All topics", zh: "所有主題" })}</option>
       {topics.map(([value, name, count]) => <option {value} data-name={name}>{name} ({count})</option>)}
     </select>
   </label>
-  <div class="types" role="group" aria-label="Publication type">
-    {Object.entries({ "": "All", featured: "Featured", video: "With video" }).map(([value, label]) => (
-      <button type="button" value={value} aria-pressed={value === "" ? "true" : "false"}>{label}</button>
+  <div class="types" role="group" aria-label={t({ en: "Publication type", zh: "論文類型" })}>
+    {Object.entries({ "": { en: "All", zh: "全部" }, featured: { en: "Featured", zh: "精選" }, video: { en: "With video", zh: "有影片" } }).map(([value, label]) => (
+      <button type="button" value={value} aria-pressed={value === "" ? "true" : "false"}>{t(label)}</button>
     ))}
   </div>
   <p class="results">
-    <span role="status" aria-live="polite">Showing {total} of {total} publications</span>
-    <button type="button" data-reset>Reset</button>
+    <span role="status" aria-live="polite">{t({ en: `Showing ${total} of ${total} publications`, zh: `顯示 ${total} 篇，共 ${total} 篇` })}</span>
+    <button type="button" data-reset>{t({ en: "Reset", zh: "重設" })}</button>
   </p>
 </div>
 
 <script>
+  import { pageIsChinese } from "../lib/ui-text";
+
   const fold = (value: string) =>
     value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-‐‑–—]/g, " ");
 
@@ -49,7 +53,7 @@ const { years, topics, total } = Astro.props;
     for (const row of rows) {
       for (const field of row.querySelectorAll("h3, .authors, .venue")) {
         const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
           // Folding can change the length of a character, so keep a map back to the source.
           let text = "";
           const at: number[] = [];
@@ -78,6 +82,7 @@ const { years, topics, total } = Astro.props;
   function mountFilters() {
     const root = document.querySelector<HTMLElement>("[data-publication-filters]");
     if (!root || root.dataset.ready) return;
+    const say = (en: string, zh: string) => pageIsChinese() ? zh : en;
     const input = root.querySelector("input")!;
     const [year, topic] = [...root.querySelectorAll("select")];
     const types = [...root.querySelectorAll<HTMLButtonElement>("[aria-pressed]")];
@@ -120,7 +125,7 @@ const { years, topics, total } = Astro.props;
       }
       for (const group of groups) group.hidden = !group.querySelector("article:not([hidden])");
       for (const button of types) button.setAttribute("aria-pressed", String(button.value === type));
-      const label = `Showing ${shown.length} of ${rows.length} publications`;
+      const label = say(`Showing ${shown.length} of ${rows.length} publications`, `顯示 ${shown.length} 篇，共 ${rows.length} 篇`);
       if (count.textContent !== label) count.textContent = label;
       reset.disabled = !(terms.length || year.value || topic.value || type);
       highlight(shown, terms);
@@ -128,16 +133,17 @@ const { years, topics, total } = Astro.props;
       empty.hidden = shown.length > 0;
       if (empty.hidden) return;
       const filters = [year.value, topic.value && topic.selectedOptions[0].dataset.name, type && types.find(b => b.value === type)!.textContent].filter(Boolean);
-      const quoted = `“${input.value.trim()}”`;
+      const quoted = say(`“${input.value.trim()}”`, `「${input.value.trim()}」`);
+      const chosen = filters.join(say(", ", "、"));
       // Offer the smallest step that brings papers back.
       widen.hidden = !(terms.length && filters.length && textOnly);
       if (!widen.hidden) {
-        emptyText.textContent = `${textOnly === 1 ? "One paper matches" : textOnly + " papers match"} ${quoted} outside ${filters.join(", ")}.`;
-        widen.textContent = `Search all papers for ${quoted}`;
+        emptyText.textContent = say(`${textOnly === 1 ? "One paper matches" : textOnly + " papers match"} ${quoted} outside ${chosen}.`, `有 ${textOnly} 篇論文符合${quoted}，但不在「${chosen}」的範圍內。`);
+        widen.textContent = say(`Search all papers for ${quoted}`, `在全部論文中搜尋${quoted}`);
       } else {
         emptyText.textContent = terms.length
-          ? `Nothing in the titles, authors, journals or topics contains ${quoted}. Try a shorter word or a co-author’s family name.`
-          : `No paper combines ${filters.join(", ")}.`;
+          ? say(`Nothing in the titles, authors, journals or topics contains ${quoted}. Try a shorter word or a co-author’s family name.`, `標題、作者、期刊與主題中都找不到${quoted}。標題與作者為英文，請改用較短的英文詞或共同作者的姓氏。`)
+          : say(`No paper combines ${chosen}.`, `沒有論文同時符合「${chosen}」。`);
       }
     }
 

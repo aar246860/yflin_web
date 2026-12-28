@@ -4,61 +4,66 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Button } from "@/components/starwind/button";
 import { groupProjects } from "../../data/groupSite";
 import PaperPlate from "../../components/PaperPlate.astro";
+import T from "../../components/T.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
+import { pagePairs } from "../../lib/seo";
+
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
 const studies: Record<string,string> = {
   "lagging-theory": "2017-09-39",
   "transformation-uncertainty": "2025-10-6",
   "groundwater-memory": "2026-pressurized-slug-memory",
   "thermal-response-energy": "2026-01-2",
 };
-
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <BaseLayout
-  title="Projects"
-  description="Research projects of the Lin Groundwater Hydraulics Group: Lagging Theory, transformation uncertainty, groundwater memory, thermal response, and open tools."
+  title={t({ en: "Projects", zh: "研究計畫" })}
+  description={t({ en: "Research projects of the Lin Groundwater Hydraulics Group: Lagging Theory, transformation uncertainty, groundwater memory, thermal response, and open tools.", zh: "林穎凡地下水水力學研究團隊的研究計畫：延遲理論、轉換不確定性、地下水記憶、熱響應與開放工具。" })}
   current="projects"
-  canonicalPath="/projects/"
+  {lang}
+  canonicalPath={pagePairs.projects[lang]}
 >
-  <CinemaPlate scene="projects">
-    <h1>Research projects</h1>
+  <CinemaPlate scene="projects" {zh}>
+    <h1><T {lang} en="Research projects" zh="研究計畫" heading /></h1>
     <p class="lede">
-      We use analytical solutions, numerical simulations, and field observations to investigate groundwater flow and subsurface heat transport.
+      <T {lang} en="We use analytical solutions, numerical simulations, and field observations to investigate groundwater flow and subsurface heat transport." zh="我們以解析解、數值模擬與現地觀測，研究地下水流動與地下熱傳。" />
     </p>
   </CinemaPlate>
 
-  <section class="shell section group-project-list" aria-label="Research project catalogue">
+  <section class="shell section group-project-list" aria-label={t({ en: "Research project catalog", zh: "研究計畫列表" })}>
     {groupProjects.map((project, index) => (
       <article class={`group-project group-project--${project.accent}`}>
         <div class="group-project__index">{String(index + 1).padStart(2, "0")}</div>
         <div class="group-project__body">
-          <span class="eyebrow">{project.id.replaceAll("-", " ")}</span>
-          <h2>{project.title}</h2>
-          <p class="group-project__tagline">{project.tagline}</p>
-          {studies[project.id] && <PaperPlate id={studies[project.id]} preview />}
+          <span class="eyebrow">{t(project.topic)}</span>
+          <h2><T {lang} {...project.title} heading /></h2>
+          <p class="group-project__tagline"><T {lang} {...project.tagline} /></p>
+          {studies[project.id] && <PaperPlate id={studies[project.id]} preview {zh} />}
           <dl class="group-project__facts">
             <div>
-              <dt>Problem</dt>
-              <dd>{project.problem}</dd>
+              <dt>{t({ en: "Problem", zh: "問題" })}</dt>
+              <dd><T {lang} {...project.problem} /></dd>
             </div>
             <div>
-              <dt>Method</dt>
-              <dd>{project.method}</dd>
+              <dt>{t({ en: "Method", zh: "方法" })}</dt>
+              <dd><T {lang} {...project.method} /></dd>
             </div>
             <div>
-              <dt>Output</dt>
-              <dd>{project.output}</dd>
+              <dt>{t({ en: "Output", zh: "成果" })}</dt>
+              <dd><T {lang} {...project.output} /></dd>
             </div>
           </dl>
           <div class="group-project__people">
-            {project.people.map((person) => <span>{person}</span>)}
+            {project.people.map((person) => <span>{t(person)}</span>)}
           </div>
           <div class="action-row">
             {project.links.map((link) => (
-              <Button href={withBase(link.href)} variant="outline" size="sm">{link.label}</Button>
+              <Button href={href(link.href)} variant="outline" size="sm">{t(link.label)}</Button>
             ))}
           </div>
         </div>

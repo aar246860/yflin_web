@@ -1,11 +1,16 @@
 ---
+import T from "../T.astro";
+import { say, type Lang } from "../../lib/i18n";
 import { activityPhotos } from "../../data/groupSite";
 
 interface Props {
+  lang: Lang;
   photos: typeof activityPhotos;
 }
 
-const { photos } = Astro.props;
+const { lang, photos } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -22,11 +27,11 @@ const imageSrcset = (path: string, extension: "avif" | "webp") =>
   <div class="shell team-section team-life-showcase" aria-labelledby="team-life-title">
     <div class="team-section__heading team-section__heading--split">
       <div>
-        <p class="team-kicker">Research in public</p>
-        <h2 id="team-life-title">Posters, questions, travel, and the conversations between them.</h2>
+        <p class="team-kicker">{t({ en: "Research in public", zh: "研究交流" })}</p>
+        <h2 id="team-life-title"><T {lang} en="Posters, questions, travel, and the conversations between them." zh="海報、提問、旅程，以及途中的對話" heading /></h2>
       </div>
       <p>
-        Conferences bring questions from outside the group.
+        <T {lang} en="Conferences bring questions from outside the group." zh="學術會議帶來團隊以外的提問。" />
       </p>
     </div>
     <div class="team-life-showcase__mosaic">
@@ -47,14 +52,14 @@ const imageSrcset = (path: string, extension: "avif" | "webp") =>
               src={withBase(photo.src)}
               width={photo.width}
               height={photo.height}
-              alt={photo.alt}
+              alt={zh ? photo.zh.alt : photo.alt}
               loading="lazy"
               decoding="async"
             />
           </picture>
           <figcaption>
             <span>{String(index + 1).padStart(2, "0")}</span>
-            {photo.label}
+            {zh ? photo.zh.label : photo.label}
           </figcaption>
         </figure>
       ))}

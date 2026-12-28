@@ -7,13 +7,18 @@ import { publicationPlates } from "../data/publicationPlates";
 import { getPublicationFeature, getVisualStatus, type PublicationRecordLike } from "../data/publicationPresentation";
 import { figures, plateImage } from "../lib/publication-art";
 
-interface Props { papers: PublicationRecordLike[] }
-const { papers } = Astro.props;
+import { figureAltZh } from "../data/publicationZh";
+import { say, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; papers: PublicationRecordLike[] }
+const { lang, papers } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const thumbs = new Set(Object.keys(import.meta.glob("/public/animations/publications/*.webp")));
 const topics: Record<string,string> = {
-  hydraulics: topicName("well-hydraulics"),
-  ...Object.fromEntries(topicOrder.slice(1).map((key) => [key, topicName(key)])),
+  hydraulics: topicName("well-hydraulics", lang),
+  ...Object.fromEntries(topicOrder.slice(1).map((key) => [key, topicName(key, lang)])),
 };
 const entries = await Promise.all(papers.map(async paper => {
   const figure = figures.find(([id]) => id === paper.id);
@@ -29,6 +34,10 @@ const entries = await Promise.all(papers.map(async paper => {
     companion: second && { ...companion, image: second.image, ratio: second.ratio },
   } : figure && {kind: figure[2], credit: figure[3], number: figure[4], src: figure[5], alt: figure[6],
     license: figure[2] === "tomography" ? "BY-NC" : "BY", ratio: figure[1].width / figure[1].height};
+  if (zh && artwork) {
+    artwork.alt = figureAltZh(paper.id) ?? artwork.alt;
+    if ("companion" in artwork && artwork.companion) artwork.companion.alt = figureAltZh(paper.id, true) ?? artwork.companion.alt;
+  }
   const titleOnly = plate?.number === "title";
   const asset = original?.asset ?? figure?.[1];
   const thumbnail = asset && (await getImage({src: asset, width: Math.min(240, asset.width), format:"webp", quality:84})).src;
@@ -36,7 +45,7 @@ const entries = await Promise.all(papers.map(async paper => {
     : film && base + (poster && thumbs.has("/public" + poster) ? poster : film.poster);
   return {
     id: paper.id, topic, label: topics[topic] ?? topic, year: paper.year, title: readableTitle(paper.title.en),
-    venue: paper.venue, tag: paper.secondaryTags[0] ?? topics[topic], image, thumbnail,
+    venue: paper.venue, tag: zh ? topics[topic] : paper.secondaryTags[0] ?? topics[topic], image, thumbnail,
     url: base + "/publications/" + (getPublicationFeature(paper)?.id ?? paper.id) + "/",
     video: film && {src: base + film.video, poster: base + film.poster, captions: film.captions && base + film.captions, cc: film.id !== "2025-10-6"},
     figure: titleOnly ? undefined : artwork,
@@ -47,25 +56,25 @@ const priority = entries.map(p => figures.findIndex(([key]) => key === p.id));
 const items = entries.map((entry,i) => ({entry, order: priority[i] < 0 ? figures.length + i : priority[i]}))
   .sort((a,b) => a.order-b.order).map(item => item.entry);
 const first = items[0];
-const groups = Object.entries({figures: "Paper figures", all: "All papers", ...topics}).map(([key, name]) => ({
+const groups = Object.entries({figures: t({ en: "Paper figures", zh: "論文圖片" }), all: t({ en: "All papers", zh: "全部論文" }), ...topics}).map(([key, name]) => ({
   key, name, count: items.filter(paper => key === "figures" ? paper.figure : key === "all" || paper.topic === key).length,
 })).filter(group => group.count);
 ---
-<section id="research-wall" class="wall" aria-label="Research globe" data-pagefind-ignore data-globe={JSON.stringify(items)}>
+<section id="research-wall" class="wall" aria-label={t({ en: "Research globe", zh: "研究地球儀" })} data-pagefind-ignore data-globe={JSON.stringify(items)}>
   <div class="shell">
-    <div class="topics" role="group" aria-label="Highlight a research topic">
+    <div class="topics" role="group" aria-label={t({ en: "Highlight a research topic", zh: "突顯研究主題" })}>
       {groups.map(({ key: topic, name, count }) => (
         <button type="button" data-topic={topic} aria-pressed={topic==="figures"?"true":"false"}>
           {name} <small>{count}</small>
         </button>
       ))}
     </div>
-    <label class="choose">Research topic
+    <label class="choose">{t({ en: "Research topic", zh: "研究主題" })}
       <select>{groups.map(({key,name,count}) => <option value={key}>{name} ({count})</option>)}</select>
     </label>
     <div class="explorer">
       <div class="orbit">
-        <div class="sphere" role="group" tabindex="0" aria-label="Research globe. Drag or use the arrow keys to select a paper.">
+        <div class="sphere" role="group" tabindex="0" aria-label={t({ en: "Research globe. Drag or use the arrow keys to select a paper.", zh: "研究地球儀。拖曳或使用方向鍵選擇論文。" })}>
           <canvas class="mounts" aria-hidden="true"></canvas>
           <div class="ball" aria-hidden="true">
             {items.map(item => <div class="tile" data-kind={item.figure?.kind ?? (item.titleBlock ? "title" : item.image ? "poster" : "text")}>
@@ -74,14 +83,14 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
             </div>)}
           </div>
         </div>
-        <div class="globe-credit">Conceptual 3D visualization
-          <button type="button" data-globe-pause>Pause globe</button>
+        <div class="globe-credit">{t({ en: "Conceptual 3D visualization", zh: "立體示意圖" })}
+          <button type="button" data-globe-pause>{t({ en: "Pause globe", zh: "暫停旋轉" })}</button>
         </div>
         <div class="stepper">
-          <button type="button" data-step="-1" aria-label="Previous paper"><ControlIcon icon="back"/></button>
+          <button type="button" data-step="-1" aria-label={t({ en: "Previous paper", zh: "上一篇論文" })}><ControlIcon icon="back"/></button>
           <span class="count"></span>
-          <button type="button" data-step="1" aria-label="Next paper"><ControlIcon icon="next"/></button>
-          <span class="hint">Drag to rotate</span>
+          <button type="button" data-step="1" aria-label={t({ en: "Next paper", zh: "下一篇論文" })}><ControlIcon icon="next"/></button>
+          <span class="hint">{t({ en: "Drag to rotate", zh: "拖曳旋轉" })}</span>
         </div>
       </div>
       <article class="selection">
@@ -90,28 +99,28 @@ const groups = Object.entries({figures: "Paper figures", all: "All papers", ...t
         </div>
         <div class="figure-tools">
           <div class="credit"></div>
-          <button class="expand" type="button" aria-label="Enlarge original artwork" aria-haspopup="dialog">
+          <button class="expand" type="button" aria-label={t({ en: "Enlarge original artwork", zh: "放大原圖" })} aria-haspopup="dialog">
             <ControlIcon icon="expand"/>
           </button>
-          <button type="button" class="view" aria-label="Toggle flat view" aria-pressed="true">Layered view</button>
+          <button type="button" class="view" aria-label={t({ en: "Toggle flat view", zh: "切換平面檢視" })} aria-pressed="true">{t({ en: "Layered view", zh: "分層檢視" })}</button>
         </div>
-        <p class="sr-only">Select the artwork to enlarge it. Figure links lead to the publisher or the author manuscript.</p>
+        <p class="sr-only">{t({ en: "Select the artwork to enlarge it. Figure links lead to the publisher or the author manuscript.", zh: "選取圖片可放大。圖片連結通往出版社頁面或作者稿。" })}</p>
         <div aria-live="polite" aria-atomic="true">
-          <p class="journal"></p>
-          <h2>{first.title}</h2>
+          <p class="journal" lang={zh ? "en" : undefined}></p>
+          <h2 lang={zh ? "en" : undefined}>{first.title}</h2>
         </div>
         <div class="actions">
-          <a class="detail" href={first.url}>Paper details</a>
-          <a class="study-link" hidden>Interactive model</a>
-          <a data-video-tile aria-haspopup="dialog" hidden>Play video</a>
+          <a class="detail" href={first.url}>{t({ en: "Paper details", zh: "論文介紹（英文）" })}</a>
+          <a class="study-link" hidden>{t({ en: "Interactive model", zh: "互動模式" })}</a>
+          <a data-video-tile aria-haspopup="dialog" hidden>{t({ en: "Play video", zh: "播放影片（英文）" })}</a>
         </div>
       </article>
     </div>
   </div>
   <dialog class="reader" aria-labelledby="artwork-title" data-lenis-prevent>
     <header>
-      <p id="artwork-title"></p>
-      <form method="dialog"><button aria-label="Close enlarged artwork" autofocus><ControlIcon icon="close"/></button></form>
+      <p id="artwork-title" lang={zh ? "en" : undefined}></p>
+      <form method="dialog"><button aria-label={t({ en: "Close enlarged artwork", zh: "關閉放大圖" })} autofocus><ControlIcon icon="close"/></button></form>
     </header>
     <div class="pages"></div>
   </dialog>

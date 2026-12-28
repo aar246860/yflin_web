@@ -1,5 +1,7 @@
 ---
+import { say, type Lang } from "../lib/i18n";
 interface Props {
+  lang: Lang;
   src: string;
   poster: string;
   captions?: string;
@@ -7,9 +9,9 @@ interface Props {
   title: string;
   class?: string;
 }
-const { src, poster, captions, default: captionsOn, title, class: className } = Astro.props;
+const { lang, src, poster, captions, default: captionsOn, title, class: className } = Astro.props;
 ---
-<a href={src} class={className} aria-label={`Play video for ${title}`} aria-haspopup="dialog"
+<a href={src} class={className} aria-label={say(lang)({ en: `Play video for ${title}`, zh: `播放影片（英文）：${title}` })} aria-haspopup="dialog"
   data-video-tile data-poster={poster} data-captions={captions} data-captions-on={captionsOn || undefined}>
   <slot />
 </a>

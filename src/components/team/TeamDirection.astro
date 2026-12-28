@@ -1,37 +1,38 @@
 ---
 import { Button } from "@/components/starwind/button";
+import T from "../T.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
 import members from "../../data/members.generated.json";
 
 interface Props {
+  lang: Lang;
   principalInvestigator: (typeof members.currentMembers)[number];
 }
 
-const { principalInvestigator } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+const { lang, principalInvestigator } = Astro.props;
+const t = say(lang);
+const href = linker(lang);
 ---
 
 <section class="shell team-section team-direction" aria-labelledby="direction-title">
   <div class="team-section__heading">
-    <p class="team-kicker">Faculty direction</p>
-    <h2 id="direction-title">One research program, carried across water, heat, and uncertainty.</h2>
+    <p class="team-kicker">{t({ en: "Faculty direction", zh: "主持人" })}</p>
+    <h2 id="direction-title"><T {lang} en="The group studies groundwater flow, heat transport, and parameter uncertainty." zh="研究涵蓋地下水流、熱傳與參數不確定性" heading /></h2>
   </div>
   <div class="team-direction__body">
     <div class="team-direction__identity">
       <div>
-        <p class="team-label">Principal investigator, Assistant Professor</p>
-        <h3><a href={withBase("/about/")}>{principalInvestigator.name.en}</a></h3>
+        <p class="team-label">{t({ en: "Principal investigator, Assistant Professor", zh: "計畫主持人，助理教授" })}</p>
+        <h3><a href={href("/about/")}>{lang === "zh-Hant" ? principalInvestigator.name["zh-TW"] : principalInvestigator.name.en}</a></h3>
       </div>
     </div>
     <div class="team-direction__statement">
       <p>
-        The group develops analytical models for groundwater and subsurface heat transport, and studies how model structure affects estimated parameters and engineering decisions. Lagging Theory, which describes delayed hydraulic response, links many of these projects.
+        <T {lang} en="The group develops analytical models for groundwater and subsurface heat transport, and studies how model structure affects estimated parameters and engineering decisions. Lagging Theory, which describes delayed hydraulic response, links many of these projects." zh="團隊推導地下水與地下熱傳的解析模式，並研究模式結構如何影響參數推估值與工程決策。延遲理論描述延遲的水力反應，串起其中許多計畫。" />
       </p>
       <div class="team-direction__links">
-        <Button href={withBase("/projects/")} variant="outline">Research program</Button>
-        <Button href={withBase("/publications/")} variant="outline">Publication record</Button>
+        <Button href={href("/projects/")} variant="outline">{t({ en: "Research program", zh: "研究計畫" })}</Button>
+        <Button href={href("/publications/")} variant="outline">{t({ en: "Publication record", zh: "論文著作" })}</Button>
       </div>
     </div>
   </div>

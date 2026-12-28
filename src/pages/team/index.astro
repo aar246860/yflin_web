@@ -9,6 +9,8 @@ import TeamPublications from "../../components/team/TeamPublications.astro";
 import { activityPhotos } from "../../data/groupSite";
 import members from "../../data/members.generated.json";
 import { teamPublicationHighlights } from "../../data/teamShowcase";
+import { linker, say, type Lang } from "../../lib/i18n";
+import { pagePairs } from "../../lib/seo";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/team-shared.css";
 import "../../styles/team-hero.css";
@@ -18,46 +20,49 @@ import "../../styles/team-publications.css";
 import "../../styles/team-activity.css";
 import "../../styles/team-closing.css";
 
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
 
+const nameOf = (person: { name: { en: string; "zh-TW": string } }) => zh ? person.name["zh-TW"] : person.name.en;
 const principalInvestigator = members.currentMembers[0];
 const graduates = members.alumniMembers;
 const thesisGraduates = graduates.slice(0, 2);
 const researchContributors = graduates.slice(2);
 const groupSchema = {
   "@type": "ResearchOrganization",
-  name: "Lin Groundwater Hydraulics Group",
-  url: new URL(withBase("/team/"), Astro.site),
+  name: t({ en: "Lin Groundwater Hydraulics Group", zh: "林穎凡地下水水力學研究團隊" }),
+  url: new URL(href("/team/"), Astro.site),
   founder: {
     "@type": "Person",
-    name: principalInvestigator.name.en,
+    name: nameOf(principalInvestigator),
   },
   member: members.currentMembers.map((member) => ({
     "@type": "Person",
-    name: member.name.en,
+    name: nameOf(member),
   })),
 };
 ---
 
 <BaseLayout
-  title="People and Research Outcomes"
-  description="Graduate research, student-involved publications, and group activity in the Lin Groundwater Hydraulics Group."
+  title={t({ en: "People and Research Outcomes", zh: "團隊成員與研究成果" })}
+  description={t({ en: "Graduate research, student-involved publications, and group activity in the Lin Groundwater Hydraulics Group.", zh: "林穎凡地下水水力學研究團隊的學位論文、學生參與的期刊論文與團隊活動。" })}
   current="team"
-  canonicalPath="/team/"
+  {lang}
+  canonicalPath={pagePairs.team[lang]}
   image="/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg"
   schema={groupSchema}
   pageClass="team-showcase-page"
 >
-  <TeamHero graduatesCount={graduates.length} publicationCount={teamPublicationHighlights.length} />
+  <TeamHero {lang} graduatesCount={graduates.length} publicationCount={teamPublicationHighlights.length} />
   <section class="shell team-section" aria-labelledby="current-members-title">
-    <CurrentMemberRoster heading="h2" bilingual />
+    <CurrentMemberRoster heading="h2" bilingual {lang} />
   </section>
-  <TeamDirection {principalInvestigator} />
-  <TeamGraduates {thesisGraduates} {researchContributors} />
-  <TeamPublications publications={teamPublicationHighlights} />
-  <TeamActivity photos={activityPhotos} />
-  <TeamClosing />
+  <TeamDirection {lang} {principalInvestigator} />
+  <TeamGraduates {lang} {thesisGraduates} {researchContributors} />
+  <TeamPublications {lang} publications={teamPublicationHighlights} />
+  <TeamActivity {lang} photos={activityPhotos} />
+  <TeamClosing {lang} />
 </BaseLayout>

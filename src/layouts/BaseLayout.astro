@@ -52,7 +52,7 @@ interface Props {
   pageClass?: string;
   lang?: "en" | "zh-Hant";
   translatedPath?: string;
-  /** Chinese navigation and footer on a page that is not in the list of pairs. */
+  /** Chinese navigation and footer on a page with styles of its own. */
   chineseChrome?: boolean;
 }
 
@@ -75,8 +75,8 @@ const base = import.meta.env.BASE_URL.endsWith("/")
 const pagePath = canonicalPath ?? routePath(Astro.url.pathname);
 const twin = twinPath(pagePath, lang);
 const translatedPath = Astro.props.translatedPath ?? twin;
-// A page of a pair speaks one language throughout: navigation, footer and title.
-const chinesePage = lang === "zh-Hant" && twin !== undefined;
+// A page of a pair speaks one language throughout: navigation, footer and title. The codex brings its own styles.
+const chinesePage = lang === "zh-Hant" && twin !== undefined && !chineseChrome;
 const zh = chineseChrome || chinesePage;
 const pageTitle = `${title} | ${chinesePage ? "林穎凡" : "Ying-Fan Lin"}`;
 const canonicalUrl = absoluteUrl(pagePath, Astro.site);

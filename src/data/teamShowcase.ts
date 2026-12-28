@@ -34,7 +34,7 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
       en: "This study uses non-integer dimensions and sensitivity analysis to examine how thermal response tests vary with geometry and parameter interactions.",
       zh: "本研究以非整數維度與敏感度分析，探討熱響應試驗的結果如何隨幾何條件與參數間的交互作用而變。",
     },
-    teamContributors: ["Li-Chen Cheng", "Hsiang-Wen Wang"],
+    teamContributors: ["Hao-Chu Chen", "Li-Chen Cheng", "Hsiang-Wen Wang"],
   },
   {
     id: "wang-et-al-2026-grout-storage",

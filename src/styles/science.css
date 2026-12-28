@@ -44,7 +44,7 @@
 #main-content .sci-transport {display:flex;align-items:center;gap:1rem;padding:.6rem 1.6rem;background:#112b3d;color:var(--on-stage)}
 #main-content .sci-play {display:grid;place-items:center;width:44px;height:44px;flex:none;background:var(--on-stage);color:var(--stage);border-radius:50%;border:0;cursor:pointer}
 #main-content .sci-play:hover {background:var(--on-stage-accent)}
-.sci-play[aria-label="Play"] [data-icon=pause],.sci-play[aria-label="Pause"] [data-icon=play]{display:none}
+.sci-stage:not([data-playing=true]) .sci-play [data-icon=pause],.sci-stage[data-playing=true] .sci-play [data-icon=play]{display:none}
 .sci-transport output {font-size:.8rem;white-space:nowrap}
 #main-content .sci-stage input[type=range] {
   --track:var(--sci-grid);--fill:var(--sci-accent);

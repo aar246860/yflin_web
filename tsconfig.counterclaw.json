@@ -4,7 +4,13 @@
     ".astro/types.d.ts",
     "src/env.d.ts",
     "src/content.config.ts",
-    "src/pages/xiaolin/**/*.astro"
+    "src/pages/xiaolin/**/*.astro",
+    "src/pages/zh/**/*.astro",
+    "src/pages/index.astro", "src/pages/about/index.astro", "src/pages/collaborate/index.astro", "src/pages/field-notes/index.astro", "src/pages/projects/index.astro", "src/pages/publications/index.astro", "src/pages/research-summary/index.astro", "src/pages/team/index.astro",
+    "src/pages/cv/index.astro",
+    "src/components/BibTeX.astro", "src/components/ConferencePhotos.astro", "src/components/CurriculumVitae.astro", "src/components/GameShowcase.astro", "src/components/PaperPlate.astro", "src/components/PublicationFilters.astro", "src/components/PublicationGallery.astro", "src/components/PublicationVideoLink.astro", "src/components/ResearchGlobe.astro", "src/components/ResearchLineage.astro", "src/components/ResearchSummary.astro", "src/components/SciAnimStage.astro", "src/components/SiteFooter.astro", "src/components/SiteHeader.astro",
+    "src/components/home/*.astro", "src/components/team/*.astro",
+    "src/layouts/BaseLayout.astro"
   ],
   "exclude": [
     "_astro",

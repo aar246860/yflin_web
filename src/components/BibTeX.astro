@@ -1,23 +1,29 @@
 ---
 import { toBibTeX } from "../lib/bibtex";
 
+import { say, type Lang } from "../lib/i18n";
+
 interface Props {
+  /** The paper pages are English only. */
+  lang?: Lang;
   compact?: boolean;
   paper: Parameters<typeof toBibTeX>[0];
 }
-const { paper, compact } = Astro.props;
+const { paper, compact, lang = "en" } = Astro.props;
+const t = say(lang);
 ---
 
 <bibtex-citation data-pagefind-ignore class:list={{compact}}>
-  <button type="button" hidden>Copy BibTeX</button>
+  <button type="button" hidden>{t({ en: "Copy BibTeX", zh: "複製 BibTeX" })}</button>
   <details>
-    <summary>View BibTeX</summary>
+    <summary>{t({ en: "View BibTeX", zh: "檢視 BibTeX" })}</summary>
     <pre tabindex="0">{toBibTeX(paper)}</pre>
   </details>
   <span role="status" aria-live="polite"></span>
 </bibtex-citation>
 
 <script>
+  import { ui } from "../lib/ui-text";
   class BibTeXCitation extends HTMLElement {
     connectedCallback() {
       const button = this.querySelector("button")!;
@@ -32,19 +38,19 @@ const { paper, compact } = Astro.props;
         status.textContent = "";
         try {
           await navigator.clipboard.writeText(code.textContent);
-          button.textContent = "Copied";
+          button.textContent = ui("copied");
           button.dispatchEvent(new Event("instrument-lock", { bubbles: true }));
-          status.textContent = "BibTeX copied.";
+          status.textContent = ui("bibTeXCopied");
           timer = window.setTimeout(() => {
-            button.textContent = "Copy BibTeX";
+            button.textContent = ui("copyBibTeX");
             status.textContent = "";
           }, 2000);
         } catch {
-          button.textContent = "Copy BibTeX";
+          button.textContent = ui("copyBibTeX");
           details.open = true;
           code.focus();
           window.getSelection()?.selectAllChildren(code);
-          status.textContent = "Use your device’s Copy command to copy the selected citation.";
+          status.textContent = ui("copyByHand");
         } finally {
           button.disabled = false;
         }

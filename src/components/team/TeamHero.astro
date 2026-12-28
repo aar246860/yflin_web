@@ -1,36 +1,40 @@
 ---
 import CinemaPlate from "../CinemaPlate.astro";
+import T from "../T.astro";
+import { say, type Lang } from "../../lib/i18n";
 
 interface Props {
+  lang: Lang;
   graduatesCount: number;
   publicationCount: number;
 }
 
-const { graduatesCount, publicationCount } = Astro.props;
+const { lang, graduatesCount, publicationCount } = Astro.props;
+const t = say(lang);
 ---
 
-<CinemaPlate scene="people">
-    <p class="team-kicker">Lin Groundwater Hydraulics Group</p>
-    <h1 id="team-page-title">People</h1>
+<CinemaPlate scene="people" zh={lang === "zh-Hant"}>
+    <p class="team-kicker">{t({ en: "Lin Groundwater Hydraulics Group", zh: "林穎凡地下水水力學研究團隊" })}</p>
+    <h1 id="team-page-title">{t({ en: "People", zh: "團隊成員" })}</h1>
     <p>
-      Students work on analytical well hydraulics, Lagging Theory, thermal response tests, and transformation uncertainty.
+      <T {lang} en="Students work on analytical well hydraulics, Lagging Theory, thermal response tests, and transformation uncertainty." zh="學生的研究包括解析井水力學、延遲理論、熱響應試驗與轉換不確定性。" />
     </p>
 </CinemaPlate>
 
-<section class="team-proof" aria-label="Group overview">
+<section class="team-proof" aria-label={t({ en: "Group overview", zh: "團隊概況" })}>
   <div class="shell team-evidence">
   <div class="team-proof__grid">
     <div>
       <strong>{graduatesCount}</strong>
-      <span>graduated members, listed below with their projects</span>
+      <span>{t({ en: "graduated members, listed below with their projects", zh: "位畢業成員，研究題目列於下方" })}</span>
     </div>
     <div>
       <strong>{publicationCount}</strong>
-      <span>student-involved papers highlighted from 2026</span>
+      <span>{t({ en: "student-involved papers highlighted from 2026", zh: "篇 2026 年學生參與的論文" })}</span>
     </div>
     <div>
       <strong>4</strong>
-      <span>connected research lines</span>
+      <span>{t({ en: "connected research lines", zh: "條相互關聯的研究主線" })}</span>
     </div>
   </div>
   </div>

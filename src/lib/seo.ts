@@ -14,6 +14,7 @@ export const pagePairs = {
   about: { en: "/about/", "zh-Hant": "/zh/about/" },
   cv: { en: "/cv/", "zh-Hant": "/zh/cv/" },
   summary: { en: "/research-summary/", "zh-Hant": "/zh/research-summary/" },
+  codex: { en: "/aquifer-wars-codex/en/", "zh-Hant": "/aquifer-wars-codex/" },
 } as const;
 export const summaryPaths = pagePairs.summary;
 export const cvPaths = pagePairs.cv;

@@ -1,25 +1,31 @@
 ---
+import Venue from "../Venue.astro";
+import T from "../T.astro";
+import { say, type Lang } from "../../lib/i18n";
 import members from "../../data/members.generated.json";
 
 type Graduate = (typeof members.alumniMembers)[number];
 
 interface Props {
+  lang: Lang;
   thesisGraduates: Graduate[];
   researchContributors: Graduate[];
 }
 
-const { thesisGraduates, researchContributors } = Astro.props;
+const { lang, thesisGraduates, researchContributors } = Astro.props;
+const t = say(lang);
+const key = lang === "zh-Hant" ? "zh-TW" : "en";
 ---
 
 <section class="team-band team-band--mineral">
   <div class="shell team-section" aria-labelledby="graduate-title">
     <div class="team-section__heading team-section__heading--split">
       <div>
-        <p class="team-kicker">Graduate work</p>
-        <h2 id="graduate-title">Completed thesis projects</h2>
+        <p class="team-kicker">{t({ en: "Graduate work", zh: "學位論文" })}</p>
+        <h2 id="graduate-title">{t({ en: "Completed thesis projects", zh: "已完成的學位論文" })}</h2>
       </div>
       <p>
-        Thesis titles are given in English and, where available, in Traditional Chinese.
+        <T {lang} en="The two theses apply Lagging Theory to oscillatory pumping and to thermal response tests." zh="兩篇論文以延遲理論分別研究振盪抽水與熱響應試驗。" />
       </p>
     </div>
 
@@ -28,15 +34,15 @@ const { thesisGraduates, researchContributors } = Astro.props;
         <article class="thesis-entry">
           <span class="thesis-entry__number">{String(index + 1).padStart(2, "0")}</span>
           <div class="thesis-entry__person">
-            <p class="team-status">{member.status.en}</p>
-            <h3>{member.name.en}</h3>
+            <p class="team-status">{member.status[key]}</p>
+            <h3>{member.name[key]}</h3>
           </div>
           <div class="thesis-entry__title">
-            <p>{member.focus.en}</p>
+            <p>{member.focus[key]}</p>
             {member.destination && (
               <div class="graduate-destination">
-                <p class="graduate-destination__label">After graduation</p>
-                <p>{member.destination.en}</p>
+                <p class="graduate-destination__label">{t({ en: "After graduation", zh: "畢業後" })}</p>
+                <p><Venue text={member.destination[key]} /></p>
               </div>
             )}
           </div>
@@ -44,19 +50,19 @@ const { thesisGraduates, researchContributors } = Astro.props;
       ))}
     </div>
 
-    <div class="contributor-list" aria-label="Other graduate students">
+    <div class="contributor-list" aria-label={t({ en: "Other graduates", zh: "其他畢業成員" })}>
       {researchContributors.map((member) => (
         <article>
           <div>
-            <p class="team-status">{member.status.en}</p>
-            <h3>{member.name.en}</h3>
+            <p class="team-status">{member.status[key]}</p>
+            <h3>{member.name[key]}</h3>
           </div>
           <div class="contributor-list__details">
-            <p>{member.focus.en}</p>
+            <p>{member.focus[key]}</p>
             {member.destination && (
               <div class="graduate-destination">
-                <p class="graduate-destination__label">After graduation</p>
-                <p>{member.destination.en}</p>
+                <p class="graduate-destination__label">{t({ en: "After graduation", zh: "畢業後" })}</p>
+                <p><Venue text={member.destination[key]} /></p>
               </div>
             )}
           </div>

@@ -1,3 +1,4 @@
+import { ui } from "./ui-text";
 import type { Plate } from "../data/publicationPlates";
 import { globeLight } from "./globe-light";
 import { isPilot } from "./sci/catalog";
@@ -78,7 +79,7 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
     "aria-label",
     figure
       ? [figure.alt, other?.alt].filter(Boolean).join(". ")
-      : "Video poster for " + paper.title,
+      : ui("posterFor") + paper.title,
   );
   const primary = kind === "island" ? 1424 / 1066 : (figure?.ratio ?? 16 / 9);
   // Keep both complete diagrams visible. Fit long landscape pairs vertically.
@@ -106,7 +107,7 @@ function makeCover(sheet: HTMLElement, paper: Paper) {
         ? other.alt
         : sheet.childElementCount
           ? ""
-          : (figure?.alt ?? "Video poster for " + paper.title);
+          : (figure?.alt ?? ui("posterFor") + paper.title);
     img.src = second && other ? other.image : paper.image!;
     crop.append(img);
     layer.append(crop);
@@ -186,7 +187,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
   const paused=()=>root.hasAttribute("data-preview-paused");
   pause.addEventListener("click",()=>root.querySelector<HTMLButtonElement>("[data-preview-toggle]")?.click(),{signal});
   root.addEventListener("previews-change",()=>{
-    pause.textContent=paused()?"Resume globe":"Pause globe";
+    pause.textContent=ui(paused()?"resumeGlobe":"pauseGlobe");
     if(paused()){
       activeUntil=0;
       yaw=goalYaw;pitch=goalPitch;draw();
@@ -282,7 +283,8 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
     study.hidden = !isPilot(current.id)&&!experiment;
     if (study.hidden) study.removeAttribute("href");
     else study.href = experiment?.href ?? "#study-" + current.id;
-    video.textContent = "Play video";
+    if (experiment) study.textContent = experiment.textContent;
+    video.textContent = ui("playVideo");
     video.hidden = !current.video;
     if (current.video) {
       video.href = current.video.src;
@@ -302,13 +304,13 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       const source = (fig: { src: string; number: string }) => {
         const link = document.createElement("a");
         link.href = fig.src;
-        link.textContent = fig.number === "title" ? "Title & byline" : "Fig. " + fig.number;
+        link.textContent = fig.number === "title" ? ui("titleAndByline") : ui("figure") + fig.number;
         return link;
       };
       credit.append(source(f));
       if (f.companion) credit.append(" + ", source(f.companion));
       credit.append(" · " + f.credit);
-      if (f.manuscript) credit.append(" · Author manuscript");
+      if (f.manuscript) credit.append(" · " + ui("authorManuscript"));
       if (f.license) {
         const license = document.createElement("a");
         license.href =
@@ -316,17 +318,17 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
           f.license.toLowerCase() +
           "/4.0/";
         license.textContent = "CC " + f.license + " 4.0";
-        credit.append(f.kind === "plate" ? " · " : " · Adapted · ", license);
+        credit.append(f.kind === "plate" ? " · " : " · " + ui("adapted") + " · ", license);
       }
     } else {
-      credit.textContent = current.image ? "Video poster" : current.label;
+      credit.textContent = current.image ? ui("videoPoster") : current.label;
     }
     wall.dataset.selected = current.id;
     updateView();
   }
 
   function updateView() {
-    view.textContent = flat ? "Layered view" : "Flat view";
+    view.textContent = ui(flat ? "layeredView" : "flatView");
     view.setAttribute("aria-pressed", String(flat));
     relief();
     if (!motion.matches && !paused()) {
@@ -560,7 +562,7 @@ export function mountGlobe(root: HTMLElement, signal: AbortSignal) {
       img.alt = alt;
       pages.append(img);
     };
-    image(current.image, cover.kind === "island" ? "Island aquifer, panels a and b" : cover.alt);
+    image(current.image, cover.kind === "island" ? ui("islandPanels") : cover.alt);
     if (cover.companion) image(cover.companion.image, cover.companion.alt);
     reader.showModal();
     reader.scrollTop = 0;

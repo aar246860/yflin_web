@@ -1,0 +1,81 @@
+---
+import T from "./T.astro";
+import { say, type Lang } from "../lib/i18n";
+/** Photographs of the group at JpGU 2026, for the collaboration page. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang);
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+
+const mainPhotos = [
+  {
+    id: "J041",
+    src: withBase("/media/conference/jpgu-2026/j041-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
+    alt: t({ en: "Poster discussion at JpGU 2026.", zh: "JpGU 2026 會場上的海報討論。" }),
+    caption: t({ en: "Poster discussion", zh: "海報討論" }),
+  },
+  {
+    id: "J090",
+    src: withBase("/media/conference/jpgu-2026/j090-jpgu-2026.jpg"),
+    width: 1108,
+    height: 1477,
+    alt: t({ en: "Team presence at the JpGU 2026 venue.", zh: "團隊成員於 JpGU 2026 會場。" }),
+    caption: t({ en: "Conference identity", zh: "會場留影" }),
+  },
+  {
+    id: "J040",
+    src: withBase("/media/conference/jpgu-2026/j040-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
+    alt: t({ en: "Research group standing in front of a JpGU 2026 conference poster.", zh: "研究團隊與 JpGU 2026 研究海報合影。" }),
+    caption: t({ en: "Team presentation", zh: "團隊發表" }),
+  },
+  {
+    id: "J075",
+    src: withBase("/media/conference/jpgu-2026/j075-jpgu-2026.jpg"),
+    width: 961,
+    height: 1280,
+    alt: t({ en: "Researchers discussing posters at JpGU 2026.", zh: "研究人員在 JpGU 2026 討論海報。" }),
+    caption: t({ en: "Research exchange", zh: "研究交流" }),
+  },
+];
+
+const copyPhoto = {
+  src: withBase("/media/conference/jpgu-2026/j049-jpgu-2026.jpg"),
+  width: 961,
+  height: 1280,
+  alt: t({ en: "Poster presentation at JpGU 2026.", zh: "JpGU 2026 的海報發表。" }),
+};
+---
+
+<section class="shell section conference-presence" aria-labelledby="conference-presence-title">
+  <div class="conference-presence__inner">
+    <div class="conference-presence__copy">
+      <span class="eyebrow">{t({ en: "Conference presence", zh: "學術會議" })}</span>
+      <h2 id="conference-presence-title">{t({ en: "At research meetings", zh: "在學術會議上" })}</h2>
+      <p>
+        <T {lang} en="Group members discuss delayed groundwater response with colleagues during poster sessions and technical meetings. These photographs were taken at JpGU 2026." zh="團隊成員在海報場次與技術會議中，與同行討論地下水的延遲反應。照片攝於 JpGU 2026。" />
+      </p>
+      <p class="entry__tags">{t({ en: "JpGU 2026 · poster exchange · team presence", zh: "JpGU 2026 · 海報交流 · 團隊參與" })}</p>
+      <img src={copyPhoto.src} width={copyPhoto.width} height={copyPhoto.height} alt={copyPhoto.alt} loading="lazy" decoding="async" />
+    </div>
+
+    <div class="conference-presence__photos" aria-label={t({ en: "JpGU 2026 conference photographs", zh: "JpGU 2026 會議照片" })}>
+      {
+        mainPhotos.map((photo) => (
+          <figure class="conference-presence__photo">
+            <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+            <figcaption>
+              {photo.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

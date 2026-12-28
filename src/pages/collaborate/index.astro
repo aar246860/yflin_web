@@ -2,100 +2,135 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Button } from "@/components/starwind/button";
 import CollaborationModeCard from "../../components/research/CollaborationModeCard.astro";
-import ConferencePresence from "../../components/research/ConferencePresence.astro";
+import ConferencePhotos from "../../components/ConferencePhotos.astro";
+import T from "../../components/T.astro";
+import { linker, say, type Lang, type Text } from "../../lib/i18n";
+import { pagePairs } from "../../lib/seo";
 import CinemaPlate from "../../components/CinemaPlate.astro";
 
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
+const mail = (subject: string) => `mailto:yflin1110@cycu.edu.tw?subject=${encodeURIComponent(subject)}`;
+const modes: Record<"title" | "decision" | "body", Text>[] = [
+  {
+    title: { en: "Analysis of aquifer test residuals", zh: "含水層試驗殘差分析" },
+    decision: { en: "interpretation residuals", zh: "判釋殘差" },
+    body: {
+      en: "For pumping tests, recovery tests, thermal response tests, or groundwater time series in which flux, head, phase, or deformation departs from the conventional interpretation.",
+      zh: "適用於通量、水頭、相位或變形偏離慣用判釋的抽水試驗、回復試驗、熱響應試驗或地下水時間序列。",
+    },
+  },
+  {
+    title: { en: "Analysis of delayed response", zh: "延遲反應分析" },
+    decision: { en: "effects of earlier pumping on head", zh: "先前抽水對水頭的影響" },
+    body: {
+      en: "For datasets in which earlier pumping, recharge, boundary movement, aquitard drainage, or exchange between flow domains still affects hydraulic head, drawdown, or recovery.",
+      zh: "適用於先前的抽水、補注、邊界移動、阻水層排水或流域間交換仍影響水頭、洩降或回復的資料。",
+    },
+  },
+  {
+    title: { en: "Review of transformation uncertainty", zh: "轉換不確定性評估" },
+    decision: { en: "effect of model choice on design", zh: "模式選擇對設計的影響" },
+    body: {
+      en: "For teams with existing model results who need to know how the interpretation model affects estimated parameters, uncertainty margins, and design quantities.",
+      zh: "適用於已有模式結果，並想了解判釋模式如何影響參數推估值、不確定範圍與設計量的團隊。",
+    },
+  },
+  {
+    title: { en: "Thermal response tests with groundwater flow", zh: "地下水流動條件下的熱響應試驗" },
+    decision: { en: "site assessment", zh: "場址評估" },
+    body: {
+      en: "For shallow geothermal systems, industrial heat use, or semiconductor water and energy planning that needs a groundwater assessment of the site before construction at full scale.",
+      zh: "適用於淺層地熱系統、工業用熱，或半導體業的用水與能源規劃，在全規模施工前需要評估場址地下水條件者。",
+    },
+  },
+];
+const briefMail = mail(t({ en: "Aquifer-test data and model brief", zh: "含水層試驗資料與模式說明" }));
 ---
 
 <BaseLayout
-  title="Collaborate on Aquifer Tests and Thermal Response Tests"
-  description="Collaborate with Ying-Fan Lin on aquifer test interpretation, thermal response tests, transformation uncertainty, and shallow geothermal energy."
+  title={t({ en: "Collaborate on Aquifer Tests and Thermal Response Tests", zh: "含水層試驗與熱響應試驗的研究合作" })}
+  description={t({ en: "Collaborate with Ying-Fan Lin on aquifer test interpretation, thermal response tests, transformation uncertainty, and shallow geothermal energy.", zh: "與林穎凡合作研究含水層試驗判釋、熱響應試驗、轉換不確定性與淺層地熱。" })}
   current="collaborate"
+  {lang}
+  canonicalPath={pagePairs.collaborate[lang]}
 >
-  <CinemaPlate scene="collaborate">
-    <span class="eyebrow">Collaboration modes</span>
-    <h1>Research collaboration</h1>
-    <p>We welcome joint research on pumping and recovery tests, delayed hydraulic response, and heat transport in aquifers.</p>
+  <CinemaPlate scene="collaborate" {zh}>
+    <span class="eyebrow">{t({ en: "Collaboration modes", zh: "合作方式" })}</span>
+    <h1><T {lang} en="Research collaboration" zh="研究合作" heading /></h1>
+    <p><T {lang} en="We welcome joint research on pumping and recovery tests, delayed hydraulic response, and heat transport in aquifers." zh="歡迎就抽水與回復試驗、延遲的水力反應，以及含水層中的熱傳共同研究。" /></p>
     <div class="research-hero__actions">
-      <a href={"mailto:yflin1110@cycu.edu.tw?subject=Aquifer-test%20data%20and%20model%20brief"}>Email a technical brief</a>
-      <a href={withBase("/services/groundwater-decision-reliability-audit/")}>Request a model review</a>
-      <a href={withBase("/publications/")}>Browse publications</a>
+      <a href={briefMail}>{t({ en: "Email a technical brief", zh: "寄送技術摘要" })}</a>
+      <a href={href("/services/groundwater-decision-reliability-audit/")}>{t({ en: "Request a model review", zh: "申請模式評估（英文）" })}</a>
+      <a href={href("/publications/")}>{t({ en: "Browse publications", zh: "瀏覽論文" })}</a>
     </div>
   </CinemaPlate>
   <section class="shell brief-essentials">
     <div>
-      <span class="eyebrow">Research focus</span>
-      <h2>What to include</h2>
-      <p>Describe the test conditions, the observations, and the question you would like to investigate. For a pumping test, include the pumping schedule and the drawdown and recovery data available.</p>
+      <span class="eyebrow">{t({ en: "Research focus", zh: "研究重點" })}</span>
+      <h2>{t({ en: "What to include", zh: "來信請提供" })}</h2>
+      <p><T {lang} en="Describe the test conditions, the observations, and the question you would like to investigate. For a pumping test, include the pumping schedule and the drawdown and recovery data available." zh="請說明試驗條件、觀測資料與想研究的問題。若為抽水試驗，請附上抽水排程，以及現有的洩降與回復資料。" /></p>
     </div>
     <div>
       <ol>
-        <li><span>01</span> test conditions</li>
-        <li><span>02</span> measured drawdown and recovery</li>
-        <li><span>03</span> decision variable</li>
+        <li><span>01</span> {t({ en: "test conditions", zh: "試驗條件" })}</li>
+        <li><span>02</span> {t({ en: "measured drawdown and recovery", zh: "實測洩降與回復" })}</li>
+        <li><span>03</span> {t({ en: "decision variable", zh: "決策變數" })}</li>
       </ol>
-      <p class="brief-tags">aquifer test interpretation · drawdown/recovery · TRT uncertainty · hydro-mechanical coupling · decision variables</p>
+      <p class="brief-tags">{t({ en: "aquifer test interpretation · drawdown/recovery · TRT uncertainty · hydro-mechanical coupling · decision variables", zh: "含水層試驗判釋 · 洩降與回復 · 熱響應試驗不確定性 · 水力與力學耦合 · 決策變數" })}</p>
     </div>
   </section>
 
   <section class="shell section" id="academic-research" aria-labelledby="academic-research-title">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Academic research discussions</span>
-        <h2 id="academic-research-title">Joint research topics</h2>
+        <span class="eyebrow">{t({ en: "Academic research discussions", zh: "學術研究討論" })}</span>
+        <h2 id="academic-research-title">{t({ en: "Joint research topics", zh: "共同研究主題" })}</h2>
       </div>
-      <Button href="mailto:yflin1110@cycu.edu.tw?subject=Lagging%20Theory%20research%20discussion" variant="outline">Discuss a research question</Button>
+      <Button href={mail(t({ en: "Lagging Theory research discussion", zh: "延遲理論研究討論" }))} variant="outline">{t({ en: "Discuss a research question", zh: "討論研究問題" })}</Button>
     </div>
     <p class="lede">
-      Possible topics include testing lag-parameter transfer across frequencies or sites,
-      distinguishing lagging and dual-domain interpretations, or reanalyzing pumping and
-      recovery data.
+      <T {lang} en="Possible topics include testing lag-parameter transfer across frequencies or sites, distinguishing lagging and dual-domain interpretations, or reanalyzing pumping and recovery data." zh="可能的主題包括：檢驗延遲參數能否跨頻率或跨場址套用、分辨延遲模式與雙域模式的判釋，或重新分析抽水與回復資料。" />
     </p>
     <p>
-      Describe your research question, the forcing and observations, the competing models,
-      and the validation that would distinguish them. If you propose using data, state
-      which observations are available and any sharing restrictions.
+      <T {lang} en="Describe your research question, the forcing and observations, the competing models, and the validation that would distinguish them. If you propose using data, state which observations are available and any sharing restrictions." zh="請說明研究問題、施加的擾動與觀測、相互競爭的模式，以及能分辨這些模式的驗證方式。若計畫使用既有資料，請說明有哪些觀測，以及資料分享的限制。" />
     </p>
     <div class="action-row">
-      <Button href={withBase("/concepts/lagging-theory/#published-cases")} variant="outline">Read the published cases</Button>
-      <Button href={withBase("/concepts/lagging-theory/#minimum-tests")} variant="outline">Review validation questions</Button>
+      <Button href={href("/concepts/lagging-theory/#published-cases")} variant="outline">{t({ en: "Read the published cases", zh: "已發表案例（英文）" })}</Button>
+      <Button href={href("/concepts/lagging-theory/#minimum-tests")} variant="outline">{t({ en: "Review validation questions", zh: "驗證問題（英文）" })}</Button>
     </div>
   </section>
 
   <section class="shell section">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Ways to work together</span>
-        <h2>Field data and model analysis</h2>
+        <span class="eyebrow">{t({ en: "Ways to work together", zh: "合作方式" })}</span>
+        <h2>{t({ en: "Field data and model analysis", zh: "現地資料與模式分析" })}</h2>
       </div>
-      <Button href="mailto:yflin1110@cycu.edu.tw?subject=Aquifer-test%20data%20and%20model%20brief" variant="outline">Start with a technical brief</Button>
+      <Button href={briefMail} variant="outline">{t({ en: "Start with a technical brief", zh: "從技術摘要開始" })}</Button>
     </div>
     <div class="ledger">
-      <CollaborationModeCard mode="Mode 01" title="Analysis of aquifer test residuals" decision="interpretation residuals" body="For pumping tests, recovery tests, thermal response tests, or groundwater time series in which flux, head, phase, or deformation departs from the conventional interpretation." />
-      <CollaborationModeCard mode="Mode 02" title="Analysis of delayed response" decision="effects of earlier pumping on head" body="For datasets in which earlier pumping, recharge, boundary movement, aquitard drainage, or exchange between flow domains still affects hydraulic head, drawdown, or recovery." />
-      <CollaborationModeCard mode="Mode 03" title="Review of transformation uncertainty" decision="effect of model choice on design" body="For teams with existing model results who need to know how the interpretation model affects estimated parameters, uncertainty margins, and design quantities." />
-      <CollaborationModeCard mode="Mode 04" title="Thermal response tests with groundwater flow" decision="site assessment" body="For shallow geothermal systems, industrial heat use, or semiconductor water and energy planning that needs a groundwater assessment of the site before construction at full scale." />
+      {modes.map(({ title, decision, body }, index) => <CollaborationModeCard mode={t({ en: `Mode 0${index + 1}`, zh: `方式 0${index + 1}` })} title={t(title)} decision={t(decision)} body={t(body)} />)}
     </div>
   </section>
 
   <section class="shell section">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Applied work</span>
-        <h2>Technical review and applied collaboration</h2>
+        <span class="eyebrow">{t({ en: "Applied work", zh: "應用工作" })}</span>
+        <h2>{t({ en: "Technical review and applied collaboration", zh: "技術評估與應用合作" })}</h2>
       </div>
-      <Button href={withBase("/services/groundwater-decision-reliability-audit/")}>View technical review details</Button>
+      <Button href={href("/services/groundwater-decision-reliability-audit/")}>{t({ en: "View technical review details", zh: "技術評估說明（英文）" })}</Button>
     </div>
     <p class="lede">
-      The review examines how test conditions and model assumptions affect estimates of aquifer properties and their use in design.
+      <T {lang} en="The review examines how test conditions and model assumptions affect estimates of aquifer properties and their use in design." zh="技術評估檢視試驗條件與模式假設如何影響含水層參數的推估，以及推估值在設計上的應用。" />
     </p>
   </section>
 
-  <ConferencePresence />
+  <ConferencePhotos {lang} />
 </BaseLayout>
 <style>
   .brief-essentials{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-block:2.6rem}

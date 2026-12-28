@@ -7,6 +7,7 @@ export type GroupLink = {
 
 export type GroupProject = {
   id: string;
+  topic: Text;
   title: Text;
   tagline: Text;
   problem: Text;
@@ -37,6 +38,7 @@ export type ActivityPhoto = {
 export const groupProjects: GroupProject[] = [
   {
     id: "lagging-theory",
+    topic: { en: "lagging theory", zh: "延遲理論" },
     title: { en: "Lagging Theory and Flux-Gradient Asynchrony", zh: "延遲理論與通量、水力梯度的非同步反應" },
     tagline: { en: "When drawdown, recovery, or hydraulic gradients evolve out of phase.", zh: "洩降、水位回復與水力梯度的變化可能不同步。" },
     problem:
@@ -54,6 +56,7 @@ export const groupProjects: GroupProject[] = [
   },
   {
     id: "transformation-uncertainty",
+    topic: { en: "transformation uncertainty", zh: "轉換不確定性" },
     title: { en: "Transformation Uncertainty in Aquifer Test Interpretation", zh: "含水層試驗判釋的轉換不確定性" },
     tagline: { en: "How the choice of interpretation model affects estimates of hydraulic parameters.", zh: "判釋模式的選擇如何影響水力參數的推估值。" },
     problem:
@@ -71,6 +74,7 @@ export const groupProjects: GroupProject[] = [
   },
   {
     id: "groundwater-memory",
+    topic: { en: "groundwater memory", zh: "地下水記憶" },
     title: { en: "Groundwater Memory and Delayed Response", zh: "地下水記憶效應與延遲反應" },
     tagline: { en: "Earlier pumping and recharge can still affect the head measured today.", zh: "過去的抽水與補注，仍可能影響今日量到的水頭。" },
     problem:
@@ -85,6 +89,7 @@ export const groupProjects: GroupProject[] = [
   },
   {
     id: "thermal-response-energy",
+    topic: { en: "thermal response energy", zh: "熱響應與熱能" },
     title: { en: "Groundwater Flow, Thermal Response, and Subsurface Energy", zh: "地下水流、熱響應與地下熱能" },
     tagline: { en: "Groundwater flow affects thermal response tests and the systems designed from them.", zh: "地下水流會影響熱響應試驗，以及依試驗結果設計的系統。" },
     problem:
@@ -102,6 +107,7 @@ export const groupProjects: GroupProject[] = [
   },
   {
     id: "open-tools",
+    topic: { en: "open tools", zh: "開放工具" },
     title: { en: "Open Tools and Decision Lab", zh: "開放工具與決策實驗室" },
     tagline: { en: "Public tools for exploring model assumptions.", zh: "用來探索模式假設的公開工具。" },
     problem:
