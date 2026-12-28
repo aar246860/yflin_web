@@ -41,6 +41,7 @@ const LORE = /OOD 校[準正]區|校[準正]區[內外]?|OOD calibration zone|ca
 // A justified exception: [part of the path, part of the sentence, reason].
 const ALLOW = [
   ["PapersRereviewed", "", "first-person commentary that matches the wording of the films"],
+  ["aquiferCodexNotes", "calibrat", "the calibration zones of the game, and the calibration of a numerical model"],
   ["lint", "", "the rules themselves"],
 ];
 
@@ -57,7 +58,7 @@ const RULES = [
   [E, "field term", /\b(field|drawdown|pumping[- ]test|recovery|head) records?\b|full-record|\b(pumping|forcing) histor(y|ies)\b|\bheld[- ]out\b|\bwithheld\b|\b(un)?seen wells?\b|\blag-aware\b|\bbenchmark(s|ed|ing)?\b|numerical experiments?|cosmetic time shift|model-order|decision-focused|model-conditioned|tabulated drawdown/i],
   [E, "spelling", /\b(programmes?|modell(ed|ing)|centre[sd]?|(centi|kilo|milli)?metres?|behaviour|colour(s|ed)?|analys(e|ed|ing)\b)/i],
   [W, "dash aside", /\s?—\s?|\w – \w/],
-  [W, "field term", /\bfitt(ed|ing)\b|\bcalibrat(e|ed|ion|ing)\b|\blimiting case\b|\btraces?\b|\banchored\b|\bscreening\b|\bsigned\b|\bnon-instantaneous\b|\baudit(s|ed|ing)?\b/i],
+  [W, "field term", /\bfitt(ed|ing)\b|\bcalibrat(e|ed|ion|ing)\b|\blimiting case\b|\btraces?\b|\banchored\b|\bscreening\b|\bsigned (drawdown|difference|residual|value|flux)|\bnon-instantaneous\b|\baudit(s|ed|ing)?\b/i],
   [W, "contrast", /\bnot (just|merely|simply)\b|\brather than\b|\bis not an?\b[^.]{3,80}[;,.] (it|this) is\b/i],
   // Chinese
   [E, "套語", /不僅[^。]{1,40}更|值得注意的是|扮演著?[^。]{0,8}角色|這意味著|老實說|誠實地說|的脈絡下|透過[^。，]{1,30}來達成/],
