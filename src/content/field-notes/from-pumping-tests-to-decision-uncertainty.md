@@ -1,6 +1,6 @@
 ---
 title: "From Pumping Tests to Decision Uncertainty"
-subtitle: "A field test matters when interpretation uncertainty reaches the decision."
+subtitle: "How uncertainty in estimated aquifer properties affects pumping limits, recovery time, and design margins."
 lang: "en"
 translationKey: "note-pumping-decision-uncertainty"
 date: 2026-06-12
@@ -13,8 +13,8 @@ relatedPublications:
   - "A Semi-Analytical Solution for Slug Test by Considering Near-Well Formation Damage and Nonlinear Flow"
   - "Advanced Analytical Model for Interpreting Oscillatory Pumping Tests With Wellbore Skin and Rate-Dependent Skin Effects"
 audience: ["geotechnical teams", "consultants", "risk-governance teams"]
-collaborationRelevance: "Use when a project already has field tests but lacks a quantitative link from parameter uncertainty to engineering margin."
-summaryZh: "抽水試驗的價值不只在取得參數，而在於把不同解釋路徑造成的不確定性傳遞到允許抽水、持續時間、恢復與安全裕度。"
+collaborationRelevance: "For projects with field tests that need to relate parameter uncertainty to an engineering margin."
+summaryZh: "抽水試驗推估的參數會用來決定允許抽水量、抽水時間、水位回復與安全裕度，模式選擇造成的不確定性也會跟著傳遞到這些數值。"
 draft: false
 noteType: "method-note"
 ---
@@ -27,6 +27,6 @@ The parameter estimate from an aquifer test commonly informs a decision:
 - how conservative the design threshold should be;
 - whether recovery will be fast enough.
 
-Transformation uncertainty becomes operational when it is propagated to the decision variable. Without that step, its practical consequence remains unspecified.
+Transformation uncertainty becomes useful in practice once it is propagated to these quantities.
 
-Future studies should show where a flux-gradient mismatch, choice of analytical model, or fitted difference changes a decision variable, as well as where it changes the fitted response.
+Studies that compare analytical models can go a step further than the drawdown curves and report how each model changes the pumping limit or the recovery time.

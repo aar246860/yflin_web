@@ -1,6 +1,6 @@
 ---
 title: "Why Aquifer Response Can Move Out of Phase"
-subtitle: "Non-instantaneous response is a decision issue when recovery time or control timing matters."
+subtitle: "Delayed response affects groundwater management when recovery time or the timing of drawdown matters."
 lang: "en"
 translationKey: "note-groundwater-memory-decisions"
 date: 2026-06-12
@@ -13,18 +13,18 @@ relatedPublications:
   - "Lagging Theory for Periodic Hydraulic Head Signals in Aquifers"
   - "Analysis of Groundwater Time Series with Limited Pumping Information in Unconfined Aquifer"
 audience: ["water managers", "field hydrogeologists", "energy planners"]
-collaborationRelevance: "Use for sites where timing, recovery, or out-of-phase propagation changes a management decision."
-summaryZh: "當抽水、補注、邊界或熱反應與傳統模型假設不同步時，問題不只是擬合曲線，而是這種非同步是否改變管理時程與工程決策。"
+collaborationRelevance: "For sites where the timing of drawdown or recovery affects a management decision."
+summaryZh: "含水層對抽水、補注或邊界變動的反應若有延遲，洩降到達與水位回復的時間都會改變，管理時程與工程決策也隨之調整。"
 draft: false
 noteType: "essay"
 ---
 
-A non-instantaneous response can appear to be a detail of model fitting. Its consequence is clearer when the decision itself depends on timing.
+Delayed response can look like a detail of curve matching. Its effect is clearer when a decision depends on timing.
 
 Examples:
 
 - when a dewatering plan must know how quickly drawdown reaches a control boundary;
 - when a groundwater reserve plan must know how long recovery takes after emergency pumping;
-- when a TRT interpretation must decide which part of the thermal response represents the formation rather than the borehole.
+- when a thermal response test must be divided into the part that represents the borehole and the part that represents the formation.
 
-Delayed hydraulic response asks whether flux, head, boundary, deformation, or thermal response moves out of step in a way that changes the required action.
+In each case, a delay in flux, head, deformation, or temperature can change when action is needed.

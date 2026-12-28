@@ -3,19 +3,19 @@ const presets = [
   {
     id: "darcy",
     label: "Classical Darcy",
-    description: "Equal response lags collapse to the Classical Darcy response.",
+    description: "Equal lags reduce to the classical Darcy solution.",
     values: { flux: 2, gradient: 2, radius: 35, leakage: 550 },
   },
   {
     id: "early",
     label: "Early mismatch",
-    description: "Separated lags leave an early-time residual.",
+    description: "Separate lags change early drawdown.",
     values: { flux: 0.4, gradient: 6, radius: 35, leakage: 550 },
   },
   {
     id: "decision",
     label: "Decision-critical",
-    description: "The lag-aware model changes the early response.",
+    description: "Longer lags change early drawdown and its timing.",
     values: { flux: 0.1, gradient: 12, radius: 55, leakage: 380 },
   },
 ];
@@ -23,13 +23,10 @@ const presets = [
 
 <section class="shell section ldl-demo" id="lagging-pumping-demo" aria-labelledby="ldl-demo-title" data-ldl-demo>
   <div class="ldl-demo__copy">
-    <span class="eyebrow">Calculation-backed pumping test</span>
+    <span class="eyebrow">Interactive pumping test</span>
     <h2 id="ldl-demo-title">When does a pumping test need Lagging Darcy Law?</h2>
     <p>
-      This interaction uses a constant-rate pumping setting to test the Lin and Yeh
-      (2017) idea: water flux and drawdown gradient may respond at different
-      macroscopic times. When those times separate, the early drawdown curve can
-      carry information that a classical interpretation smooths away.
+      This constant-rate pumping test uses the solution of Lin and Yeh (2017), in which water flux and drawdown gradient respond on different macroscopic time scales. When the two time scales separate, early drawdown departs from the classical curve.
     </p>
   </div>
 
@@ -84,7 +81,7 @@ const presets = [
         </div>
         <svg class="ldl-demo__chart" viewBox="0 0 860 520" role="img" aria-labelledby="ldl-chart-title ldl-chart-desc">
           <title id="ldl-chart-title">Classical and Lagging Darcy pumping-test curves</title>
-          <desc id="ldl-chart-desc">A line chart compares classical drawdown, lagging drawdown, and residual through time.</desc>
+          <desc id="ldl-chart-desc">A line chart compares classical drawdown, lagging drawdown, and their difference over time.</desc>
           <g data-chart-layer></g>
         </svg>
       </figure>
@@ -99,17 +96,17 @@ const presets = [
       <article>
         <span>early timing shift</span>
         <strong data-readout="timing">--</strong>
-        <p>change in time to reach a diagnostic drawdown level</p>
+        <p>change in the time needed to reach a reference drawdown</p>
       </article>
       <article>
         <span>interpretation status</span>
         <strong data-readout="status">--</strong>
-        <p data-readout="note">Move the controls to test whether a Classical Darcy interpretation is enough.</p>
+        <p data-readout="note">Move the controls to compare the lagging and classical solutions.</p>
       </article>
     </div>
 
     <details class="ldl-demo__equation">
-      <summary>Technical note: public demonstration scope</summary>
+      <summary>Technical note: solution method</summary>
       <p>
         This teaching model applies the Lin-Yeh lag operator to a
         line-source leaky confined aquifer transfer function in Laplace space. The
@@ -119,9 +116,7 @@ const presets = [
         design use.
       </p>
       <p>
-        Diagnostic rule: if τ<sub>q</sub> and τ<sub>s</sub> are equal, the lagging terms
-        cancel and the curve returns to the Classical Darcy response. Setting both to zero
-        gives the Classical Darcy limit directly.
+        When τ<sub>q</sub> and τ<sub>s</sub> are equal, the lagging terms cancel and the curve reduces to the classical Darcy solution, as it does when both are zero.
       </p>
     </details>
   </div>
@@ -259,11 +254,11 @@ const presets = [
       <path class="ldl-demo__curve ldl-demo__curve--classical" d="${linePath(points, xScale, yScale, "classical")}"></path>
       <path class="ldl-demo__curve ldl-demo__curve--lagging" d="${linePath(points, xScale, yScale, "lagging")}"></path>
       <text class="ldl-demo__axis-label" x="${x0 + 8}" y="${y0 + 22}">drawdown, m</text>
-      <text class="ldl-demo__window-label" x="${xScale(0.08).toFixed(2)}" y="${y0 + 246}">early-time diagnostic window</text>
+      <text class="ldl-demo__window-label" x="${xScale(0.08).toFixed(2)}" y="${y0 + 246}">early-time window</text>
       <path class="ldl-demo__axis" d="M ${x0} ${rY0 + rHeight / 2} H ${x0 + width}"></path>
       <path class="ldl-demo__curve ldl-demo__curve--residual" d="${linePath(points, xScale, residualScale, "residual")}"></path>
-      <text class="ldl-demo__axis-label" x="${x0 + 8}" y="${rY0 - 14}">lagging minus classical residual</text>
-      <text class="ldl-demo__callout" x="${x0 + width - 252}" y="${rY0 + rHeight + 26}">max early mismatch: ${metrics.mismatchText}</text>
+      <text class="ldl-demo__axis-label" x="${x0 + 8}" y="${rY0 - 14}">lagging minus classical, m</text>
+      <text class="ldl-demo__callout" x="${x0 + width - 252}" y="${rY0 + rHeight + 26}">largest early difference: ${metrics.mismatchText}</text>
     `;
   }
 
@@ -314,15 +309,15 @@ const presets = [
     const timingShift = ((laggingTime / Math.max(0.001, classicalTime)) - 1) * 100;
     const separation = Math.abs(values.gradient - values.flux);
 
-    let status = "adequate";
-    let note = "The two lags are close enough that the Classical Darcy response is a reasonable first screen.";
+    let status = "small effect";
+    let note = "The two lags are close, and the classical Darcy solution is a good approximation.";
     if (mismatch >= 6 || separation >= 3) {
-      status = "diagnostic";
-      note = "The early residual has structure. A classical late-time fit may hide a model-form change.";
+      status = "visible effect";
+      note = "Early drawdown departs from the classical solution, although the two curves converge at late time.";
     }
     if (mismatch >= 14 || Math.abs(timingShift) >= 35 || separation >= 8) {
-      status = "decision review";
-      note = "The lag-aware model changes the early response enough to audit inferred parameters before using them in a decision.";
+      status = "strong effect";
+      note = "The lags change early drawdown enough to affect the parameters estimated from it.";
     }
 
     root.querySelector('[data-readout="mismatch"]').textContent = `${mismatch.toFixed(1)}%`;

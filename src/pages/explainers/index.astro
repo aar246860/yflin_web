@@ -20,7 +20,7 @@ const explainerSchema = [
     url: pageUrl,
     name: "Research Explainers",
     description:
-      "Short visual explainers for Lagging Theory, transformation uncertainty, and groundwater decision reliability.",
+      "Short videos on Lagging Theory, transformation uncertainty, and groundwater decisions.",
     creator: { "@id": `${rootUrl}/#person` },
   },
   {
@@ -48,7 +48,7 @@ const explainerSchema = [
 
 <BaseLayout
   title="Research Explainers"
-  description="Short visual explainers for Lagging Theory, transformation uncertainty, and groundwater decision reliability."
+  description="Short videos on Lagging Theory, transformation uncertainty, and groundwater decisions."
   current="explainers"
   canonicalPath="/explainers/"
   image={posterPath}
@@ -57,11 +57,9 @@ const explainerSchema = [
   <section class="shell section page-open page-open--split">
     <div>
       <span class="eyebrow">Research explainers</span>
-      <h1>Short videos for non-instantaneous aquifer-test decisions.</h1>
+      <h1>Short videos on delayed aquifer response</h1>
       <p class="lede">
-        These short videos introduce Lagging Theory, transformation uncertainty, and groundwater
-        decision reliability without requiring specialist software. Each video states its scope
-        so that the animation remains within the evidence supported by its underlying model.
+        These short videos introduce Lagging Theory, transformation uncertainty, and their role in groundwater decisions. They play in the browser without specialist software.
       </p>
       <div class="action-row">
         <Button href={withBase("/concepts/lagging-theory/")}>Read Lagging Theory</Button>
@@ -73,7 +71,7 @@ const explainerSchema = [
     <aside class="aside-note">
       <strong>First visual explainer</strong>
       <p>
-        A React/Remotion composition draws the video from computed normalized response curves.
+        The curves in this video are computed from an analytical solution and normalized for comparison.
       </p>
     </aside>
   </section>
@@ -95,11 +93,9 @@ const explainerSchema = [
     </div>
     <div class="explainer-feature__copy">
       <span class="eyebrow">45-second short</span>
-      <h2 id="ldl-explainer-title">Drawdown is measured; transmissivity is interpreted.</h2>
+      <h2 id="ldl-explainer-title">Estimating transmissivity from drawdown</h2>
       <p>
-        The video shows a measured pumping-test response, overlays a classical analytical model,
-        introduces a normalized LDL response where head-side lag exceeds flux-side lag, and then
-        propagates the interpretation difference to decision variables.
+        The video compares a classical solution with a lagging solution in which the lag of the hydraulic gradient exceeds that of the flux, then follows the difference into pumping limits and recovery time.
       </p>
 
       <dl class="facts facts--three">
@@ -109,11 +105,11 @@ const explainerSchema = [
         </div>
         <div>
           <dt>Source</dt>
-          <dd>Remotion / React</dd>
+          <dd>Computed analytical curves</dd>
         </div>
         <div>
           <dt>Scope</dt>
-          <dd>normalized teaching response</dd>
+          <dd>Normalized drawdown</dd>
         </div>
       </dl>
 
@@ -132,16 +128,15 @@ const explainerSchema = [
   <section class="shell section">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Next shorts</span>
-        <h2>Build the video system around repeatable research claims.</h2>
+        <span class="eyebrow">In preparation</span>
+        <h2>Planned videos</h2>
       </div>
       <p>
-        The next videos can use the same Remotion structure with different computed curves, field schematics, and decision variables.
+        The next videos will use the same format with other analytical solutions and field settings.
       </p>
     </div>
     <p class="lede">
-      Planned follow-ups: competing analytical models for the same record, sparse-borehole
-      uncertainty, and aquifers as thermal batteries for data-center cooling.
+      Topics include competing analytical models for the same drawdown data, uncertainty with few boreholes, and aquifers as thermal batteries for cooling data centers.
     </p>
   </section>
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
 title: "Asynchrony Effects in Thermal Response Tests"
-subtitle: "TRT and subsurface heat projects inherit groundwater uncertainty when flow, boundary, storage, or delayed-response effects are active."
+subtitle: "How groundwater flow, boundaries, and heat storage affect the interpretation of thermal response tests."
 lang: "en"
 translationKey: "note-geothermal-groundwater-intelligence"
 date: 2026-06-12
@@ -13,16 +13,16 @@ relatedPublications:
   - "Analytical Modeling of Grout Heat Storage Effects in Thermal Response Tests"
   - "Application of the Image-Well Method for Transient Borehole Thermal Energy Storage Systems with Complex Boundaries"
 audience: ["geothermal developers", "industrial partners", "government energy programs"]
-collaborationRelevance: "Use as the public-facing bridge between groundwater expertise and high-value subsurface energy partners."
-summaryZh: "熱反應試驗中的早期與晚期行為可能受到地下水流、邊界、孔隙交換與儲熱效應影響，因此需要用地下水觀點稽核參數解釋。"
+collaborationRelevance: "For subsurface energy teams working at sites with groundwater flow."
+summaryZh: "地下水流、邊界、孔隙間的熱交換與鑽孔蓄熱，都會影響熱響應試驗的早期與晚期溫度，判釋熱傳參數時應一併考慮。"
 draft: false
 noteType: "collaboration-brief"
 ---
 
-Shallow geothermal projects are commonly framed in terms of conductivity, heat capacity, borehole resistance, and thermal response tests.
+Shallow geothermal projects are usually designed from thermal conductivity, heat capacity, and borehole resistance, estimated with a thermal response test.
 
-In groundwater-active settings, these thermal descriptors may be incomplete. Flow can advect heat, boundaries can distort the response, phase and amplitude can imply different properties, and early-time borehole storage can be confused with formation properties.
+Where groundwater is moving, these properties tell only part of the story. Flow carries heat by advection, boundaries alter the temperature response, phase and amplitude can yield different properties, and early heat storage in the borehole can be mistaken for a property of the formation.
 
-A site-specific groundwater assessment clarifies when groundwater conditions control the reliability of thermal interpretation.
+A groundwater assessment of the site shows how strongly these effects influence the thermal interpretation.
 
-For industry partners, the question is concrete: does the TRT or thermal field interpretation support scale-up, or does it need a model-assumption review first?
+For industry partners, the practical question is whether the test supports design at full scale or calls for a review of the model assumptions first.

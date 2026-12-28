@@ -29,7 +29,7 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
     coverWidth: 900,
     coverHeight: 1200,
     plainLanguage:
-      "This study uses a non-integer dimensional description and sensitivity diagnostics to examine how thermal-response-test behavior changes with geometry and parameter interactions.",
+      "This study uses non-integer dimensions and sensitivity analysis to examine how thermal response tests vary with geometry and parameter interactions.",
     teamContributors: ["Li-Chen Cheng", "Hsiang-Wen Wang"],
   },
   {
@@ -47,7 +47,7 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
     coverWidth: 900,
     coverHeight: 1229,
     plainLanguage:
-      "The analytical model retains heat stored in borehole grout, helping distinguish early-time grout effects from the later ground response used for thermal-property estimation.",
+      "The analytical model includes heat stored in the borehole grout, which helps separate early grout effects from the later ground response used to estimate thermal properties.",
     teamContributors: ["Hsiang-Wen Wang"],
   },
   {
@@ -63,7 +63,7 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
     coverWidth: 900,
     coverHeight: 1200,
     plainLanguage:
-      "The study separates apparent delayed recovery from a unique aquifer constant and uses Bayesian diagnostics to examine how pressure, scale, and model assumptions affect interpretation.",
+      "The study uses Bayesian analysis to examine how pressure, scale, and model assumptions affect the interpretation of apparent delayed recovery.",
     teamContributors: ["Li-Chen Cheng"],
   },
 ];

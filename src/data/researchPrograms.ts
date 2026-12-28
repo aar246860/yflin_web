@@ -29,7 +29,7 @@ export const researchPrograms: ResearchProgram[] = [
     title: "Lagging Theory and groundwater memory",
     shortTitle: "Lagging Theory",
     description:
-      "We test when flux and hydraulic gradient responses evolve on different time scales, and when that distinction matters for aquifer interpretation.",
+      "We study when groundwater flux and hydraulic gradient respond on different time scales, and how the difference affects aquifer test interpretation.",
     evidence:
       "Lin and Yeh (2017) introduced a lagging formulation for drawdown in a leaky confined aquifer; later work extends the question to periodic signals and related systems.",
     link: "/concepts/lagging-theory/",

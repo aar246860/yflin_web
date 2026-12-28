@@ -14,15 +14,15 @@ relatedPublications:
   - "Analytical Framework for Fast Identification of Hydrogeological Boundaries and Aquifer Parameters in Confined Aquifers"
 audience: ["groundwater consultants", "journal reviewers", "water managers"]
 collaborationRelevance: "For teams comparing estimates of transmissivity from different models fitted to the same pumping test."
-summaryZh: "抽水試驗量到的是降深或恢復曲線；透水係數與儲水係數是透過模型路徑解釋出來的表觀參數，因此前端轉換誤差需要被稽核。"
+summaryZh: "抽水試驗量測洩降與水位回復，導水係數與儲水係數則由判釋模式推估；模式不同，推估值也會不同。"
 draft: false
 noteType: "method-note"
 ---
 
-Groundwater professionals often describe a pumping test as providing transmissivity and storage. More precisely, the test provides drawdown or recovery observations. An interpretation model then estimates apparent transmissivity and storage from those observations.
+Groundwater professionals often speak of a pumping test as measuring transmissivity and storativity. The test itself measures drawdown and recovery. Transmissivity and storativity are then estimated from those data with an aquifer model.
 
-This distinction identifies where uncertainty enters the analysis.
+This is the step at which the choice of model enters the analysis.
 
-If the interpretation model changes, the apparent parameter set can change. If the parameter set changes, predicted drawdown, allowable pumping, recovery time, and design threshold can change.
+A different model can yield different parameters from the same data, and with them a different prediction of drawdown, allowable pumping, recovery time, or design threshold.
 
-Before evaluating downstream uncertainty in a groundwater model, review the transformation from measured drawdown or recovery to interpreted aquifer parameters.
+Before evaluating uncertainty in a groundwater model, it is worth reviewing how its aquifer parameters were estimated from the measured drawdown and recovery.

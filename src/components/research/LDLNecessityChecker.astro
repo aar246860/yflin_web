@@ -9,7 +9,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
 
 <section class="necessity-checker" id="ldl-necessity-checker" aria-labelledby="necessity-checker-title" data-necessity-checker>
   <div class="necessity-checker__intro">
-    <span class="eyebrow">Screening tool</span>
+    <span class="eyebrow">Assessment tool</span>
     <h2 id="necessity-checker-title">Pumping test interpretation</h2>
     <p>
       Set the test conditions to explore when a conventional flow model and a model with delayed response may give different interpretations.
@@ -17,7 +17,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
   </div>
 
   <div class="necessity-checker__body">
-    <div class="necessity-checker__controls" aria-label="Lagging Darcy Law screening controls">
+    <div class="necessity-checker__controls" aria-label="Lagging Darcy Law assessment controls">
       <label>
         <span>pumping duration</span>
         <output data-output="pumping">24 h</output>
@@ -39,7 +39,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
         <input data-input="memory" type="range" min="0" max="240" value="12" step="2" />
       </label>
       <label>
-        <span>qualitative boundary response speed</span>
+        <span>speed of boundary response</span>
         <select data-input="boundary">
           <option value="fast">fast or well constrained</option>
           <option value="moderate" selected>moderate</option>
@@ -47,7 +47,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
         </select>
       </label>
       <label>
-        <span>drawdown/recovery residual structure</span>
+        <span>residuals in drawdown and recovery</span>
         <select data-input="mismatch">
           <option value="low">low: residuals look random</option>
           <option value="medium" selected>medium: structured early/recovery residuals</option>
@@ -68,17 +68,17 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
 
     <div class="necessity-checker__result" aria-live="polite">
       <div class="necessity-checker__status" data-result-tone="review">
-        <span data-result="status">Lag-aware interpretation should be considered</span>
+        <span data-result="status">Compare with a lagging model</span>
         <strong data-result="score">diagnostic</strong>
       </div>
       <dl>
         <div>
           <dt>Quantity to assess</dt>
-          <dd data-result="endpoint">Parameter transfer and recovery interpretation</dd>
+          <dd data-result="endpoint">Aquifer parameters and recovery</dd>
         </div>
         <div>
           <dt>Observations and model assumptions</dt>
-          <dd data-result="evidence">Compare early-time residuals, recovery shape, and boundary assumptions against a lag-aware analytical model.</dd>
+          <dd data-result="evidence">Compare early-time residuals, the shape of recovery, and boundary assumptions with a lagging analytical model.</dd>
         </div>
         <div>
           <dt>Interpretation</dt>
@@ -90,7 +90,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
       </p>
       <div class="action-row">
         <Button href={withBase("/services/groundwater-decision-reliability-audit/")}>Discuss a groundwater analysis</Button>
-        <Button href={withBase("/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/")} variant="outline">Read the validation note</Button>
+        <Button href={withBase("/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/")} variant="outline">Read about validation criteria</Button>
       </div>
     </div>
   </div>
@@ -102,11 +102,11 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
   const mismatchWeights = { low: 0.2, medium: 1.1, high: 2.2 };
   const decisionWeights = { parameter: 0.4, pumping: 1.0, recovery: 0.9, thermal: 1.1, risk: 1.3 };
   const endpointText = {
-    parameter: "Transmissivity, storage, leakage, and skin interpretation",
+    parameter: "Transmissivity, storativity, leakage, and skin",
     pumping: "Allowable pumping and drawdown limit",
-    recovery: "Recovery time and post-pumping readiness",
-    thermal: "Thermal design margin and groundwater-influenced TRT interpretation",
-    risk: "Failure probability, design risk threshold, and uncertainty buffer",
+    recovery: "Recovery time after pumping",
+    thermal: "Thermal design margin and interpretation of thermal response tests with groundwater flow",
+    risk: "Failure probability, design risk threshold, and uncertainty margin",
   };
 
   function hours(value) {
@@ -127,21 +127,21 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
     if (score < 3.2) {
       return {
         tone: "adequate",
-        status: "Conventional interpretation is likely sufficient as a first screen",
-        score: "low screening concern",
+        status: "A conventional interpretation is a reasonable starting point",
+        score: "short lag",
         evidence:
           "Document the model assumptions and examine residuals during early pumping, late pumping, and recovery.",
         explanation:
-          "The assumed lag or drainage time scale is small relative to the observation window and the decision exposure is limited. A conventional interpretation can be a reasonable starting point if validation residuals remain unstructured.",
+          "The assumed lag or drainage time is short relative to the observation window. A conventional interpretation is suitable if the residuals show no systematic pattern.",
       };
     }
     if (score < 6.2) {
       return {
         tone: "review",
-        status: "Lag-aware interpretation should be considered",
-        score: "diagnostic",
+        status: "Compare with a lagging model",
+        score: "comparable lag",
         evidence:
-          "Compare early-time residuals, recovery shape, and boundary assumptions against a lag-aware analytical model.",
+          "Compare early-time residuals, the shape of recovery, and boundary assumptions with a lagging analytical model.",
         explanation:
           "The lag or drainage time can be comparable to the test or recovery duration. Compare parameter estimates from conventional and delayed response models.",
       };
@@ -151,7 +151,7 @@ const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
       status: "Compare alternative flow models",
       score: "detailed comparison",
       evidence:
-        "Compare estimates from alternative models and evaluate predictions against independent observations.",
+        "Compare estimates from alternative models and evaluate their predictions with observations excluded from parameter estimation.",
       explanation:
         "Compare how the assumed response times and boundary conditions affect the estimated quantities and their uncertainty.",
     };

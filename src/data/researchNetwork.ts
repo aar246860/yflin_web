@@ -28,16 +28,16 @@ export const researchNetwork: readonly ResearchNetworkNode[] = [
       external: false,
     },
     ownershipNote:
-      "This node represents Ying-Fan Lin's own research website and the work presented here.",
+      "This is the research website of Ying-Fan Lin.",
     confirmation: "site owner",
   },
 ];
 
 export const networkInvitation = {
-  title: "External nodes are added by mutual confirmation.",
+  title: "Groups are added by mutual agreement.",
   body:
-    "The registry does not infer a relationship from co-authorship, conference contact, institutional proximity, or a shared research topic. A group appears only after both sides have explicitly agreed to a public listing and confirmed the wording of the shared topic and ownership note.",
-  contactLabel: "Discuss a confirmed connection",
+    "Research groups with a shared interest in groundwater hydraulics are welcome here. Both groups agree on the shared topic and its wording before the listing appears.",
+  contactLabel: "Propose a connection",
   contactHref:
     "mailto:yflin1110@cycu.edu.tw?subject=Research%20Network%20confirmation",
 } as const;

@@ -18,13 +18,13 @@ draft: false
 noteType: "method-note"
 ---
 
-More research groups are integrating AI agents into modeling, data analysis, and manuscript preparation. Watching these workflows emerge across engineering and earth sciences, it is clear that many teams encounter the same early pitfalls we met when first testing agent-assisted research. Code runs cleanly, plots look polished, and software tests pass, yet subtle physical errors slip through unnoticed.
+More research groups are integrating AI agents into modeling, data analysis, and manuscript preparation. Many teams in engineering and the earth sciences encounter the same early pitfalls we met when we first tested research with AI agents. Code runs cleanly, plots look polished, and software tests pass, yet subtle physical errors slip through unnoticed.
 
-Software engineering has begun to formalize *vericoding*—building automated, verifiable constraints around AI-generated code so that correctness does not rely on visual inspection alone. Scientific fields, however, cannot simply borrow generic software verification. Different disciplines fail in different ways, and each field needs verification methods rooted in its own governing physics and measurement realities.
+Software engineering has begun to formalize *vericoding*, the practice of building automated, verifiable constraints around AI-generated code so that correctness no longer relies on visual inspection alone. Scientific fields need more than generic software verification. Errors differ between disciplines, and each field needs verification methods based on its own governing physics and measurements.
 
-In groundwater hydraulics, silent failures rarely look like syntax crashes. A solver can execute without error while omitting an initial condition in a higher-order flow equation, failing to reduce to classical analytical special cases such as the Theis or Hantush–Jacob solutions, or misinterpreting numerical discrepancies on the order of 10⁻⁷ m as meaningful improvements when field hydraulic head observations carry measurement noise near 10⁻³ m. Without strict safeguards, an agent can also revise terminology or figure aesthetics on the surface while leaving outdated numerical assumptions intact underneath.
+In groundwater hydraulics, errors often go unnoticed. A solver can execute without error while omitting an initial condition in a higher-order flow equation, failing to reduce to classical analytical special cases such as the Theis or Hantush–Jacob solutions, or misinterpreting numerical discrepancies on the order of 10⁻⁷ m as meaningful improvements when field hydraulic head observations carry measurement noise near 10⁻³ m. An agent can also revise terminology or figure style while leaving outdated numerical assumptions in place.
 
-Building a practical vericoding workflow for groundwater research requires layered verification tailored to subsurface flow and transport:
+Building a practical vericoding workflow for groundwater research requires several layers of verification:
 
 1. **Physical scale and dimensional verification** before running large parametric sweeps, ensuring boundary conditions, parameter ranges, and error thresholds align with field hydrogeology.
 2. **Symbolic reduction to special cases**, verifying that new analytical or semi-analytical solutions recover established classical equations under exact physical limits.
@@ -32,4 +32,4 @@ Building a practical vericoding workflow for groundwater research requires layer
 4. **Automated synchronization from computation to manuscript**, writing numerical outputs directly into tables, macros, and figure scripts so text and figures cannot drift apart during revision.
 5. **Disciplinary terminology and notation auditing**, keeping well-hydraulics terms, symbols, and figure conventions consistent across code, captions, and prose.
 
-<p>Establishing rigorous vericoding practices for groundwater hydrology is likely one of our group's next research directions. As AI agents become routine collaborators in subsurface modeling, the real advantage will not come from generating code faster, but from encoding physical rigor into the workflow itself.</p>
+<p>Vericoding for groundwater hydrology is likely one of our group's next research directions. As AI agents become routine in subsurface modeling, we expect the greatest benefit to come from building the physics into the workflow.</p>

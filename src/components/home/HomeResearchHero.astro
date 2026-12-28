@@ -6,7 +6,7 @@ const steps = [
   ["Pumping schedule", "The pumping rate steps up and then stays constant."],
   ["Drawdown", "The water level in an observation well falls, quickly at first and then slowly."],
   ["Aquifer model", "Each model predicts its own drawdown curve for the same pumping."],
-  ["Parameter estimation", "The data limit the parameters to a range, not to a single value."],
+  ["Parameter estimation", "The measured drawdown narrows each parameter to a range of values."],
 ];
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
@@ -70,7 +70,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         ))}
       </ol>
       <figure class="aquifer-plot" id="aquifer-display">
-        <figcaption class="plot-caption"><span data-step-name>Pumping schedule</span><span>Schematic, not field data</span></figcaption>
+        <figcaption class="plot-caption"><span data-step-name>Pumping schedule</span><span>Schematic diagram</span></figcaption>
         <svg viewBox="0 0 560 330" role="img" aria-labelledby="trace-svg-title trace-svg-description">
           <title id="trace-svg-title">Pumping rate and drawdown against time</title>
           <desc id="trace-svg-description">The upper panel shows a step increase in pumping rate. The lower panel shows observations, a classical model, a lagging model and an estimated range of drawdown.</desc>

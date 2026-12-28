@@ -49,19 +49,19 @@ export const tierFilters = [
 export const openTools: OpenTool[] = [
   {
     id: "normalized-ldl-response",
-    title: "Normalized LDL response animation",
+    title: "Normalized drawdown animation",
     tier: "Public demonstrator",
     maturity: "teaching demo",
     summary:
-      "A browser-computed normalized response showing how the drawdown-gradient lag (τ_s) exceeding the flux lag (τ_q) can produce an S-like transition.",
+      "A normalized drawdown curve, computed in the browser, that becomes S-shaped when the lag of the drawdown gradient (τ_s) exceeds the flux lag (τ_q).",
     problem:
-      "Shows why Lagging Darcy Law differs from a visual time shift and how response shape can change before parameter transfer.",
+      "Shows how a lag between flux and gradient changes the shape of a drawdown curve as well as its timing.",
     useWhen:
-      "Use as a first explanation for collaborators, students, reviewers, or technical teams that need a concrete LDL calculation.",
+      "A first introduction to Lagging Darcy Law for students and collaborators.",
     claimBoundary:
-      "Simplified line-source teaching implementation without wellbore storage or skin; it is not calibrated for field analysis.",
+      "Line-source solution without wellbore storage or skin.",
     evidence:
-      "The public demonstration uses a normalized Lin-Yeh special case.",
+      "A normalized special case of the Lin and Yeh (2017) solution.",
     links: [
       {
         label: "Open demo",
@@ -78,19 +78,19 @@ export const openTools: OpenTool[] = [
   },
   {
     id: "lagging-pumping-test-demo",
-    title: "Lagging pumping-test diagnostic demo",
+    title: "Lagging pumping test demo",
     tier: "Public demonstrator",
     maturity: "teaching demo",
     summary:
-      "An interactive constant-rate pumping-test example comparing a Classical Darcy response and a lag-aware response.",
+      "An interactive constant-rate pumping test that compares classical and lagging drawdown.",
     problem:
-      "Shows when separated flux and gradient response lags can create early-time residual structure and timing shifts.",
+      "Shows how separate lags in flux and gradient change early drawdown and its timing.",
     useWhen:
-      "Use before a technical discussion about whether a pumping test needs lag-aware interpretation.",
+      "Useful before discussing whether a pumping test calls for a lagging model.",
     claimBoundary:
-      "Calculation-backed teaching model that omits wellbore storage and finite well radius. Site-specific analysis is required before design use.",
+      "Line-source solution; wellbore storage and finite well radius are omitted.",
     evidence:
-      "The demonstration is available on the Lagging Theory page.",
+      "Available on the Lagging Theory page.",
     links: [
       { label: "Open demo", href: "/concepts/lagging-theory/#lagging-pumping-demo", kind: "demo" },
       {
@@ -103,24 +103,24 @@ export const openTools: OpenTool[] = [
   },
   {
     id: "ldl-necessity-checker",
-    title: "Lagging Darcy Law Necessity Checker",
+    title: "Lagging Darcy Law Assessment",
     tier: "Public demonstrator",
     maturity: "teaching demo",
     summary:
-      "A qualitative screening tool for deciding whether lag-aware aquifer test interpretation should be evaluated before informing engineering decisions.",
+      "A qualitative tool that compares the duration of a pumping test with the expected time scale of delayed response.",
     problem:
-      "Turns pumping duration, observation window, recovery duration, lag or drainage scale, boundary response, residual-structure severity, and decision type into a screening result.",
+      "Combines pumping, observation, and recovery durations with the lag time, boundary response, residual pattern, and type of decision.",
     useWhen:
-      "Use when a team needs a quick decision about whether conventional interpretation is enough for a first screen.",
+      "Useful for judging whether a conventional interpretation is a good starting point.",
     claimBoundary:
-      "Qualitative screening only; it does not perform quantitative aquifer-test inversion or site-specific engineering calculation.",
+      "Qualitative assessment based on time scales and boundary conditions.",
     evidence:
       "Available on the Decision Lab page.",
     links: [
-      { label: "Open checker", href: "/decision-lab/#ldl-necessity-checker", kind: "demo" },
+      { label: "Open tool", href: "/decision-lab/#ldl-necessity-checker", kind: "demo" },
       { label: "Decision Lab", href: "/decision-lab/", kind: "docs" },
     ],
-    tags: ["screening", "decision variable", "lag-aware interpretation"],
+    tags: ["screening", "decision variable", "lagging model"],
   },
   {
     id: "trust-tc",
@@ -128,13 +128,13 @@ export const openTools: OpenTool[] = [
     tier: "Research code",
     maturity: "research release",
     summary:
-      "MIT-licensed Python research tool for transformation-uncertainty intervals in thermal response test interpretation.",
+      "A Python tool, under the MIT license, that estimates transformation uncertainty in the interpretation of thermal response tests.",
     problem:
-      "Converts apparent TRT estimates into uncertainty intervals, reliability classes, and geothermal design reference factors.",
+      "Converts apparent estimates from thermal response tests into uncertainty intervals, reliability classes, and reference factors for geothermal design.",
     useWhen:
-      "Use when TRT interpretation needs explicit transformation uncertainty before shallow-geothermal design transfer.",
+      "For thermal response tests used in the design of shallow geothermal systems.",
     claimBoundary:
-      "The public repository contains software, documentation, tests, a calibration table, and small examples. It does not include raw field data.",
+      "The repository contains software, documentation, tests, a calibration table, and small examples.",
     evidence:
       "Repository documentation is current as of 2026-06-20.",
     language: "Python",
@@ -160,13 +160,13 @@ export const openTools: OpenTool[] = [
     tier: "Archival code",
     maturity: "archival artifact",
     summary:
-      "Mathematica notebook for evaluating drawdown values in a new stream-depletion solution.",
+      "Mathematica notebook for evaluating drawdown in a solution for stream depletion.",
     problem:
-      "Keeps an analytical well-hydraulics computation visible for readers who need to inspect older solution code.",
+      "Makes the code of an earlier analytical solution available.",
     useWhen:
-      "Use for archival Mathematica evaluation of the linked stream-depletion solution.",
+      "For readers who want to evaluate or inspect the solution in Mathematica.",
     claimBoundary:
-      "Archival notebook; it is not maintained as an open-source release.",
+      "Archived notebook.",
     evidence:
       "Repository documentation is current as of 2026-06-20.",
     language: "Mathematica",
@@ -189,11 +189,11 @@ export const openTools: OpenTool[] = [
     summary:
       "Python scripts for approximate Zech solutions under constant-rate and constant-head pumping in confined aquifers.",
     problem:
-      "Provides earlier analytical-flow calculation scripts for confined-aquifer pumping cases.",
+      "Evaluates analytical solutions for pumping in confined aquifers.",
     useWhen:
-      "Use for inspecting earlier approximate analytical-flow implementations.",
+      "For readers interested in earlier approximate solutions.",
     claimBoundary:
-      "Standalone scripts; they are not a maintained Python release or validated design calculator.",
+      "Archived standalone scripts.",
     evidence:
       "Repository documentation is current as of 2026-06-20.",
     language: "Python",
@@ -210,22 +210,22 @@ export const openTools: OpenTool[] = [
   },
   {
     id: "decision-reliability-audit",
-    title: "Groundwater Model-Assumption and Decision Audit",
+    title: "Groundwater model review",
     tier: "Collaboration route",
     maturity: "service route",
     summary:
-      "A structured review of whether data, aquifer test interpretation models, uncertainty propagation, and decision variables support a groundwater action.",
+      "A structured review of the data, interpretation models, and uncertainty behind a groundwater decision.",
     problem:
-      "Connects analysis tools to project decisions while preserving the confidentiality of project datasets and the stated scope of public demonstrations.",
+      "Applies these methods to project data in confidence.",
     useWhen:
-      "Use when a consultant, industrial team, or agency needs a bounded pilot before a larger groundwater or subsurface-energy study.",
+      "For consultants, industrial teams, or agencies planning a larger groundwater or subsurface energy study.",
     claimBoundary:
-      "Applied collaboration route; it is not open-source software and does not replace engineering judgment.",
+      "Applied collaboration, arranged by project.",
     evidence:
-      "Published service route on this website.",
+      "Described on the review page.",
     links: [
       {
-        label: "Open route",
+        label: "Open page",
         href: "/services/groundwater-decision-reliability-audit/",
         kind: "service",
       },

@@ -1,6 +1,6 @@
 ---
 title: "Subsurface thermal systems and shallow geothermal energy"
-subtitle: "TRT and shallow geothermal decisions can change when groundwater is active."
+subtitle: "Groundwater flow affects thermal response tests and shallow geothermal design."
 lang: "en"
 translationKey: "concept-subsurface-energy-intelligence"
 date: 2026-06-12
@@ -14,37 +14,37 @@ relatedPublications:
   - "Application of the Image-Well Method for Transient Borehole Thermal Energy Storage Systems with Complex Boundaries"
   - "On Radial Heat Transport in Porous Aquifers with Nonlinear Velocity-dependent Thermal Dispersion"
 audience: ["geothermal teams", "industrial energy planners", "semiconductor water-energy teams"]
-collaborationRelevance: "Use when a thermal project depends on groundwater conditions, TRT interpretation, or uncertainty in underground heat transport."
-summaryZh: "淺層地熱與熱反應試驗不只是熱傳問題；地下水流、邊界、儲熱、異質性與非同步水力反應都可能改變參數解釋與設計裕度。"
+collaborationRelevance: "For thermal projects that depend on groundwater conditions, thermal response tests, or subsurface heat transport."
+summaryZh: "地下水流、邊界、灌漿蓄熱、異質性與延遲的水力反應，都會影響熱響應試驗的判釋與淺層地熱的設計裕度。"
 draft: false
 order: 4
 researchQuestion: "How do site hydrogeology and groundwater flow affect shallow geothermal design?"
-decisionUse: "Support TRT interpretation, pilot-site design, and water-energy risk communication."
+decisionUse: "Support the interpretation of thermal response tests, the design of pilot sites, and planning for water and energy."
 ---
 
 ## Groundwater Conditions in Thermal Interpretation
 
-Thermal response tests and shallow geothermal systems are often analyzed as heat-transfer problems. In aquifers, groundwater flow, heterogeneity, boundary conditions, grout heat storage, and field support can also change the inferred parameters.
+Thermal response tests and shallow geothermal systems are often analyzed as heat-transfer problems. In aquifers, groundwater flow, heterogeneity, boundary conditions, grout heat storage, and the scale of the test also affect the estimated parameters.
 
-TRT and shallow geothermal designs can be biased when groundwater movement, grout heat storage, phase-amplitude mismatch, or non-instantaneous thermal-hydraulic response is omitted from interpretation. Groundwater-aware interpretation can then be carried into stated design margins.
+Thermal response tests (TRTs) can yield biased properties when the interpretation omits groundwater flow, grout heat storage, or delayed thermal and hydraulic response. Including these processes leads to more realistic design margins.
 
-The resulting interpretation chain is:
+The interpretation proceeds in five steps:
 
 ```text
 field observations
 -> interpretation model
 -> apparent thermal or hydraulic parameter
 -> uncertainty class
--> deployment decision
+-> design decision
 ```
 
 ## Collaboration Fit
 
-The most informative collaborations are field pilots where a design decision depends on whether thermal or hydraulic parameters are reliable enough for use.
+We are most interested in field pilots where the design depends on reliable thermal or hydraulic parameters.
 
 Good fit:
 
-- industrial water-energy planning;
-- shallow geothermal pilots in groundwater-active settings;
-- TRT datasets where early-time and late-time behavior imply different properties;
-- field sites where boundary effects, groundwater flow, or delayed-response effects may change inferred properties.
+- industrial planning for water and energy;
+- shallow geothermal pilots in aquifers with groundwater flow;
+- thermal response tests in which early and late data yield different properties;
+- field sites where boundaries, groundwater flow, or delayed response may affect the estimated properties.

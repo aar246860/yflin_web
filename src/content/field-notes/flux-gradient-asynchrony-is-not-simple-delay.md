@@ -13,17 +13,17 @@ relatedPublications:
   - "A Lagging Model for Describing Drawdown Induced by a Constant-Rate Pumping in a Leaky Confined Aquifer"
   - "Lagging Theory for Periodic Hydraulic Head Signals in Aquifers"
 audience: ["journal reviewers", "technical collaborators", "groundwater modelers", "engineering consultants"]
-collaborationRelevance: "Use when a collaborator or reviewer interprets Lagging Theory as a generic time-delay fitting device rather than a test for asynchronous hydraulic response."
-summaryZh: "這篇短文釐清延遲理論不是把訊號往後平移，而是檢驗水流通量、水力梯度、水頭、邊界反應與熱反應是否不同步，並判斷這種不同步是否影響工程決策。"
+collaborationRelevance: "For readers who want to know how Lagging Theory differs from shifting a drawdown curve in time."
+summaryZh: "通量與水力梯度的反應時間不同時，洩降歷線的相位與振幅都會改變。這篇短文說明它與單純時間平移的差別，以及判斷模式是否適用的準則。"
 draft: false
 noteType: "method-note"
 ---
 
 ## Distinguishing Asynchrony from a Time Shift
 
-The word "lag" can suggest a simple time-shift device: move a curve later in time and obtain a closer fit. Lagging Theory has a different role in groundwater interpretation.
+The word "lag" can suggest a uniform time shift, in which a drawdown curve is moved later in time until it matches the data. Lagging Theory describes a different process.
 
-In Lagging Theory, lag is a diagnostic response of asynchronous hydraulic response. The relevant question is whether flux, hydraulic gradient, drawdown, recovery, free-surface movement, deformation, or thermal response evolve out of phase in a way that changes parameter interpretation or engineering decisions.
+In Lagging Theory, flux and hydraulic gradient each have their own response time. When the two differ, drawdown and recovery change in both phase and amplitude, and so do the aquifer properties estimated from them.
 
 ## Why Asynchrony Can Appear
 
@@ -32,21 +32,21 @@ Groundwater systems can look delayed for several reasons:
 - flow paths can be tortuous or heterogeneous;
 - connected and weakly connected pore domains can exchange water at different rates;
 - fracture and matrix continua can equilibrate at different speeds;
-- capillary-fringe drainage can release water non-instantaneously;
+- capillary-fringe drainage can release water gradually;
 - aquitards and boundaries can store and release water;
-- hydro-mechanical coupling can make pore pressure and deformation adjust together but not instantaneously;
+- hydro-mechanical coupling can make pore pressure and deformation adjust gradually together;
 - inertial effects can matter in high-permeability or rapidly forced flow paths.
 
-These mechanisms are distinct, but their mathematical signatures can overlap. Lagging Theory therefore tests whether a classical instantaneous-response interpretation is sufficient, rather than assigning every observed signature to one universal cause.
+These mechanisms are physically distinct, yet they can produce similar drawdown curves. Lagging Theory provides a common description of the delay, and site information is then needed to identify its cause.
 
-## The Practical Test
+## Criteria for Use
 
-A lagging interpretation should be kept only when it passes diagnostic criteria:
+We retain a lagging interpretation when it meets these criteria:
 
-1. It reduces structured residuals, not just total error.
-2. It survives complexity penalties and assessment of parameter identifiability.
-3. It improves prediction with data excluded from calibration, recovery, or independent observation.
-4. It changes a decision variable such as transmissivity, storage, pumping limit, recovery time, thermal response estimate, or uncertainty buffer.
-5. It remains interpretable within the known hydrogeologic setting.
+1. It reduces systematic residuals as well as total error.
+2. The improvement remains after a penalty for model complexity, and the parameters are identifiable.
+3. It improves predictions of recovery or other data excluded from parameter estimation.
+4. It changes a quantity of interest, such as transmissivity, storativity, pumping limit, recovery time, or uncertainty margin.
+5. It is consistent with the known hydrogeologic setting.
 
-If these criteria fail, the lagging model should be treated as an over-parameterized curve fit. If they pass, the results support reviewing asynchronous hydraulic response before making a decision.
+A lagging model that misses these criteria probably has more parameters than the data can support. One that meets them points to a delayed response worth considering in the design.

@@ -3,56 +3,56 @@ const scenes = [
   {
     label: "LDL response",
     eyebrow: "Scene 1",
-    title: "The curve is a normalized LDL response.",
+    title: "Normalized drawdown from Lagging Darcy Law",
     body:
-      "The browser first computes drawdown from a simplified line-source special case of the Lin-Yeh lagging-flow equation, then normalizes the response to reveal the transition shape.",
-    focus: "Normalized LDL response",
-    feature: "computed, not sketched",
+      "The browser computes drawdown from a line-source special case of the Lin and Yeh solution and normalizes it to show the shape of the transition.",
+    focus: "Normalized drawdown",
+    feature: "computed curve",
   },
   {
     label: "Classical",
     eyebrow: "Scene 2",
-    title: "The Classical Darcy limit provides the reference curve.",
+    title: "Classical Darcy flow as the reference",
     body:
-      "Set both lag times to zero and the browser computes the classical leaky confined aquifer response. This gives the reference interpretation.",
-    focus: "Classical Darcy limit",
-    feature: "reference response",
+      "With both lag times set to zero, the solution reduces to classical flow in a leaky confined aquifer.",
+    focus: "Classical Darcy flow",
+    feature: "reference curve",
   },
   {
     label: "Equal lag",
     eyebrow: "Scene 3",
-    title: "Equal lags collapse back to classical behavior.",
+    title: "Equal lags recover the classical solution",
     body:
-      "In the Lin-Yeh formulation, equal flux and gradient lags cancel inside the transfer function. The curve nearly hides inside the classical reference.",
+      "In the Lin and Yeh solution, equal lags in flux and gradient cancel, and the curve coincides with the classical one.",
     focus: "Equal lag",
-    feature: "cancellation test",
+    feature: "lags cancel",
   },
   {
     label: "Separated lag",
     eyebrow: "Scene 4",
-    title: "A larger drawdown-gradient lag creates the delayed transition.",
+    title: "A longer gradient lag delays the transition",
     body:
-      "When the drawdown-gradient lag is larger than the flux lag, the normalized LDL response shows the S-like transition that raw drawdown can visually hide.",
+      "When the lag of the drawdown gradient exceeds that of the flux, normalized drawdown follows an S-shaped transition that is hard to see in the original curve.",
     focus: "τ_s > τ_q",
-    feature: "S-like delay",
+    feature: "S-shaped transition",
   },
   {
     label: "Decision case",
     eyebrow: "Scene 5",
-    title: "A stronger separation moves the decision window.",
+    title: "A larger difference in lag widens the spread",
     body:
-      "Changing lag times, observation radius, and leakage length within the same analytical solution changes the normalized response before any external reliability calculation is added.",
-    focus: "Decision-sensitive response",
-    feature: "computed spread",
+      "Lag times, observation radius, and leakage length each change the normalized drawdown in the same analytical solution.",
+    focus: "Effect on design",
+    feature: "range of curves",
   },
   {
     label: "Audit",
     eyebrow: "Scene 6",
-    title: "Transformation uncertainty begins at interpretation.",
+    title: "Transformation uncertainty begins at interpretation",
     body:
-      "The uncertainty is not invented after the groundwater model. It starts when drawdown or recovery is interpreted with an aquifer-test analytical model and converted into parameters and decision variables.",
-    focus: "Interpretation audit",
-    feature: "why it matters",
+      "The uncertainty starts when an analytical model converts measured drawdown or recovery into aquifer parameters, before any groundwater model is built.",
+    focus: "Interpretation",
+    feature: "effect of model choice",
   },
 ];
 
@@ -79,7 +79,7 @@ const modelCases = [
     class="tu-story"
     data-tu-story
     data-scene="0"
-    aria-label="Narrative animation showing lagging Darcy response interpretation and transformation uncertainty"
+    aria-label="Animation of lagging drawdown and transformation uncertainty"
   >
     <div class="tu-story__stage">
       <div class="tu-story__narration">
@@ -145,7 +145,7 @@ const modelCases = [
             <g class="tu-story__feature tu-story__feature--memory" data-story-feature="mild">
               <path d="M412 228 C382 216 360 196 384 174" />
               <rect class="tu-story__feature-label-bg" x="292" y="236" width="138" height="36" rx="10" />
-              <text x="308" y="260">S-like delay</text>
+              <text x="308" y="260">S-shaped transition</text>
             </g>
             <g class="tu-story__feature tu-story__feature--context" data-story-feature="strong">
               <path d="M602 142 C588 154 586 166 596 174" />
@@ -258,51 +258,51 @@ const modelCases = [
   const storyData = [
     {
       eyebrow: "Scene 1",
-      title: "The curve is a normalized LDL response.",
+      title: "Normalized drawdown from Lagging Darcy Law",
       body:
-        "The browser first computes drawdown from a simplified line-source special case of the Lin-Yeh lagging-flow equation, then normalizes the response to reveal the transition shape.",
-      focus: "Normalized LDL response",
-      feature: "computed, not sketched",
+        "The browser computes drawdown from a line-source special case of the Lin and Yeh solution and normalizes it to show the shape of the transition.",
+      focus: "Normalized drawdown",
+      feature: "computed curve",
     },
     {
       eyebrow: "Scene 2",
-      title: "The Classical Darcy limit provides the reference curve.",
+      title: "Classical Darcy flow as the reference",
       body:
-        "Set both lag times to zero and the browser computes the classical leaky confined aquifer response. This gives the reference interpretation.",
-      focus: "Classical Darcy limit",
-      feature: "reference response",
+        "With both lag times set to zero, the solution reduces to classical flow in a leaky confined aquifer.",
+      focus: "Classical Darcy flow",
+      feature: "reference curve",
     },
     {
       eyebrow: "Scene 3",
-      title: "Equal lags collapse back to classical behavior.",
+      title: "Equal lags recover the classical solution",
       body:
-        "In the Lin-Yeh formulation, equal flux and gradient lags cancel inside the transfer function. The curve nearly hides inside the classical reference.",
+        "In the Lin and Yeh solution, equal lags in flux and gradient cancel, and the curve coincides with the classical one.",
       focus: "Equal lag",
-      feature: "cancellation test",
+      feature: "lags cancel",
     },
     {
       eyebrow: "Scene 4",
-      title: "A larger drawdown-gradient lag creates the delayed transition.",
+      title: "A longer gradient lag delays the transition",
       body:
-        "When the drawdown-gradient lag is larger than the flux lag, the normalized LDL response shows the S-like transition that raw drawdown can visually hide.",
+        "When the lag of the drawdown gradient exceeds that of the flux, normalized drawdown follows an S-shaped transition that is hard to see in the original curve.",
       focus: "τ_s > τ_q",
-      feature: "S-like delay",
+      feature: "S-shaped transition",
     },
     {
       eyebrow: "Scene 5",
-      title: "A stronger separation moves the decision window.",
+      title: "A larger difference in lag widens the spread",
       body:
-        "Changing lag times, observation radius, and leakage length within the same analytical solution changes the normalized response before any external reliability calculation is added.",
-      focus: "Decision-sensitive response",
-      feature: "computed spread",
+        "Lag times, observation radius, and leakage length each change the normalized drawdown in the same analytical solution.",
+      focus: "Effect on design",
+      feature: "range of curves",
     },
     {
       eyebrow: "Scene 6",
-      title: "Transformation uncertainty begins at interpretation.",
+      title: "Transformation uncertainty begins at interpretation",
       body:
-        "The uncertainty is not invented after the groundwater model. It starts when drawdown or recovery is interpreted with an aquifer-test analytical model and converted into parameters and decision variables.",
-      focus: "Interpretation audit",
-      feature: "why it matters",
+        "The uncertainty starts when an analytical model converts measured drawdown or recovery into aquifer parameters, before any groundwater model is built.",
+      focus: "Interpretation",
+      feature: "effect of model choice",
     },
   ];
 

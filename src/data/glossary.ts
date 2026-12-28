@@ -14,17 +14,17 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "lagging-darcy-law",
     term: "Lagging Darcy Law",
     shortDefinition:
-      "Lagging Darcy Law is a generalization of Darcy's law in which groundwater flux and hydraulic gradient response can adjust over different macroscopic time scales.",
+      "Lagging Darcy Law generalizes Darcy's law by assigning separate relaxation times to groundwater flux and hydraulic gradient.",
     whyItMatters:
-      "It provides a test for whether a fitted pumping-test curve contains out-of-step hydraulic behavior that affects inferred parameters or decisions.",
+      "It can represent delayed drawdown and recovery that a classical solution misses, and so affects the parameters estimated from a pumping test.",
     whenItMatters:
-      "It matters when early drawdown, recovery, boundary response, or residual structure changes after the assumed instantaneous flux-gradient relation is relaxed.",
+      "The effect can appear in early drawdown, in recovery, and in the response of aquifer boundaries.",
     commonMisunderstanding:
       "Distinct response times can affect both phase and amplitude. Compare the formulation with models that represent the aquifer setting, including leakage and delayed yield.",
     proofStatus: "published concept",
     relatedPages: [
       { label: "Lagging Theory", href: "/concepts/lagging-theory/" },
-      { label: "Pumping-test necessity note", href: "/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/" },
+      { label: "When a pumping test needs lagging", href: "/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/" },
       { label: "Decision Lab", href: "/decision-lab/" },
     ],
   },
@@ -49,13 +49,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "flux-gradient-asynchrony",
     term: "flux-gradient asynchrony",
     shortDefinition:
-      "Flux-gradient asynchrony means groundwater flux and the hydraulic gradient used to drive it do not evolve in perfect step at the interpretation scale.",
+      "Flux-gradient asynchrony is a difference in response time between groundwater flux and the hydraulic gradient that drives it.",
     whyItMatters:
-      "It provides a mechanism-level diagnostic for residuals that additional parameters can obscure without resolving their relevance to an engineering decision.",
+      "It offers a physical explanation for systematic residuals that additional parameters might otherwise absorb.",
     whenItMatters:
-      "It matters when a curve can be fitted, yet amplitude, phase, early-time response, or recovery timing remains inconsistent with the assumed hydraulic response mechanism.",
+      "It is worth examining when a model reproduces most of a drawdown curve but misses its amplitude, phase, early-time response, or recovery.",
     commonMisunderstanding:
-      "Compare phase, amplitude, and recovery predictions under instantaneous and delayed response assumptions.",
+      "Compare predicted phase, amplitude, and recovery with and without delayed response.",
     proofStatus: "published concept",
     relatedPages: [
       { label: "Lagging Theory", href: "/concepts/lagging-theory/" },
@@ -66,13 +66,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "transformation-uncertainty",
     term: "transformation uncertainty",
     shortDefinition:
-      "Transformation uncertainty is the uncertainty introduced when measured responses are transformed through an aquifer-test or heat-transfer model into hydraulic parameters, design thresholds, or engineering decisions.",
+      "Transformation uncertainty is the uncertainty introduced when a model converts measured drawdown or temperature into hydraulic parameters, design thresholds, or engineering decisions.",
     whyItMatters:
-      "Two interpretation models can fit the same drawdown or recovery data yet transfer different values into pumping limits, recovery times, or safety margins.",
+      "Two models can reproduce the same drawdown or recovery data yet lead to different pumping limits, recovery times, or safety margins.",
     whenItMatters:
-      "It matters when the decision depends on parameters inferred through simplified analytical, numerical, or empirical models rather than directly measured quantities.",
+      "It affects any decision based on parameters estimated with a model, whether analytical, numerical, or empirical.",
     commonMisunderstanding:
-      "It is broader than parameter confidence intervals because it includes choice of analytical model and model-to-decision propagation.",
+      "In addition to parameter confidence intervals, it covers the choice of analytical model and the propagation of parameter estimates into decisions.",
     proofStatus: "diagnostic use",
     relatedPages: [
       { label: "Transformation Uncertainty", href: "/concepts/transformation-uncertainty/" },
@@ -83,28 +83,28 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "model-equivalence",
     term: "model equivalence",
     shortDefinition:
-      "Model equivalence occurs when different hydrogeologic models or mechanisms produce practically similar observable responses over the available data window.",
+      "Model equivalence occurs when different hydrogeologic models or mechanisms produce nearly the same response over the period of observation.",
     whyItMatters:
       "Different physical mechanisms can produce similar drawdown during the observed interval.",
     whenItMatters:
-      "It matters when delayed yield, leakage, dual-domain exchange, skin, delayed response, or boundary movement can explain similar drawdown curves.",
+      "Delayed yield, leakage, dual-domain exchange, wellbore skin, lagging, and boundary movement can all produce similar drawdown curves.",
     commonMisunderstanding:
       "Independent observations can help distinguish models with similar residuals.",
     proofStatus: "research agenda",
     relatedPages: [
       { label: "Decision Lab", href: "/decision-lab/" },
-      { label: "Drawdown is measured", href: "/field-notes/drawdown-is-measured-transmissivity-is-interpreted/" },
+      { label: "Estimating transmissivity", href: "/field-notes/drawdown-is-measured-transmissivity-is-interpreted/" },
     ],
   },
   {
     slug: "decision-non-equivalence",
     term: "decision non-equivalence",
     shortDefinition:
-      "Decision non-equivalence occurs when models that fit observations similarly imply different pumping limits, recovery times, thermal design margins, or failure probabilities.",
+      "Decision non-equivalence occurs when models that reproduce the observations equally well imply different pumping limits, recovery times, thermal design margins, or failure probabilities.",
     whyItMatters:
       "The comparison quantifies how model choice affects predicted recovery times, operating limits, or thermal design margins.",
     whenItMatters:
-      "It matters when a project must set an operating limit, accept a recovery criterion, size a thermal system, or defend a design risk threshold.",
+      "It arises when a project sets an operating limit or recovery criterion, sizes a thermal system, or justifies a design risk threshold.",
     commonMisunderstanding:
       "Compare the spread in predictions with the tolerance for the quantity being estimated.",
     proofStatus: "research agenda",
@@ -117,13 +117,13 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "groundwater-model-assumption-decision-audit",
     term: "groundwater decision reliability",
     shortDefinition:
-      "A groundwater model-assumption and decision audit asks whether the data, interpretation model, uncertainty propagation, and decision rule are strong enough to support a groundwater action.",
+      "Groundwater decision reliability describes how well the data, the interpretation model, and the estimated uncertainty support a groundwater management decision.",
     whyItMatters:
-      "It connects research outputs to choices such as allowable pumping, remediation boundaries, drought reserves, recovery time, or subsurface-energy design.",
+      "It bears on choices such as allowable pumping, remediation boundaries, drought reserves, recovery time, and the design of subsurface energy systems.",
     whenItMatters:
-      "It matters when the cost of a wrong interpretation is high, the site data are sparse, or the model is being used beyond the conditions where it was tested.",
+      "A review is most useful when errors are costly, site data are sparse, or a model is applied beyond the conditions in which it was tested.",
     commonMisunderstanding:
-      "The review compares estimates and predictions across plausible models and evaluates their sensitivity to the available observations.",
+      "Compare estimates and predictions across plausible models and evaluate their sensitivity to the available observations.",
     proofStatus: "application framing",
     relatedPages: [
       { label: "Decision Lab", href: "/decision-lab/" },
@@ -134,33 +134,33 @@ export const glossaryEntries: GlossaryEntry[] = [
     slug: "lag-aware-pumping-test-interpretation",
     term: "pumping test interpretation with delayed response",
     shortDefinition:
-      "Interpretation with delayed response models examines whether drawdown and recovery data yield different estimates of aquifer properties when flux and hydraulic gradient adjust on different time scales.",
+      "Interpretation with delayed response estimates aquifer properties from drawdown and recovery data while allowing flux and hydraulic gradient to adjust on different time scales.",
     whyItMatters:
-      "It examines whether the response history contains model-choice information beyond a single best-fit transmissivity.",
+      "Drawdown and recovery together can help distinguish between candidate models, beyond a single estimate of transmissivity.",
     whenItMatters:
-      "It matters when early-time response, recovery mismatch, or boundary effects control the decision more than the late-time fit alone.",
+      "It is useful when early-time response, recovery, or boundary effects control the design more than late-time drawdown does.",
     commonMisunderstanding:
       "Compare residuals and parameter estimates, and evaluate predictions against observations excluded from parameter estimation.",
     proofStatus: "diagnostic use",
     relatedPages: [
-      { label: "Pumping-test necessity note", href: "/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/" },
+      { label: "When a pumping test needs lagging", href: "/field-notes/when-does-a-pumping-test-need-lagging-darcy-law/" },
       { label: "Decision Lab", href: "/decision-lab/" },
     ],
   },
   {
     slug: "groundwater-influenced-shallow-geothermal-assessment",
-    term: "groundwater-informed shallow geothermal analysis",
+    term: "shallow geothermal analysis with groundwater flow",
     shortDefinition:
-      "Groundwater-informed shallow geothermal analysis uses site hydrogeology and thermal response test data to evaluate heat transport and system performance.",
+      "Shallow geothermal analysis with groundwater flow uses site hydrogeology and thermal response test data to evaluate heat transport and system performance.",
     whyItMatters:
-      "Thermal design margins can change when groundwater flow, heat transport, and interpretation uncertainty are included in the decision analysis.",
+      "Thermal design margins can change when groundwater flow and the uncertainty of the interpretation are included.",
     whenItMatters:
-      "It matters for thermal response tests, industrial heat planning, semiconductor water-energy projects, and scale-up decisions where local groundwater conditions matter.",
+      "Applications include thermal response tests, industrial heat planning, and semiconductor water and energy projects.",
     commonMisunderstanding:
       "Groundwater advection can change the temperature response used to estimate ground thermal conductivity.",
     proofStatus: "application framing",
     relatedPages: [
-      { label: "Groundwater-influenced energy", href: "/concepts/subsurface-energy-intelligence/" },
+      { label: "Groundwater and subsurface energy", href: "/concepts/subsurface-energy-intelligence/" },
       { label: "Shallow geothermal note", href: "/field-notes/shallow-geothermal-needs-groundwater-intelligence/" },
     ],
   },

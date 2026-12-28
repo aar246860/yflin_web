@@ -38,28 +38,28 @@ export const groupProjects: GroupProject[] = [
     title: "Lagging Theory and Flux-Gradient Asynchrony",
     tagline: "When drawdown, recovery, or hydraulic gradients evolve out of phase.",
     problem:
-      "Classical aquifer test interpretation often assumes the flux-gradient relation is instantaneous at the scale of analysis.",
+      "Classical aquifer test interpretation assumes that flux responds to the hydraulic gradient at once.",
     method:
-      "Develop lag-aware analytical models and compare them with classical well-hydraulic interpretations.",
+      "Develop lagging analytical models and compare them with classical solutions in well hydraulics.",
     output:
-      "Criteria for deciding when a lag-aware analytical model should be tested before parameter transfer.",
-    people: ["Ying-Fan Lin", "Barret L. Kurylyk", "student project lines"],
+      "Criteria for deciding when a pumping test calls for a lagging model.",
+    people: ["Ying-Fan Lin", "Barret L. Kurylyk", "student projects"],
     links: [
       { label: "Concept", href: "/concepts/lagging-theory/" },
-      { label: "Decision demo", href: "/decision-lab/" },
+      { label: "Decision Lab", href: "/decision-lab/" },
     ],
     accent: "teal",
   },
   {
     id: "transformation-uncertainty",
-    title: "Transformation Uncertainty in Aquifer test interpretation",
-    tagline: "Drawdown is observed; hydraulic parameters are estimated with an interpretation model.",
+    title: "Transformation Uncertainty in Aquifer Test Interpretation",
+    tagline: "How the choice of interpretation model affects estimates of hydraulic parameters.",
     problem:
-      "Different analytical models can translate the same field response into different hydraulic parameters and decision limits.",
+      "Different analytical models can yield different hydraulic parameters and design limits from the same drawdown data.",
     method:
-      "Assess model-form uncertainty, compare parameter transformations, and propagate differences to engineering decision variables.",
+      "Quantify the uncertainty in model structure, compare parameter estimates, and propagate the differences into engineering design.",
     output:
-      "Model-dependent uncertainty ranges for pumping limits, recovery time, thermal margins, and risk buffers.",
+      "Uncertainty ranges for pumping limits, recovery time, and thermal design margins.",
     people: ["Ying-Fan Lin"],
     links: [
       { label: "Concept", href: "/concepts/transformation-uncertainty/" },
@@ -70,25 +70,25 @@ export const groupProjects: GroupProject[] = [
   {
     id: "groundwater-memory",
     title: "Groundwater Memory and Delayed Response",
-    tagline: "Past forcing can remain visible in present hydraulic signals.",
+    tagline: "Earlier pumping and recharge can still affect the head measured today.",
     problem:
-      "Pumping, recharge, boundary movement, and aquitard exchange can leave timing structure that is lost in static parameter summaries.",
+      "Pumping, recharge, boundary movement, and aquitard exchange can affect head long after they occur, an effect that a single set of static parameters misses.",
     method:
-      "Use response timing, recovery behavior, and analytical-model residuals to separate observations from interpreted parameters.",
+      "Use response time, recovery, and model residuals to identify delayed response in field observations.",
     output:
-      "A practical basis for examining memory effects before they enter model error without being identified.",
-    people: ["Ying-Fan Lin", "student exploratory projects"],
+      "Guidance for recognizing memory effects that would otherwise be counted as model error.",
+    people: ["Ying-Fan Lin", "student projects"],
     links: [{ label: "Concept", href: "/concepts/groundwater-memory/" }],
     accent: "blue",
   },
   {
     id: "thermal-response-energy",
-    title: "Groundwater-Informed Thermal Response and Subsurface Energy",
-    tagline: "Thermal response tests require groundwater context before scale-up.",
+    title: "Groundwater Flow, Thermal Response, and Subsurface Energy",
+    tagline: "Groundwater flow affects thermal response tests and the systems designed from them.",
     problem:
-      "TRT interpretation, shallow geothermal design, and underground thermal batteries can be distorted by groundwater movement and lithologic uncertainty.",
+      "Groundwater flow and uncertain lithology can bias thermal response tests and the design of shallow geothermal systems and underground thermal batteries.",
     method:
-      "Connect analytical heat transport, TRT interpretation, groundwater flux, and transformation uncertainty.",
+      "Combine analytical solutions for heat transport with thermal response tests, groundwater flux, and transformation uncertainty.",
     output:
       "Estimates of ground thermal conductivity and recovery time for assessing system performance as thermal loads increase.",
     people: ["Hsiang-Wen Wang", "Ying-Fan Lin", "external collaborators"],
@@ -101,14 +101,14 @@ export const groupProjects: GroupProject[] = [
   {
     id: "open-tools",
     title: "Open Tools and Decision Lab",
-    tagline: "Public tools for examining assumptions before confidential analysis begins.",
+    tagline: "Public tools for exploring model assumptions.",
     problem:
-      "Collaborators often need to see why an interpretation choice matters before sharing full project data.",
+      "Collaborators often want to see how the choice of model matters before sharing project data.",
     method:
-      "Publish bounded teaching demonstrations, assessment of model assumptions, and documentation that states each tool's scope.",
+      "Publish teaching demonstrations, research code, and documentation.",
     output:
-      "A safer entry point for technical briefs, student training, and research collaboration.",
-    people: ["Ying-Fan Lin", "student training line"],
+      "A starting point for technical discussion, student training, and research collaboration.",
+    people: ["Ying-Fan Lin", "students"],
     links: [
       { label: "Tools", href: "/tools/" },
       { label: "Decision Lab", href: "/decision-lab/" },
@@ -119,31 +119,31 @@ export const groupProjects: GroupProject[] = [
 
 export const trainingModules: TrainingModule[] = [
   {
-    title: "Aquifer test interpretation Bootcamp",
+    title: "Aquifer Test Interpretation Bootcamp",
     audience: "New students and collaborators",
-    outcome: "Read drawdown and recovery data as model-dependent evidence rather than fitted curves alone.",
+    outcome: "Learn how the choice of model affects the interpretation of drawdown and recovery data.",
     format: "Short lessons, worked examples, and model assessment",
     link: "/concepts/lagging-theory/",
   },
   {
-    title: "Transformation-Uncertainty Practice",
-    audience: "Students working on pumping tests, TRT, or decision propagation",
-    outcome: "Separate measured response, choice of analytical model, inferred parameters, and decision variables.",
-    format: "Decision checklist and reproducible mini-cases",
+    title: "Practice in Transformation Uncertainty",
+    audience: "Students working on pumping tests or thermal response tests",
+    outcome: "Trace how measured drawdown, the analytical model, and estimated parameters lead to a design decision.",
+    format: "Decision checklist and short case studies",
     link: "/concepts/transformation-uncertainty/",
   },
   {
-    title: "Research Writing and Evidence Discipline",
+    title: "Research Writing",
     audience: "Students preparing manuscripts, posters, and technical briefs",
     outcome: "Explain results with equations, observations, figures, and numerical examples.",
-    format: "Manuscript drafting, figure review, and source tracing",
+    format: "Manuscript drafting, figure review, and citation",
     link: "/field-notes/",
   },
   {
-    title: "AI-Supported Research Practice",
+    title: "Research with AI Tools",
     audience: "Students learning AI-assisted research and academic writing",
-    outcome: "Use AI tools to examine drafts while keeping confidential material, unsupported claims, and unchecked figures out of manuscripts.",
-    format: "Draft review, repository hygiene, and handoff notes",
+    outcome: "Use AI tools to review drafts while protecting confidential material and verifying every claim and figure.",
+    format: "Draft review and version control",
     link: "/tools/",
   },
 ];
