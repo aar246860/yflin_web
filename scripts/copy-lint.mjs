@@ -19,7 +19,9 @@ const SITES = {
     read: ["index.html", "README.md", "src/ui", "src/i18n", "src/campaign/ui", "src/campaign/progress.ts", "src/render"],
     // Rules and data of the simulation, the voices of the units and the story.
     skip: [/^src\/(engine|data|ai|map)\//, /^src\/i18n\/en\.lines\.ts$/, /PortraitPreview/],
-    table: "src/i18n/en.ts",
+    tables: ["src/i18n/en.ts", "src/i18n/en.story.ts"],
+    // Where t() is called besides the files above.
+    calls: ["src/campaign"],
     scope: ["src/i18n/en.ts"],
   },
   default: {
@@ -36,7 +38,7 @@ const name = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")
 const site = SITES[name] ?? SITES.default;
 
 // Names in the game that sound like machine learning or computing and are meant to.
-const LORE = /OOD 校[準正]區|校[準正]區[內外]?|OOD calibration zone|calibration (zone|field|station|grid)s?|CFL 熱度|數值發散|神經算子零樣本編排|幻覺值|蒸餾|現地數據|Token 快取站|Field Data|calibration (ring|core)|loss of calibration/gi;
+const LORE = /OOD 校[準正]區|校[準正]區[內外]?|OOD calibration zone|calibration (zone|field|station|grid|post)s?|CFL 熱度|數值發散|神經算子零樣本編排|幻覺值|蒸餾|現地數據|Token 快取站|Field Data|calibration (ring|core)|loss of calibration/gi;
 
 // A justified exception: [part of the path, part of the sentence, reason].
 const ALLOW = [
@@ -56,7 +58,7 @@ const RULES = [
   [E, "stock word", /\b(delv(e|es|ing)|underscor(e|es|ed|ing)|pivotal|crucial(ly)?|tapestry|nuanced|robust(ly|ness)?|straightforward|importantly|notably|remarkably|seamless(ly)?|masquerad\w+)\b/i],
   [E, "stock phrase", /it is important to note|not only\b.{3,80}\bbut also|\bserves as\b|plays an? (vital|key|important|central) role|highlights the importance|sheds? light on|\bbut honestly\b|\bhonest(ly)?\b|earn(s|ed)? (its|their) (keep|place)/i],
   [E, "field term", /\b(field|drawdown|pumping[- ]test|recovery|head) records?\b|full-record|\b(pumping|forcing) histor(y|ies)\b|\bheld[- ]out\b|\bwithheld\b|\b(un)?seen wells?\b|\blag-aware\b|\bbenchmark(s|ed|ing)?\b|numerical experiments?|cosmetic time shift|model-order|decision-focused|model-conditioned|tabulated drawdown/i],
-  [E, "spelling", /\b(programmes?|modell(ed|ing)|centre[sd]?|(centi|kilo|milli)?metres?|behaviour|colour(s|ed)?|analys(e|ed|ing)\b)/i],
+  [E, "spelling", /\b(programmes?|modell(ed|ing)|centre[sd]?|(centi|kilo|milli)?metres?|behaviour|colour(s|ed)?|analys(e|ed|ing)\b|grey)/i],
   [W, "dash aside", /\s?—\s?|\w – \w/],
   [W, "field term", /\bfitt(ed|ing)\b|\bcalibrat(e|ed|ion|ing)\b|\blimiting case\b|\btraces?\b|\banchored\b|\bscreening\b|\bsigned (drawdown|difference|residual|value|flux)|\bnon-instantaneous\b|\baudit(s|ed|ing)?\b/i],
   [W, "contrast", /\bnot (just|merely|simply)\b|\brather than\b|\bis not an?\b[^.]{3,80}[;,.] (it|this) is\b/i],
@@ -157,25 +159,24 @@ for (const full of site.read.flatMap((p) => walk(path.join(root, p)))) {
 
 // ---- the two languages ---------------------------------------------------------------------------------------------
 const ZH_DIGIT = { 一: 1, 兩: 2, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
-const numbers = (s) => (s.replace(/\{\d\}/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,(?=\d{3})/g, "")).sort();
+const numbers = (s) => (s.replace(/\{\w+\}/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,(?=\d{3})/g, "")).sort();
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 const said = (s, n) => new RegExp(`\\b(${["zero", "one|single|once", "two|both|twice|pair", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? "-"})`, "i").test(s) || Object.entries(ZH_DIGIT).some(([z, v]) => v === n && s.includes(z));
 /** Numbers of one side that the other neither writes nor spells out. */
 const unmatched = (a, b) => { const left = [...numbers(b)]; return numbers(a).filter((n) => { const k = left.indexOf(n); if (k >= 0) { left.splice(k, 1); return false; } return !said(b, Number(n)); }); };
 const parity = { missing: 0, orphaned: 0, leaks: 0, numbers: 0, pages: 0, structure: 0, scope: {} };
 
-if (site.table) {
-  const src = fs.readFileSync(path.join(root, site.table), "utf8");
-  const pairs = [...src.matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'/g)].map((m) => ({ zh: m[1], en: m[2], line: src.slice(0, m.index).split("\n").length }));
+if (site.tables) {
+  const pairs = site.tables.flatMap((table) => { const src = fs.readFileSync(path.join(root, table), "utf8"); return [...src.matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'/g)].map((m) => ({ zh: m[1], en: m[2], table, line: src.slice(0, m.index).split("\n").length })); });
   const keys = new Set(pairs.map((p) => p.zh));
-  const code = site.read.flatMap((p) => walk(path.join(root, p))).map(rel).filter((f) => /\.tsx?$/.test(f) && !f.startsWith("src/i18n/")).map((f) => [f, fs.readFileSync(path.join(root, f), "utf8")]);
+  const code = [...new Set([...site.read, ...site.calls])].flatMap((p) => walk(path.join(root, p))).map(rel).filter((f) => /\.tsx?$/.test(f) && !f.startsWith("src/i18n/")).map((f) => [f, fs.readFileSync(path.join(root, f), "utf8")]);
   const all = walk(path.join(root, "src")).map(rel).filter((f) => /\.tsx?$/.test(f) && !f.startsWith("src/i18n/en")).map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
   for (const [file, text] of code) for (const m of text.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)) if (!keys.has(m[1])) { parity.missing += 1; report(E, "no English", file, text.slice(0, m.index).split("\n").length, m[1]); }
-  for (const { zh, en, line } of pairs) {
-    if (!all.includes(`'${zh}'`)) { parity.orphaned += 1; report(E, "unused key", site.table, line, zh); }
-    if (HAN.test(en)) { parity.leaks += 1; report(E, "Chinese in English", site.table, line, en); }
+  for (const { zh, en, table, line } of pairs) {
+    if (!all.includes(`'${zh}'`)) { parity.orphaned += 1; report(E, "unused key", table, line, zh); }
+    if (HAN.test(en)) { parity.leaks += 1; report(E, "Chinese in English", table, line, en); }
     const odd = [...unmatched(zh, en), ...unmatched(en, zh)];
-    if (odd.length) { parity.numbers += 1; report(W, `numbers differ (${odd.join(", ")})`, site.table, line, `${zh} | ${en}`); }
+    if (odd.length) { parity.numbers += 1; report(W, `numbers differ (${odd.join(", ")})`, table, line, `${zh} | ${en}`); }
   }
 }
 

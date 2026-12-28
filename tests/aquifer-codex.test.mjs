@@ -145,7 +145,8 @@ test('the English page is in English', { skip: !pages && 'needs npm run build' }
   assert.deepEqual([...new Set(enPage.match(/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]+/gu))], ['中文']);
   assert.doesNotMatch(enPage, /codex-(ming|tc)/);
   assert.doesNotMatch(visible(inside(enPage)), /—| – |\b(crucial|pivotal|robust|delve|notably|landscape|tapestry|underscores?)\b/i);
-  assert.equal(visible(enPage).split('campaign itself is in Chinese').length, 2);
+  // The game has its campaign in both languages.
+  assert.doesNotMatch(visible(enPage), /campaign (itself )?is in Chinese/);
 });
 
 test('the scope sentence stands once on each page', { skip: !pages && 'needs npm run build' }, () => {

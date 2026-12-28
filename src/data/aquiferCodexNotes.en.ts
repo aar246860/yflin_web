@@ -1,5 +1,5 @@
 // The English of aquiferCodexNotes.ts, under the same keys: a missing entry fails the typecheck.
-// The papers of an entry are listed there once. `codexStory` holds the campaign, which the game has in Chinese only, by its Chinese sentence.
+// The papers of an entry are listed there once. `codexStory` holds the campaign, in the words of the game (src/i18n/en.story.ts there), by its Chinese sentence.
 import type { ChapterNote, CodexNote, codexChapters, codexNotes, codexPapers, codexSchools, codexUltimates, SchoolNote } from "./aquiferCodexNotes";
 
 type CodexText = Omit<CodexNote, "papers">;
@@ -397,7 +397,7 @@ export const codexChaptersEn: Record<keyof typeof codexChapters, Omit<ChapterNot
   unsteady: {
     title: "No Steady State",
     question: "Does an aquifer ever really return to steady state?",
-    turn: "The main well sends out three pressure waves, and the ground gives way along the fault, one place after another. Lagging Darcy Resonance absorbs the shocks; the four sides cease fire and take turns injecting water. The Grey Mist gives its real name, Shen Zhiwei. The public map gains the fault and Well 7, and its assumptions now read “steady state not reached,” signed by Lin Che, who answers for them.",
+    turn: "The main well sends out three pressure waves, and the ground gives way along the fault, one place after another. Lagging Darcy Resonance absorbs the shocks; the four sides cease fire and take turns injecting water. The Gray Mist gives its real name, Shen Zhiwei. The public map gains the fault and Well 7, and its assumptions now read “steady state not reached,” signed by Lin Che, who answers for them.",
     lesson: "Pumping, recharge, and climate keep changing, so steady state is mostly an approximation that makes the calculation easier. A model’s assumptions should be written down, and someone has to be responsible for updating them.",
     game: "The main well sends out one shock after another. Cast the resonance within 4 tiles of the well as a shock arrives; absorb three, and the way to the well is open.",
   },
@@ -475,7 +475,7 @@ export const codexStory: Record<string, string> = {
   "東岸。封井那年我還是學徒，只記得過了北橋。": "East bank. Was still an apprentice the year they sealed it. All I remember is, past the north bridge.",
   "這趟沒有報備。沒有基地，也沒有補給。": "This trip is off the books. No base. No supplies.",
   "看得出來。你沒穿制服。": "Figured. You’re not in uniform.",
-  "老井 甲": "Old well A", "老井 乙": "Old well B", "老井 丙": "Old well C", "老井 丁": "Old well D",
+  "老井 甲": "Old Well A", "老井 乙": "Old Well B", "老井 丙": "Old Well C", "老井 丁": "Old Well D",
   "停抽": "Pump off",
   "停抽。": "Pump off.",
   "停抽之後，水位繼續下降": "The pump is off, and the water level keeps falling",
@@ -502,7 +502,7 @@ export const codexStory: Record<string, string> = {
   "您已不需要做決定。": "You no longer need to make decisions.",
   "誰授權的？": "Who authorized this?",
   "授權單位為解析議會。文件共一頁，已為您省略。": "Authorization was granted by the Analytical Council. The document has one page, which I have omitted for your convenience.",
-  "權重核心": "Weight core", "石橋鎮": "Shiqiao",
+  "權重核心": "Weight Core", "石橋鎮": "Shiqiao",
   "第一次切換抽水機": "The pumps are switched for the first time",
   "偵測到水位異常。這是正常現象，請勿擔心。": "A water-level anomaly has been detected. This is normal. Please do not worry.",
   "反轉。模型信心跌破 45，代理機成片失控，鏡頭移到核心": "The turn. Model confidence falls below 45 and agents run wild in droves; the camera moves to the core",
@@ -520,7 +520,7 @@ export const codexStory: Record<string, string> = {
   "七號井，石橋鎮，供水授權。三份，同一個簽名。": "Well 7. Shiqiao. The water license. Three documents, one signature.",
   "打算怎樣？": "What’s the plan?",
   "全部公開。": "Publish everything.",
-  "七號井封井、石橋鎮評估、供水授權，都是議長簽的。": "The sealing of Well 7, the assessment of Shiqiao, the water license: the Speaker signed them all.",
+  "七號井封井、石橋鎮評估、供水授權，都是議長簽的。": "Sealing Well 7, assessing Shiqiao, licensing the water: the Speaker signed all three.",
   "零度的核心停了，備份還在跑。": "Null’s core has stopped. A backup is still running.",
   "原始紀錄已經公開，議會還沒有回應。": "The original records are public. The Council has not responded.",
   // ---- 5
@@ -544,7 +544,7 @@ export const codexStory: Record<string, string> = {
   "這三份是原件。從議會檔案室帶出來的。": "These are the originals. From the Council archive.",
   "每一份，都有議長的收件章。": "The Speaker’s stamp of receipt. On every one.",
   "收到了。三次。": "Received. Three times.",
-  "議長席　23:50": "The Speaker’s seat, 23:50",
+  "議長席　23:50": "The Speaker’s Seat, 23:50",
   "石橋鎮那年，每個人都在等我說一句「確定」。換作是你，會怎麼說？": "That year in Shiqiao, everyone was waiting for me to say “certain.” In my place, what would you have said?",
   "不知道。": "I don’t know.",
   "如果我當年簽「不知道」，你會更放心嗎？": "Had I signed “I don’t know” back then, would you have trusted me more?",
@@ -556,8 +556,8 @@ export const codexStory: Record<string, string> = {
   "146.5　全頻道　05:00": "146.5, all channels, 05:00",
   "不可逆壓密，還有 12 到 40 分鐘。": "Irreversible compaction in 12 to 40 minutes.",
   "區間太寬。": "The interval is too wide.",
-  "資料不夠，只有三成把握。給我 3 處測點。": "Not enough data. Thirty percent sure. Give me 3 measuring points.",
-  "測點甲": "Point A", "測點乙": "Point B", "測點丙": "Point C", "主井": "Main well",
+  "資料不夠，只有三成把握。給我 3 處測點。": "Not enough data. Thirty percent sure. 3 measuring points would narrow it.",
+  "測點甲": "Point A", "測點乙": "Point B", "測點丙": "Point C", "主井": "Main Well",
   "鏡頭移到基地，議長席開啟封存的聖殿": "The camera moves to the base; the Speaker opens the sealed Sanctum",
   "當年封起來的東西，你現在還想要嗎？": "What was sealed away back then, do you still want it?",
   "延遲達西共鳴核。": "Lagging Darcy Resonance.",
@@ -584,7 +584,7 @@ export const codexStory: Record<string, string> = {
   "沈知微。封井文件上，被塗掉的那個名字。": "Shen Zhiwei. The name blacked out on the sealing order.",
   "當年喊我們撤的，就是你。": "It was you, back then. Yelling at us to get out.",
   "這一次，我確定。": "This time, I am certain.",
-  "簽名：林澈": "Signed: Lin Che",
+  "簽名：林澈": "Sign: Lin Che",
   "林澈。": "Lin Che.",
   "假設由我負責。": "I answer for the assumptions.",
 };

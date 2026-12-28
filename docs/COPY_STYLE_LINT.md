@@ -23,7 +23,17 @@ The author is a groundwater hydrologist writing for colleagues, students, and cu
 
 Names of things in the game keep their wording even when they sound like machine learning or computing: 公理堂, 邊界條件塔, 達西定律門, 記憶核聖殿, Theis 尖兵, 鏡像井召喚師, 延遲達西共鳴核, 迎風差分步兵, 隱式穩定模式, 加密網格攻城車, CFL 熱度, 數值發散, 全隱式耦合壓密, 資料湖樞紐, Token 快取站, 代理模型列印廠, 爬蟲代理, 黑盒代理機, 物理守恆守衛, OOD 校準區, 幻覺值, 蒸餾, 神經算子零樣本編排, 先驗母巢, 變異圖節點, 蒙地卡羅孵化池, 貝氏同化核心, 克利金潛伏者, EnKF 全域資料同化.
 
-Unit lines, easter eggs, and campaign dialogue keep their voice, tension, and jokes. Only fix mistakes there.
+Unit lines, easter eggs, and campaign dialogue keep their voice, tension, and jokes. Only fix mistakes there. In English the five voices of the campaign are:
+
+| Who | In English |
+|---|---|
+| Lin Che | The reading first, then a short sentence. No adjectives. |
+| Eos | Only questions, orders included. Courteous. |
+| Korr | Drops the subject, starts with the verb, has no theory. |
+| The Gray Mist | Ranges in digits and a percentage. No "I" and no "certain" before the last evening. |
+| Null | Customer service. No questions, no apologies, and shorter each time: "Please stop operating the pumps." … "Please stop." … "Stop." |
+
+A line in battle stays below 105 letters, one in the radio room below 150. `tests/story.test.ts` checks this and the voices.
 
 ## 3. One scope statement
 
@@ -66,7 +76,7 @@ A schematic figure is captioned `概念示意圖：……` or `Schematic diagram
 
 `數據` stays in the game as the locked resource name 現地數據. Bare foreign site names take their country.
 
-American spelling: modeling, center, meter, program.
+American spelling: modeling, center, meter, program, gray.
 
 ## 6. Paired names
 
@@ -96,9 +106,45 @@ American spelling: modeling, center, meter, program.
 | Mission 5 | 叛離公理 | Breaking with the Axioms |
 | Mission 6 | 沒有穩態 | No Steady State |
 
-Names of maps, resources, units, buildings, and ultimates come from `src/i18n/en.ts` and `src/i18n/en.data.ts` of the game. Labels leave out the article: Analyticals, Numerics, Agents, Stochastics. Mission titles have no English in the game yet; the ones above are used on the website.
+Names of maps, resources, units, buildings, and ultimates come from `src/i18n/en.ts` and `src/i18n/en.data.ts` of the game. Labels leave out the article: Analyticals, Numerics, Agents, Stochastics. The English of the campaign is in `src/i18n/en.story.ts`.
 
-Only the story campaign of the game (`src/campaign/`) is in Chinese alone. The checker does not ask for its English version.
+Names of the campaign:
+
+| 臺灣正體中文 | English |
+|---|---|
+| 林澈 | Lin Che |
+| 沈知微 | Shen Zhiwei |
+| 艾歐斯，議長 Eos，議長席 | Eos, Council Speaker, the Speaker's Seat |
+| 老周，周定山 | Korr, Rig Commander Zhou; he signs as Zhou Dingshan |
+| 灰霧，無署名 | The Gray Mist, Unsigned |
+| 零度，首席架構師 Null | Null, Chief Architect |
+| 小陳 | Chen |
+| 韓序，許衡，戴寧，方序 | Han Xu, Xu Heng, Dai Ning, Fang Xu |
+| 解析議會 | the Analytical Council, the Council |
+| 督戰官 | Overseer |
+| 基準一，基準二 | Baseline One, Baseline Two |
+| 基準觀測車 | Baseline Survey Car, the survey car |
+| 鐵砧，鐵砧號 | Anvil (call sign), the Anvil (machine) |
+| 鐵砧收錘。 | "Anvil, hammers down." |
+| 石橋鎮 | Shiqiao |
+| 七號井，主井 | Well 7, the main well |
+| 老井 甲 到 丁，測點甲 到 丙 | Old Well A to D, Point A to C |
+| 四號觀測站，四號站 | Observation Station 4, Station 4 |
+| 校正站 | calibration post, Post 1 to 3 on the map |
+| 鑽塔，回灌塔 | drilling tower, injection tower |
+| 回灌，回灌通報 | injection, injection reports |
+| 斷層走廊，走廊中段 | the fault corridor, mid-corridor |
+| 拆除令 | demolition order |
+| 公告圖 | the public map |
+| 代理機，湧群，母巢 | agents, swarm, hive |
+| 權重核心 | Weight Core |
+| 護盾陣列 | shield array |
+| 延遲脈衝 | Delayed Pulse |
+| 延遲理論 | lagging theory |
+| 壓密 | compaction |
+| 四派 | the four sides |
+
+A unit that already has a name in the battle keeps it: 克利金潛伏者 is Kriging Ambusher. Do not borrow the distinctive names of other strategy games.
 
 ## 7. Two languages
 
