@@ -605,3 +605,37 @@ text.cx-record__line { stroke: none; fill: #ff9f80; }
   .cx-leaders:hover a:not(:hover) img { filter: brightness(.6) saturate(.7); }
   .cx-leaders a:hover img { scale: 1.03; }
 }
+
+/* ---- English ---- the serif and the sans of the site instead of the Chinese faces, set closer, with room for longer labels. */
+.cx:lang(en) { --ming: "Newsreader Variable", Georgia, serif; --tc: "Inter Variable", system-ui, sans-serif; --dig: "Codex Digits", "Inter Variable", sans-serif; line-height: 1.62; }
+.cx:lang(en) :is(.cx-hero, .cx-stage, .cx-chapter, .cx-chronicle, .cx-end, .cx-preface) :is(h1, h2, h3) { font-weight: 600; line-height: 1.08; letter-spacing: -.015em; }
+.cx:lang(en) :is(.cx-codex__title, .cx-ultimate strong, .cx-file h2) { font-weight: 600; line-height: 1.12; letter-spacing: -.012em; }
+.cx:lang(en) .cx-preface p { line-height: 1.72; }
+.cx:lang(en) :is(.cx-stage__lede, .cx-ultimate span span, .cx-unit__text > span) { line-height: 1.55; }
+.cx:lang(en) .cx-stage h3 { white-space: normal; }
+.cx:lang(en) :is(.cx-motto blockquote, .cx-chapter__ask, .cx-talk p, .cx-scene__line span, .cx-lines q) { font-weight: 500; line-height: 1.42; }
+.cx:lang(en) .cx-motto blockquote::before { content: "“"; margin-left: -.42em; }
+.cx:lang(en) .cx-motto blockquote::after { content: "”"; }
+.cx:lang(en) .cx-lines q { quotes: "“" "”"; }
+.cx:lang(en) .cx-leader__text strong { font-size: clamp(1.35rem, 2.6vw, 2.6rem); }
+.cx:lang(en) .cx-chronicle h2 { font-size: clamp(2.3rem, 4.4vw, 4.2rem); }
+.cx:lang(en) :is(.cx-chronicle__head p, .cx-turn p, .cx-lesson > p:first-of-type) { line-height: 1.68; }
+.cx:lang(en) :is(.cx-theory__game, .cx-edge p) { line-height: 1.6; }
+.cx:lang(en) .cx-log__place { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
+.cx:lang(en) .cx-scene__line { grid-template-columns: 6.4em 1fr; align-items: baseline; }
+.cx:lang(en) .cx-scene__line b { line-height: 1.6; white-space: nowrap; }
+.cx:lang(en) .cx-scene__line + .cx-scene__line { margin-top: .3rem; }
+.cx:lang(en) .cx-phases li { grid-template-columns: 5.6em 1fr; }
+.cx:lang(en) .cx-phases li::before, .cx:lang(en) .cx-phases li::after { left: calc(5.6em + .8rem); }
+.cx:lang(en) .cx-edge p { grid-template-columns: 1fr; margin-top: .7rem; }
+.cx:lang(en) .cx-edge p b { line-height: 1.6; }
+@media (min-width: 741px) {
+  .cx:lang(en) .cx-bars div { grid-template-columns: 9.6em 1fr; }
+  .cx:lang(en) .cx-bars dd { grid-template-columns: 1fr 11.8em; }
+}
+@media (max-width: 740px) {
+  .cx:lang(en) .cx-mark--out { translate: calc(-100% + 3.4rem) 6px; }
+  .cx:lang(en) .cx-dialog__bar button { font-size: .84rem; line-height: 1.2; white-space: normal; text-align: left; padding-inline: .3rem; }
+  .cx:lang(en) .cx-dialog__bar button:not(.cx-dialog__close) { flex: 1 1 0; }
+  .cx:lang(en) .cx-dialog__bar [data-cx-step="1"] { justify-content: flex-end; text-align: right; }
+}
