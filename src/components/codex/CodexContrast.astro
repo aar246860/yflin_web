@@ -1,6 +1,9 @@
 ---
-// Two wells pump. Above: what a real aquifer does. Below: what the game keeps of it. Computed, but with invented numbers.
+// Two wells pump. Above: the head of an aquifer. Below: the water levels that standard mode keeps. Computed, but with invented numbers.
+import type { Model } from "../../lib/codex-model";
 import { W } from "../../lib/codex-textures";
+
+const { t: say } = Astro.props as { t: Model["t"] };
 const wells = [{ x: 118, rate: 13, level: 41 }, { x: 330, rate: 20, level: 18 }], idle = { x: 492, level: 88 };
 const top = 46;
 const head = (x: number, t: number) => top + wells.reduce((s, w) => s + w.rate * W((Math.abs(x - w.x) + 3) ** 2 / (4 * t)), 0) * 0.62;
@@ -9,15 +12,15 @@ const times = [60, 500, 4200];
 ---
 
 <figure class="cx-contrast">
-  <p>真實：水頭隨位置與時間變化</p>
-  <svg viewBox="0 10 540 160" fill="none" role="img" aria-label="真實含水層的水頭隨位置與時間連續變化，兩口抽水井的洩降互相影響。">
+  <p>{say("含水層：水頭隨位置與時間變化", "Aquifer: head varies with position and time")}</p>
+  <svg viewBox="0 10 540 160" fill="none" role="img" aria-label={say("含水層的水頭隨位置與時間連續變化，兩口抽水井的洩降互相影響。", "Head in an aquifer varies continuously with position and time, and the drawdowns of two pumping wells affect each other.")}>
     <path d={`${line(times[2])}V168H0Z`} fill="#0d4252" fill-opacity=".62" />
     <path d={`M0 ${top}H540`} stroke="#b8dbe3" stroke-opacity=".5" stroke-dasharray="3 6" />
     {times.map((t, i) => <path d={line(t)} stroke="#8fe0ee" stroke-opacity={0.3 + i * 0.33} stroke-width={i === 2 ? 2.4 : 1.4} />)}
     <path d="M0 168H540" stroke="#b8dbe3" stroke-opacity=".35" />
     {[...wells, idle].map((w) => <path d={`M${w.x - 5} 12V168M${w.x + 5} 12V168`} stroke="#e6eef1" stroke-opacity=".75" stroke-width="1.3" />)}
   </svg>
-  <p>標準模式：一口井一個數字</p>
+  <p>{say("標準模式：每口井記錄一個水位", "Standard mode: one water level per well")}</p>
   <ul>{[...wells, idle].map((w) => <li style={`--x:${((w.x / 540) * 100).toFixed(2)}%;--level:${w.level}%`}><i></i><b>{w.level}</b></li>)}</ul>
-  <figcaption>示意圖，數字為舉例。虛線是抽水前的水頭，三條線依序是抽水後的三個時間。</figcaption>
+  <figcaption>{say("概念示意圖：虛線是抽水前的水頭，三條線依序是抽水後的三個時間。", "Schematic diagram of heads before pumping (dashed) and at three times after pumping starts.")}</figcaption>
 </figure>

@@ -1,4 +1,4 @@
-"""Cuts the three typefaces of /aquifer-wars-codex/ down to the characters of the page and gives them names of their own.
+"""Cuts the three typefaces of /aquifer-wars-codex/ (in Chinese) down to the characters of the page and gives them names of their own.
 
     python scripts/aquifer_codex_fonts.py <GenYoMin2TW-B.otf> <GenYoMin2TW-H.otf> <NotoSansTC[wght].ttf> <Oxanium[wght].ttf>
 
@@ -13,7 +13,7 @@ from fontTools.varLib import instancer
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'public', 'media', 'aquifer-codex', 'fonts')
 SOURCES = ['src/data/aquiferCodex.generated.json', 'src/data/aquiferCodexNotes.ts', 'src/lib/codex-model.ts', 'src/lib/aquifer-codex-page.ts',
-           'src/pages/aquifer-wars-codex/index.astro', 'src/components/codex/*.astro']
+           'src/components/codex/*.astro']
 MING = "Copyright 2014-2019 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. Modified by But Ko (GenYoMin2 TW), cut down for the AQUIFER WARS codex."
 
 

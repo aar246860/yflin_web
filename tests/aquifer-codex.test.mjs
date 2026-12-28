@@ -10,8 +10,10 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const list = (folder, end) => fs.readdirSync(path.join(root, folder)).filter((f) => f.endsWith(end)).map((f) => `${folder}/${f}`);
 const codex = JSON.parse(read('src/data/aquiferCodex.generated.json'));
 const { codexNotes, codexUltimates, codexPapers, codexChapters, codexSchools, codexSources } = await import('../src/data/aquiferCodexNotes.ts');
+const en = await import('../src/data/aquiferCodexNotes.en.ts');
 const media = 'public/media/aquifer-codex';
-const words = ['src/data/aquiferCodex.generated.json', 'src/data/aquiferCodexNotes.ts', 'src/lib/codex-model.ts', 'src/lib/aquifer-codex-page.ts', 'src/pages/aquifer-wars-codex/index.astro', ...list('src/components/codex', '.astro')];
+/** Every file with text of the Chinese page. */
+const words = ['src/data/aquiferCodex.generated.json', 'src/data/aquiferCodexNotes.ts', 'src/lib/codex-model.ts', 'src/lib/aquifer-codex-page.ts', ...list('src/components/codex', '.astro')];
 
 test('every unit, building, ultimate, mission and school has its notes, and no note is about anything else', () => {
   assert.equal(codex.units.length, 16);
@@ -22,6 +24,19 @@ test('every unit, building, ultimate, mission and school has its notes, and no n
   assert.deepEqual(Object.keys(codexChapters).sort(), codex.chapters.map((c) => c.id).sort());
   assert.deepEqual(Object.keys(codexSchools).sort(), codex.factions.map((f) => f.id).sort());
   assert.deepEqual(codex.chapters.map((c) => c.title), ['理想邊界', '七成護盾', '未繪製的地下', '九成信心', '叛離公理', '沒有穩態']);
+});
+
+test('every note, paper and quoted sentence has its English', () => {
+  const shape = (x) => (x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'papers' && k !== 'paper').map(([k, v]) => [k, shape(v)])) : x.length > 0);
+  assert.deepEqual(shape(en.codexNotesEn), shape(codexNotes));
+  assert.deepEqual(shape(en.codexUltimatesEn), shape(codexUltimates));
+  assert.deepEqual(shape(en.codexPapersEn), shape(codexPapers));
+  assert.deepEqual(shape(en.codexSchoolsEn), shape(codexSchools));
+  for (const [id, { title, ...note }] of Object.entries(en.codexChaptersEn)) { assert.ok(title); assert.deepEqual(shape(note), shape(codexChapters[id]), id); }
+  const said = new Set();
+  JSON.stringify(codex.chapters.map(({ title, place, ...c }) => c), (key, value) => { if (typeof value === 'string' && /[\p{Script=Han}\u3000]/u.test(value)) said.add(value); return value; });
+  assert.deepEqual([...said].filter((x) => !en.codexStory[x]), []);
+  assert.deepEqual(Object.keys(en.codexStory).filter((x) => !said.has(x)), [], 'no longer quoted');
 });
 
 test('each file links one or two papers of the archive', () => {
@@ -86,10 +101,54 @@ test('no outside files, no JhengHei, no trademarks of other games', () => {
   assert.doesNotMatch(text, /jhenghei|正黑體|starcraft|星海|zerg|protoss|terran/i);
 });
 
-test('the page never claims that the game solves a flow equation', () => {
-  for (const [id, note] of [...Object.entries(codexNotes), ...Object.entries(codexUltimates)]) {
-    assert.ok(note.game.length > 10, `${id} does not say what the game simplifies`);
-    assert.doesNotMatch(note.game, /遊戲(會|以|用)[^。]*求解/, id);
+test('each entry says what it does in the game, with the numbers of the game', () => {
+  const zh = { ...codexNotes, ...codexUltimates, ...codexChapters }, english = { ...en.codexNotesEn, ...en.codexUltimatesEn, ...en.codexChaptersEn };
+  for (const [id, { game }] of Object.entries(zh)) {
+    assert.ok(game.length > 10 && english[id].game.length > 10, id);
+    assert.doesNotMatch(game, /沒有(計算|求解|使用)|無關|簡化|不是|求解/, id);
+    assert.doesNotMatch(english[id].game, /simplif|does not (compute|calculate|solve)|solves? /i, id);
   }
-  assert.match(read('src/pages/aquifer-wars-codex/index.astro'), /標準模式沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。/);
+  const { AQUIFER, OOD, CFL } = codex.rules, unit = (id) => codex.units.find((u) => u.id === id), building = (id) => codex.buildings.find((b) => b.id === id);
+  const says = {
+    probe: [AQUIFER.recharge, AQUIFER.pumping, AQUIFER.influence], theis: [unit('theis').weapon.damage, unit('theis').weapon.cooldown, unit('theis').shield],
+    mesh: [unit('mesh').siege.weapon.heat, CFL.coolRate], blackbox: [OOD.gain, OOD.cool], pinn: [OOD.cool],
+    datalake: [building('datalake').calibration], tokenCache: [building('tokenCache').calibration], server: [building('server').bandwidth], variogram: [building('variogram').field],
+    darcy: ['theis', 'tide', 'mirror'].map((id) => unit(id).buildTime), fvm: ['upwind', 'karst', 'mesh'].map((id) => unit(id).buildTime), proxyPrinter: ['blackbox', 'graph', 'pinn'].map((id) => unit(id).buildTime), spawner: ['swarm', 'braid', 'lurker'].map((id) => unit(id).buildTime),
+  };
+  for (const [id, numbers] of Object.entries(says)) for (const n of numbers) for (const { game } of [codexNotes[id], en.codexNotesEn[id]]) {
+    assert.ok(n !== undefined && game.match(/\d+(\.\d+)?/g).includes(String(Number(Number(n).toFixed(1)))), `${id}: ${n} is not in "${game}"`);
+  }
+});
+
+// The rest reads the built pages.
+const built = ['dist/aquifer-wars-codex/index.html', 'dist/aquifer-wars-codex/en/index.html'], pages = built.every((f) => fs.existsSync(path.join(root, f)));
+const [zhPage, enPage] = pages ? built.map(read) : [];
+const inside = (html) => html.slice(html.indexOf('<div class="cx"'), html.indexOf('</main>'));
+const visible = (html) => html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+
+test('both languages have the same sections, cards, pictures, links and numbers', { skip: !pages && 'needs npm run build' }, () => {
+  const [a, b] = [zhPage, enPage].map(inside), all = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
+  for (const [what, re] of Object.entries({
+    ids: /\sid="([^"]+)"/g, classes: /\sclass="(cx-[^"]+)"/g, files: /data-cx-file="([^"]+)"/g, cards: /data-cx-open="([^"]+)"/g, pictures: /<img[^>]*\ssrc="([^"]+)"/g, links: /<a[^>]*\shref="([^"]+)"/g, recordings: /data-cx-voice="([^"]+)"/g, drawn: /\sd="([^"]+)"/g,
+  })) assert.deepEqual(all(b, re).filter((x) => !/^cx-pin/.test(x)), all(a, re).filter((x) => !/^cx-pin/.test(x)), what);
+  assert.equal(all(a, /data-cx-file="([^"]+)"/g).length, 40);
+  const numbers = (html, tag) => all(html, new RegExp(`<${tag}[^>]*>([^<]*)</`, 'g')).map((x) => x.replace(/&#\d+;/g, '').match(/\d+(\.\d+)?/g)?.join(' ') ?? '');
+  for (const tag of ['b', 'dd', 'text', 'tspan']) assert.deepEqual(numbers(b, tag), numbers(a, tag), tag);
+});
+
+test('the English page is in English', { skip: !pages && 'needs npm run build' }, () => {
+  assert.match(enPage, /<html lang="en"/);
+  assert.match(enPage, /"inLanguage":\s*"en"/);
+  assert.match(zhPage, /hreflang="en" href="[^"]*\/aquifer-wars-codex\/en\/"/);
+  assert.match(enPage, /hreflang="zh-Hant" href="[^"]*\/aquifer-wars-codex\/"/);
+  // The switch to the Chinese page is the one place with Chinese.
+  assert.deepEqual([...new Set(enPage.match(/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]+/gu))], ['中文']);
+  assert.doesNotMatch(enPage, /codex-(ming|tc)/);
+  assert.doesNotMatch(visible(inside(enPage)), /—| – |\b(crucial|pivotal|robust|delve|notably|landscape|tapestry|underscores?)\b/i);
+  assert.equal(visible(enPage).split('campaign itself is in Chinese').length, 2);
+});
+
+test('the scope sentence stands once on each page', { skip: !pages && 'needs npm run build' }, () => {
+  assert.equal(zhPage.split('本作品用於呈現地下水物理概念與不同建模方法的取捨；實際工程評估仍應依據現地水文地質調查進行。').length, 2);
+  assert.equal(enPage.split('This simulation illustrates groundwater concepts and trade-offs among modeling approaches; site-specific engineering design relies on field hydrogeological investigations.').length, 2);
 });

@@ -1,4 +1,5 @@
-// Behaviour of /aquifer-wars-codex/. Without it the page still shows the first school and all briefings.
+// Behaviour of /aquifer-wars-codex/ and its English page. Without it the page still shows the first school and all briefings.
+// What it writes is in the language of the page, in the data attributes of the root.
 
 let mounted: { root: HTMLElement; stop: AbortController } | null = null;
 
@@ -93,15 +94,15 @@ export function mountCodex(): void {
 
   // ---- recordings -------------------------------------------------------------------------------
   let sound: HTMLAudioElement | null = null, speaker: HTMLElement | null = null;
-  const hush = () => { sound?.pause(); sound = null; if (speaker) { delete speaker.dataset.on; speaker.querySelector("span")!.textContent = "試聽"; } speaker = null; };
+  const hush = () => { sound?.pause(); sound = null; if (speaker) { delete speaker.dataset.on; speaker.querySelector("span")!.textContent = root.dataset.listen!; } speaker = null; };
   const speak = (button: HTMLElement) => {
     const same = button === speaker;
     hush();
     if (same) return;
     const mine = new Audio(button.dataset.cxVoice), label = button.querySelector("span")!;
-    sound = mine; speaker = button; button.dataset.on = ""; label.textContent = "停止";
+    sound = mine; speaker = button; button.dataset.on = ""; label.textContent = root.dataset.stop!;
     mine.addEventListener("ended", hush, { once: true });
-    mine.play().catch(() => { if (sound !== mine) return; hush(); label.textContent = "無法播放"; });
+    mine.play().catch(() => { if (sound !== mine) return; hush(); label.textContent = root.dataset.mute!; });
   };
   signal.addEventListener("abort", hush);
 
@@ -248,7 +249,7 @@ export function mountCodex(): void {
     if (read && before !== undefined) scrollBy({ top: read.getBoundingClientRect().top - before, behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => chronicle.classList.remove("is-instant")));
     tally();
-    status.textContent = on ? "六關劇情已全部解密" : "六關劇情已重新封印";
+    status.textContent = on ? root.dataset.opened! : root.dataset.sealed!;
   }, { signal });
   let waiting = false;
   const track = () => {
