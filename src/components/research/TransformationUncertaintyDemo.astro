@@ -66,12 +66,11 @@ const modelCases = [
 
 <section class="shell section tu-demo" id="normalized-ldl-demo" aria-labelledby="tu-demo-title" data-tu-demo>
   <div class="tu-demo__copy">
-    <span class="eyebrow">Calculation-backed concept animation</span>
-    <h2 id="tu-demo-title">One normalized LDL response can lead to different aquifer-test interpretations.</h2>
+    <span class="eyebrow">Computed animation</span>
+    <h2 id="tu-demo-title">The same normalized drawdown can lead to different aquifer properties.</h2>
     <p>
-      This explainer uses a simplified Lin-Yeh (2017) lagging-flow special case for every
-      plotted curve. The animation shows normalized response shape, but the lines are still
-      generated from model calculations.
+      Every curve is calculated with the line-source special case of the Lin and Yeh (2017)
+      solution and then normalized to compare the shapes.
     </p>
   </div>
 
@@ -92,9 +91,8 @@ const modelCases = [
         <svg viewBox="0 0 920 520" role="img" aria-labelledby="tu-story-title tu-story-desc">
           <title id="tu-story-title">Lagging Darcy model narrative animation</title>
           <desc id="tu-story-desc">
-            A normalized line-source lagging-flow response is compared against the Classical
-            Darcy limit, an equal-lag case, a drawdown-gradient-lag-dominant case, and a
-            decision-sensitive case.
+            Normalized drawdown for a line source under classical Darcy flow, equal lags, a longer
+            lag of the drawdown gradient, and a larger difference between the two lags.
           </desc>
           <defs>
             <linearGradient id="tuStoryField" x1="0" x2="1" y1="0" y2="1">
@@ -238,18 +236,10 @@ const modelCases = [
       </article>
     </div>
     <p class="tu-demo__note">
-      The plotted curves are calculation-backed teaching cases: the Classical Darcy limit,
-      equal-lag cancellation, separated lag with τ<sub>s</sub> greater than τ<sub>q</sub>, and a
-      stronger decision-sensitive case. They are
-      not hand-drawn concept curves.
+      All curves are computed in the browser: classical Darcy flow, equal lags, a gradient lag longer than the flux lag (τ<sub>s</sub> &gt; τ<sub>q</sub>), and a case with a larger difference between the two.
     </p>
     <p class="tu-demo__disclaimer">
-      Values are normalized for communication and use a public teaching implementation of the
-      no-wellbore-storage, no-skin, line-source special case of the Lin-Yeh (2017)
-      leaky-confined lagging-flow equation with a 12-term Gaver-Stehfest inversion. This is
-      not the full finite-radius, wellbore-storage, and skin solution used for calibrated field
-      analysis, and it is not an engineering recommendation. Symbols follow Lin and Yeh
-      (2017): τ<sub>q</sub> is the water-flux lag and τ<sub>s</sub> is the drawdown-gradient lag.
+      Values are normalized. The calculation uses the line-source special case of the Lin and Yeh (2017) solution for a leaky confined aquifer, without wellbore storage or skin, inverted with a 12-term Gaver-Stehfest algorithm. Symbols follow the paper: τ<sub>q</sub> is the lag of the water flux and τ<sub>s</sub> is the lag of the drawdown gradient.
     </p>
   </div>
 </section>

@@ -10,7 +10,7 @@ export const fourth:Study[]=[
       "Set the flux lag to zero. The mode follows the instantaneous reference under the same leakance."
     ],
     math:"s′ = 1 − u − Ls,   τu′ = s − u",
-    scope:"One radial mode of a leaky confined aquifer with unit lateral conductance, fixed source head and zero gradient lag. The comparison removes flux memory only.",
+    scope:"One radial mode of a leaky confined aquifer with unit lateral conductance, fixed source head and zero gradient lag. The reference curve has no flux lag.",
     scale:"Scaled storage = 1 · u is inward radial flow",
     legend:["Lagged","Darcy"],metric:"Scaled drop",unit:"",axis:"Time (scaled)",end:14,
     solve(q,L){
@@ -26,11 +26,11 @@ export const fourth:Study[]=[
     controls:[["Gardner α","/m",0,3,0.1,1.5],["Leakance","",0,1,0.05,0.25]],
     acts:["Head step","Drainage","Leakage"],story:[
       "The well fixes the head drop at one. The upper store drains into the pumped layer.",
-      "Increasing suction reduces conductance through the vadose zone. Compare discharge with the disconnected limit.",
+      "Increasing suction reduces conductance through the vadose zone. Compare discharge with the case in which the two layers are disconnected.",
       "The finite upper store empties. Leakage from below continues to support the well."
     ],
     math:"K / Ks = exp(−αd),   Q = 1 − s",
-    scope:"One finite-volume cell per store, fixed 1 m representative suction, unit well conductance and linearized upper storage. The lower aquifer maintains its initial head. This isolates the Gardner dependence without solving the full Richards equation.",
+    scope:"One finite-volume cell per store, fixed 1 m representative suction, unit well conductance and linearized upper storage. The lower aquifer maintains its initial head. This isolates the effect of the Gardner relation.",
     scale:"Upper capacity = 3 · Lower layer supplies Ls",
     legend:["Coupled","No vadose"],metric:"Well rate",unit:"",axis:"Time (scaled)",end:14,
     solve(alpha,L){
@@ -50,7 +50,7 @@ export const fourth:Study[]=[
       "Compare equal inputs. Set the nonlinear share to zero to recover linear exchange."
     ],
     math:"J = g [(1 − w)(f − m) + w(f² − m²)/m]",
-    scope:"Two-store illustration of the linear and nonlinear endpoints with an interpolated flux. Both drops start at one to keep the denominator positive. A fixed source feeds the fracture through a linear leakage term. No site fit is performed.",
+    scope:"Two-store model with a flux interpolated between linear and nonlinear exchange. Both drops start at one to keep the denominator positive. A fixed source feeds the fracture through a linear leakage term.",
     scale:"Fracture capacity 1 · Matrix capacity 4 · Leakage 0.2 f",
     legend:["Weighted","Linear"],metric:"Fracture drop",unit:"",axis:"Time (scaled)",end:10,
     solve(w,g){
@@ -72,7 +72,7 @@ export const fourth:Study[]=[
       "Compare capture with instantaneous exchange in the same finite channel."
     ],
     math:"s′ = 1 − q,   W r′ = q,   τq′ = s − r − q",
-    scope:"Lumped linearized unconfined aquifer and rectangular reach. Channel width sets its storage under unit length. The first-order response time acts on bed flux. No upstream inflow, downstream routing or spatial well solution.",
+    scope:"Lumped linearized unconfined aquifer and rectangular reach. Channel width sets its storage under unit length. The first-order response time acts on the flux through the streambed. The reach is closed upstream and downstream.",
     scale:"Unit bed conductance · q is the fraction of pumping met by the stream",
     legend:["Delayed","Instant"],metric:"Capture",unit:"",axis:"Time (scaled)",end:9,
     solve(W,q){
@@ -88,11 +88,11 @@ export const fourth:Study[]=[
     controls:[["Bed conductance","",0.1,2,0.1,0.8],["Storage ratio","",0.5,8,0.5,3]],
     acts:["Head loss","Bed flux","Storage"],story:[
       "Pumping first lowers head in the confined layer. The river responds through the bed.",
-      "A finite channel loses water. The difference between the two traces determines the leakage rate.",
+      "A finite channel loses water. The difference between the two curves determines the leakage rate.",
       "Increase channel storage. More water must leave the channel for the same fall in stage."
     ],
     math:"q = G(s − r),   Cr r′ = q",
-    scope:"Two well-mixed storage cells reproduce the coupled mass balances. A unit step withdraws water from the aquifer. The river has no external inflow. Horizontal propagation and penetration geometry are omitted.",
+    scope:"Two well-mixed storage cells reproduce the coupled mass balances. A unit step withdraws water from the aquifer. The river has no external inflow.",
     scale:"Caq = 1 · Integrated balance s + Cr r = t",
     legend:["Stream","Aquifer"],metric:"Stage drop",unit:"",axis:"Time (scaled)",end:12,
     solve(g,C){return {pair:t=>{
@@ -111,7 +111,7 @@ export const fourth:Study[]=[
       "The two contributions add to the pumping rate. With no bed storage, only channel leakage remains."
     ],
     math:"1 = Gs + (1 + Cb)s′",
-    scope:"Single-mode lagging Robin balance with transfer Gs and storage Cb s′. The second curve combines release from the bed and aquifer. The channel stays at constant stage. The comparison is a budget, not an explicit two-zone simulation.",
+    scope:"Single-mode lagging Robin balance with transfer Gs and storage Cb s′. The second curve combines release from the bed and aquifer. The channel stays at constant stage. The comparison is based on the water budget.",
     scale:"Aquifer storage = 1 · Total withdrawal = 1",
     legend:["Channel","Storage"],metric:"Depletion",unit:"",axis:"Time (scaled)",end:12,
     solve(g,C){return {pair:t=>{const z=Math.exp(-g*12*t/(1+C));return [1-z,z]}};},

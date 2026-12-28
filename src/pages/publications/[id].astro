@@ -98,7 +98,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
                   <mfrac><mrow><mo>∂</mo><mi>s</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo>+</mo><msub><mi>τ</mi><mi>s</mi></msub><mo>)</mo></mrow><mrow><mo>∂</mo><mi>r</mi></mrow></mfrac>
                 </math>
               </div>
-              <p>Equal response times cancel in the constitutive relation. Setting both to zero gives the Classical Darcy limit.</p>
+              <p>Equal response times cancel in the constitutive relation. Setting both to zero yields classical Darcy flow.</p>
             </>
           )}
         </section>
@@ -121,12 +121,12 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         ) : (
           <section aria-labelledby="video-heading">
             <span class="section-label">Video</span>
-            <h2 id="video-heading">Animated research summary not available</h2>
-            <p class="media-scope">No animation is currently available on this research note. The DOI record links to the published study.</p>
+            <h2 id="video-heading">Published study</h2>
+            <p class="media-scope">Read the full study through its DOI.</p>
           </section>
         )}
       </div>
-      <aside aria-label="Publication evidence and citation">
+      <aside aria-label="Study methods and citation">
         <section>
           <span class="section-label">Study methods</span>
           <p>{publication.evidence}</p>

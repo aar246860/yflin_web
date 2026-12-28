@@ -128,7 +128,7 @@ export const trainingModules: TrainingModule[] = [
   {
     title: "Practice in Transformation Uncertainty",
     audience: "Students working on pumping tests or thermal response tests",
-    outcome: "Trace how measured drawdown, the analytical model, and estimated parameters lead to a design decision.",
+    outcome: "Follow how measured drawdown, the analytical model, and estimated parameters lead to a design decision.",
     format: "Decision checklist and short case studies",
     link: "/concepts/transformation-uncertainty/",
   },

@@ -12,7 +12,7 @@ export const third:Study[]=[
       "As head change slows, the formation supplies almost the entire withdrawal. Remove skin storage to recover the reference."
     ],
     math:"(Cw + Cs) ds/dt = Q − Gs",
-    scope:"A uniform, highly conductive thin skin shares one head with the well. A lumped formation conductance replaces radial diffusion. The two traces show formation inflow with and without annular storage.",
+    scope:"A uniform, highly conductive thin skin shares one head with the well. A lumped formation conductance replaces radial diffusion. The two curves show inflow from the formation with and without annular storage.",
     scale:"Cw = 1 m² · G = 0.2 m²/s · Pumping step at t = 0",
     legend:["With skin","No skin"],metric:"Inflow",unit:"L/s",axis:"Time (s)",end:90,
     solve(C,Q){return {pair:t=>[Q*(1-Math.exp(-18*t/(1+C))),Q*(1-Math.exp(-18*t))]};},
@@ -44,10 +44,10 @@ export const third:Study[]=[
     acts:["Displace","Dissipate","Recover"],story:[
       "An initial displacement raises water in the well. The aquifer receives outflow as the column falls.",
       "A quadratic screen loss opposes high flow most strongly near the start.",
-      "As flow declines the linear resistance dominates. Remove the quadratic loss to match the dashed trace."
+      "As flow declines the linear resistance dominates. Remove the quadratic loss to match the dashed curve."
     ],
     math:"−dH/dt = Q,   H = (1 + S)Q + βQ²",
-    scope:"Normalized well storage coupled to a quasi-steady formation resistance. A positive initial displacement keeps flow outward. The model isolates screen losses and omits aquifer memory.",
+    scope:"Normalized well storage coupled to a quasi-steady formation resistance. A positive initial displacement keeps flow outward. The model isolates losses at the screen.",
     scale:"Initial head = 1 · Unit well storage · S = linear skin loss",
     legend:["Forchheimer","Linear"],metric:"Residual head",unit:"",axis:"Time (scaled)",end:10,
     solve(S,b){const a=1+S,u=solveODE([1],10,([h])=>[-rate(a,b,h)]);
@@ -64,7 +64,7 @@ export const third:Study[]=[
       "Compare with a clean well at the same drawdown. The added resistance reduces the required pumping rate."
     ],
     math:"1 = [ln(R/rw) + S]Q + BQ²",
-    scope:"Moving-boundary illustration using a prescribed diffusion length R/rw = √(4 + 396t) with t from 0 to 1. Steady radial resistance within the front replaces the full transient problem.",
+    scope:"Moving-boundary model with a prescribed diffusion length R/rw = √(4 + 396t) for t from 0 to 1. Steady radial resistance within the front replaces the full transient problem.",
     scale:"Scaled discharge · Unit head difference · Positive extraction",
     legend:["Losses","Clean well"],metric:"Rate ratio",unit:"",axis:"Front time (%)",end:100,
     solve(S,B){return {pair:t=>{const z=.5*Math.log(4+396*t);return [rate(z+S,B,1),1/z]}};},
@@ -80,7 +80,7 @@ export const third:Study[]=[
       "At the fixed outer boundary both profiles reach zero. Match the two transmissivities to remove the kink."
     ],
     math:"s = Q Σ ln(r₂/r₁) / (2πTᵢ)",
-    scope:"Constant-rate steady limit with a fixed head at 100 m. The cursor sweeps log radius, not time. A uniform aquifer is the reference.",
+    scope:"Steady flow at a constant rate with a fixed head at 100 m. The cursor moves along log radius. A uniform aquifer is the reference.",
     scale:"Q = 100 m³/d · rw = 0.1 m · Outer T = 100 m²/d",
     legend:["Two zones","Uniform"],metric:"Drawdown",unit:"m",axis:"log₁₀(r / rw)",end:3,
     solve(T,R){return {pair:t=>{const r=.1*10**(3*t);

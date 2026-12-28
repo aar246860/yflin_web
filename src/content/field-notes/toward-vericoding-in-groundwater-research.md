@@ -30,6 +30,6 @@ Building a practical vericoding workflow for groundwater research requires sever
 2. **Symbolic reduction to special cases**, verifying that new analytical or semi-analytical solutions recover established classical equations under exact physical limits.
 3. **Independent cross-method comparison**, testing Laplace-domain inversions or reduced models against independent conservative finite-volume or finite-difference solutions.
 4. **Automated synchronization from computation to manuscript**, writing numerical outputs directly into tables, macros, and figure scripts so text and figures cannot drift apart during revision.
-5. **Disciplinary terminology and notation auditing**, keeping well-hydraulics terms, symbols, and figure conventions consistent across code, captions, and prose.
+5. **Review of terminology and notation**, keeping well-hydraulics terms, symbols, and figure conventions consistent across code, captions, and prose.
 
 <p>Vericoding for groundwater hydrology is likely one of our group's next research directions. As AI agents become routine in subsurface modeling, we expect the greatest benefit to come from building the physics into the workflow.</p>

@@ -7,10 +7,10 @@ export const fifth:Study[]=[
     acts:["Pulse","Infiltration","Probe"],story:[
       "A heat pulse starts 30 cm below the surface. Conduction broadens the profile even without infiltration.",
       "Downward advection brings the pulse toward the 90 cm probe. Its width also depends on thermal diffusivity.",
-      "Compare the probe trace with conduction alone. The arrival time constrains infiltration only if the thermal properties are known."
+      "Compare the temperature at the probe with conduction alone. The arrival time constrains infiltration only if the thermal properties are known."
     ],
     math:"Tₜ = αTzz − vTz",
-    scope:"Infinite uniform column with an initial Gaussian pulse. A constant infiltration rate sets thermal velocity through a heat-capacity ratio of 1.25. No rainfall history is inferred from observations.",
+    scope:"Infinite uniform column with an initial Gaussian pulse. A constant infiltration rate sets thermal velocity through a heat-capacity ratio of 1.25. The infiltration rate is prescribed.",
     scale:"Initial width σ = 15 cm · Temperature normalized by initial peak",
     legend:["Moving water","Conduction"],metric:"Temperature",unit:"",axis:"Time (d)",end:6,
     solve(q,k){
@@ -29,7 +29,7 @@ export const fifth:Study[]=[
       "At depth, retaining heat produces a larger temperature rise than holding the lower boundary at its original value."
     ],
     math:"Tₜ = αTzz,   Tz(L) = 0 or T(L) = 0",
-    scope:"Zero vertical flow comparison. A second-order centred grid uses 20 intervals and a mirrored ghost node for zero flux. The left profile is normalized to the imposed step. The probe shows actual temperature change.",
+    scope:"Zero vertical flow comparison. A second-order centered grid uses 20 intervals and a mirrored ghost node for zero flux. The left profile is normalized to the imposed step. The probe shows actual temperature change.",
     scale:"L = 200 cm · Grid spacing 10 cm · Explicit RK4",
     legend:["Insulated","Fixed base"],metric:"Probe rise",unit:"°C",axis:"Time (d)",end:40,
     solve(k,A){
@@ -52,7 +52,7 @@ export const fifth:Study[]=[
       "Increasing grout capacity extends the early buffering period. Both cases have the same steady thermal resistance."
     ],
     math:"Cg Tg′ = P − G(Tg − Tf)",
-    scope:"Two thermal nodes approximate a cylindrical source and nearby formation. The second node loses heat to a fixed bath. The zero-capacity limit gives the reference wall temperature algebraically. No parameter inversion is performed.",
+    scope:"Two thermal nodes approximate a cylindrical source and nearby formation. The second node loses heat to a fixed bath. Setting the capacity to zero yields the reference wall temperature.",
     scale:"Cf = 30 kJ/K · External conductance 4 W/K · P = 30 W",
     legend:["Grout","No storage"],metric:"Wall rise",unit:"K",axis:"Time (h)",end:6,
     solve(C,G){

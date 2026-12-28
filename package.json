@@ -18,6 +18,7 @@
     "tracking:gate": "node scripts/tracking_gate.mjs",
     "research-visibility-os:gate": "node scripts/research_visibility_os_gate.mjs",
     "answerability:gate": "node scripts/answerability_gate.mjs",
+    "lint:copy": "node scripts/copy-lint.mjs",
     "lint:prose": "node scripts/lint_prose.mjs",
     "evidence:gate": "node scripts/evidence_gate.mjs",
     "publication:gate": "node scripts/publication_gate.mjs",

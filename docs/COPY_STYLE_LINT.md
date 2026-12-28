@@ -96,11 +96,13 @@ American spelling: modeling, center, meter, program.
 | Mission 5 | 叛離公理 | Breaking with the Axioms |
 | Mission 6 | 沒有穩態 | No Steady State |
 
-Names of maps, resources, units, buildings, and ultimates come from `src/i18n/en.ts` and `src/i18n/en.data.ts` of the game. Mission titles have no English in the game yet; the ones above are used on the website.
+Names of maps, resources, units, buildings, and ultimates come from `src/i18n/en.ts` and `src/i18n/en.data.ts` of the game. Labels leave out the article: Analyticals, Numerics, Agents, Stochastics. Mission titles have no English in the game yet; the ones above are used on the website.
+
+Only the story campaign of the game (`src/campaign/`) is in Chinese alone. The checker does not ask for its English version.
 
 ## 7. Two languages
 
-- English pages live at `/…/`, Chinese pages at `/zh/…/`. A pair has the same sections in the same order, the same number of cards, the same links, figures, and numbers.
+- English pages live at `/…/`, Chinese pages at `/zh/…/`. The game codex is the exception: Chinese at `/aquifer-wars-codex/`, its older address, and English at `/aquifer-wars-codex/en/`. A pair has the same sections in the same order, the same number of cards, the same links, figures, and numbers.
 - The two versions carry the same meaning. Write each in its own idiom; do not translate word for word.
 - When the two differ, the code and data decide which is right, and the outdated side is corrected.
 - A link from a Chinese page to a page that exists only in English is marked 「（英文）」. An English page marks a Chinese-only target "(in Chinese)".
@@ -108,6 +110,8 @@ Names of maps, resources, units, buildings, and ultimates come from `src/i18n/en
 
 ## 8. The checker
 
-`scripts/copy-lint.mjs` reads the visible sentences in the source and reports the patterns of sections 3 to 5 as ERROR or WARNING. It also compares the two languages: missing or unmatched keys and sections (ERROR), different numbers (WARNING), Chinese in English text and whole English sentences in Chinese text (ERROR), and the scope statement of section 3 (ERROR when it is absent or repeated).
+`scripts/copy-lint.mjs` (`npm run lint:copy`) reads the visible sentences in the source and reports the patterns of sections 3 to 5 as ERROR or WARNING. It also compares the two languages: missing or unmatched keys and sections (ERROR), different numbers (WARNING), Chinese in English text and whole English sentences in Chinese text (ERROR), and the scope statement of section 3 (ERROR when it is absent or repeated).
+
+On the website the comparison of pages reads `dist/`, so run `npm run build` first. A WARNING asks for a second look and may stay when the wording is right, for example "calibration" for a sensor.
 
 A justified exception goes into the `ALLOW` list at the top of the script with a reason.

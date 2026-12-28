@@ -106,14 +106,9 @@ const presets = [
     </div>
 
     <details class="ldl-demo__equation">
-      <summary>Technical note: solution method</summary>
+      <summary>Solution method</summary>
       <p>
-        This teaching model applies the Lin-Yeh lag operator to a
-        line-source leaky confined aquifer transfer function in Laplace space. The
-        browser inverts the response with a 12-term Gaver-Stehfest algorithm and a
-        Bessel K0 approximation. Wellbore storage and finite well radius are not
-        included, so calibrated field analysis should replace this public demo before
-        design use.
+        The curves use the Lin and Yeh (2017) formulation for a line source in a leaky confined aquifer, without wellbore storage. The Laplace-domain solution is inverted in the browser with a 12-term Gaver-Stehfest algorithm and an approximation of the Bessel function K0.
       </p>
       <p>
         When τ<sub>q</sub> and τ<sub>s</sub> are equal, the lagging terms cancel and the curve reduces to the classical Darcy solution, as it does when both are zero.

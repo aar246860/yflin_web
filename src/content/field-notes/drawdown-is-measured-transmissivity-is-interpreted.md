@@ -13,7 +13,7 @@ relatedPublications:
   - "Rethinking Aquifer Characterization: Insights from Lagging Models"
   - "Analytical Framework for Fast Identification of Hydrogeological Boundaries and Aquifer Parameters in Confined Aquifers"
 audience: ["groundwater consultants", "journal reviewers", "water managers"]
-collaborationRelevance: "For teams comparing estimates of transmissivity from different models fitted to the same pumping test."
+collaborationRelevance: "For teams comparing estimates of transmissivity from different models of the same pumping test."
 summaryZh: "抽水試驗量測洩降與水位回復，導水係數與儲水係數則由判釋模式推估；模式不同，推估值也會不同。"
 draft: false
 noteType: "method-note"

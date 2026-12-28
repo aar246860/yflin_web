@@ -6,11 +6,11 @@ export const first:Study[]=[
     heading:"A pumping well on a circular island",labels:["Island plan","Interface depth"],
     controls:[["Recharge R","mm/d",.8,2,.1,1.2],["Extraction Q","m³/d",0,90,1,65]],
     acts:["Recharge","Image well","Coast"],story:[
-      "Uniform recharge forms a lens with its deepest point at the island centre. The well lies 350 m east of it.",
+      "Uniform recharge forms a lens with its deepest point at the center of the island. The well lies 350 m east of it.",
       "Increase extraction. The interface rises near the well while the offshore image holds the shoreline at sea level.",
       "Compare the two depths at the well. The coast stays fixed even as the freshwater column becomes thinner."
     ],math:"H = 40 √(h²₀ − QG / (41πK))",
-    scope:"Steady Dupuit solutions for a 1 km radius disk with a sharp interface. A compensating image at a²/r₀ enforces the circular boundary. G is the logarithm of the scaled image distance divided by well distance, cut off at a 5 m bore. Horizontal position is to scale. The sequence varies pumping fraction, not elapsed time.",
+    scope:"Steady Dupuit solutions for a 1 km radius disk with a sharp interface. A compensating image at a²/r₀ enforces the circular boundary. G is the logarithm of the scaled image distance divided by well distance, cut off at a 5 m bore. Horizontal position is to scale. The sequence varies the pumping fraction.",
     scale:"K = 12 m/d · r₀ = 350 m · H measured down from sea level",
     legend:["Pumped","Natural"],metric:"Depth at well",unit:"m",axis:"Target rate (%)",end:100,
     solve(R,Q){
@@ -29,7 +29,7 @@ export const first:Study[]=[
     controls:[["Period","h",6,36,1,12],["Flux lag","h",0,4,.1,1.8]],
     acts:["Boundary","Travel","Phase"],story:[
       "A sinusoidal head of unit amplitude drives the left boundary. Follow one crest inland.",
-      "The flux remembers earlier gradients. The same frequency arrives at the probe with a different amplitude and phase.",
+      "The flux lags the gradient, so the same frequency arrives at the probe with a different amplitude and phase.",
       "Set flux lag to zero to recover diffusion. Compare the crests at 60 m over two complete periods."
     ],math:"k² = iω (1 + iωτq) / [D (1 + iωτs)]",
     scope:"One-dimensional semi-infinite aquifer in harmonic steady state. Gradient lag is a quarter of flux lag. The vertical axis is the normalized head signal. The inlet oscillates about zero.",
@@ -44,11 +44,11 @@ export const first:Study[]=[
     heading:"Delayed release at the water table",labels:["Free surface","Surface response"],
     controls:[["Flux lag","min",0,12,.5,8],["Head lag","min",0,12,.5,2]],
     acts:["Step","Release","Steady state"],story:[
-      "Constant pumping excites a surface mode. Elastic storage supplies the first part of the withdrawal.",
-      "Compare the two clocks. Delayed flux and delayed head gradient change how quickly gravity drainage contributes.",
+      "Constant pumping lowers the water table. Elastic storage supplies the first part of the withdrawal.",
+      "Compare the two response times. Delayed flux and delayed head gradient change how quickly gravity drainage contributes.",
       "Equal lag times reproduce the reference. The two solutions approach the same steady mode under sustained pumping."
     ],math:"τq s″ + (1 + λτs) s′ + λs = λ",
-    scope:"Single linear drainage mode of the first-order two-lag free-surface law. A unit step drives the mode with zero initial head change and an initial slope consistent with lagged flow. This reduction isolates surface memory. It omits finite-screen geometry, well storage and full transform inversion.",
+    scope:"Single linear drainage mode of the first-order two-lag free-surface law. A unit step drives the mode with zero initial head change and an initial slope consistent with lagged flow. This special case isolates delayed drainage at the water table for a fully screened well without storage.",
     scale:"λ = 0.055 min⁻¹ · s normalized by the steady response",
     legend:["Lagged","Zero lag"],metric:"Relative drop",unit:"",axis:"Time (min)",end:90,
     solve(q,s){
@@ -65,11 +65,11 @@ export const first:Study[]=[
     controls:[["Initial flux","cm/d",2,12,.5,9],["Decay rate","/d",0,1,.05,.45]],
     acts:["Profile","Average","Derivative"],story:[
       "A buried temperature pulse moves down as water infiltrates. The pulse spreads by conduction.",
-      "Dividing the displacement of its centre by time gives the average flux since the start. It remembers faster early flow.",
+      "Dividing the displacement of its center by time yields the average flux since the start, which still reflects the faster early flow.",
       "Differentiating the cumulative displacement recovers the current flux. Set decay to zero and the estimates coincide."
     ],math:"q(t) = d[t q̄(t)] / dt",
-    scope:"Synthetic Horton decay to 1 cm/d. A Gaussian pulse in an unbounded homogeneous column replaces the field boundary fit. We recover cumulative flux from the exact pulse centroid and differentiate it analytically. Heat-capacity ratio is one. Depth is in centimetres.",
-    scale:"α = 100 cm²/d · Initial centre 55 cm · σ₀ = 12 cm",
+    scope:"Synthetic Horton decay to 1 cm/d. The calculation uses a Gaussian pulse in an unbounded homogeneous column. We recover cumulative flux from the exact pulse centroid and differentiate it analytically. Heat-capacity ratio is one. Depth is in centimeters.",
+    scale:"α = 100 cm²/d · Initial center 55 cm · σ₀ = 12 cm",
     legend:["Instant","Average"],metric:"Current flux",unit:"cm/d",axis:"Time (d)",end:8,
     solve(q,k){
       const X=(d:number)=>k?d-(q-1)*Math.expm1(-k*d)/k:q*d;

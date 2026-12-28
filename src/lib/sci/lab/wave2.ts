@@ -13,7 +13,7 @@ export const second:Study[]=[
       "Compare the filtered and open shoreline at the same distance. Set resistance length to zero to match them."
     ],
     math:"H(x) = exp(−kx) / (1 + ℓk)",
-    scope:"Fully penetrating straight shoreline limit of the Robin model. One-dimensional harmonic transmission isolates the boundary resistance. Estuary corners and partial penetration are excluded.",
+    scope:"Robin model for a straight, fully penetrating shoreline. One-dimensional harmonic flow isolates the boundary resistance.",
     scale:"D = 750 m²/h · ℓ = T / conductance per length",
     legend:["Robin coast","Open coast"],metric:"Relative head",unit:"",axis:"Cycles",end:2,
     solve(P,L){
@@ -28,12 +28,12 @@ export const second:Study[]=[
     heading:"Tides in fractures and matrix pores",labels:["Fracture head","Both at 60 m"],
     controls:[["Period","h",6,36,1,18],["Exchange time","h",0,12,0.5,4]],
     acts:["Fractures","Matrix","Exchange"],story:[
-      "The sea forces fractures at the left boundary. The blocks store water but carry no inland flow.",
+      "The sea raises and lowers head in the fractures at the left boundary. The blocks store water but carry no inland flow.",
       "A slower exchange delays the matrix response relative to the fractures.",
-      "Set exchange time to zero. Both stores then see the same head and the traces coincide."
+      "Set exchange time to zero. Both stores then have the same head and the curves coincide."
     ],
     math:"Hm / Hf = 1 / (1 + iωτ)",
-    scope:"Linear transfer limit of the dual-porosity model. A mobile fracture continuum exchanges water locally with lumped blocks. The fracture diffusion coefficient uses fracture storage only.",
+    scope:"Dual-porosity model with linear transfer. A mobile fracture continuum exchanges water locally with lumped blocks. The fracture diffusion coefficient uses fracture storage only.",
     scale:"T/Sf = 2200 m²/h · Sm/Sf = 3 · Unit forcing",
     legend:["Fracture","Matrix"],metric:"Fracture head",unit:"",axis:"Cycles",end:2,
     solve(P,T){
@@ -53,7 +53,7 @@ export const second:Study[]=[
       "The late slope approaches twice the infinite-domain slope at a barrier and zero at a recharge boundary."
     ],
     math:"4πT ds/d ln t / Q = exp(−u) ± exp(−uᵢ)",
-    scope:"Theis line-source superposition for one straight boundary. The plotted derivative is normalized by the infinite late slope. Geometry is prescribed here. A single probe cannot uniquely locate an unknown boundary.",
+    scope:"Theis line-source superposition for one straight boundary. The plotted derivative is normalized by the infinite late slope. The geometry is prescribed. With an unknown boundary, observations from more than one well are needed to locate it.",
     scale:"T/S = 100 m²/min · u = r²S/(4Tt) · log time starts at 0.1 min",
     legend:["With image","Infinite"],metric:"Slope ratio",unit:"",axis:"log₁₀(t / 0.1 min)",end:4,
     solve(d,sign){
@@ -71,7 +71,7 @@ export const second:Study[]=[
       "Compare the mode against instantaneous Darcy flow at the same angle. Both share a steady limit."
     ],
     math:"τq s″ + s′ + λs = λ",
-    scope:"First sine mode of an angular slice at fixed radius. Radial coupling and gradient lag are suppressed. The normalized step starts with slope λ from the storage balance. This is a modal response, not total stream depletion.",
+    scope:"First sine mode of an angular slice at fixed radius. Radial coupling and gradient lag are suppressed. The normalized step starts with slope λ from the storage balance. The curve shows one mode of stream depletion.",
     scale:"λ = 0.025 (180°/θ)² min⁻¹ · Angular shape sin(πφ/θ)",
     legend:["Lagged","Darcy"],metric:"Mode ratio",unit:"",axis:"Time (min)",end:60,
     solve(angle,q){
@@ -91,7 +91,7 @@ export const second:Study[]=[
       "Compare the core drop with the drop through the same thickness of intact aquifer."
     ],
     math:"Δh = j w / K⊥",
-    scope:"Steady one-dimensional section normal to the fault. Setting tangential gradient and storage to zero isolates the resistance term of the interface law. Flux is continuous in this limit. Width in the schematic is symbolic.",
+    scope:"Steady one-dimensional section normal to the fault. Setting tangential gradient and storage to zero isolates the resistance term of the interface law, and flux is continuous. Width in the schematic is symbolic.",
     scale:"Aquifer K = 2 m/d · Imposed flux 0–0.1 m/d",
     legend:["Fault core","Intact rock"],metric:"Core drop",unit:"m",axis:"Flux (cm/d)",end:10,
     solve(w,k){return {pair:t=>[.1*t*w/k,.05*t*w],aspect:k/2};},
@@ -107,7 +107,7 @@ export const second:Study[]=[
       "Shrink the width. The omitted higher powers vanish and the two transfer predictions converge."
     ],
     math:"q* = sinh(κw) ≈ κw",
-    scope:"Steady Fourier component of the anisotropic layer equation. Unit entry amplitude and zero normal derivative give cosh(κx) across the slab. Flux magnitude is scaled by K⊥κ. The scan varies width and does not estimate transient errors.",
+    scope:"Steady Fourier component of the anisotropic layer equation. Unit entry amplitude and zero normal derivative give cosh(κx) across the slab. Flux magnitude is scaled by K⊥κ. The slider varies the width at steady state.",
     scale:"κ = 0.025 √(K∥/K⊥) m⁻¹ · Width fraction 0–100%",
     legend:["Finite slab","First order"],metric:"Scaled flux",unit:"",axis:"Width (%)",end:100,
     solve(w,r){const z=.025*w*Math.sqrt(r);return {pair:t=>[Math.sinh(z*t),z*t],aspect:z};},

@@ -4,25 +4,25 @@ const steps = [
     label: "01",
     title: "Observed response",
     body:
-      "Drawdown or recovery is the observation. The curve used here is a normalized teaching record, not a field dataset.",
+      "A pumping test measures drawdown and recovery. The curve shown here is normalized.",
   },
   {
     label: "02",
     title: "Interpretation model",
     body:
-      "A Theis reference translates that record into apparent transmissivity and storage under a specific set of assumptions.",
+      "The Theis (1935) solution converts the measured drawdown into transmissivity and storativity for an ideal confined aquifer.",
   },
   {
     label: "03",
-    title: "Alternative translation",
+    title: "Alternative model",
     body:
-      "A normalized lag-aware teaching overlay shows where a second interpretation can depart from the reference.",
+      "A lagging solution shows where a second interpretation departs from the first.",
   },
   {
     label: "04",
-    title: "Decision propagation",
+    title: "Effect on design",
     body:
-      "The model difference becomes a decision window only after its assumptions, identifiability, and validation boundary are stated.",
+      "The two models then yield different estimates of allowable pumping, recovery time, or design margin.",
   },
 ];
 ---
@@ -30,11 +30,10 @@ const steps = [
 <section id="scroll-story" class="scientific-scroll" aria-labelledby="scientific-scroll-title" data-scientific-scroll>
   <div class="shell scientific-scroll__inner">
     <div class="scientific-scroll__copy">
-      <span class="eyebrow">Scroll narrative</span>
+      <span class="eyebrow">Step by step</span>
       <h2 id="scientific-scroll-title">Drawdown and estimates of aquifer properties</h2>
       <p>
-        Scroll through the complete evidence chain. The animation separates what is observed,
-        what is interpreted, where model choice enters, and where a decision can change.
+        Scroll to follow the steps from measured drawdown to a design decision, and see where the choice of model enters.
       </p>
       <div class="scientific-scroll__steps">
         {steps.map((step) => (
@@ -47,12 +46,11 @@ const steps = [
       </div>
     </div>
 
-    <figure class="scientific-scroll__figure" aria-label="Scroll-driven chain from pumping-test response to groundwater decision">
+    <figure class="scientific-scroll__figure" aria-label="Schematic diagram from pumping test to groundwater decision">
       <svg viewBox="0 0 900 620" role="img" aria-labelledby="scroll-story-title scroll-story-desc">
         <title id="scroll-story-title">Observation, analytical interpretation, model difference, and decision propagation</title>
         <desc id="scroll-story-desc">
-          A normalized teaching record, a calculated Theis reference, a lag-aware teaching
-          overlay, and a model-to-decision window appear in sequence as the reader scrolls.
+          Normalized drawdown, a calculated Theis curve, a lagging curve, and the resulting range in design appear in sequence as the reader scrolls.
         </desc>
         <defs>
           <linearGradient id="scientificScrollBand" x1="0" x2="1" y1="0" y2="0">

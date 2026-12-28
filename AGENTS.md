@@ -56,3 +56,14 @@ Scope: this folder and all child folders.
   `https://aar246860.github.io/yflin_web/`.
 - Local preview loads the home page, `/xiaolin/`, and
   `/xiaolin/game-room/`, and `concepts/lagging-theory/`.
+
+## 7) Copy and Languages
+
+- Read `docs/COPY_STYLE_LINT.md` before writing or changing any sentence a
+  visitor can see, in English or Chinese.
+- Change both languages of a paired page in the same commit. Keep sections,
+  cards, links, figures, and numbers equal.
+- After the change run `npm.cmd run build`, then `npm.cmd run lint:copy`. ERROR
+  must be 0; look at each WARNING once.
+- The game codex carries the scope statement once per language. Add no other
+  disclaimer.

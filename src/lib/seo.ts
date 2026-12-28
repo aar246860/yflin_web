@@ -10,8 +10,8 @@ export const defaultBasePath = "/yflin_web";
 export const researchKeywords = [
   "Lagging Theory",
   "flux-gradient asynchrony",
-  "non-instantaneous hydraulic response",
-  "phase-amplitude mismatch",
+  "flux relaxation time",
+  "phase lag and amplitude attenuation",
   "delayed hydraulic response",
   "transformation uncertainty",
   "well hydraulics",

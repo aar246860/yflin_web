@@ -58,7 +58,7 @@ A bibliographic addition does not require a video or a research summary. Add tho
 
 - `src/content/concepts/`: core research concepts
 - `src/content/field-notes/`: public-facing notes
-- `src/content/projects/`: evidence-anchored project summaries
+- `src/content/projects/`: project summaries
 - `npm run publication:gate`: reviewed source consistency, identity, unique DOI/ID, formal record status, date and provenance checks
 - `npm run video:gate`: the existing 39 film packages, independent of bibliography coverage
 - `npm run evidence:gate` and `npm run lint:prose`: evidence and prose checks

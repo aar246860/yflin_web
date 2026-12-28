@@ -136,7 +136,7 @@ export const openTools: OpenTool[] = [
     claimBoundary:
       "The repository contains software, documentation, tests, a calibration table, and small examples.",
     evidence:
-      "Repository documentation is current as of 2026-06-20.",
+      "Documentation last checked on 2026-06-20.",
     language: "Python",
     license: "MIT",
     links: [
@@ -168,9 +168,9 @@ export const openTools: OpenTool[] = [
     claimBoundary:
       "Archived notebook.",
     evidence:
-      "Repository documentation is current as of 2026-06-20.",
+      "Documentation last checked on 2026-06-20.",
     language: "Mathematica",
-    license: "No license asserted in GitHub metadata",
+    license: "No license stated",
     links: [
       {
         label: "GitHub",
@@ -195,9 +195,9 @@ export const openTools: OpenTool[] = [
     claimBoundary:
       "Archived standalone scripts.",
     evidence:
-      "Repository documentation is current as of 2026-06-20.",
+      "Documentation last checked on 2026-06-20.",
     language: "Python",
-    license: "No license asserted in GitHub metadata",
+    license: "No license stated",
     links: [
       {
         label: "GitHub",
@@ -231,6 +231,6 @@ export const openTools: OpenTool[] = [
       },
       { label: "Collaborate", href: "/collaborate/", kind: "service" },
     ],
-    tags: ["model assumptions", "audit", "pilot analysis"],
+    tags: ["model assumptions", "model review", "pilot analysis"],
   },
 ];
