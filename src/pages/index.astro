@@ -228,8 +228,8 @@ const homeSchema = [
             <T {lang} en="Students develop analytical solutions, compare models with observations, and present their results at research meetings." zh="學生推導解析解，將模式與觀測資料比較，並在學術會議發表成果。" />
           </p>
           <CurrentMemberRoster {lang} />
-          <h3 class="home-alumni-title">{t({ en: "Alumni", zh: "畢業成員" })}</h3>
-          <ul class="home-alumni" aria-label={t({ en: "Alumni", zh: "畢業成員" })}>
+          <h3 class="home-alumni-title">{t({ en: "Alumni", zh: "歷年成員" })}</h3>
+          <ul class="home-alumni" aria-label={t({ en: "Alumni", zh: "歷年成員" })}>
             {members.alumniMembers.map((member) => (
               <li>
                 <strong>{zh ? member.name["zh-TW"] : member.name.en}</strong>

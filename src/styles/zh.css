@@ -3,3 +3,5 @@ body[data-lang=zh] #main-content :is(h1,h2,h3,h4):not(:lang(en)) {letter-spacing
 body[data-lang=zh] #main-content #home-title {letter-spacing:.01em;line-height:1.22}
 body[data-lang=zh] #main-content #home-title em {font-style:normal;letter-spacing:.01em}
 body[data-lang=zh] .home-program > .home-text-link {min-width:9.2em}
+/* The serif subset lacks some characters of these names, so all of them use the sans face. */
+body[data-lang=zh] #main-content :is(.thesis-entry__person,.contributor-list) h3:not(:lang(en)) {font-family:var(--font-sans);font-weight:600}

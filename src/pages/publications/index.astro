@@ -51,7 +51,7 @@ const retrospectivePublicationId = "2016-07-41";
       <div class="shell intro__grid">
         <div>
           <h1>{t({ en: "Publications", zh: "論文著作" })}</h1>
-          <p><T {lang} en={`As of ${publicationTotals.asOf.en}, Ying-Fan Lin lists ${publicationTotals.all} journal articles. ${publicationTotals.withoutDoi} of them have no DOI yet.`} zh={`截至 ${publicationTotals.asOf.zh}，林穎凡列出 ${publicationTotals.all} 篇期刊論文，其中 ${publicationTotals.withoutDoi} 篇尚無 DOI。`} /></p>
+          <p><T {lang} en={`As of ${publicationTotals.asOf.en}, Ying-Fan Lin lists ${publicationTotals.all} journal articles. ${publicationTotals.withoutDoi} of them have no DOI yet.`} zh={`截至 ${publicationTotals.asOf.zh}，林穎凡共有 ${publicationTotals.all} 篇期刊論文，其中 ${publicationTotals.withoutDoi} 篇尚無 DOI。`} /></p>
           <nav aria-label={t({ en: "Publication sections", zh: "論文頁章節" })}>
             <a href="#representative-papers">{t({ en: "Representative papers", zh: "代表論文" })}</a>
             <a href="#film-gallery">{t({ en: "Interactive studies", zh: "互動研究" })}</a>
@@ -104,8 +104,8 @@ const retrospectivePublicationId = "2016-07-41";
                       <p class="authors" lang={en}>{splitAuthors(pub.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</p>
                       <p class="venue">
                         {zh
-                          ? <span><span lang="en">{pub.venue}</span>{venueZh(pub)}</span>
-                          : <span>{getPublicationVenue(pub)}</span>}
+                          ? <span><span lang="en"><Venue text={pub.venue} /></span>{venueZh(pub)}</span>
+                          : <span><Venue text={getPublicationVenue(pub)} /></span>}
                         {pub.status === "accepted" && <span>{t({ en: "Accepted", zh: "已接受" })}</span>}
                         {dates.map((date) => <span>{date.label} <time datetime={date.dateTime}>{date.value}</time></span>)}
                         {isStudentInvolved(pub.id) && <span>{t({ en: "With students", zh: "學生參與" })}</span>}

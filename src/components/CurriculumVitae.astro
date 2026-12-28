@@ -80,13 +80,13 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
                     <li>
                       <a href={`${base}publications/${getPublicationFeature(paper)?.id ?? paper.id}/`}>{readableTitle(paper.title.en)}</a>
                       <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
-                      <span><Venue text={getPublicationVenue(paper)} />{paper.status === "accepted" && (zh ? <> · <i class="cv-state" lang="zh-Hant">已接受</i></> : " · Accepted")} · <a class="cv-doi" href={paper.publicRecord}>doi.org/{paper.doi}</a></span>
+                      <span><Venue text={getPublicationVenue(paper)} />{paper.status === "accepted" && <> · <i class="cv-state" {lang}>{zh ? "已接受" : "Accepted"}</i></>} · <a class="cv-doi" href={paper.publicRecord}>doi.org/{paper.doi}</a></span>
                     </li>
                   ) : (
                     <li>
                       {paper.title.en}
                       <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
-                      <span><Venue text={paper.venue} /> · {zh ? <i class="cv-state" lang="zh-Hant">尚無 DOI</i> : "No DOI yet"}</span>
+                      <span><Venue text={paper.venue} /> · <i class="cv-state" {lang}>{zh ? "尚無 DOI" : "No DOI yet"}</i></span>
                     </li>
                   ))}
                 </ul>

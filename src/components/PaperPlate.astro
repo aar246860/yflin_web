@@ -22,7 +22,7 @@ const image = asset && preview ? (await getImage({src:asset, width:Math.min(asse
     <img src={image} alt={(zh && figureAltZh(id)) || (plate?.alt ?? art?.[6])} width={asset.width} height={asset.height} loading={preview?"lazy":"eager"} decoding="async"/>
   </a>
   <figcaption>
-    <a href={link}>{number === "title" ? (zh ? "作者稿" : "Author manuscript") : (zh ? "圖 " : "Fig. ") + number} · {credit} ({paper.year})</a>
+    <a href={link}>{number === "title" ? (zh ? "作者稿" : "Author manuscript") : (zh ? "圖 " : "Fig. ") + number} · {credit} ({paper.year}){zh && preview && "（英文）"}</a>
     {license && <a href={"https://creativecommons.org/licenses/" + license.toLowerCase() + "/4.0/"}>CC {license} 4.0</a>}
   </figcaption>
 </figure>}
