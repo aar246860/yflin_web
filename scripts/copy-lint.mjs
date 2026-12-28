@@ -179,7 +179,7 @@ if (site.table) {
   }
 }
 
-const strip = (html) => html.replace(/<(script|style|svg|math|noscript|template)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
+const strip = (html) => html.replace(/<(script|style|svg|math|noscript|template)\b[\s\S]*?<\/\1>/g, " ").replace(/<\/?\w(?:"[^"]*"|'[^']*'|[^'">])*>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
 const mainOf = (html) => html.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? html;
 /** Text marked with another language, titles above all, is meant to be in it. */
 const unmarked = (html, lang) => { let t = html; for (let k = 0; k < 4; k += 1) t = t.replace(new RegExp(`<(\\w+)\\b[^>]*\\blang="${lang}[^"]*"[^>]*>(?:(?!<\\1\\b)[\\s\\S])*?</\\1>`, "g"), " "); return t; };
