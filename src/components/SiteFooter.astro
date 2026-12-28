@@ -1,36 +1,39 @@
 ---
 import Phrase from "./Phrase.astro";
 import { facultyUrl, orcidUrl, scopusUrl } from "../lib/seo";
+import { linker, say } from "../lib/i18n";
 import arenaState from "../data/arenaState.json";
 
 const { zh = false } = Astro.props;
 const activeArenaResidents = arenaState.roster.filter(
   (resident) => resident.status === "active",
 ).length;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const lang = zh ? "zh-Hant" : "en";
+const t = say(lang);
+const href = linker(lang);
 const groups = [
   {
     title: zh ? "研究" : "Research",
     links: [
-      ["/projects/", zh ? "研究計畫" : "Projects"],
-      ["/publications/", zh ? "學術論文" : "Publications"],
-      ["/team/", zh ? "團隊成員" : "People"],
-      ["/about/", zh ? "關於" : "About"],
-      [zh ? "/zh/cv/" : "/cv/", zh ? "履歷" : "CV"],
-      ["/research-summary/", zh ? "研究概覽（英文）" : "Research summary"],
-      ["/network/", zh ? "合作網絡" : "Network"],
-      ["/collaborate/", zh ? "合作洽詢" : "Collaborate"],
+      ["/projects/", t({ en: "Projects", zh: "研究計畫" })],
+      ["/publications/", t({ en: "Publications", zh: "學術論文" })],
+      ["/team/", t({ en: "People", zh: "團隊成員" })],
+      ["/about/", t({ en: "About", zh: "關於" })],
+      ["/cv/", t({ en: "CV", zh: "履歷" })],
+      ["/research-summary/", t({ en: "Research summary", zh: "研究概覽" })],
+      ["/network/", t({ en: "Network", zh: "合作網絡（英文）" })],
+      ["/collaborate/", t({ en: "Collaborate", zh: "合作洽詢" })],
     ],
   },
   {
     title: zh ? "研究資源" : "Research resources",
     links: [
-      ["/tools/", zh ? "研究工具" : "Open tools"],
-      ["/explainers/", zh ? "解說影片" : "Explainers"],
-      ["/glossary/", zh ? "詞彙表" : "Glossary"],
-      ["/training/", zh ? "研究訓練" : "Training"],
-      ["/xiaolin/", `${zh ? "AI 競技場" : "AI Arena"} · ${activeArenaResidents}`],
-      ["/search/", zh ? "站內搜尋" : "Search"],
+      ["/tools/", t({ en: "Open tools", zh: "研究工具（英文）" })],
+      ["/explainers/", t({ en: "Explainers", zh: "解說影片（英文）" })],
+      ["/glossary/", t({ en: "Glossary", zh: "詞彙表（英文）" })],
+      ["/training/", t({ en: "Training", zh: "研究訓練（英文）" })],
+      ["/xiaolin/", t({ en: `AI Arena · ${activeArenaResidents}`, zh: `AI 競技場 · ${activeArenaResidents}（英文）` })],
+      ["/search/", t({ en: "Search", zh: "站內搜尋（英文）" })],
     ],
   },
 ];
@@ -53,7 +56,7 @@ const profiles = [
     {groups.map((group) => (
       <nav class="foot-group" aria-label={group.title}>
         <strong>{group.title}</strong>
-        <ul>{group.links.map(([href, label]) => <li><a href={base + href}>{label}</a></li>)}</ul>
+        <ul>{group.links.map(([path, label]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
       </nav>
     ))}
     <nav class="foot-group" aria-label={zh ? "學術檔案" : "Academic profiles"}>

@@ -1,15 +1,20 @@
 ---
+import T from "../T.astro";
+import { linker, say, type Lang, type Text } from "../../lib/i18n";
 import { facultyUrl, orcidUrl } from "../../lib/seo";
 import { drawdownFigure } from "../../lib/drawdown-figure";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
 const figure = drawdownFigure();
-const steps = [
-  ["Pumping schedule", "The pumping rate steps up and then stays constant."],
-  ["Drawdown", "The water level in an observation well falls, quickly at first and then slowly."],
-  ["Aquifer model", "Each model predicts its own drawdown curve for the same pumping."],
-  ["Parameter estimation", "The measured drawdown narrows each parameter to a range of values."],
+const steps: [Text, Text][] = [
+  [{ en: "Pumping schedule", zh: "抽水排程" }, { en: "The pumping rate steps up and then stays constant.", zh: "抽水量階梯上升，之後維持定值。" }],
+  [{ en: "Drawdown", zh: "洩降" }, { en: "The water level in an observation well falls, quickly at first and then slowly.", zh: "觀測井水位先快後慢地下降。" }],
+  [{ en: "Aquifer model", zh: "含水層模式" }, { en: "Each model predicts its own drawdown curve for the same pumping.", zh: "同樣的抽水條件，各模式預測的洩降歷線並不相同。" }],
+  [{ en: "Parameter estimation", zh: "參數推估" }, { en: "The measured drawdown narrows each parameter to a range of values.", zh: "實測洩降把每個參數縮小到一個合理範圍。" }],
 ];
-const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <div class="home-hero-system">
@@ -17,87 +22,87 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 
   <div class="home-shell research-hero__content">
     <div class="research-hero__copy">
-      <p class="hero-identity"><strong>Lin Groundwater Hydraulics Group</strong><span>Directed by Ying-Fan Lin, Assistant Professor</span><span>Department of Civil Engineering, Chung Yuan Christian University</span></p>
-      <h1 id="home-title">How does <em>groundwater</em> <span>respond to</span> pumping?</h1>
+      <p class="hero-identity"><strong>{t({ en: "Lin Groundwater Hydraulics Group", zh: "林穎凡地下水水力學研究團隊" })}</strong><span>{t({ en: "Directed by Ying-Fan Lin, Assistant Professor", zh: "主持人：林穎凡助理教授" })}</span><span>{t({ en: "Department of Civil Engineering, Chung Yuan Christian University", zh: "中原大學土木工程學系" })}</span></p>
+      <h1 id="home-title">{zh ? <><span>抽水之後，</span><em>地下水</em><span>如何反應？</span></> : <>How does <em>groundwater</em> <span>respond to</span> pumping?</>}</h1>
       <p class="research-hero__lede">
-        We develop analytical solutions and use numerical models and field observations to study groundwater flow and heat transport.
+        <T {lang} en="We develop analytical solutions and use numerical models and field observations to study groundwater flow and heat transport." zh="我們推導解析解，並結合數值模式與現地觀測，研究地下水流動與熱傳。" />
       </p>
       <div class="research-hero__actions">
-        <a class="research-hero__button research-hero__button--solid" href={withBase("/projects/")}>
-          Explore the research<span class="arrow" aria-hidden="true">→</span>
+        <a class="research-hero__button research-hero__button--solid" href={href("/projects/")}>
+          {t({ en: "Explore the research", zh: "了解研究內容" })}<span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="research-hero__button research-hero__button--line" href={withBase("/publications/")}>
-          Publications
+        <a class="research-hero__button research-hero__button--line" href={href("/publications/")}>
+          {t({ en: "Publications", zh: "論文著作" })}
         </a>
       </div>
       <p class="hero-profiles">
-        <a href={withBase("/about/")}>About Ying-Fan Lin</a>
-        <a href={withBase("/cv/")}>CV</a>
-        <a href={facultyUrl}>Faculty profile</a>
+        <a href={href("/about/")}>{t({ en: "About Ying-Fan Lin", zh: "關於林穎凡" })}</a>
+        <a href={href("/cv/")}>{t({ en: "CV", zh: "履歷" })}</a>
+        <a href={facultyUrl}>{t({ en: "Faculty profile", zh: "系所師資頁面" })}</a>
         <a href={orcidUrl}>ORCID</a>
         <a href="https://scholar.google.com/citations?user=PW0RFf0AAAAJ&hl=en&oi=ao">Google Scholar</a>
-        <a href="mailto:yflin1110@cycu.edu.tw">Email</a>
+        <a href="mailto:yflin1110@cycu.edu.tw">{t({ en: "Email", zh: "電子郵件" })}</a>
       </p>
     </div>
 
   </div>
   <figure class="research-hero__media specimen" data-diorama>
-    <img class="specimen__still" src={withBase("/media/mineral/aquifer.webp")} width="1440" height="900" fetchpriority="high" alt="A stainless steel well screen extends through the rippling water surface into fractured rock. Copper heat exchanger pipes are visible behind it." />
+    <img class="specimen__still" src={href("/media/mineral/aquifer.webp")} width="1440" height="900" fetchpriority="high" alt={t({ en: "A stainless steel well screen extends through the rippling water surface into fractured rock. Copper heat exchanger pipes are visible behind it.", zh: "不鏽鋼井篩穿過泛著波紋的水面，伸入裂隙岩體，後方可見銅製熱交換管。" })} />
     <video class="specimen__intro" aria-hidden="true" tabindex="-1" muted playsinline loop preload="none"
-      poster={withBase("/media/mineral/aquifer.webp")} data-src={withBase("/media/mineral/aquifer.webm")} data-mp4={withBase("/media/mineral/aquifer.mp4")}></video>
+      poster={href("/media/mineral/aquifer.webp")} data-src={href("/media/mineral/aquifer.webm")} data-mp4={href("/media/mineral/aquifer.mp4")}></video>
     <canvas aria-hidden="true"></canvas>
     <figcaption class="specimen-key">
-      <span>Conceptual 3D visualization</span>
+      <span>{t({ en: "Conceptual 3D visualization", zh: "概念性 3D 視覺示意" })}</span>
     </figcaption>
     <div class="film-controls">
-    <button class="specimen__pulse" type="button">3D pumping model</button>
-    <button type="button" class="film-back" hidden>Return to film</button>
-    <button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button>
+    <button class="specimen__pulse" type="button">{t({ en: "3D pumping model", zh: "3D 抽水模型" })}</button>
+    <button type="button" class="film-back" hidden>{t({ en: "Return to film", zh: "返回影片" })}</button>
+    <button type="button" class="film-pause" data-film-toggle hidden>{t({ en: "Pause previews", zh: "暫停預覽" })}</button>
     </div>
   </figure>
-  <a class="scroll-index" href="#pump-response">Scroll to explore <svg width="16" height="21" viewBox="0 0 16 21" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6"/></svg></a>
+  <a class="scroll-index" href="#pump-response">{t({ en: "Scroll to explore", zh: "向下捲動" })} <svg width="16" height="21" viewBox="0 0 16 21" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6"/></svg></a>
 </section>
 
-<section id="pump-response" class="hydraulic-trace-band" aria-label="Pumping rate and drawdown">
+<section id="pump-response" class="hydraulic-trace-band" aria-label={t({ en: "Pumping rate and drawdown", zh: "抽水量與洩降" })}>
   <div class="home-shell hydraulic-trace-band__inner">
     <div class="hydraulic-trace" data-aquifer-study>
       <div class="hydraulic-trace__heading">
-        <h2 id="hydraulic-trace-title">Drawdown after a change in pumping rate</h2>
+        <h2 id="hydraulic-trace-title"><T {lang} en="Drawdown after a change in pumping rate" zh="抽水量改變後的洩降" heading /></h2>
       </div>
       <ol class="hydraulic-trace__steps">
         {steps.map(([name, text]) => (
-          <li data-aquifer-step><button type="button" aria-controls="aquifer-display"><strong>{name}</strong><span>{text}</span></button></li>
+          <li data-aquifer-step><button type="button" aria-controls="aquifer-display"><strong>{t(name)}</strong><span>{t(text)}</span></button></li>
         ))}
       </ol>
       <figure class="aquifer-plot" id="aquifer-display">
-        <figcaption class="plot-caption"><span data-step-name>Pumping schedule</span><span>Schematic diagram</span></figcaption>
+        <figcaption class="plot-caption"><span data-step-name>{t(steps[0][0])}</span><span>{t({ en: "Schematic diagram", zh: "概念示意圖" })}</span></figcaption>
         <svg viewBox="0 0 560 330" role="img" aria-labelledby="trace-svg-title trace-svg-description">
-          <title id="trace-svg-title">Pumping rate and drawdown against time</title>
-          <desc id="trace-svg-description">The upper panel shows a step increase in pumping rate. The lower panel shows observations, a classical model, a lagging model and an estimated range of drawdown.</desc>
+          <title id="trace-svg-title">{t({ en: "Pumping rate and drawdown against time", zh: "抽水量與洩降隨時間的變化" })}</title>
+          <desc id="trace-svg-description">{t({ en: "The upper panel shows a step increase in pumping rate. The lower panel shows observations, a classical model, a lagging model and an estimated range of drawdown.", zh: "上圖為階梯上升的抽水量。下圖為觀測洩降、古典模式、延遲模式與洩降的推估範圍。" })}</desc>
           <path class="plot-frame" d="M20 22V104H540M20 134V300H540" />
           <path class="plot-step" d={`M${figure.start} 22V104M${figure.start} 134V300`} />
-          <text x="20" y="14">Pumping rate, Q</text>
-          <text x="20" y="126">Drawdown, s</text>
-          <text x="540" y="321" text-anchor="end">Time</text>
+          <text x="20" y="14">{t({ en: "Pumping rate, Q", zh: "抽水量 Q" })}</text>
+          <text x="20" y="126">{t({ en: "Drawdown, s", zh: "洩降 s" })}</text>
+          <text x="540" y="321" text-anchor="end">{t({ en: "Time", zh: "時間" })}</text>
           <g class="plot-layer" data-plot-layer><path class="plot-flow" d={`M20 84H${figure.start}V46H540`} /></g>
           <g class="plot-layer" data-plot-layer>
             {figure.points.map(([x, y]) => <circle cx={x} cy={y} r="4" />)}
-            <text x="536" y={figure.labels.observed} text-anchor="end">Observations</text>
+            <text x="536" y={figure.labels.observed} text-anchor="end">{t({ en: "Observations", zh: "觀測值" })}</text>
           </g>
           <g class="plot-layer" data-plot-layer>
             <path class="plot-model" d={figure.classical} /><path class="plot-lag" d={figure.lagging} />
-            <text class="plot-label--model" x={figure.labels.classicalX} y={figure.labels.classical}>Classical model</text>
-            <text class="plot-label--lag" x={figure.labels.laggingX} y={figure.labels.lagging}>Lagging model</text>
+            <text class="plot-label--model" x={figure.labels.classicalX} y={figure.labels.classical}>{t({ en: "Classical model", zh: "古典模式" })}</text>
+            <text class="plot-label--lag" x={figure.labels.laggingX} y={figure.labels.lagging}>{t({ en: "Lagging model", zh: "延遲模式" })}</text>
           </g>
           <g class="plot-layer" data-plot-layer>
             <path class="plot-band" d={figure.band} />
-            <text x="536" y={figure.labels.band} text-anchor="end">Estimated range</text>
+            <text x="536" y={figure.labels.band} text-anchor="end">{t({ en: "Estimated range", zh: "推估範圍" })}</text>
           </g>
           <g class="plot-focus" aria-hidden="true"><circle class="plot-shock" fill="none" opacity="0" r="8"/><circle r="3" /></g>
           <path class="plot-scan" d="M21 22V300" aria-hidden="true"/>
         </svg>
-        <svg class="aquifer-section" viewBox="0 0 560 84" role="img" aria-label="Section through the pumping well. The water level falls around it.">
-          <text x="20" y="14">Section through the pumping well</text>
+        <svg class="aquifer-section" viewBox="0 0 560 84" role="img" aria-label={t({ en: "Section through the pumping well. The water level falls around it.", zh: "抽水井剖面，井周圍的水位下降。" })}>
+          <text x="20" y="14">{t({ en: "Section through the pumping well", zh: "抽水井剖面" })}</text>
           <path class="mini-bed" d="M20 44H540V78H20Z"/><path class="mini-seam" d="M20 64Q192 55 300 64T540 61V71Q413 76 300 69T20 72Z"/>
           <path class="mini-head" d="M20 31C250 31 254 31 295 50C336 31 340 31 540 31"/>
           <path class="mini-well" d="M292 20V66H298V20M290 20H300"/>

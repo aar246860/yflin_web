@@ -1,27 +1,19 @@
 import { getCollection } from "astro:content";
-import { cvPaths, summaryPaths } from "../lib/seo";
+import { pagePairs } from "../lib/seo";
 import papers from "../data/publications.generated.json";
 import { getPublicationFeature } from "../data/publicationPresentation";
 
 const staticPages = [
-  "/",
-  "/projects/",
   "/concepts/",
   "/glossary/",
   "/decision-lab/",
   "/explainers/",
   "/tools/",
   "/training/",
-  "/field-notes/",
   "/papers-re-reviewed/",
-  "/publications/",
   "/network/",
-  "/collaborate/",
   "/services/groundwater-decision-reliability-audit/",
-  "/about/",
-  "/team/",
-  ...Object.values(summaryPaths),
-  ...Object.values(cvPaths),
+  ...Object.values(pagePairs).flatMap((pair) => Object.values(pair)),
   "/games/wbwwb/",
   "/aquifer-wars-codex/",
   "/xiaolin/",
@@ -73,7 +65,7 @@ ${uniqueEntries
     const lastModified = updated
       ? `<lastmod>${updated.toISOString().slice(0, 10)}</lastmod>`
       : "";
-    const pair = [summaryPaths, cvPaths].find((paths) => Object.values<string>(paths).includes(path));
+    const pair = Object.values(pagePairs).find((paths) => Object.values<string>(paths).includes(path));
     const alternates = pair
       ? Object.entries({ ...pair, "x-default": pair.en })
         .map(([lang, route]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(base + route)}"/>`).join("")

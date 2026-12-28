@@ -1,0 +1,8 @@
+---
+import Phrase from "./Phrase.astro";
+import type { Lang } from "../lib/i18n";
+/** One text in both languages. Chinese keeps its words whole at line ends; `heading` turns lines at clauses first. */
+interface Props { lang: Lang; en: string; zh: string; heading?: boolean }
+const { lang, en, zh, heading = false } = Astro.props;
+---
+{lang === "zh-Hant" ? <Phrase text={zh} flow={!heading} /> : en}

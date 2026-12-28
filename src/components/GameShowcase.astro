@@ -1,6 +1,7 @@
 ---
 // Showcase of the browser game AQUIFER WARS. The game itself always opens in a new tab.
 // Nothing here loads before it is near the viewport (native lazy loading starts too early for that); the films load only when the reader asks for them.
+import type { Text } from "../lib/i18n";
 import css from "../styles/game-showcase.css?inline";
 
 interface Props {
@@ -20,100 +21,80 @@ const poster = {
   src: `${media}showcase-poster-1600.webp`,
   srcset: [960, 1600, 2400].map((w) => `${media}showcase-poster-${w}.webp ${w}w`).join(", "),
 };
-const codex = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/aquifer-wars-codex/`;
-const game = "https://aar246860.github.io/aquifer-wars/";
-const t = zh
-  ? {
-      kicker: "瀏覽器即時戰略 · 地下水科普",
-      lede: "含水層只有一座，四種地下水計算方法在此爭奪水權。",
-      play: "立即開戰",
-      watch: "觀看 AI 1v1 觀戰",
-      trailer: "觀看 3D 開場／預告片",
-      tab: "（在新分頁開啟）",
-      note: "免費，適合地下水科普與課堂示範。介面有中文與英文，遊玩需要滑鼠與鍵盤；觀戰可用手機。",
-      pause: "暫停背景影片",
-      resume: "播放背景影片",
-      schools: "四種解法，四個陣營",
-      schoolsLede: "每一派都來自一種真實的地下水計算方法。",
-      ultimate: "王牌",
-      codexKicker: "前線觀測官檔案",
-      codex: "圖鑑與故事檔案",
-      codexLede: "十六種單位、二十座建築、六關劇情。每份檔案都對照地下水理論與遊戲設定，並連到相關論文。",
-      codexOpen: "開啟檔案",
-      facts: "製作與驗證",
-      dialog: "AQUIFER WARS 影片",
-      close: "關閉影片",
-      pick: "選擇影片",
-      failed: "影片暫時無法播放，請稍後再試。",
-    }
-  : {
-      kicker: "Browser strategy game · Groundwater outreach",
-      lede: "Four schools of groundwater modeling compete for a single aquifer.",
-      play: "Play Now",
-      watch: "Watch AI Battle",
-      trailer: "Watch Trailer",
-      tab: "(opens in a new tab)",
-      note: "Free to play in the browser, in English or Chinese (the story campaign is in Chinese). Playing takes a mouse and keyboard; AI battles can also be watched on a phone.",
-      pause: "Pause background film",
-      resume: "Play background film",
-      schools: "Four schools, one aquifer",
-      schoolsLede: "Each side is based on a way of modeling groundwater.",
-      ultimate: "Ultimate",
-      codexKicker: "Field dossier",
-      codex: "Codex and story files",
-      codexLede: "Sixteen units, twenty buildings, and six missions. Each file sets the groundwater theory beside its role in the game and links to related papers. The dossier is in Chinese.",
-      codexOpen: "Open the dossier",
-      facts: "Production and testing",
-      dialog: "AQUIFER WARS films",
-      close: "Close film",
-      pick: "Choose a film",
-      failed: "The film could not be played. Please try again later.",
-    };
-const schools = [
+const codex = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/aquifer-wars-codex/${zh ? "" : "en/"}`;
+const site = "https://aar246860.github.io/aquifer-wars/";
+// The game opens in the language of this page.
+const game = `${site}?lang=${zh ? "zh" : "en"}`;
+const say = (text: Text) => zh ? text.zh : text.en;
+const texts = {
+  kicker: { en: "Browser strategy game · Groundwater outreach", zh: "瀏覽器即時戰略遊戲 · 地下水科普" },
+  lede: { en: "Four schools of groundwater modeling compete for a single aquifer.", zh: "含水層只有一座，四派地下水解法在此爭奪水權。" },
+  play: { en: "Play Now", zh: "立即開戰" },
+  watch: { en: "Watch AI Battle", zh: "觀看 AI 對戰" },
+  trailer: { en: "Watch Trailer", zh: "觀看預告片" },
+  tab: { en: "(opens in a new tab)", zh: "（在新分頁開啟）" },
+  note: {
+    en: "Free to play in the browser, in English or Chinese (the story campaign is in Chinese). Playing takes a mouse and keyboard; AI battles can also be watched on a phone.",
+    zh: "開啟瀏覽器即可免費遊玩，介面有中文與英文（劇情戰役為中文）。遊玩需要滑鼠與鍵盤；AI 對戰也可用手機觀看。",
+  },
+  pause: { en: "Pause background film", zh: "暫停背景影片" },
+  resume: { en: "Play background film", zh: "播放背景影片" },
+  schools: { en: "Four schools, one aquifer", zh: "四派解法，一座含水層" },
+  schoolsLede: { en: "Each side is based on a way of modeling groundwater.", zh: "每一派都以一種地下水計算方法為本。" },
+  ultimate: { en: "Ultimate", zh: "王牌" },
+  codexKicker: { en: "Field dossier", zh: "前線觀測官檔案" },
+  codex: { en: "Codex and story files", zh: "圖鑑與故事檔案" },
+  codexLede: {
+    en: "Sixteen units, twenty buildings, and six missions. Each file sets the groundwater theory beside its role in the game and links to related papers.",
+    zh: "十六種單位、二十座建築、六關劇情。每份檔案都對照地下水理論與遊戲設定，並連到相關論文。",
+  },
+  codexOpen: { en: "Open the dossier", zh: "開啟檔案" },
+  facts: { en: "Production and testing", zh: "製作與驗證" },
+  dialog: { en: "AQUIFER WARS films", zh: "AQUIFER WARS 影片" },
+  close: { en: "Close film", zh: "關閉影片" },
+  pick: { en: "Choose a film", zh: "選擇影片" },
+  failed: { en: "The film could not be played. Please try again later.", zh: "影片暫時無法播放，請稍後再試。" },
+} satisfies Record<string, Text>;
+const t = Object.fromEntries(Object.entries(texts).map(([key, text]) => [key, say(text)])) as Record<keyof typeof texts, string>;
+// The names of the ultimates are those of the game in each language.
+const schools: ({ id: string } & Record<"name" | "method" | "text" | "ultimate", Text>)[] = [
   {
     id: "analytical",
-    name: zh ? "理論解析解派" : "The Analyticals",
-    method: zh ? "理論解析解" : "Analytical solutions",
-    text: zh ? "由控制方程式推導解析解，一條公式算出整片洩降。" : "Derive solutions from the governing equations and read drawdown from one formula.",
-    ultimate: zh ? "延遲達西共鳴核" : "Lagging Darcy Resonance",
+    name: { en: "The Analyticals", zh: "理論解析解派" },
+    method: { en: "Analytical solutions", zh: "理論解析解" },
+    text: { en: "Derive solutions from the governing equations and read drawdown from one formula.", zh: "由控制方程式推導解析解，一條公式算出整片洩降。" },
+    ultimate: { en: "Lagging Darcy Resonance", zh: "延遲達西共鳴核" },
   },
   {
     id: "numerical",
-    name: zh ? "數值解派" : "The Numerics",
-    method: zh ? "數值解" : "Numerical models",
-    text: zh ? "把含水層切成網格，逐格求解水位與壓密。" : "Divide the aquifer into a mesh and solve for head and compaction cell by cell.",
-    ultimate: zh ? "全隱式耦合壓密" : "Fully Implicit Compaction",
+    name: { en: "The Numerics", zh: "數值解派" },
+    method: { en: "Numerical models", zh: "數值解" },
+    text: { en: "Divide the aquifer into a mesh and solve for head and compaction cell by cell.", zh: "把含水層切成網格，逐格求解水頭與壓密。" },
+    ultimate: { en: "Fully Implicit Consolidation", zh: "全隱式耦合壓密" },
   },
   {
     id: "neural",
-    name: zh ? "AI / SciML 派" : "The Agents",
-    method: zh ? "AI / 科學機器學習" : "AI / SciML",
-    text: zh ? "以資料訓練神經算子，離開訓練範圍就容易失準。" : "Train neural operators on data and lose accuracy outside the training range.",
-    ultimate: zh ? "神經算子零樣本編排" : "Zero-Shot Orchestration",
+    name: { en: "The Agents", zh: "AI / SciML 派" },
+    method: { en: "AI / SciML", zh: "AI / 科學機器學習" },
+    text: { en: "Train neural operators on data and lose accuracy outside the training range.", zh: "以資料訓練神經算子，離開訓練範圍就會失準。" },
+    ultimate: { en: "Neural Operator Zero-Shot Orchestration", zh: "神經算子零樣本編排" },
   },
   {
     id: "stochastic",
-    name: zh ? "序率隨機派" : "The Stochastics",
-    method: zh ? "序率隨機" : "Stochastic methods",
-    text: zh ? "把含水層參數視為隨機場，再用觀測資料縮小不確定性。" : "Treat aquifer parameters as random fields and use observations to narrow the uncertainty.",
-    ultimate: zh ? "EnKF 全域資料同化" : "EnKF Data Assimilation",
+    name: { en: "The Stochastics", zh: "序率隨機派" },
+    method: { en: "Stochastic methods", zh: "序率隨機" },
+    text: { en: "Treat aquifer parameters as random fields and use observations to narrow the uncertainty.", zh: "把含水層參數視為隨機場，再用觀測資料縮小不確定性。" },
+    ultimate: { en: "EnKF Global Data Assimilation", zh: "EnKF 全域資料同化" },
   },
 ];
-const facts = zh
-  ? [
-      ["4", "大水文計算範式", "解析、數值、AI / SciML、序率"],
-      ["864", "場確定性驗證", "電腦對戰重跑，逐場紀錄完全相同"],
-      ["WebGL2", "零安裝", "開啟瀏覽器就能玩"],
-      ["C++20", "程式化 3D 開場", "幾何、光影與特效都由程式算繪"],
-    ]
-  : [
-      ["4", "modeling paradigms", "Analytical, numerical, AI / SciML, stochastic"],
-      ["864", "determinism checks", "AI matches replayed with identical records"],
-      ["WebGL2", "no installation", "Runs in the browser"],
-      ["C++20", "procedural 3D opening", "Geometry, light, and effects rendered in code"],
-    ];
+const facts: [string, Text, Text][] = [
+  ["4", { en: "modeling paradigms", zh: "種計算典範" }, { en: "Analytical, numerical, AI / SciML, stochastic", zh: "解析、數值、AI / SciML、序率" }],
+  ["864", { en: "determinism checks", zh: "場重現性驗證" }, { en: "AI matches replayed with identical records", zh: "AI 對戰重跑一次，逐場紀錄完全相同" }],
+  ["WebGL2", { en: "no installation", zh: "免安裝" }, { en: "Runs in the browser", zh: "在瀏覽器中執行" }],
+  ["C++20", { en: "procedural 3D opening", zh: "程式化 3D 開場" }, { en: "Geometry, light, and effects rendered in code", zh: "幾何、光影與特效都由程式算繪" }],
+];
 // The opening film is already served by the game site, so it is streamed from there.
-const intro = [`${game}video/aquifer-wars-intro-web.webm`, `${game}video/aquifer-wars-intro-web.mp4`];
+const intro = [`${site}video/aquifer-wars-intro-web.webm`, `${site}video/aquifer-wars-intro-web.mp4`];
 const trailers = {
   zh: { label: zh ? "中文預告片" : "Trailer (Chinese)", time: "0:53", src: [`${media}trailer-zh-720p.mp4`] },
   en: { label: zh ? "英文預告片" : "Trailer (English)", time: "0:53", src: [`${media}trailer-en-720p.mp4`] },
@@ -132,8 +113,8 @@ const films = [
       <div class="aw-frame" data-aw-frame>
         <img data-aw-poster data-src={poster.src} data-srcset={poster.srcset} sizes="100vw" width="1600" height="900" decoding="async"
           alt={zh
-            ? "地下洞窟的水面被一道光柱擊穿，形成洩降漩渦。左側是解析解派的青金儀環，後方是綠色的 AI 機群與紫色晶體，右側是數值解派的橘色鑽掘車。"
-            : "A column of light strikes an underground lake and forms a drawdown vortex. A brass ring instrument stands on the left, green machines and violet crystals behind it, and an orange drilling vehicle on the right."} />
+            ? "一道光柱擊中地下湖，形成洩降漩渦。左側是青金儀環，後方是綠色機群與紫色晶體，右側是橘色鑽掘車。"
+            : "A column of light strikes an underground lake and forms a drawdown vortex. A brass ring instrument stands on the left, with green machines and violet crystals behind it and an orange drilling vehicle on the right."} />
         <noscript><img src={poster.src} srcset={poster.srcset} sizes="100vw" width="1600" height="900" loading="lazy" alt="" /></noscript>
         <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-aw-loop
           data-src={`${media}showcase-loop.webm`} data-mp4={`${media}showcase-loop.mp4`}></video>
@@ -144,7 +125,7 @@ const films = [
         <p class="aw-lede">{t.lede}</p>
         <div class="aw-actions">
           <a class="aw-button aw-button--solid" href={game} target="_blank" rel="noopener noreferrer"><span>{t.play}<span class="visually-hidden">{t.tab}</span></span></a>
-          <a class="aw-button" href={`${game}?mode=spectate`} target="_blank" rel="noopener noreferrer"><span>{t.watch}<span class="visually-hidden">{t.tab}</span></span></a>
+          <a class="aw-button" href={`${game}&mode=spectate`} target="_blank" rel="noopener noreferrer"><span>{t.watch}<span class="visually-hidden">{t.tab}</span></span></a>
           <button class="aw-film-open" type="button" data-aw-open>
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor" /></svg>{t.trailer}
           </button>
@@ -181,10 +162,10 @@ const films = [
             <img src={`${media}school-${school.id}-1152.webp`} srcset={`${media}school-${school.id}-640.webp 640w, ${media}school-${school.id}-1152.webp 1152w`}
               sizes="(max-width: 740px) 91vw, 52vw" width="1152" height="648" loading="lazy" decoding="async" alt="" />
             <div class="aw-card__text">
-              <p class="aw-card__method"><span>0{i + 1}</span>{school.method}</p>
-              <h4>{school.name}</h4>
-              <p class="aw-card__say">{school.text}</p>
-              <p class="aw-card__ultimate"><span>{t.ultimate}</span>{school.ultimate}</p>
+              <p class="aw-card__method"><span>0{i + 1}</span>{say(school.method)}</p>
+              <h4>{say(school.name)}</h4>
+              <p class="aw-card__say">{say(school.text)}</p>
+              <p class="aw-card__ultimate"><span>{t.ultimate}</span>{say(school.ultimate)}</p>
             </div>
           </div>
         </article>
@@ -192,7 +173,7 @@ const films = [
     </div>
     <dl class="aw-facts" aria-label={t.facts}>
       {facts.map(([value, label, detail]) => (
-        <div><dt>{label}</dt><dd class="aw-facts__value">{value}</dd><dd>{detail}</dd></div>
+        <div><dt>{say(label)}</dt><dd class="aw-facts__value">{value}</dd><dd>{say(detail)}</dd></div>
       ))}
     </dl>
     </div>

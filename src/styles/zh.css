@@ -1,0 +1,5 @@
+/* Only for the Chinese pages that have an English twin: looser headings, and columns that hold 「（英文）」. */
+body[data-lang=zh] #main-content :is(h1,h2,h3,h4):not(:lang(en)) {letter-spacing:.01em;line-height:1.32}
+body[data-lang=zh] #main-content #home-title {letter-spacing:.01em;line-height:1.22}
+body[data-lang=zh] #main-content #home-title em {font-style:normal;letter-spacing:.01em}
+body[data-lang=zh] .home-program > .home-text-link {min-width:9.2em}

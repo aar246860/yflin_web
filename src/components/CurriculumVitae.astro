@@ -1,18 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Phrase from "./Phrase.astro";
+import Venue from "./Venue.astro";
 import papers from "../data/publications.generated.json";
 import { getPublicationFeature, getPublicationVenue } from "../data/publicationPresentation";
 import { publicationTotals, withoutDoi } from "../data/publicationTotals";
 import { readableTitle } from "../lib/readable-title";
 import { splitAuthors } from "../data/authorNames";
-import { cvUpdated, interests, position, sections, type Text } from "../data/cv";
+import { cvUpdated, interests, position, sections } from "../data/cv";
+import { say, type Lang } from "../lib/i18n";
 import { absoluteUrl, cvPaths, facultyUrl, orcidUrl, siteRoot } from "../lib/seo";
 
-interface Props { lang: keyof typeof cvPaths }
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === "zh-Hant";
-const t = (text: Text) => zh ? text.zh : text.en;
+const t = say(lang);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const list = [...papers.filter((paper) => ["published", "accepted"].includes(paper.status)), ...withoutDoi]
   .sort((a, b) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0));
@@ -25,11 +27,9 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
 <BaseLayout
   title={zh ? "履歷" : "Curriculum Vitae"}
   description={zh ? "林穎凡，中原大學土木工程學系助理教授。學經歷、研究計畫、榮譽與期刊論文清單。" : "Curriculum vitae of Ying-Fan Lin, Assistant Professor of Civil Engineering at Chung Yuan Christian University: appointments, education, funded projects, honors and journal articles."}
-  current={zh ? "" : "about"}
+  current="about"
   canonicalPath={cvPaths[lang]}
-  translatedPath={cvPaths[zh ? "en" : "zh-Hant"]}
   lang={lang}
-  chineseChrome={zh}
   type="profile"
   schema={{ "@type": "ProfilePage", "@id": `${pageUrl}#profile`, url: pageUrl, mainEntity: { "@id": `${siteRoot(Astro.site)}/#person` } }}
 >
@@ -68,7 +68,7 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
           <h2 id="cv-papers">{zh ? "期刊論文" : "Journal articles"}</h2>
           <p>{zh
             ? `共 ${list.length} 篇，其中 ${publicationTotals.withoutDoi} 篇尚無 DOI。粗體為林穎凡，星號為通訊作者。${span[0]} 至 ${span[1]} 年的論文以 Ye-Chen Lin 之名發表。`
-            : `${list.length} papers. Bold marks Ying-Fan Lin and an asterisk marks a corresponding author. Papers from ${span[0]} to ${span[1]} appeared under the name Ye-Chen Lin.`}</p>
+            : `${list.length} papers, ${publicationTotals.withoutDoi} of them without a DOI so far. Bold marks Ying-Fan Lin and an asterisk marks a corresponding author. Papers from ${span[0]} to ${span[1]} appeared under the name Ye-Chen Lin.`}</p>
         </div>
         <dl>
           {years.map((year) => (
@@ -80,13 +80,13 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
                     <li>
                       <a href={`${base}publications/${getPublicationFeature(paper)?.id ?? paper.id}/`}>{readableTitle(paper.title.en)}</a>
                       <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
-                      <span>{getPublicationVenue(paper)}{paper.status === "accepted" && " · Accepted"} · <a class="cv-doi" href={paper.publicRecord}>doi.org/{paper.doi}</a></span>
+                      <span><Venue text={getPublicationVenue(paper)} />{paper.status === "accepted" && (zh ? <> · <i class="cv-state" lang="zh-Hant">已接受</i></> : " · Accepted")} · <a class="cv-doi" href={paper.publicRecord}>doi.org/{paper.doi}</a></span>
                     </li>
                   ) : (
                     <li>
                       {paper.title.en}
                       <span>{splitAuthors(paper.authors).map(({ text, self }) => self ? <b>{text}</b> : text)}</span>
-                      <span>{paper.venue} · No DOI yet</span>
+                      <span><Venue text={paper.venue} /> · {zh ? <i class="cv-state" lang="zh-Hant">尚無 DOI</i> : "No DOI yet"}</span>
                     </li>
                   ))}
                 </ul>
@@ -123,6 +123,7 @@ const pageUrl = absoluteUrl(cvPaths[lang], Astro.site);
   .cv-body h2:lang(zh-Hant) { letter-spacing: 0; }
   .cv-text { margin: 0; max-width: 66ch; font-size: var(--step-1); line-height: 1.65; }
   .cv-papers > div p { margin: .75rem 0 0; max-width: 34ch; font-size: var(--step-0); line-height: 1.6; color: var(--text-muted); }
+  .cv-state { font-style: normal; }
   dl { margin: 0; }
   dl > div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: .85rem; border-top: 1px solid var(--rule); }
   dl > div:first-child { padding-top: 0; border-top: 0; }

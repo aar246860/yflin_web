@@ -1,14 +1,16 @@
 ---
+import { say, type Lang } from "../../lib/i18n";
 interface Props {
+  lang: Lang;
   src: string; poster: string; artwork: string; captions?: string; label: string;
   duration: string; default?: boolean; print?: boolean;
 }
-const {src,poster,artwork,captions,label,duration,default: captionsOn,print} = Astro.props;
+const {lang,src,poster,artwork,captions,label,duration,default: captionsOn,print} = Astro.props;
 // These two folders hold upright films; the window takes their shape before the file loads.
 const tall = /\/videos\/(featured|re-reviewed)\//.test(src);
 ---
 <a class:list={["cinema-tile", {"cinema-tile--print": print}]} href={src}
-  aria-label={`Play · ${label} · ${duration}`} aria-haspopup="dialog" data-video-tile data-poster={poster}
+  aria-label={`${say(lang)({ en: "Play", zh: "播放" })} · ${label} · ${duration}`} aria-haspopup="dialog" data-video-tile data-poster={poster}
   data-tall={tall || undefined} data-captions={captions} data-captions-on={captionsOn || undefined}>
   <img src={import.meta.env.BASE_URL.replace(/\/$/,'') + "/media/home-cinema/" + artwork + ".webp"} loading="lazy" decoding="async" alt="" width="800" height="450"/>
   <span class="cinema-tile__corners" aria-hidden="true"></span>

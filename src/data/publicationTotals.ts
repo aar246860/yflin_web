@@ -6,5 +6,5 @@ export { withoutDoi };
 export const publicationTotals = {
   all: publications.length + withoutDoi.length,
   withoutDoi: withoutDoi.length,
-  asOf: "December 2026",
+  asOf: { en: "December 2026", zh: "2026 年 12 月" },
 };

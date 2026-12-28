@@ -4,6 +4,8 @@ import "../styles/editorial-home.css";
 import "../styles/juice.css";
 import { Image } from "astro:assets";
 import island from "../assets/publications/island.jpg";
+import T from "../components/T.astro";
+import { linker, say, type Lang, type Text } from "../lib/i18n";
 import VideoTile from "../components/home/VideoTile.astro";
 import VideoDialog from "../components/home/VideoDialog.astro";
 import FeaturedResearchFilms from "../components/home/FeaturedResearchFilms.astro";
@@ -14,19 +16,33 @@ import HomeResearchHero from "../components/home/HomeResearchHero.astro";
 import PapersRereviewedFeature from "../components/home/PapersRereviewedFeature.astro";
 import GameShowcase from "../components/GameShowcase.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { absoluteUrl, siteRoot, facultyUrl, orcidUrl, scopusUrl } from "../lib/seo";
+import { absoluteUrl, pagePairs, siteRoot, facultyUrl, orcidUrl, scopusUrl } from "../lib/seo";
 import CurrentMemberRoster from "../components/team/CurrentMemberRoster.astro";
 import members from "../data/members.generated.json";
 import publications from "../data/publications.generated.json";
 import { getPlainLanguage, getVisualStatus } from "../data/publicationPresentation";
+import { plainLanguageZh } from "../data/publicationZh";
 import { publicationTotals } from "../data/publicationTotals";
 import { activityPhotos } from "../data/groupSite";
 import { researchPrograms } from "../data/researchPrograms";
 import { canonicalAnswers } from "../data/canonicalAnswers";
 
+/** The Chinese home at /zh/ renders this same page. */
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
 const concepts = (await getCollection("concepts", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+/** Chinese names of the four concept articles. The articles themselves are in English. */
+const conceptTitlesZh: Record<string, string> = {
+  "lagging-theory": "延遲理論（英文）",
+  "groundwater-memory": "延遲的水力反應（英文）",
+  "transformation-uncertainty": "轉換不確定性（英文）",
+  "subsurface-energy-intelligence": "地下熱傳與淺層地熱（英文）",
+};
 const featuredNoteIds = new Set([
   "toward-vericoding-in-groundwater-research",
   "why-coding-agents-degrade-academic-prose",
@@ -41,11 +57,12 @@ const imageVariant = (path: string, width: number, extension: "avif" | "webp") =
 const imageSrcset = (path: string, extension: "avif" | "webp") => [640, 960, 1440].map((width) => `${withBase(imageVariant(path, width, extension))} ${width}w`).join(", ");
 const rootUrl = siteRoot(Astro.site);
 const homeUrl = absoluteUrl("/", Astro.site);
-const themeTools: Record<string, [string, string]> = {
-  "analytical-well-hydraulics": ["/concepts/lagging-theory/#lagging-pumping-demo", "Compare drawdown curves"],
-  "lagging-theory": ["/decision-lab/", "Interactive pumping test"],
-  "transformation-uncertainty": ["/concepts/transformation-uncertainty/#normalized-ldl-demo", "Compare aquifer models"],
-  "subsurface-energy": ["/tools/#trust-tc", "Thermal response analysis"],
+const groupName = t({ en: "Lin Groundwater Hydraulics Group", zh: "林穎凡地下水水力學研究團隊" });
+const themeTools: Record<string, [string, Text]> = {
+  "analytical-well-hydraulics": ["/concepts/lagging-theory/#lagging-pumping-demo", { en: "Compare drawdown curves", zh: "比較洩降歷線（英文）" }],
+  "lagging-theory": ["/decision-lab/", { en: "Interactive pumping test", zh: "互動式抽水試驗（英文）" }],
+  "transformation-uncertainty": ["/concepts/transformation-uncertainty/#normalized-ldl-demo", { en: "Compare aquifer models", zh: "比較含水層模式（英文）" }],
+  "subsurface-energy": ["/tools/#trust-tc", { en: "Thermal response analysis", zh: "熱響應分析（英文）" }],
 };
 const selectedPublicationIds = ["2026-01-2", "2026-01-3", "2025-07-8"];
 const selectedPublications = selectedPublicationIds
@@ -59,62 +76,63 @@ const homeSchema = [
     "@type": "Organization",
     "@id": `${homeUrl}#group`,
     url: homeUrl,
-    name: "Lin Groundwater Hydraulics Group",
+    name: groupName,
     founder: { "@id": `${rootUrl}/#person` },
-    knowsAbout: researchPrograms.map((program) => program.title),
+    knowsAbout: researchPrograms.map((program) => zh ? program.zh.title : program.title),
   },
   {
     "@type": "DefinedTerm",
-    name: "Lagging Darcy Law",
-    description: canonicalAnswers[0].shortAnswer,
+    name: t({ en: "Lagging Darcy Law", zh: "延遲達西定律" }),
+    description: t({ en: canonicalAnswers[0].shortAnswer, zh: "延遲達西定律推廣達西定律，為地下水通量與水力梯度各設一個鬆弛時間。" }),
     url: absoluteUrl(canonicalAnswers[0].evidencePage, Astro.site),
   },
   {
     "@type": "DefinedTerm",
-    name: "Flux-gradient asynchrony",
-    description: canonicalAnswers[1].shortAnswer,
+    name: t({ en: "Flux-gradient asynchrony", zh: "通量與水力梯度的非同步反應" }),
+    description: t({ en: canonicalAnswers[1].shortAnswer, zh: "通量與水力梯度的非同步反應會影響水位變化的相位、振幅與回復，也影響水力參數的推估值。" }),
     url: absoluteUrl(canonicalAnswers[1].evidencePage, Astro.site),
   },
 ];
 ---
 
 <BaseLayout
-  title="Lin Groundwater Hydraulics Group"
-  description="Research by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer test interpretation, transformation uncertainty, and subsurface energy."
+  title={groupName}
+  description={t({ en: "Research by Ying-Fan Lin on analytical well hydraulics, Lagging Theory, aquifer test interpretation, transformation uncertainty, and subsurface energy.", zh: "林穎凡的研究，包括解析井水力學、延遲理論、含水層試驗判釋、轉換不確定性與地下熱能。" })}
   current="home"
-  canonicalPath="/"
+  {lang}
+  canonicalPath={pagePairs.home[lang]}
   image="/media/team-life/jpgu-2026/jpgu-2026-team-selfie.jpg"
   schema={homeSchema}
   pageClass="research-home"
 >
-  <HomeResearchHero />
+  <HomeResearchHero {lang} />
 
-  <GameShowcase />
+  <GameShowcase {zh} />
 
   <section class="home-section home-programs" aria-labelledby="programs-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <h2 id="programs-title">Research themes</h2>
+          <h2 id="programs-title">{t({ en: "Research themes", zh: "研究主題" })}</h2>
         </div>
-        <a class="home-text-link" href={withBase("/concepts/")}>Browse concepts<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="home-text-link" href={href("/concepts/")}>{t({ en: "Browse concepts", zh: "瀏覽概念文章（英文）" })}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
-      <MineralFilms />
+      <MineralFilms {lang} />
       <div class="home-program-list">
         {researchPrograms.map((program) => (
           <article class={`home-program home-program--${program.tone}`} id={program.id}>
             <span class="home-program__number">{program.number}</span>
             <div class="home-program__body">
-              <h3>{program.title}</h3>
+              <h3><T {lang} heading en={program.title} zh={program.zh.title} /></h3>
               <div>
-                <p>{program.description}</p>
-                {program.evidence && <p class="home-program__evidence">{program.evidence}</p>}
+                <p><T {lang} en={program.description} zh={program.zh.description} /></p>
+                {program.evidence && <p class="home-program__evidence"><T {lang} en={program.evidence} zh={program.zh.evidence!} /></p>}
                 {themeTools[program.id] && (
-                  <a class="home-text-link" href={withBase(themeTools[program.id][0])}>{themeTools[program.id][1]}</a>
+                  <a class="home-text-link" href={href(themeTools[program.id][0])}>{t(themeTools[program.id][1])}</a>
                 )}
               </div>
             </div>
-            <a class="home-text-link" href={withBase(program.link)}>Explore theme<span class="arrow" aria-hidden="true">→</span></a>
+            <a class="home-text-link" href={href(program.link)}>{t({ en: "Explore theme", zh: program.link === "/projects/" ? "了解主題" : "了解主題（英文）" })}<span class="arrow" aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -124,15 +142,15 @@ const homeSchema = [
   <section class="home-section home-proof" aria-labelledby="evidence-title">
     <div class="home-shell">
       <div class="home-section-heading">
-        <h2 id="evidence-title">The group’s research</h2>
+        <h2 id="evidence-title">{t({ en: "The group’s research", zh: "研究團隊概況" })}</h2>
       </div>
-      <div class="home-proof__numbers" aria-label="Research overview">
-        <div><strong>{publicationTotals.all}</strong><span>peer-reviewed papers, {publicationTotals.asOf}</span></div>
-        <div><strong>10+</strong><span>years connecting analytical solutions with field interpretation</span></div>
-        <div><strong>4</strong><span>research lines linking hydraulics, memory, uncertainty, and energy</span></div>
+      <div class="home-proof__numbers" aria-label={t({ en: "Research overview", zh: "研究概況" })}>
+        <div><strong>{publicationTotals.all}</strong><span>{t({ en: `peer-reviewed papers, ${publicationTotals.asOf.en}`, zh: `篇經同儕審查的論文，截至 ${publicationTotals.asOf.zh}` })}</span></div>
+        <div><strong>10+</strong><span>{t({ en: "years connecting analytical solutions with field interpretation", zh: "年以解析解判釋現地試驗的研究" })}</span></div>
+        <div><strong>4</strong><span>{t({ en: "research lines linking hydraulics, memory, uncertainty, and energy", zh: "條研究主線：水力學、記憶效應、不確定性與熱能" })}</span></div>
       </div>
-      <p class="home-ranking">In its August 2026 SciVal lookup, CYCU’s Department of Civil Engineering reported that Ying-Fan Lin ranked second among authors by publication output in “Groundwater Resource Management” (topic T.9485). <a class="home-text-link" href={facultyUrl}>Department profile</a></p>
-      <a class="home-text-link" href={withBase("/about/")}>About Ying-Fan Lin<span class="arrow" aria-hidden="true">→</span></a>
+      <p class="home-ranking"><T {lang} en="In its August 2026 SciVal lookup, CYCU’s Department of Civil Engineering reported that Ying-Fan Lin ranked second among authors by publication output in “Groundwater Resource Management” (topic T.9485)." zh="據中原大學土木工程學系 2026 年 8 月查詢 SciVal 的結果，林穎凡在「Groundwater Resource Management」主題（T.9485）的作者發表量排名第二。" /> <a class="home-text-link" href={facultyUrl}>{t({ en: "Department profile", zh: "系所師資頁面" })}</a></p>
+      <a class="home-text-link" href={href("/about/")}>{t({ en: "About Ying-Fan Lin", zh: "關於林穎凡" })}<span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -140,12 +158,12 @@ const homeSchema = [
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <h2 id="outputs-title">Selected publications</h2>
-          <p>Several papers include a short video on the study methods and results.</p>
+          <h2 id="outputs-title">{t({ en: "Selected publications", zh: "論文選介" })}</h2>
+          <p>{t({ en: "Several papers include a short video on the study methods and results.", zh: "部分論文附有短片（英文），說明研究方法與結果。" })}</p>
         </div>
-        <nav class="publication-shortcuts" aria-label="Publication links">
-          <a class="home-text-link" href={withBase("/publications/#research-wall")}>Research globe<span class="arrow" aria-hidden="true">→</span></a>
-          <a class="home-text-link" href={withBase("/publications/#archive-title")}>Browse all publications<span class="arrow" aria-hidden="true">→</span></a>
+        <nav class="publication-shortcuts" aria-label={t({ en: "Publication links", zh: "論文連結" })}>
+          <a class="home-text-link" href={href("/publications/#research-wall")}>{t({ en: "Research globe", zh: "研究地球儀" })}<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="home-text-link" href={href("/publications/#archive-title")}>{t({ en: "Browse all publications", zh: "瀏覽全部論文" })}<span class="arrow" aria-hidden="true">→</span></a>
         </nav>
       </div>
       <div class="home-publication-list">
@@ -155,34 +173,34 @@ const homeSchema = [
               const visual = getVisualStatus(publication);
               return publication.id === "2025-07-8" ? (
                 <figure class="home-publication-list__visual">
-                  <a class="cinema-tile" href={withBase("/publications/#study-2025-07-8")}>
-                    <Image src={island} width={800} loading="lazy" alt="Interactive study of an island aquifer with pumping wells, recharge and offshore boundary nodes" />
-                    <span class="cinema-tile__duration">Interactive</span>
+                  <a class="cinema-tile" href={href("/publications/#study-2025-07-8")}>
+                    <Image src={island} width={800} loading="lazy" alt={t({ en: "Interactive study of an island aquifer with pumping wells, recharge and offshore boundary nodes", zh: "島嶼含水層的互動研究，圖中有抽水井、補注與外海邊界節點" })} />
+                    <span class="cinema-tile__duration">{t({ en: "Interactive", zh: "互動" })}</span>
                   </a>
-                  <figcaption><a href={publication.publicRecord}>Fig. 1b, Lin et al. (2025)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+                  <figcaption><a href={publication.publicRecord}>{t({ en: "Fig. 1b, Lin et al. (2025)", zh: "圖 1b，Lin 等人（2025）" })}</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
                 </figure>
               ) : visual.kind === "available" && visual.film ? (
                 <figure class="home-publication-list__visual">
-                  <VideoTile src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
+                  <VideoTile {lang} src={withMediaVersion(visual.film.video)} poster={withMediaVersion(visual.film.poster)}
                     artwork={publication.id === "2026-01-2" ? "grout" : publication.id === "2026-01-3" ? "lag-times" : "freshwater-lens"}
                     duration={publication.id === "2026-01-2" ? "00:18" : publication.id === "2026-01-3" ? "01:39" : "01:35"}
                     print default={visual.film.id !== "2025-10-6"}
                     captions={visual.film.captions ? withMediaVersion(visual.film.captions) : undefined}
-                    label={`Visual explanation for ${publication.title.en}`} />
+                    label={t({ en: `Visual explanation for ${publication.title.en}`, zh: `論文影片（英文）：${publication.title.en}` })} />
                 </figure>
               ) : null;
             })()}
             <div class="home-publication-list__copy">
               <p class="home-publication-list__meta">
                 <time datetime={String(publication?.year)}>{publication?.year}</time>
-                <span>{publication?.venue}</span>
+                <span lang={zh ? "en" : undefined}>{publication?.venue}</span>
               </p>
-              <h3>{publication?.title.en}</h3>
-              <p class="home-publication-list__citation">{publication?.authors}</p>
-              {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain">{getPlainLanguage(publication)}</p>}
+              <h3 lang={zh ? "en" : undefined}>{publication?.title.en}</h3>
+              <p class="home-publication-list__citation" lang={zh ? "en" : undefined}>{publication?.authors}</p>
+              {publication && getPlainLanguage(publication) && <p class="home-publication-list__plain"><T {lang} en={getPlainLanguage(publication)!} zh={plainLanguageZh(publication.id)} /></p>}
               <p class="home-publication-list__links">
                 {publication?.publicRecord && <a href={publication.publicRecord} target="_blank" rel="noreferrer">DOI: {publication.doi}</a>}
-                <a href={withBase(`/publications/#publication-${publication?.id}`)}>Paper details</a>
+                <a href={href(`/publications/#publication-${publication?.id}`)}>{t({ en: "Paper details", zh: "論文資料" })}</a>
               </p>
             </div>
           </article>
@@ -192,30 +210,30 @@ const homeSchema = [
   </section>
 
   <div class="home-cinema">
-    <FeaturedResearchFilms />
-    <PapersRereviewedFeature />
+    <FeaturedResearchFilms {lang} />
+    <PapersRereviewedFeature {lang} />
   </div>
 
   <section class="home-section home-team" aria-labelledby="team-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <h2 id="team-title">People</h2>
+          <h2 id="team-title">{t({ en: "People", zh: "團隊成員" })}</h2>
         </div>
-        <a class="home-text-link" href={withBase("/team/")}>Meet the people<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="home-text-link" href={href("/team/")}>{t({ en: "Meet the people", zh: "認識成員" })}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="home-team__grid">
         <div class="home-team__people">
           <p>
-            Students develop analytical solutions, compare models with observations, and present their results at research meetings.
+            <T {lang} en="Students develop analytical solutions, compare models with observations, and present their results at research meetings." zh="學生推導解析解，將模式與觀測資料比較，並在學術會議發表成果。" />
           </p>
-          <CurrentMemberRoster />
-          <h3 class="home-alumni-title">Alumni</h3>
-          <ul class="home-alumni" aria-label="Alumni">
+          <CurrentMemberRoster {lang} />
+          <h3 class="home-alumni-title">{t({ en: "Alumni", zh: "畢業成員" })}</h3>
+          <ul class="home-alumni" aria-label={t({ en: "Alumni", zh: "畢業成員" })}>
             {members.alumniMembers.map((member) => (
               <li>
-                <strong>{member.name.en}</strong>
-                <span>Former Graduate Student</span>
+                <strong>{zh ? member.name["zh-TW"] : member.name.en}</strong>
+                <span>{zh ? member.status["zh-TW"] : member.status.en}</span>
               </li>
             ))}
           </ul>
@@ -226,9 +244,9 @@ const homeSchema = [
               <picture>
                 <source type="image/avif" srcset={imageSrcset(photo.src, "avif")} sizes="(max-width: 740px) 44vw, 25vw" />
                 <source type="image/webp" srcset={imageSrcset(photo.src, "webp")} sizes="(max-width: 740px) 44vw, 25vw" />
-                <img src={withBase(photo.src)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+                <img src={withBase(photo.src)} width={photo.width} height={photo.height} alt={zh ? photo.zh.alt : photo.alt} loading="lazy" decoding="async" />
               </picture>
-              <figcaption>{photo.label}{index === 0 && <span class="photo-location">JpGU 2026 · Chiba, Japan</span>}</figcaption>
+              <figcaption>{zh ? photo.zh.label : photo.label}{index === 0 && <span class="photo-location">{t({ en: "JpGU 2026 · Chiba, Japan", zh: "JpGU 2026 · 日本千葉" })}</span>}</figcaption>
             </figure>
           ))}
         </div>
@@ -240,21 +258,21 @@ const homeSchema = [
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--split">
         <div>
-          <h2 id="notes-title">Research notes</h2>
+          <h2 id="notes-title">{t({ en: "Research notes", zh: "研究筆記" })}</h2>
         </div>
-        <a class="home-text-link" href={withBase("/field-notes/")}>Read all notes<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="home-text-link" href={href("/field-notes/")}>{t({ en: "Read all notes", zh: "閱讀全部筆記" })}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="home-note-list">
         {notes.map((note) => (
-          <a href={withBase(`/field-notes/${note.id}/`)}>
+          <a href={href(`/field-notes/${note.id}/`)}>
             <time datetime={note.data.date.toISOString().slice(0, 10)}>{note.data.date.toISOString().slice(0, 10)}</time>
-            <span><strong>{note.data.title}</strong>{note.data.subtitle}</span>
+            <span>{zh ? <><strong lang="en">{note.data.title}</strong><T {lang} en="" zh={`${note.data.summaryZh}（英文）`} /></> : <><strong>{note.data.title}</strong>{note.data.subtitle}</>}</span>
            <span class="arrow" aria-hidden="true">→</span>
           </a>
         ))}
       </div>
       <div class="home-concepts">
-        {concepts.slice(0, 4).map((concept) => <a href={withBase(`/concepts/${concept.id}/`)}>{concept.data.title}</a>)}
+        {concepts.slice(0, 4).map((concept) => <a href={href(`/concepts/${concept.id}/`)}>{zh ? conceptTitlesZh[concept.id] : concept.data.title}</a>)}
       </div>
     </div>
   </section>
@@ -262,20 +280,20 @@ const homeSchema = [
   <section class="home-section home-collaborate" aria-labelledby="collaborate-title">
     <div class="home-shell home-collaborate__grid">
       <div>
-        <h2 id="collaborate-title">Collaborate with us</h2>
+        <h2 id="collaborate-title">{t({ en: "Collaborate with us", zh: "歡迎合作" })}</h2>
         <p>
-          We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport.
+          <T {lang} en="We welcome collaborations on aquifer testing, groundwater flow, and subsurface heat transport." zh="歡迎就含水層試驗、地下水流動與地下熱傳與我們合作。" />
         </p>
-        <a class="home-button home-button--dark" href={withBase("/collaborate/")}>Contact the group<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="home-button home-button--dark" href={href("/collaborate/")}>{t({ en: "Contact the group", zh: "聯絡研究團隊" })}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <dl class="home-contact">
-        <div><dt>Email</dt><dd><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></dd></div>
-        <div><dt>Department</dt><dd>Department of Civil Engineering, Chung Yuan Christian University</dd></div>
-        <div><dt>Profiles</dt><dd><a href={facultyUrl}>Faculty profile</a><a href={orcidUrl}>ORCID</a><a href={scopusUrl}>Scopus</a></dd></div>
+        <div><dt>{t({ en: "Email", zh: "電子郵件" })}</dt><dd><a href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a></dd></div>
+        <div><dt>{t({ en: "Department", zh: "系所" })}</dt><dd>{t({ en: "Department of Civil Engineering, Chung Yuan Christian University", zh: "中原大學土木工程學系" })}</dd></div>
+        <div><dt>{t({ en: "Profiles", zh: "學術檔案" })}</dt><dd><a href={facultyUrl}>{t({ en: "Faculty profile", zh: "系所師資頁面" })}</a><a href={orcidUrl}>ORCID</a><a href={scopusUrl}>Scopus</a></dd></div>
       </dl>
     </div>
   </section>
-  <VideoDialog />
+  <VideoDialog {lang} />
 </BaseLayout>
 
 <script>

@@ -1,4 +1,5 @@
 import { mountCinema } from "./home-cinema";
+import { ui } from "./ui-text";
 
 export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
   mountCinema(root, signal);
@@ -91,7 +92,7 @@ export function mountPublicationHub(root: HTMLElement, signal: AbortSignal) {
   }
   toggle.addEventListener("click", () => {
     paused = !paused;
-    toggle.textContent = paused ? "Resume previews" : "Pause previews";
+    toggle.textContent = ui(paused ? "resumePreviews" : "pausePreviews");
     root.toggleAttribute("data-preview-paused", paused);
     root.dispatchEvent(new Event("previews-change"));
     sync();

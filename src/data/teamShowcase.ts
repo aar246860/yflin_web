@@ -1,7 +1,9 @@
+import type { Text } from "../lib/i18n";
+
 export type TeamPublicationHighlight = {
   id: string;
   date: string;
-  dateLabel: string;
+  dateLabel: Text;
   title: string;
   authors: string;
   venue: string;
@@ -10,7 +12,7 @@ export type TeamPublicationHighlight = {
   cover: string;
   coverWidth: number;
   coverHeight: number;
-  plainLanguage: string;
+  plainLanguage: Text;
   teamContributors: string[];
 };
 
@@ -18,7 +20,7 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
   {
     id: "chen-et-al-2026-non-integer-trt",
     date: "2026-03-02",
-    dateLabel: "March 2026",
+    dateLabel: { en: "March 2026", zh: "2026 年 3 月" },
     title: "Non-Integer Dimension Modeling and Sensitivity Diagnostics for Thermal Response Tests",
     authors:
       "Hao-Chu Chen, Ting-Hsuan Chang, Yueh-Chie Lee, Li-Chen Cheng, Hsiang-Wen Wang, Jui-Pin Tsai, and Ying-Fan Lin",
@@ -28,14 +30,16 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
     cover: "/media/team-publications/non-integer-trt-cover.jpg",
     coverWidth: 900,
     coverHeight: 1200,
-    plainLanguage:
-      "This study uses non-integer dimensions and sensitivity analysis to examine how thermal response tests vary with geometry and parameter interactions.",
+    plainLanguage: {
+      en: "This study uses non-integer dimensions and sensitivity analysis to examine how thermal response tests vary with geometry and parameter interactions.",
+      zh: "本研究以非整數維度與敏感度分析，探討熱響應試驗的結果如何隨幾何條件與參數間的交互作用而變。",
+    },
     teamContributors: ["Li-Chen Cheng", "Hsiang-Wen Wang"],
   },
   {
     id: "wang-et-al-2026-grout-storage",
     date: "2026-01-10",
-    dateLabel: "January 2026",
+    dateLabel: { en: "January 2026", zh: "2026 年 1 月" },
     title:
       "Analytical Modeling of Grout Heat Storage Effects in Thermal Response Tests: Toward Faster and More Reliable Parameter Estimation",
     authors:
@@ -46,14 +50,16 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
     cover: "/media/team-publications/grout-heat-storage-cover.jpg",
     coverWidth: 900,
     coverHeight: 1229,
-    plainLanguage:
-      "The analytical model includes heat stored in the borehole grout, which helps separate early grout effects from the later ground response used to estimate thermal properties.",
+    plainLanguage: {
+      en: "The analytical model includes heat stored in the borehole grout, which helps separate early grout effects from the later ground response used to estimate thermal properties.",
+      zh: "解析模式納入鑽孔灌漿的蓄熱，因此能分開早期的灌漿影響與後期的地層反應，再以後者推估熱性質。",
+    },
     teamContributors: ["Hsiang-Wen Wang"],
   },
   {
     id: "lin-cheng-2026-slug-memory",
     date: "2026-06-12",
-    dateLabel: "June 2026",
+    dateLabel: { en: "June 2026", zh: "2026 年 6 月" },
     title: "Diagnosing Apparent Hydraulic Memory in Pressurized Slug Tests With a Lagging Theory Framework",
     authors: "Ying-Fan Lin and Li-Chen Cheng",
     venue: "Advances in Water Resources",
@@ -62,8 +68,10 @@ export const teamPublicationHighlights: TeamPublicationHighlight[] = [
     cover: "/media/team-publications/slug-memory-cover.jpg",
     coverWidth: 900,
     coverHeight: 1200,
-    plainLanguage:
-      "The study uses Bayesian analysis to examine how pressure, scale, and model assumptions affect the interpretation of apparent delayed recovery.",
+    plainLanguage: {
+      en: "The study uses Bayesian analysis to examine how pressure, scale, and model assumptions affect the interpretation of apparent delayed recovery.",
+      zh: "本研究以貝氏分析探討壓力、尺度與模式假設如何影響表觀延遲回復的判釋。",
+    },
     teamContributors: ["Li-Chen Cheng"],
   },
 ];

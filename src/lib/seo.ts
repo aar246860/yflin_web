@@ -3,8 +3,20 @@ export type JsonLdNode = Record<string, unknown>;
 export const siteName = "Ying-Fan Lin - Lagging Theory";
 export const authorName = "Ying-Fan Lin";
 export const defaultOrigin = "https://aar246860.github.io";
-export const summaryPaths = { en: "/research-summary/", "zh-Hant": "/zh/" } as const;
-export const cvPaths = { en: "/cv/", "zh-Hant": "/zh/cv/" } as const;
+/** Pages that exist in both languages. Header, footer, hreflang, sitemap and links in the text all read this list. */
+export const pagePairs = {
+  home: { en: "/", "zh-Hant": "/zh/" },
+  projects: { en: "/projects/", "zh-Hant": "/zh/projects/" },
+  publications: { en: "/publications/", "zh-Hant": "/zh/publications/" },
+  team: { en: "/team/", "zh-Hant": "/zh/team/" },
+  notes: { en: "/field-notes/", "zh-Hant": "/zh/field-notes/" },
+  collaborate: { en: "/collaborate/", "zh-Hant": "/zh/collaborate/" },
+  about: { en: "/about/", "zh-Hant": "/zh/about/" },
+  cv: { en: "/cv/", "zh-Hant": "/zh/cv/" },
+  summary: { en: "/research-summary/", "zh-Hant": "/zh/research-summary/" },
+} as const;
+export const summaryPaths = pagePairs.summary;
+export const cvPaths = pagePairs.cv;
 export const defaultBasePath = "/yflin_web";
 
 export const researchKeywords = [
@@ -98,7 +110,7 @@ export function websiteNode(rootUrl: string): JsonLdNode {
     "@id": `${rootUrl}/#website`,
     name: siteName,
     url: `${rootUrl}/`,
-    inLanguage: "en",
+    inLanguage: ["en", "zh-Hant"],
     author: { "@id": `${rootUrl}/#person` },
     about: researchKeywords,
   };

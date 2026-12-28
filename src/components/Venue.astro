@@ -1,0 +1,6 @@
+---
+/** A journal name or citation. The Chinese part of a bilingual journal name is marked as Chinese. */
+interface Props { text: string }
+const parts = Astro.props.text.split(/([㐀-鿿]+)/).filter(Boolean);
+---
+{parts.map((part) => /[㐀-鿿]/.test(part) ? <span lang="zh-Hant">{part}</span> : part)}

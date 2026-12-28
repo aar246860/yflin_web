@@ -1,38 +1,39 @@
 ---
-import { summaryPaths } from "../lib/seo";
+import { pagePairs } from "../lib/seo";
+import { linker, say } from "../lib/i18n";
 import arenaState from "../data/arenaState.json";
 
 const { current = "", zh = false, translatedPath } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path) => `${base}${path.replace(/^\//, "")}`;
+const lang = zh ? "zh-Hant" : "en";
+const other = zh ? "en" : "zh-Hant";
+const t = say(lang);
+const href = linker(lang);
 const activeArenaResidents = arenaState.roster.filter(
   (resident) => resident.status === "active",
 ).length;
 // The research record comes first. The arena and the game follow as a quieter second group.
 const research = [
-  { href: "/", label: zh ? "首頁" : "Home", key: "home" },
-  { href: "/projects/", label: zh ? "研究計畫" : "Projects", key: "projects" },
-  { href: "/publications/", label: zh ? "論文" : "Publications", key: "publications" },
-  { href: "/team/", label: zh ? "成員" : "People", key: "team" },
-  { href: "/field-notes/", label: zh ? "研究筆記" : "Notes", key: "field-notes" },
-  { href: "/collaborate/", label: zh ? "合作洽詢" : "Collaborate", key: "collaborate" },
-  zh ? { href: summaryPaths["zh-Hant"], label: "研究概覽", key: "summary" } : { href: "/about/", label: "About", key: "about" },
+  { href: "/", label: t({ en: "Home", zh: "首頁" }), key: "home" },
+  { href: "/projects/", label: t({ en: "Projects", zh: "研究計畫" }), key: "projects" },
+  { href: "/publications/", label: t({ en: "Publications", zh: "論文" }), key: "publications" },
+  { href: "/team/", label: t({ en: "People", zh: "成員" }), key: "team" },
+  { href: "/field-notes/", label: t({ en: "Notes", zh: "研究筆記" }), key: "field-notes" },
+  { href: "/collaborate/", label: t({ en: "Collaborate", zh: "合作洽詢" }), key: "collaborate" },
+  { href: "/about/", label: t({ en: "About", zh: "關於" }), key: "about" },
 ];
 const more = [
   {
     href: "/xiaolin/",
-    label: `${zh ? "AI 競技場" : "AI Arena"} · ${activeArenaResidents}`,
+    label: t({ en: `AI Arena · ${activeArenaResidents}`, zh: `AI 競技場 · ${activeArenaResidents}（英文）` }),
     key: "xiaolin",
   },
-  { href: zh ? "/zh/#aquifer-wars" : "/#aquifer-wars", label: zh ? "遊戲" : "Game", key: "game" },
+  { href: "/#aquifer-wars", label: t({ en: "Game", zh: "遊戲" }), key: "game" },
 ];
 ---
 
-<header class="site-header" id="masthead" lang={zh ? "zh-Hant" : "en"}>
+<header class="site-header" id="masthead" {lang}>
   <div class="nav">
-    <a class="brand" href={withBase("/")}>
+    <a class="brand" href={href("/")}>
       <svg class="well-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
         <path d="M2 14q20 15 40 0M2 19q20 15 40 0M2 24q20 15 40 0M2 29q20 15 40 0"/>
         <path d="M22 4v13m-4-13h8" stroke-width="2"/>
@@ -44,18 +45,18 @@ const more = [
     <nav id="site-links" class="nav-links" data-lenis-prevent aria-label={zh ? "主要導覽" : "Primary navigation"}>
       <div class="nav-group">
         {research.map((link, i) => (
-          <a href={withBase(link.href)} style={`--i:${i}`} data-key={link.key} aria-current={current === link.key ? "page" : undefined}>{link.label}</a>
+          <a href={href(link.href)} style={`--i:${i}`} data-key={link.key} aria-current={current === link.key ? "page" : undefined}>{link.label}</a>
         ))}
       </div>
       <div class="nav-group nav-group--more">
         {more.map((link, i) => (
-          <a href={withBase(link.href)} style={`--i:${i + 7}`} aria-current={current === link.key ? "page" : undefined}>{link.label}</a>
+          <a href={href(link.href)} style={`--i:${i + 7}`} aria-current={current === link.key ? "page" : undefined}>{link.label}</a>
         ))}
-        <a class="nav-language" style="--i:9" href={withBase(translatedPath ?? summaryPaths[zh ? "en" : "zh-Hant"])} hreflang={zh ? "en" : "zh-Hant"} lang={zh ? "en" : "zh-Hant"}>{zh ? "English" : "中文"}</a>
+        <a class="nav-language" style="--i:9" href={linker(other)(translatedPath ?? pagePairs.home[other])} hreflang={other} lang={other}>{zh ? "English" : "中文"}</a>
       </div>
       <a class="nav-mail" style="--i:10" href="mailto:yflin1110@cycu.edu.tw">yflin1110@cycu.edu.tw</a>
     </nav>
-    <a class="nav-search" href={withBase("/search/")} data-search-link aria-label={zh ? "站內搜尋" : "Search the site"} aria-keyshortcuts="/" title={zh ? "站內搜尋（/）" : "Search (/)"} aria-current={current === "search" ? "page" : undefined}>
+    <a class="nav-search" href={href("/search/")} data-search-link aria-label={t({ en: "Search the site", zh: "站內搜尋（英文介面）" })} aria-keyshortcuts="/" title={t({ en: "Search (/)", zh: "站內搜尋（英文介面，快捷鍵 /）" })} aria-current={current === "search" ? "page" : undefined}>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.75"/><path d="m13 13 4.5 4.5" stroke-linecap="round"/></svg>
     </a>
     <button class="menu-switch" type="button" aria-controls="site-links" aria-expanded="false">

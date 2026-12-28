@@ -11,19 +11,21 @@ import { publicationFeatures } from "../data/publicationFeatures";
 import GameShowcase from "./GameShowcase.astro";
 const studies = {water:"2025-07-8",lag:"2017-09-39",uncertainty:"2025-10-6",thermal:"2024-07-18"};
 
-import { cvPaths, summaryPaths } from "../lib/seo";
+import { summaryPaths } from "../lib/seo";
+import { linker, type Lang } from "../lib/i18n";
 
-interface Props { lang: keyof typeof summaryPaths }
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === "zh-Hant";
 const otherLang = zh ? "en" : "zh-Hant";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const href = linker(lang);
 const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
 ---
 
 <BaseLayout
   title={zh ? "研究概覽" : "Research Summary"}
-  description={zh ? "林穎凡地下水水力學研究團隊的研究方向、成員與合作聯絡方式。" : "An overview of the Lin Groundwater Hydraulics Group, its research themes, and opportunities for collaboration."}
+  description={zh ? "林穎凡地下水水力學研究團隊概覽，包括研究主題、成員與合作方式。" : "An overview of the Lin Groundwater Hydraulics Group, its research themes, and opportunities for collaboration."}
   current="summary"
   image={conferenceTeamPhoto.src}
   canonicalPath={summaryPaths[lang]}
@@ -35,18 +37,17 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         <a class="summary-language" href={withBase(summaryPaths[otherLang])} hreflang={otherLang} lang={otherLang}>{zh ? "English" : "繁體中文"}</a>
         <h1>{zh ? <Phrase text="林穎凡地下水水力學研究團隊" /> : "Lin Groundwater Hydraulics Group"}</h1>
         <p class="zh-lede">
-          {zh ? <Phrase flow text="我們結合解析解、數值模擬與現地觀測，研究抽水造成的水位降深、含水層的延遲反應，以及含水層中的熱傳。" /> : "We combine analytical solutions, numerical simulations, and field observations to study pumping-induced drawdown, delayed hydraulic response, and heat transport in aquifers."}
+          {zh ? <Phrase flow text="我們結合解析解、數值模擬與現地觀測，研究抽水造成的洩降、含水層的延遲反應，以及含水層中的熱傳。" /> : "We combine analytical solutions, numerical simulations, and field observations to study pumping-induced drawdown, delayed hydraulic response, and heat transport in aquifers."}
         </p>
         <div class="zh-actions">
-          <a class="zh-button zh-button--dark" href={withBase("/projects/")}>{zh ? "研究方向" : "Research themes"}</a>
-          <a class="zh-button" href={withBase("/collaborate/")}>{zh ? "研究合作" : "Collaborate"}</a>
+          <a class="zh-button zh-button--dark" href={href("/projects/")}>{zh ? "研究主題" : "Research themes"}</a>
+          <a class="zh-button" href={href("/collaborate/")}>{zh ? "研究合作" : "Collaborate"}</a>
         </div>
-        {zh && <p class="zh-note"><Phrase flow text="研究主題、著作與筆記等其他頁面以英文撰寫。" /></p>}
 </CinemaPlate>
 
   <section class="zh-section" aria-labelledby="zh-programs-title">
     <div class="zh-shell">
-      <h2 id="zh-programs-title">{zh ? "研究方向" : "Research themes"}</h2>
+      <h2 id="zh-programs-title">{zh ? "研究主題" : "Research themes"}</h2>
       <div class="zh-programs">
         {researchPrograms.map((program) => (
           <article>
@@ -54,7 +55,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
             <div>
               <h3>{zh ? <Phrase text={program.zh.title} /> : program.title}</h3>
               <p>{zh ? <Phrase flow text={program.zh.description} /> : program.description}</p>
-              <a href={withBase(program.link)}>{zh ? "深入了解（英文）" : "Explore this topic"}<span class="arrow" aria-hidden="true">→</span></a>
+              <a href={href(program.link)}>{zh ? (program.link === "/projects/" ? "了解主題" : "了解主題（英文）") : "Explore this topic"}<span class="arrow" aria-hidden="true">→</span></a>
             </div>
             <PaperPlate id={studies[program.tone]} preview {zh} />
           </article>
@@ -69,11 +70,11 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
     <div class="zh-shell">
       <div class="zh-papers__head">
         <h2 id="zh-papers-title">{zh ? "代表論文" : "Representative papers"}</h2>
-        <a href={withBase("/publications/")}>{zh ? `全部 ${publicationTotals.all} 篇論文（英文）` : `All ${publicationTotals.all} papers`}<span class="arrow" aria-hidden="true">→</span></a>
+        <a href={href("/publications/")}>{zh ? `全部 ${publicationTotals.all} 篇論文` : `All ${publicationTotals.all} papers`}<span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ol class="zh-papers">
         {publicationFeatures.map((paper) => (
-          <li><a href={withBase(`/publications/${paper.id}/`)} lang="en">{paper.title}</a><span lang="en">{paper.venue}, {paper.year}</span></li>
+          <li><a href={href(`/publications/${paper.id}/`)} lang="en">{paper.title}</a><span lang="en">{paper.venue}, {paper.year}</span></li>
         ))}
       </ol>
     </div>
@@ -82,9 +83,9 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
   <section class="zh-section zh-section--tint" aria-labelledby="zh-team-title">
     <div class="zh-shell">
       <h2 id="zh-team-title">{zh ? "研究團隊" : "Research group"}</h2>
-      <p class="zh-lede zh-lede--small">{zh ? <Phrase flow text="團隊成員推導解析解，利用試驗資料比較模型，並在學術會議發表研究成果。" /> : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
+      <p class="zh-lede zh-lede--small">{zh ? <Phrase flow text="團隊成員推導解析解，以試驗資料比較各種模式，並在學術會議發表研究成果。" /> : "Group members derive analytical solutions, compare models with test data, and present their findings at research meetings."}</p>
       <div class="zh-roster"><CurrentMemberRoster bilingual lang={lang} /></div>
-      <p class="zh-cv"><a href={withBase(cvPaths[lang])}>{zh ? "林穎凡的履歷" : "Curriculum vitae of Ying-Fan Lin"}<span class="arrow" aria-hidden="true">→</span></a></p>
+      <p class="zh-cv"><a href={href("/cv/")}>{zh ? "林穎凡的履歷" : "Curriculum vitae of Ying-Fan Lin"}<span class="arrow" aria-hidden="true">→</span></a></p>
       <div class="zh-photos">
         <figure>
         <img src={withBase(conferenceTeamPhoto.src)} alt={zh ? "團隊成員在年會會場外合影。" : "Group members outside the JpGU 2026 venue."} width={conferenceTeamPhoto.width} height={conferenceTeamPhoto.height} loading="lazy" />
@@ -103,7 +104,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
         <p class="zh-kicker">{zh ? "研究合作" : "Collaboration"}</p>
         <h2>{zh ? <Phrase text="歡迎就抽水試驗、熱響應試驗及地下水流動研究與我們合作。" /> : "We welcome collaborations on pumping tests, thermal response tests, and groundwater flow."}</h2>
       </div>
-      <a class="zh-button zh-button--dark" href={withBase("/collaborate/")}>{zh ? "聯絡研究團隊" : "Contact the group"}</a>
+      <a class="zh-button zh-button--dark" href={href("/collaborate/")}>{zh ? "聯絡研究團隊" : "Contact the group"}</a>
     </div>
   </section>
 </BaseLayout>

@@ -1,28 +1,31 @@
 ---
 import VideoTile from "./VideoTile.astro";
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+import T from "../T.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang);
+const href = linker(lang);
 ---
 
 <section class="rereview-feature" aria-labelledby="rereview-feature-title">
   <div class="rereview-feature__shell">
     <div class="rereview-feature__copy">
-      <p class="rereview-feature__kicker">Publication retrospective</p>
-      <h2 id="rereview-feature-title">Injection and recovery in aquifer thermal energy storage</h2>
+      <p class="rereview-feature__kicker">{t({ en: "Publication retrospective", zh: "論文回顧" })}</p>
+      <h2 id="rereview-feature-title"><T {lang} en="Injection and recovery in aquifer thermal energy storage" zh="含水層儲熱的注水期與回抽期" heading /></h2>
       <p>
-        The 2019 study derived an analytical solution for the injection period. This retrospective examines the assumptions needed to apply superposition during recovery.
+        <T {lang} en="The 2019 study derived an analytical solution for the injection period. This retrospective examines the assumptions needed to apply superposition during recovery." zh="2019 年的研究推導了注水期的解析解。這篇回顧檢視在回抽期套用疊加原理所需的假設。" />
       </p>
-      <a href={withBase("/papers-re-reviewed/")}>
-        Read the retrospective<span class="arrow" aria-hidden="true">→</span>
+      <a href={href("/papers-re-reviewed/")}>
+        {t({ en: "Read the retrospective", zh: "閱讀回顧（英文）" })}<span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
 
     <div class="rereview-feature__player">
-      <VideoTile artwork="thermal-storage" duration="01:48" label="Reviewer number three revisits the 2019 aquifer thermal energy storage model"
-            poster={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.jpg")} src={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.mp4")}
-            captions={withBase("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.en.vtt")} default />
+      <VideoTile {lang} artwork="thermal-storage" duration="01:48" label={t({ en: "Reviewer number three revisits the 2019 aquifer thermal energy storage model", zh: "三號審查人重看 2019 年的含水層儲熱模式（英文影片）" })}
+            poster={href("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.jpg")} src={href("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.mp4")}
+            captions={href("/videos/re-reviewed/2019-ates/paper-roast-2019-ates-episode-03.en.vtt")} default />
     </div>
   </div>
 </section>

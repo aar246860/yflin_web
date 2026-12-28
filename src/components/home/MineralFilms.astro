@@ -1,21 +1,24 @@
 ---
+import { say, type Lang, type Text } from "../../lib/i18n";
+interface Props { lang: Lang }
+const t = say(Astro.props.lang);
 const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/media/mineral/";
-const films=[
-  ["well","Pumping well","Pumping lowers head around a screened well."],
-  ["lag","Coarse and fine pores","A pressure wave reaches coarse and fine pores at different phases."],
-  ["energy","Ground heat loop","A copper loop exchanges heat with water in fractured rock."],
-  ["coast","Coastal interface","A refracting interface separates fresh water from denser saline water."],
-  ["data","Head sensors","Optical probes sample a changing field of hydraulic head."],
+const films: [string, Text, Text][]=[
+  ["well",{ en: "Pumping well", zh: "抽水井" },{ en: "Pumping lowers head around a screened well.", zh: "抽水使井篩周圍的水頭下降。" }],
+  ["lag",{ en: "Coarse and fine pores", zh: "粗孔隙與細孔隙" },{ en: "A pressure wave reaches coarse and fine pores at different phases.", zh: "壓力波傳到粗孔隙與細孔隙的相位不同。" }],
+  ["energy",{ en: "Ground heat loop", zh: "地熱交換迴路" },{ en: "A copper loop exchanges heat with water in fractured rock.", zh: "銅管迴路與裂隙岩體中的地下水交換熱量。" }],
+  ["coast",{ en: "Coastal interface", zh: "海岸淡鹹水界面" },{ en: "A refracting interface separates fresh water from denser saline water.", zh: "折射的界面分隔淡水與密度較高的鹹水。" }],
+  ["data",{ en: "Head sensors", zh: "水頭感測器" },{ en: "Optical probes sample a changing field of hydraulic head.", zh: "光學探針量測變動中的水頭場。" }],
 ];
 ---
-<section class="mineral" aria-label="Conceptual 3D visualization">
-  <div class="mineral-meta"><span>Conceptual 3D visualization</span><button type="button" class="film-pause" data-film-toggle hidden>Pause previews</button></div>
+<section class="mineral" aria-label={t({ en: "Conceptual 3D visualization", zh: "概念性 3D 視覺示意" })}>
+  <div class="mineral-meta"><span>{t({ en: "Conceptual 3D visualization", zh: "概念性 3D 視覺示意" })}</span><button type="button" class="film-pause" data-film-toggle hidden>{t({ en: "Pause previews", zh: "暫停預覽" })}</button></div>
   <div class="mineral-cards">
   {films.map(([file,name,caption],i)=>
-    <button type="button" data-film={file} data-caption={caption} aria-pressed={i===0?"true":"false"} aria-label={name+". "+caption}>
+    <button type="button" data-film={file} data-caption={t(caption)} aria-pressed={i===0?"true":"false"} aria-label={t({ en: name.en+". "+caption.en, zh: name.zh+"："+caption.zh })}>
       <video poster={base+file+".webp"} data-src={base+file+".webm"} data-mp4={base+file+".mp4"} width="960" height="600" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-      <span>{name}</span>
+      <span>{t(name)}</span>
     </button>)}
   </div>
-  <p class="mineral-caption">{films[0][2]}</p>
+  <p class="mineral-caption">{t(films[0][2])}</p>
 </section>

@@ -1,3 +1,5 @@
+import { ui } from "./ui-text";
+
 const time = (s: number) =>
   Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
@@ -17,7 +19,8 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
     void video.play().catch(() => {});
   };
   const updatePlay = () => {
-    toggle.setAttribute("aria-label", video.paused ? "Play" : "Pause");
+    toggle.setAttribute("aria-label", ui(video.paused ? "play" : "pause"));
+    toggle.toggleAttribute("data-playing", !video.paused);
   };
   const syncTime = () => {
     if (!Number.isFinite(video.duration)) return;
@@ -88,7 +91,7 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
     "volumechange",
     () => {
       mute.setAttribute("aria-pressed", String(video.muted));
-      mute.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
+      mute.setAttribute("aria-label", ui(video.muted ? "unmute" : "mute"));
     },
     { signal },
   );
@@ -133,7 +136,7 @@ export function mountCinema(root: HTMLElement, signal: AbortSignal) {
           if (tile.dataset.captions) {
             const track = document.createElement("track");
             track.kind = "captions";
-            track.label = "English";
+            track.label = ui("englishCaptions");
             track.srclang = "en";
             track.src = tile.dataset.captions;
             track.default = tile.hasAttribute("data-captions-on");

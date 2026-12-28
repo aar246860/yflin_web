@@ -11,6 +11,7 @@ import {
 } from "../utils/juice.js";
 import { mountTactileUI } from "./tactile-ui";
 import { mountCinema } from "./home-cinema";
+import { ui } from "./ui-text";
 
 function mountStudy(
   root: HTMLElement,
@@ -333,7 +334,7 @@ export function mountEditorialHome() {
     button.addEventListener("click",()=>{
       paused=!paused;
       for(const el of toggles){
-        el.textContent=paused?"Resume previews":"Pause previews";
+        el.textContent=ui(paused?"resumePreviews":"pausePreviews");
         el.toggleAttribute("data-stopped",paused);
       }
       if(paused)leaveModel();

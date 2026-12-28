@@ -1,128 +1,117 @@
 ---
 import VideoTile from "./VideoTile.astro";
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const withBase = (path: string) => `${base}${path.replace(/^\//, "")}`;
+import T from "../T.astro";
+import { linker, say, type Lang } from "../../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang);
+const href = linker(lang);
 ---
 
 <section class="featured-films" id="featured-films" aria-labelledby="featured-films-title">
   <div class="featured-films__shell">
     <header class="featured-films__heading">
-      <h2 id="featured-films-title">Research videos</h2>
+      <h2 id="featured-films-title">{t({ en: "Research videos", zh: "研究影片" })}</h2>
       <p>
-        Short videos introducing field pumping tests, lagging groundwater flow, and aquifer parameter estimation.
+        <T {lang} en="Short videos introducing field pumping tests, lagging groundwater flow, and aquifer parameter estimation." zh="以短片介紹現地抽水試驗、延遲地下水流與含水層參數推估。影片與字幕為英文。" />
       </p>
     </header>
 
     <div class="featured-films__grid">
       <article class="featured-film featured-film--wide featured-film--lead">
         <div class="featured-film__player">
-          <VideoTile artwork="relaxation" duration="01:14" label="How many memories does an aquifer need research video"
-            poster={withBase("/videos/featured/aquifer-memory-modes.webp")} src={withBase("/videos/featured/aquifer-memory-modes.mp4")}
-            captions={withBase("/videos/featured/aquifer-memory-modes.en.vtt")} />
+          <VideoTile {lang} artwork="relaxation" duration="01:14" label={t({ en: "How many memories does an aquifer need research video", zh: "研究影片（英文）：含水層需要幾種記憶" })}
+            poster={href("/videos/featured/aquifer-memory-modes.webp")} src={href("/videos/featured/aquifer-memory-modes.mp4")}
+            captions={href("/videos/featured/aquifer-memory-modes.en.vtt")} />
         </div>
         <div class="featured-film__copy">
-          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">01:14</time><span class="film-duration-text">1 min 14 sec</span><span>Aquifer relaxation</span></p>
-          <h3>Identifying aquifer relaxation mechanisms</h3>
+          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">01:14</time><span class="film-duration-text">{t({ en: "1 min 14 sec", zh: "1 分 14 秒" })}</span><span>{t({ en: "Aquifer relaxation", zh: "含水層鬆弛" })}</span></p>
+          <h3><T {lang} en="Identifying aquifer relaxation mechanisms" zh="辨識含水層的鬆弛機制" heading /></h3>
           <p>
-            Different mechanisms can produce similar drawdown curves in the time domain. The video asks whether comparing the amplitude and phase of periodic hydraulic head at several frequencies can distinguish their relaxation times.
+            <T {lang} en="Different mechanisms can produce similar drawdown curves in the time domain. The video asks whether comparing the amplitude and phase of periodic hydraulic head at several frequencies can distinguish their relaxation times." zh="不同機制在時間域可能產生相似的洩降歷線。這部影片探討：比較多個頻率下週期性水頭的振幅與相位，能否分辨它們的鬆弛時間。" />
           </p>
           <div class="featured-film__links">
-            <a href={withBase("/concepts/lagging-theory/")}>The Lagging Theory framework</a>
-            <a href={withBase("/publications/")}>Related analytical studies</a>
+            <a href={href("/concepts/lagging-theory/")}>{t({ en: "The Lagging Theory framework", zh: "延遲理論的架構（英文）" })}</a>
+            <a href={href("/publications/")}>{t({ en: "Related analytical studies", zh: "相關解析研究" })}</a>
           </div>
         </div>
       </article>
 
       <article class="featured-film">
         <div class="featured-film__player">
-          <VideoTile artwork="lagging-flow" duration="01:48" label="Why Lagging Theory? research video"
-            poster={withBase("/videos/featured/why-lagging-theory.webp")} src={withBase("/videos/featured/why-lagging-theory.mp4")}
-            captions={withBase("/videos/featured/why-lagging-theory.en.vtt")} />
+          <VideoTile {lang} artwork="lagging-flow" duration="01:48" label={t({ en: "Why Lagging Theory? research video", zh: "研究影片（英文）：為什麼需要延遲理論" })}
+            poster={href("/videos/featured/why-lagging-theory.webp")} src={href("/videos/featured/why-lagging-theory.mp4")}
+            captions={href("/videos/featured/why-lagging-theory.en.vtt")} />
         </div>
         <div class="featured-film__copy">
-          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">01:48</time><span class="film-duration-text">1 min 48 sec</span><span>Research story</span></p>
-          <h3>Why Lagging Theory?</h3>
+          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">01:48</time><span class="film-duration-text">{t({ en: "1 min 48 sec", zh: "1 分 48 秒" })}</span><span>{t({ en: "Research story", zh: "研究故事" })}</span></p>
+          <h3><T {lang} en="Why Lagging Theory?" zh="為什麼需要延遲理論？" heading /></h3>
           <p>
-            This video uses drawdown data from three observation wells to introduce the possibility that groundwater flux and hydraulic gradient respond on different time scales.
+            <T {lang} en="This video uses drawdown data from three observation wells to introduce the possibility that groundwater flux and hydraulic gradient respond on different time scales." zh="這部影片以三口觀測井的洩降資料，說明地下水通量與水力梯度的反應時間可能不同。" />
           </p>
           <div class="featured-film__links">
-            <a href={withBase("/videos/featured/why-lagging-theory.mp4")} target="_blank" rel="noreferrer">
-              Open the full video
-            </a>
-            <a href={withBase("/publications/lin-yeh-2017/")}>Read the 2017 paper</a>
+            <a href={href("/videos/featured/why-lagging-theory.mp4")} target="_blank" rel="noreferrer">{t({ en: "Open the full video", zh: "開啟完整影片（英文）" })}</a>
+            <a href={href("/publications/lin-yeh-2017/")}>{t({ en: "Read the 2017 paper", zh: "2017 年論文（英文）" })}</a>
           </div>
         </div>
       </article>
 
       <article class="featured-film">
         <div class="featured-film__player">
-          <VideoTile artwork="observation-wells" duration="00:20" label="One test, two storage estimates research video"
-            poster={withBase("/videos/featured/one-test-two-estimates.webp")} src={withBase("/videos/featured/one-test-two-estimates.mp4")}
-            captions={withBase("/videos/featured/one-test-two-estimates.en.vtt")} />
+          <VideoTile {lang} artwork="observation-wells" duration="00:20" label={t({ en: "One test, two storage estimates research video", zh: "研究影片（英文）：同一試驗，兩個儲水係數" })}
+            poster={href("/videos/featured/one-test-two-estimates.webp")} src={href("/videos/featured/one-test-two-estimates.mp4")}
+            captions={href("/videos/featured/one-test-two-estimates.en.vtt")} />
         </div>
         <div class="featured-film__copy">
-          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:20</time><span class="film-duration-text">20 sec</span><span>Field case study</span></p>
-          <h3>One test, two storage estimates</h3>
+          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:20</time><span class="film-duration-text">{t({ en: "20 sec", zh: "20 秒" })}</span><span>{t({ en: "Field case study", zh: "現地案例" })}</span></p>
+          <h3><T {lang} en="One test, two storage estimates" zh="同一試驗，兩個儲水係數" heading /></h3>
           <p>
-            At the Maheshwaram site in India, two analytical models used to interpret the same drawdown data yielded storativity estimates that differed by a factor of 4,942.
+            <T {lang} en="At the Maheshwaram site in India, two analytical models used to interpret the same drawdown data yielded storativity estimates that differed by a factor of 4,942." zh="在印度 Maheshwaram 場址，以兩種解析模式判釋同一組洩降資料，推估的儲水係數相差 4,942 倍。" />
           </p>
           <div class="featured-film__links">
-            <a href="https://doi.org/10.1016/j.jhydrol.2025.133151" target="_blank" rel="noreferrer">
-              Read the 2025 paper
-            </a>
-            <a href={withBase("/concepts/transformation-uncertainty/")}>Why model choice matters</a>
+            <a href="https://doi.org/10.1016/j.jhydrol.2025.133151" target="_blank" rel="noreferrer">{t({ en: "Read the 2025 paper", zh: "2025 年論文（英文）" })}</a>
+            <a href={href("/concepts/transformation-uncertainty/")}>{t({ en: "Why model choice matters", zh: "模式選擇為何重要（英文）" })}</a>
           </div>
         </div>
       </article>
 
       <article class="featured-film">
         <div class="featured-film__player">
-          <VideoTile artwork="periodic-head" duration="00:56" label="Estimating hydraulic diffusivity from periodic hydraulic head observations research video"
-            poster={withBase("/videos/featured/one-wave-two-answers.webp")} src={withBase("/videos/featured/one-wave-two-answers.mp4")}
-            captions={withBase("/videos/featured/one-wave-two-answers.en.vtt")} />
+          <VideoTile {lang} artwork="periodic-head" duration="00:56" label={t({ en: "Estimating hydraulic diffusivity from periodic hydraulic head observations research video", zh: "研究影片（英文）：以週期性水頭觀測推估水力擴散係數" })}
+            poster={href("/videos/featured/one-wave-two-answers.webp")} src={href("/videos/featured/one-wave-two-answers.mp4")}
+            captions={href("/videos/featured/one-wave-two-answers.en.vtt")} />
         </div>
         <div class="featured-film__copy">
-          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:56</time><span class="film-duration-text">56 sec</span><span>Periodic groundwater memory</span></p>
-          <h3>Estimating hydraulic diffusivity from periodic hydraulic head observations</h3>
+          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:56</time><span class="film-duration-text">{t({ en: "56 sec", zh: "56 秒" })}</span><span>{t({ en: "Periodic groundwater memory", zh: "週期性地下水記憶" })}</span></p>
+          <h3><T {lang} en="Estimating hydraulic diffusivity from periodic hydraulic head observations" zh="以週期性水頭觀測推估水力擴散係數" heading /></h3>
           <p>
-            The same periodic hydraulic head variations can imply different values of hydraulic diffusivity when a
-            classical instantaneous equilibrium model is used to interpret attenuation and phase. Lagging Theory introduces
-            distinct relaxation times for groundwater flux and hydraulic gradient.
+            <T {lang} en="The same periodic hydraulic head variations can imply different values of hydraulic diffusivity when a classical instantaneous equilibrium model is used to interpret attenuation and phase. Lagging Theory introduces distinct relaxation times for groundwater flux and hydraulic gradient." zh="以古典的瞬時平衡模式判釋時，同一組週期性水頭變化由振幅衰減與相位可推得不同的水力擴散係數。延遲理論則為地下水通量與水力梯度各設一個鬆弛時間。" />
           </p>
           <div class="featured-film__links">
-            <a href="https://x.com/AquiferMemory/status/2080462518041092494" target="_blank" rel="noreferrer">
-              View the X post
-            </a>
-            <a href="https://doi.org/10.1016/j.jhydrol.2026.134913" target="_blank" rel="noreferrer">
-              Read the 2026 paper
-            </a>
+            <a href="https://x.com/AquiferMemory/status/2080462518041092494" target="_blank" rel="noreferrer">{t({ en: "View the X post", zh: "X 貼文（英文）" })}</a>
+            <a href="https://doi.org/10.1016/j.jhydrol.2026.134913" target="_blank" rel="noreferrer">{t({ en: "Read the 2026 paper", zh: "2026 年論文（英文）" })}</a>
           </div>
         </div>
       </article>
     </div>
     <details class="more-films">
-      <summary>One more video: editing manuscripts on the web</summary>
+      <summary>{t({ en: "One more video: editing manuscripts on the web", zh: "另一部影片：在網頁上編修稿件" })}</summary>
       <article class="featured-film">
         <div class="featured-film__player">
-          <VideoTile artwork="manuscript" duration="00:24" label="Web-first manuscript workflow research video"
-            poster={withBase("/videos/featured/web-first-manuscript-workflow.webp")} src={withBase("/videos/featured/web-first-manuscript-workflow.mp4")}
-            captions={withBase("/videos/featured/web-first-manuscript-workflow.en.vtt")} />
+          <VideoTile {lang} artwork="manuscript" duration="00:24" label={t({ en: "Web-first manuscript workflow research video", zh: "研究影片（英文）：在網頁上編修稿件" })}
+            poster={href("/videos/featured/web-first-manuscript-workflow.webp")} src={href("/videos/featured/web-first-manuscript-workflow.mp4")}
+            captions={href("/videos/featured/web-first-manuscript-workflow.en.vtt")} />
         </div>
         <div class="featured-film__copy">
-          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:24</time><span class="film-duration-text">24 sec</span><span>Research workflow</span></p>
-          <h3>Editing manuscripts on the web</h3>
+          <p class="featured-film__meta"><time class="film-duration" aria-hidden="true">00:24</time><span class="film-duration-text">{t({ en: "24 sec", zh: "24 秒" })}</span><span>{t({ en: "Research workflow", zh: "研究流程" })}</span></p>
+          <h3><T {lang} en="Editing manuscripts on the web" zh="在網頁上編修稿件" heading /></h3>
           <p>
-            This video shows a workflow for editing manuscript drafts on the web and exporting them to LaTeX for final preparation.
+            <T {lang} en="This video shows a workflow for editing manuscript drafts on the web and exporting them to LaTeX for final preparation." zh="這部影片示範如何在網頁上編修論文草稿，再匯出為 LaTeX 完成定稿。" />
           </p>
           <div class="featured-film__links">
-            <a href="https://x.com/AquiferMemory/status/2081312688182116613" target="_blank" rel="noreferrer">
-              View the X post
-            </a>
-            <a href={withBase("/field-notes/web-first-manuscript-workflow/")}>
-              Read the workflow note
-            </a>
+            <a href="https://x.com/AquiferMemory/status/2081312688182116613" target="_blank" rel="noreferrer">{t({ en: "View the X post", zh: "X 貼文（英文）" })}</a>
+            <a href={href("/field-notes/web-first-manuscript-workflow/")}>{t({ en: "Read the workflow note", zh: "流程筆記（英文）" })}</a>
           </div>
         </div>
       </article>

@@ -1,19 +1,23 @@
 ---
 import ControlIcon from "../ControlIcon.astro";
+import { say, type Lang } from "../../lib/i18n";
+/** The dialog of a paper page is English only. */
+interface Props { lang?: Lang }
+const t = say(Astro.props.lang ?? "en");
 ---
 <dialog class="cinema-dialog" aria-labelledby="cinema-heading" data-lenis-prevent>
   <div class="cinema-stage">
-    <div class="cinema-dialog__title"><h2 id="cinema-heading">Research video</h2>
-      <button type="button" aria-label="Close video" data-close autofocus><ControlIcon icon="close"/></button>
+    <div class="cinema-dialog__title"><h2 id="cinema-heading">{t({ en: "Research video", zh: "研究影片" })}</h2>
+      <button type="button" aria-label={t({ en: "Close video", zh: "關閉影片" })} data-close autofocus><ControlIcon icon="close"/></button>
     </div>
     <video playsinline preload="metadata"></video>
     <div class="cinema-controls">
-      <button type="button" aria-label="Play" data-toggle><ControlIcon icon="play"/><ControlIcon icon="pause"/></button>
+      <button type="button" aria-label={t({ en: "Play", zh: "播放" })} data-toggle><ControlIcon icon="play"/><ControlIcon icon="pause"/></button>
       <output aria-live="off" data-time>0:00</output>
-      <input type="range" aria-label="Seek video" min="0" max="1" step=".1" value="0" />
-      <button type="button" aria-label="Mute" aria-pressed="false" data-mute><ControlIcon icon="sound"/><ControlIcon icon="muted"/></button>
-      <button type="button" aria-label="Captions" aria-pressed="false" data-cc>CC</button>
-      <button type="button" aria-label="Full screen" data-full><ControlIcon icon="expand"/></button>
+      <input type="range" aria-label={t({ en: "Seek video", zh: "影片進度" })} min="0" max="1" step=".1" value="0" />
+      <button type="button" aria-label={t({ en: "Mute", zh: "靜音" })} aria-pressed="false" data-mute><ControlIcon icon="sound"/><ControlIcon icon="muted"/></button>
+      <button type="button" aria-label={t({ en: "Captions", zh: "字幕" })} aria-pressed="false" data-cc>CC</button>
+      <button type="button" aria-label={t({ en: "Full screen", zh: "全螢幕" })} data-full><ControlIcon icon="expand"/></button>
     </div>
   </div>
 </dialog>
@@ -29,7 +33,7 @@ import ControlIcon from "../ControlIcon.astro";
 .cinema-dialog__title,.cinema-controls {display:flex;align-items:center;gap:.5rem;min-height:58px}
 .cinema-dialog h2 {display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:1;margin:0;padding-block:.6rem;font:430 var(--step-2)/1.2 var(--font-serif);letter-spacing:-.012em;color:var(--on-stage)}
 .cinema-dialog button {display:grid;flex:none;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:var(--radius);color:var(--on-stage);background:none;font:500 var(--step--1)/1 var(--font-sans);cursor:pointer}
-.cinema-dialog button[hidden],[data-toggle][aria-label=Play] :global([data-icon=pause]),[data-toggle][aria-label=Pause] :global([data-icon=play]),[data-mute][aria-pressed=false] :global([data-icon=muted]),[data-mute][aria-pressed=true] :global([data-icon=sound]) {display:none}
+.cinema-dialog button[hidden],[data-toggle]:not([data-playing]) :global([data-icon=pause]),[data-toggle][data-playing] :global([data-icon=play]),[data-mute][aria-pressed=false] :global([data-icon=muted]),[data-mute][aria-pressed=true] :global([data-icon=sound]) {display:none}
 .cinema-dialog__title button {margin-right:-12px}
 .cinema-controls [data-toggle] {margin-left:-12px}
 .cinema-controls [data-full] {margin-right:-12px}
