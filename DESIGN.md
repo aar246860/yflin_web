@@ -38,9 +38,9 @@ These rules replace any older statement below that disagrees with them.
 
 ## AQUIFER WARS codex
 
-`/aquifer-wars-codex/` is the field dossier of the game: four schools, 12 units, 20 buildings, four ultimates, and the six story missions. It is in Chinese only, like the game; the English home page says so beside the link.
+`/aquifer-wars-codex/` is the field dossier of the game: four schools, 16 units, 20 buildings, four ultimates, and the six story missions. It is in Chinese only, like the game; the English home page says so beside the link.
 
-- **Sources**: `scripts/build_aquifer_codex.mjs <game folder>` reads names, values, lines, and the script of the missions from the game into `src/data/aquiferCodex.generated.json`. Explanations sit in `src/data/aquiferCodexNotes.ts` and follow the physics audit of the shipped game. Every file states what the game simplifies. Papers are given by id, and an unknown id stops the build.
+- **Sources**: `scripts/build_aquifer_codex.mjs <game folder>` reads names, values, lines, and the script of the missions from the game into `src/data/aquiferCodex.generated.json`. Explanations sit in `src/data/aquiferCodexNotes.ts` and follow the physics audit of the standard rules of the game. Free matches can choose a mode that solves the flow equation, so a claim that is not true of that mode names the standard mode. Every file states what the game simplifies. A unit that the game models on a paper shows that paper, taken from the data of the game, and links to its DOI when it is not in the archive. Papers are given by id, and an unknown id stops the build.
 - **Look**: near-black blue, one tint per school, cut corners, GenYoMin2 for titles, Noto Sans TC for text, and Oxanium for numbers. The background figure of each school (Theis curves, mesh and contours, calibration rings, variogram) is computed in `src/lib/codex-textures.ts` during the build.
 - **Pictures**: renders and line drawings come from the same 3D models. Dossiers wait in `<template>` elements, so their pictures load on opening. Voice files load on a click and never play by themselves.
 - **Story**: the outcome of each mission is sealed until the reader opens it. The seals are `<details>`, and a map shows its fault only after unsealing. Without JavaScript all four schools are listed and the seals still open; dossiers need JavaScript.

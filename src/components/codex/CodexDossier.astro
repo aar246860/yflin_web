@@ -1,9 +1,10 @@
 ---
 // The opened file of one unit, building or ultimate. It waits in a <template>, so its pictures load only when somebody opens it.
 import type { Dossier } from "../../lib/codex-model";
-import { codexPapers } from "../../data/aquiferCodexNotes";
+import { codex } from "../../lib/codex-model";
+import { codexPapers, codexSources } from "../../data/aquiferCodexNotes";
 
-interface Props { file: Dossier; media: string; papers: { note: string; href: string; title: string; venue: string; year: number }[]; factionName: string; /** The building that unlocks an ultimate. */ house?: Dossier }
+interface Props { file: Dossier; media: string; papers: { note: string; href: string; title: string; venue: string; year: number; doi?: string }[]; factionName: string; /** The building that unlocks an ultimate. */ house?: Dossier }
 const { file, media, papers, factionName, house } = Astro.props;
 const { drawing: d, note } = file;
 const tile = (px: number) => (px / 32).toFixed(1);
@@ -14,6 +15,9 @@ const wide = Math.max(...views.map((v) => v.w), 1);
 const W = 1200, H = 960;
 const at = ([x, y]: number[]) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
 const mid = (from: number[], to: number[]) => [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+// The paper that the game names for a unit: one of the archive, or one of somebody else.
+const origin = file.research, ours = origin && papers.some((p) => p.doi === origin.doi), theirs = origin && !ours ? codexSources[origin.doi] : undefined;
+if (origin && !ours && !theirs) throw new Error(`Codex: no title for ${origin.doi}`);
 const spoken = file.lines.filter((l) => l.voice);
 const invented = file.faction === "analyticals" || file.faction === "stochastics";
 ---
@@ -75,9 +79,10 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
             <div style={`--v:${b.share.toFixed(4)};--m:${b.median.toFixed(4)}`}><dt>{b.label}</dt><dd><i aria-hidden="true"></i><b>{b.value}</b></dd></div>
           ))}
         </dl>
-        <p class="cx-small">長條滿格為全部 {file.kind === "unit" ? "12 個單位" : "20 座建築"}中的最大值，白色刻度是中位數。</p>
+        <p class="cx-small">長條滿格為全部 {file.kind === "unit" ? `${codex.units.length} 個單位` : `${codex.buildings.length} 座建築`}中的最大值，白色刻度是中位數。</p>
       </section>
     )}
+    {file.skill && <p class="cx-theory__game cx-skill"><b>{file.skill.name}</b>{file.skill.text}</p>}
     <dl class="cx-facts">{file.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
 
     <section class="cx-edge">
@@ -98,6 +103,7 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
             </li>
           ))}
         </ul>
+        {file.sharedLines && <p class="cx-small">遊戲裡，同派的戰術與攻城單位共用這組台詞。</p>}
         {spoken.length > 0 && <p class="cx-small">語音為 AI 生成，唸的是{invented ? "遊戲自創語言" : "英語"}，不是逐字對應字幕。</p>}
       </section>
     )}
@@ -111,10 +117,13 @@ const invented = file.faction === "analyticals" || file.faction === "stochastics
 
     <section class="cx-papers">
       <h3>背後的真實研究</h3>
-      <p class="cx-small">依主題挑選的站內論文，供延伸閱讀。遊戲沒有使用這些論文的模式或數據。</p>
+      <p class="cx-small">{origin && "標「設計取材」的論文啟發了這個單位的玩法，其餘為"}依主題挑選的站內論文，供延伸閱讀。遊戲沒有使用這些論文的模式或數據。</p>
       <ul>
+        {origin && theirs && (
+          <li><a href={`https://doi.org/${origin.doi}`} target="_blank" rel="noopener noreferrer"><span>{origin.cite.match(/\((\d{4})\)/)![1]}</span><strong lang="en">{theirs.title}</strong><em lang="en">{origin.cite.split(" (")[0]}, {theirs.venue}</em><small><b>設計取材</b>{origin.plain}<span class="visually-hidden">（在新分頁開啟）</span></small></a></li>
+        )}
         {papers.map((p) => (
-          <li><a href={p.href}><span>{p.year}</span><strong lang="en">{p.title}</strong><em lang="en">{p.venue}</em><small>{codexPapers[p.note]}</small></a></li>
+          <li><a href={p.href}><span>{p.year}</span><strong lang="en">{p.title}</strong><em lang="en">{p.venue}</em><small>{origin && p.doi === origin.doi && <b>設計取材</b>}{codexPapers[p.note]}</small></a></li>
         ))}
       </ul>
     </section>

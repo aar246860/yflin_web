@@ -17,7 +17,7 @@ const times = [60, 500, 4200];
     <path d="M0 168H540" stroke="#b8dbe3" stroke-opacity=".35" />
     {[...wells, idle].map((w) => <path d={`M${w.x - 5} 12V168M${w.x + 5} 12V168`} stroke="#e6eef1" stroke-opacity=".75" stroke-width="1.3" />)}
   </svg>
-  <p>遊戲：一口井一個數字</p>
+  <p>標準模式：一口井一個數字</p>
   <ul>{[...wells, idle].map((w) => <li style={`--x:${((w.x / 540) * 100).toFixed(2)}%;--level:${w.level}%`}><i></i><b>{w.level}</b></li>)}</ul>
   <figcaption>示意圖，數字為舉例。虛線是抽水前的水頭，三條線依序是抽水後的三個時間。</figcaption>
 </figure>

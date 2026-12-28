@@ -9,12 +9,13 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const list = (folder, end) => fs.readdirSync(path.join(root, folder)).filter((f) => f.endsWith(end)).map((f) => `${folder}/${f}`);
 const codex = JSON.parse(read('src/data/aquiferCodex.generated.json'));
-const { codexNotes, codexUltimates, codexPapers, codexChapters, codexSchools } = await import('../src/data/aquiferCodexNotes.ts');
+const { codexNotes, codexUltimates, codexPapers, codexChapters, codexSchools, codexSources } = await import('../src/data/aquiferCodexNotes.ts');
 const media = 'public/media/aquifer-codex';
 const words = ['src/data/aquiferCodex.generated.json', 'src/data/aquiferCodexNotes.ts', 'src/lib/codex-model.ts', 'src/lib/aquifer-codex-page.ts', 'src/pages/aquifer-wars-codex/index.astro', ...list('src/components/codex', '.astro')];
 
 test('every unit, building, ultimate, mission and school has its notes, and no note is about anything else', () => {
-  assert.equal(codex.units.length, 12);
+  assert.equal(codex.units.length, 16);
+  for (const f of codex.factions) assert.equal(codex.units.filter((u) => u.faction === f.id).length, 4, f.id);
   assert.equal(codex.buildings.length, 20);
   assert.deepEqual(Object.keys(codexNotes).sort(), [...codex.units, ...codex.buildings].map((x) => x.id).sort());
   assert.deepEqual(Object.keys(codexUltimates).sort(), Object.keys(codex.ultimates).sort());
@@ -35,6 +36,28 @@ test('each file links one or two papers of the archive', () => {
     assert.ok(codexPapers[p], `no sentence about ${p}`);
     assert.match(known, new RegExp(`['"]${p}['"]`));
   }
+});
+
+test('a paper that the game names is one of the archive or has its title here', () => {
+  const papers = JSON.parse(read('src/data/publications.generated.json')), named = codex.units.filter((u) => u.research);
+  assert.deepEqual(named.map((u) => u.id).sort(), ['braid', 'graph', 'karst', 'mirror', 'tide']);
+  for (const u of named) {
+    const own = papers.find((p) => p.doi.toLowerCase() === u.research.doi.toLowerCase());
+    if (own) assert.ok(codexNotes[u.id].papers.includes(own.id), `${u.id} leaves out ${own.id}`);
+    else assert.ok(codexSources[u.research.doi]?.title, `${u.id}: no title for ${u.research.doi}`);
+  }
+});
+
+test('the notes of the units with a skill quote the values of the game', () => {
+  const { TIDE, KARST, AIRBORNE, GRAPH, BRAID, REFLECT } = codex.rules, unit = (id) => codex.units.find((u) => u.id === id), tenths = '零一二三四五六七八九';
+  const says = {
+    tide: [`${TIDE.lag} 秒後再全部吸回`, `加 ${TIDE.perHead} 點，最多計 ${TIDE.most} 名`, `${unit('tide').skill.radius + TIDE.grab} 格`],
+    karst: [`升空 ${AIRBORNE.time} 秒`, `增加 ${(AIRBORNE.bonus - 1) * 100}%`, `隆起 ${KARST.swell} 秒`, `${unit('karst').weapon.range} 格`],
+    graph: [`${unit('graph').weapon.chain.reach} 格`, `命中 ${unit('graph').weapon.chain.shares.length} 次`, `最多 ${GRAPH.links} 名`, `${GRAPH.lasts} 秒`],
+    braid: [`${BRAID.warn} 秒`, `${tenths[BRAID.share * 10]}成傷害`],
+    mirror: [`${tenths[REFLECT * 10]}成反射`, `${unit('mirror').wall.hp}`, `${unit('mirror').wall.energy} 點能量`],
+  };
+  for (const [id, parts] of Object.entries(says)) for (const part of parts) assert.ok((codexNotes[id].best + codexNotes[id].fails).includes(part), `${id}: ${part}`);
 });
 
 test('the pictures and recordings are there and light', () => {
@@ -59,7 +82,7 @@ test('the fonts hold every character of the page and of the showcase', () => {
 
 test('no outside files, no JhengHei, no trademarks of other games', () => {
   const text = [...words, 'src/styles/aquifer-codex.css', 'src/lib/codex-textures.ts', 'src/components/GameShowcase.astro', 'src/styles/game-showcase.css'].map(read).join('\n');
-  for (const [url] of text.matchAll(/https?:\/\/[^\s"'`)<]+/g)) assert.match(url, /^https:\/\/aar246860\.github\.io\//);
+  for (const [url] of text.matchAll(/https?:\/\/[^\s"'`)<]+/g)) assert.match(url, /^https:\/\/(aar246860\.github\.io|doi\.org)\//);
   assert.doesNotMatch(text, /jhenghei|正黑體|starcraft|星海|zerg|protoss|terran/i);
 });
 
@@ -68,5 +91,5 @@ test('the page never claims that the game solves a flow equation', () => {
     assert.ok(note.game.length > 10, `${id} does not say what the game simplifies`);
     assert.doesNotMatch(note.game, /遊戲(會|以|用)[^。]*求解/, id);
   }
-  assert.match(read('src/pages/aquifer-wars-codex/index.astro'), /遊戲沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。/);
+  assert.match(read('src/pages/aquifer-wars-codex/index.astro'), /標準模式沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。/);
 });

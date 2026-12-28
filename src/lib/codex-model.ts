@@ -8,6 +8,7 @@ export interface Drawing { size: number[]; scale: number; views: Record<"side" |
 export interface VoicedLine { text: string; voice?: string }
 export interface Speech { who: keyof typeof codex.cast; text: string; named?: boolean }
 export interface Bar { label: string; value: string; share: number; median: number }
+export interface Research { cite: string; doi: string; plain: string }
 export interface Fact { label: string; value: string }
 export interface Dossier {
   id: string;
@@ -21,6 +22,8 @@ export interface Dossier {
   bars: Bar[];
   facts: Fact[];
   lines: VoicedLine[];
+  /** The game gives one set of lines to every tactical machine of a school, and they name only one of them. */
+  sharedLines?: boolean;
   note: CodexNote;
   /** What an ultimate does, in the order of time. */
   phases?: Fact[];
@@ -29,12 +32,19 @@ export interface Dossier {
   tiles?: [number, number];
   /** Collision radius in tiles. */
   radius?: number;
+  /** The aimed ability of a unit, in the words of the game. */
+  skill?: { name: string; text: string };
+  /** The paper that the game names as the model of a unit. */
+  research?: Research;
 }
 
 type Unit = (typeof codex.units)[number] & {
   siege?: { transformTime: number; weapon: { damage: number; range: number; cooldown: number; heat: number } };
   implicit?: { speedFactor: number; damageFactor: number };
   wall?: { tiles: number; duration: number; cooldown: number; hp: number; castRange: number };
+  skill?: { kind: "karst" | "graph" | "tide" | "braid"; name: string; text: string; cooldown: number; range: number; radius: number; damage: number };
+  research?: Research;
+  weapon: { chain?: { reach: number; shares: number[] } };
   detect?: number; calibration?: number; kriging?: number; siphon?: number; batch?: number; splashTaken?: number;
 };
 type Building = (typeof codex.buildings)[number] & { shield?: number; field?: number; calibration?: number };
@@ -42,11 +52,12 @@ type Building = (typeof codex.buildings)[number] & { shield?: number; field?: nu
 const units = codex.units as unknown as Unit[];
 const buildings = codex.buildings as unknown as Building[];
 const drawings = codex.drawings as unknown as Record<string, Drawing>;
-export const BUSTS = new Set(["probe", "theis", "mirror", "axiom", "rover", "upwind", "mesh", "command", "crawler", "blackbox", "pinn", "datalake", "seed", "swarm", "lurker", "prior"]);
+export const BUSTS = new Set(["probe", "theis", "mirror", "axiom", "rover", "upwind", "mesh", "command", "crawler", "blackbox", "pinn", "datalake", "seed", "swarm", "lurker", "prior", "tide", "karst", "graph", "braid"]);
 
+const pct = (n: number) => `${Math.round(n * 100)}%`;
 const num = (n: number, digits = 1) => String(Number(n.toFixed(digits)));
 const median = (list: number[]) => { const s = [...list].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-/** Bars run from zero to the largest value of all twelve units, or of all twenty buildings. */
+/** Bars run from zero to the largest value of all units, or of all twenty buildings. */
 function scaled<T>(all: T[], value: (x: T) => number) {
   const list = all.map(value), top = Math.max(...list), mid = median(list) / top;
   return (x: T, label: string, text: string): Bar => ({ label, value: text, share: value(x) / top, median: mid });
@@ -68,7 +79,7 @@ const cost = (x: { data: number; compute?: number }) => (x.compute ? `${x.data} 
 
 const ROLE: Record<string, string> = { worker: "工兵", line: "主力", tactical: "戰術", siege: "攻城", hall: "主堡", supply: "頻寬供應", extractor: "算力採集", barracks: "兵營", ultimate: "終極建築" };
 const ARMOR: Record<string, string> = { light: "輕甲", heavy: "重甲" };
-const DELIVERY: Record<string, string> = { tool: "近身", beam: "光束", bullet: "槍彈", shell: "砲彈", spike: "地刺" };
+const DELIVERY: Record<string, string> = { tool: "近身", beam: "光束", bullet: "槍彈", shell: "砲彈", spike: "地刺", arc: "電弧" };
 const nameOf = (id: string) => [...units, ...buildings].find((x) => x.id === id)!.name;
 
 function linesOf(faction: FactionId, rank: "worker" | "line" | "tactical" | "command"): VoicedLine[] {
@@ -77,13 +88,28 @@ function linesOf(faction: FactionId, rank: "worker" | "line" | "tactical" | "com
   return ["ready", "attack", "annoyed"].map((part) => parts[part].find((l) => l.voice) ?? parts[part][0]);
 }
 
+/** What the rules of the game say about an aimed ability. */
+function skillFacts(s: NonNullable<Unit["skill"]>): Fact[] {
+  const { AIRBORNE, KARST, GRAPH, TIDE, BRAID } = codex.rules;
+  return [
+    { label: "技能冷卻", value: `${s.cooldown} 秒` }, { label: "施放距離", value: `${s.range} 格` }, { label: "技能傷害", value: String(s.damage) },
+    ...{
+      tide: [{ label: "作用半徑", value: `${s.radius} 格` }, { label: "每多一名敵軍", value: `+${TIDE.perHead}，最多計 ${TIDE.most} 名` }, { label: "推開後吸回", value: `${TIDE.lag} 秒` }],
+      karst: [{ label: "作用半徑", value: `${s.radius} 格` }, { label: "升空時間", value: `${AIRBORNE.time} 秒` }, { label: "升空時受傷", value: `×${AIRBORNE.bonus}` }, { label: "湧出前隆起", value: `${KARST.swell} 秒` }],
+      graph: [{ label: "波及半徑", value: `${s.radius} 格` }, { label: "標記時間", value: `${GRAPH.lasts} 秒` }, { label: "波及敵軍", value: `最多 ${GRAPH.links} 名` }, { label: "標記延續", value: `${GRAPH.heirs} 名，最多 ${GRAPH.depth} 次` }],
+      braid: [{ label: "路徑預告", value: `${BRAID.warn} 秒` }, { label: "路徑末端追加", value: num(s.damage * BRAID.share) }, { label: "再分一次機率", value: pct(BRAID.rare) }],
+    }[s.kind],
+  ];
+}
 function unitFacts(u: Unit): Fact[] {
   const f: Fact[] = [];
   const add = (label: string, value: string) => f.push({ label, value });
   add("單次傷害", u.siege ? `${u.weapon.damage}，架設後 ${u.siege.weapon.damage}` : num(u.weapon.damage));
   add("攻擊間隔", u.siege ? `${u.weapon.cooldown} 秒，架設後 ${u.siege.weapon.cooldown} 秒` : `${u.weapon.cooldown} 秒`);
   if (u.siege) { add("架設時間", `${u.siege.transformTime} 秒`); add("架設後每發熱度", `${u.siege.weapon.heat} CFL`); }
-  if (u.wall) { add("力場牆", `${u.wall.tiles} 格，耐久 ${u.wall.hp}`); add("持續／冷卻", `${u.wall.duration} 秒／${u.wall.cooldown} 秒`); }
+  if (u.wall) { add("力場牆", `${u.wall.tiles} 格，耐久 ${u.wall.hp}`); add("持續／冷卻", `${u.wall.duration} 秒／${u.wall.cooldown} 秒`); add("反射傷害", pct(codex.rules.REFLECT)); }
+  if (u.weapon.chain) { add("電弧各段傷害", u.weapon.chain.shares.map((s) => num(s * u.weapon.damage)).join("／")); add("電弧跳躍距離", `${u.weapon.chain.reach} 格`); }
+  if (u.skill) f.push(...skillFacts(u.skill));
   if (u.implicit) add("穩定模式", `移速 ×${u.implicit.speedFactor}，受傷 ×${u.implicit.damageFactor}`);
   if (u.calibration) add("校正環半徑", `${u.calibration} 格`);
   if (u.siphon) add("竊取算力距離", `${u.siphon} 格`);
@@ -117,8 +143,9 @@ const unitDossier = (u: Unit): Dossier => ({
     unitScale.cost(u, "造價", cost(u)),
   ],
   facts: unitFacts(u),
-  lines: linesOf(u.faction as FactionId, u.role === "siege" ? "tactical" : (u.role as "worker" | "line" | "tactical")),
+  lines: linesOf(u.faction as FactionId, u.role === "siege" ? "tactical" : (u.role as "worker" | "line" | "tactical")), sharedLines: u.role === "tactical" || u.role === "siege",
   note: codexNotes[u.id], drawing: drawings[u.id], radius: u.radius / codex.tile,
+  ...(u.skill ? { skill: { name: u.skill.name, text: u.skill.text } } : {}), ...(u.research ? { research: u.research } : {}),
 });
 const buildingDossier = (b: Building): Dossier => ({
   id: b.id, faction: b.faction as FactionId, kind: "building", name: b.name, text: b.blurb, bust: BUSTS.has(b.id),
@@ -133,7 +160,6 @@ const buildingDossier = (b: Building): Dossier => ({
   lines: b.role === "hall" ? linesOf(b.faction as FactionId, "command") : [],
   note: codexNotes[b.id], drawing: drawings[b.id], tiles: [b.w, b.h],
 });
-const pct = (n: number) => `${Math.round(n * 100)}%`;
 /** Cast, effect and aftermath, from the rules of the game. */
 function phasesOf(faction: FactionId): Fact[] {
   const u = codex.ultimates[faction], { DARCY, THM, SQUAD, ENKF } = codex.rules;

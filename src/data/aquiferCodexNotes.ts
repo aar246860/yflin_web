@@ -1,6 +1,7 @@
 // What the codex page says in its own words. Names, values and quoted lines are not here: they come from aquiferCodex.generated.json.
-// `game` states what the browser game really does. It follows the audit of the shipped code: one number per well, no head field,
-// no solved flow equation, no compaction and no lagging Darcy flow.
+// `game` states what the browser game really does under its standard rules, which the story and every match use unless told otherwise. It follows
+// the audit of that code: one number per well, no head field, no solved flow equation, no compaction and no lagging Darcy flow. Free matches can
+// choose a mode that solves the flow equation; whatever is not true of that mode says 標準模式.
 
 export interface CodexNote {
   /** Where it is strongest on the battlefield. */
@@ -20,7 +21,7 @@ export const codexNotes: Record<string, CodexNote> = {
     fails: "射程 1.2 格、單次傷害 5，不適合作戰。擠在同一片井群抽水，洩降會疊加。",
     theory: { name: "水量收支與疊加原理", holds: "同一套方程式是線性的，各井造成的洩降才能相加。", breaks: "自由含水層的洩降接近飽和厚度時，導水係數跟著變小，直接相加就會失準。",
       text: "取一小塊含水層，寫下流入、流出與儲水變化，就得到地下水流方程式。多口井同時抽水時，各自造成的洩降可以疊加。" },
-    game: "每口井只有一個 0 到 100 的水位。鄰井干涉由隨距離遞減的權重估算。",
+    game: "標準模式中，每口井只有一個 0 到 100 的水位。鄰井干涉由隨距離遞減的權重估算。",
     papers: ["2023-07-25", "2024-02-23"],
   },
   theis: {
@@ -28,16 +29,24 @@ export const codexNotes: Record<string, CodexNote> = {
     fails: "踏上斷層帶，護盾上限降為七成，也不再自動回充。攻城車架設後射程 9.5 格，正面接近會先挨打。",
     theory: { name: "Theis 井函數", holds: "受壓含水層均質、等向、等厚、無限延伸；井貫穿整個含水層，並以定流量抽水。", breaks: "洩降影響到斷層、河川或地層邊界之後，實測曲線就會偏離 Theis 解。",
       text: "Theis（1935）解描述一口定流量抽水井周圍的洩降，如何隨時間與距離變化。把觀測洩降和標準曲線比對，就能反推導水係數與儲水係數。" },
-    game: "斷層只調整護盾上限，用來比喻均質假設失效。光束傷害是固定值，和井函數 W(u) 無關。",
+    game: "標準模式的斷層只調整護盾上限，用來比喻均質假設失效。光束傷害是固定值，和井函數 W(u) 無關。",
     papers: ["2016-07-41", "2025-05-11"],
   },
   mirror: {
-    best: "以力場牆切斷行軍路線。牆寬 3 格、耐久 240，持續 8 秒。",
+    best: "以力場牆切斷行軍路線。牆寬 3 格、耐久 240，持續 8 秒。打在牆上的傷害，有四成反射給開火的一方。",
     fails: "每面牆耗用 50 點能量，冷卻 14 秒。本體結構只有 60 點，牆一消失就容易被集火。",
     theory: { name: "鏡像井法", holds: "邊界近似直線，而且完全補給或完全不透水。", breaks: "河床有淤泥、河道彎曲，或邊界只擋住一部分水流時，簡單的虛井就不夠用。",
       text: "含水層旁若有河川或不透水邊界，可以在對稱位置放一口假想的井。河川用注水虛井，不透水邊界用抽水虛井；真實井與虛井的水位變化相加，就能滿足邊界條件。" },
     game: "力場牆阻擋的是單位與砲火，和水位無關。",
     papers: ["2025-07-8", "2024-07-18"],
+  },
+  tide: {
+    best: "推開敵軍，1 秒後再全部吸回中心，適合接上範圍攻擊。吸回的敵軍每多一名，傷害加 1.5 點，最多計 7 名。",
+    fails: "推開後的 1 秒是對手逃脫的空檔，離中心超過 3.4 格就不會被吸回。架設中的攻城車與潛地單位也推不動。",
+    theory: { name: "週期性水頭訊號的延遲", holds: "水頭近似規律地週期升降，訊號傳播範圍內的含水層性質大致均勻。", breaks: "壓力擴散本身也會讓振幅變小、時間落後。沒有先扣除，或讀數混進抽水與降雨，就會誤認成延遲。",
+      text: "潮汐或河水位週期升降時，壓力變化往含水層內傳，離得越遠，振幅越小、時間越晚。傳統達西定律就能算出這種衰減與落後；延遲達西定律再讓流量與水力梯度各有一個延遲時間，用來描述傳統理論對不上的部分。" },
+    game: "推開與吸回是固定距離的位移，「慢 1 秒」是比喻。技能不讀取水位，也不改變水位。",
+    papers: ["2026-01-3", "tidal-tomography"],
   },
   axiom: {
     best: "生產微元探針並提供 10 頻寬。脫離戰鬥 6 秒後，護盾每秒回復 4 點。",
@@ -52,7 +61,7 @@ export const codexNotes: Record<string, CodexNote> = {
     fails: "擷取塔、達西定律門與聖殿都要蓋在力場內。塔被拆掉，又沒有別的塔覆蓋，那一帶就不能再擴建。",
     theory: { name: "邊界條件", holds: "邊界上的水頭或流量已知，而且不受抽水影響。", breaks: "抽水引走河水、河水位也跟著下降時，定水頭邊界會高估補給。",
       text: "同一條水流方程式，配上不同的邊界就有不同的答案。常見的有定水頭、定流量與滲漏邊界；河川與含水層的交換也常用邊界條件表示。" },
-    game: "力場只決定哪裡可以蓋建築。水位逐井計算，因此沒有真正的水力邊界。",
+    game: "力場只決定哪裡可以蓋建築。標準模式的水位逐井計算，因此沒有真正的水力邊界。",
     papers: ["2020-03-35", "2024-06-20"],
   },
   analyticExtractor: {
@@ -64,7 +73,7 @@ export const codexNotes: Record<string, CodexNote> = {
     papers: ["2023-07-25", "2020-02-36"],
   },
   darcy: {
-    best: "同時生產 Theis 尖兵與鏡像井召喚師，是解析解派的主要兵源。",
+    best: "生產 Theis 尖兵、鏡像井召喚師與水頭延遲機，是解析解派的主要兵源。",
     fails: "必須先有邊界條件塔，而且要蓋在力場內。前期少了這座塔，兵源就會中斷。",
     theory: { name: "達西定律", holds: "流速慢，水流維持層流。", breaks: "井邊流速太快時，水頭損失增加得比流量更快，線性關係就不再成立。",
       text: "單位面積的流量（比流量）與水力梯度成正比，比例係數是水力傳導係數。多數地下水計算都從這條關係式出發。" },
@@ -76,7 +85,7 @@ export const codexNotes: Record<string, CodexNote> = {
     fails: "共鳴核運作期間若失去聖殿，先前延後的傷害會全額結算，也不會放出波前。",
     theory: { name: "延遲達西定律（Lagging Darcy’s Law）", holds: "流量與水力梯度各有一個固定的延遲時間。", breaks: "觀測井離抽水井較遠，或井筒本身會儲水，反應原本就比較慢。沒有先扣除這些影響，就會誤認成延遲。",
       text: "傳統達西定律假設流量與水力梯度同時變化。延遲達西定律讓兩者各有一個延遲時間，用來描述傳統理論對不上的抽水反應。" },
-    game: "建築只負責解鎖王牌。遊戲水位沒有延遲項，也沒有求解延遲達西水頭。",
+    game: "建築只負責解鎖王牌。標準模式的水位沒有延遲項，也沒有求解延遲達西水頭。",
     papers: ["lin-yeh-2017", "2019-04-38"],
   },
 
@@ -86,7 +95,7 @@ export const codexNotes: Record<string, CodexNote> = {
     fails: "施工期間必須留在工地。遇襲時火力與射程都不足以自保。",
     theory: { name: "網格建置", holds: "每一格內的水力性質視為相同。", breaks: "格子比斷層或井周的變化還粗，細部就會被平均掉。",
       text: "數值模式先把含水層切成許多小格，再逐格計算水量。井與斷層附近通常要切得更細。" },
-    game: "戰場的 64 × 48 格只用於移動與建造。",
+    game: "標準模式中，戰場的 64 × 48 格只用於移動與建造。",
     papers: ["2024-09-17", "2026-01-4"],
   },
   upwind: {
@@ -104,6 +113,14 @@ export const codexNotes: Record<string, CodexNote> = {
       text: "CFL 取自 Courant、Friedrichs 與 Lewy 三人的姓氏。以顯式方法計算溶質隨水流移動時，這個條件限制了時間步長。" },
     game: "CFL 熱度是砲管的計量表，開火增加、停火下降。水位更新和它無關。",
     papers: ["2024-07-18", "2024-09-17"],
+  },
+  karst: {
+    best: "從地下衝擊密集陣形。敵軍升空 1 秒，無法行動，受到的傷害增加 50%，適合接上攻城車砲擊。潛伏者也會被逼出地面。",
+    fails: "湧出前地面會隆起 0.45 秒，看到就散開便能避開。力場牆會擋住水路。主武器射程只有 1.3 格。",
+    theory: { name: "孔隙彈性反應", holds: "變形很小，岩體近似線性彈性，水壓與變形彼此影響。", breaks: "水壓高到讓岩體開裂，或管道坍塌時，變形不再是彈性，也無法完全回復。",
+      text: "喀斯特含水層裡有溶蝕而成的管道。管道水壓升高時，水滲進周圍岩體，岩體微微膨脹，上方地面隨之抬升、傾斜。變形量很小，要靠傾斜儀這類精密儀器才可能量到。" },
+    game: "湧水是固定半徑的範圍攻擊，把部隊拋上半空是誇張效果。遊戲沒有計算管道水壓，也沒有計算地面抬升。",
+    papers: ["2025-12-5"],
   },
   command: {
     best: "1500 點結構，不計護盾是四派主堡之冠。生產網格裝甲車，並提供 10 頻寬。",
@@ -130,11 +147,11 @@ export const codexNotes: Record<string, CodexNote> = {
     papers: ["2024-07-18"],
   },
   fvm: {
-    best: "同時生產迎風差分步兵與加密網格攻城車，可組成前後兩排。",
+    best: "生產迎風差分步兵、加密網格攻城車與湧水鑽機，可組成前後兩排。",
     fails: "必須先有分散式伺服器。攻城車造價高，兵營停工時補不回火力。",
     theory: { name: "有限體積法", holds: "相鄰兩格在共用的面上，使用同一個流量。", breaks: "水量守恆不代表水頭正確。網格太粗，算出的洩降仍有偏差。",
       text: "有限體積法逐格檢查流入、流出與儲水變化。從一格流出的水，必定流進相鄰的格子，因此能守住整體水量。" },
-    game: "遊戲不計算水量收支。水位到 0 或 100 就截斷，因此不守恆。",
+    game: "標準模式不計算水量收支。水位到 0 或 100 就截斷，因此不守恆。",
     papers: ["2024-09-17", "2017-06-40"],
   },
   thmFoundry: {
@@ -142,7 +159,7 @@ export const codexNotes: Record<string, CodexNote> = {
     fails: "施放一次需要 100 點算力。王牌結束後，曾受加速的攻城車要重新編譯 4 秒。",
     theory: { name: "水力與力學耦合", holds: "已知有效應力改變時，地層會怎麼變形。", breaks: "黏土承受的應力超過歷史最大值後，壓密多半無法回復。只用彈性關係計算，就會低估沉陷。",
       text: "抽水降低孔隙水壓，地層承受的有效應力隨之增加，黏土層可能因此壓密。水流與變形一起計算，才能估計沉陷。" },
-    game: "王牌直接扣除敵方建築的結構值。遊戲沒有計算有效應力，也沒有壓密量。",
+    game: "王牌直接扣除敵方建築的結構值。標準模式沒有計算有效應力，也沒有壓密量。",
     papers: ["2025-12-5", "2024-02-23"],
   },
 
@@ -171,6 +188,14 @@ export const codexNotes: Record<string, CodexNote> = {
     game: "校正環只判斷友軍是否在範圍內。遊戲沒有執行神經網路，也沒有計算守恆殘差。",
     papers: ["2025-02-15", "2026-02-1"],
   },
+  graph: {
+    best: "電光在相距 2.2 格內的敵軍之間最多命中 4 次，剋制密集陣形。先標記再集火，目標被擊毀時會波及周圍最多 4 名敵軍。",
+    fails: "敵軍彼此拉開距離，電光就跳不過去。標記只維持 8 秒，目標沒有在期間被擊毀，就不會觸發。",
+    theory: { name: "圖神經網路（GNN）", holds: "觀測井之間的連線，能反映真正的水流與傳輸關係。", breaks: "抽水改變了流向，或出現訓練時沒有的污染源，來源就可能推算錯誤。",
+      text: "把觀測井當成節點，把井與井的關係當成連線，就得到一張圖。圖神經網路沿著連線交換資訊，用來預測污染物如何擴散，並估計每個污染源各占多少影響。" },
+    game: "電光只依距離尋找下一個目標。遊戲沒有執行神經網路，也沒有計算污染物傳輸。",
+    papers: ["2026-02-1", "2023-05-26"],
+  },
   datalake: {
     best: "提供 10 頻寬與半徑 8 格的校正場，並生產爬蟲代理。",
     fails: "校正場只能預防幻覺累積，已經失控的單位不會提前恢復。",
@@ -196,7 +221,7 @@ export const codexNotes: Record<string, CodexNote> = {
     papers: ["2023-05-26", "tidal-tomography"],
   },
   proxyPrinter: {
-    best: "快速生產黑盒代理機與物理守恆守衛，前線耗損後能很快補齊。",
+    best: "快速生產黑盒代理機、物理守恆守衛與圖神經節點，前線耗損後能很快補齊。",
     fails: "必須先有 Token 快取站。只產黑盒、不產守衛，部隊一離開校正場就容易失控。",
     theory: { name: "代理模型", holds: "要試算的情境，落在訓練時涵蓋的範圍內。", breaks: "外推到新的條件時，必須再和原來的數值模式比對。",
       text: "用快速的近似模型代替耗時的數值模擬，就能試算大量情境。" },
@@ -231,11 +256,19 @@ export const codexNotes: Record<string, CodexNote> = {
   },
   lurker: {
     best: "潛地後隱形，尖刺貫穿直線上的所有敵人，適合守住通道。",
-    fails: "潛地後無法移動。遇到有偵測能力的單位就會現形，也怕射程更遠的攻城車。",
+    fails: "潛地後無法移動。遇到有偵測能力的單位就會現形，也會被湧水鑽機逼出地面。另外要小心射程更遠的攻城車。",
     theory: { name: "克利金法", holds: "距離相近的位置，數值也相近，而且這種關係估得準。", breaks: "離觀測點越遠，估計誤差越大。觀測太少時，變異圖本身就不可靠。",
       text: "克利金法依資料的空間相關性，用附近的觀測估計未量測的位置，同時給出估計誤差。" },
     game: "熱區光點直接標出視野外 4 格內的敵軍，並未做空間內插。",
     papers: ["2026-hydrofacies-bme-svm", "tidal-tomography"],
+  },
+  braid: {
+    best: "水先分成兩路，再分成四路，擊中路徑上的整群敵軍。路徑末端還會湧出，追加六成傷害，並降低敵軍攻速。",
+    fails: "地面會先顯示路徑 0.55 秒，站到路徑之間就能避開。每次分岔的角度都不同，難以精準瞄準。力場牆也會擋住水路。",
+    theory: { name: "優先流與流路分岔", holds: "觀察的尺度夠細，分得出地層滲透性的高低變化。", breaks: "整個含水層只用一個平均滲透性時，就看不到這些通道，也會把污染物最早抵達的時間估得太晚。",
+      text: "地下水會集中到少數阻力較小的路徑，稱為優先流。這些路徑不斷分岔、繞行，因此變得彎曲，也留下水幾乎不經過的區域。" },
+    game: "分岔角度由亂數決定，和戰場的地層無關。遊戲沒有計算優先流。",
+    papers: ["2026-random-thermal-interfaces", "2023-04-27"],
   },
   prior: {
     best: "提供 10 頻寬與半徑 8 格的空間相關場，並生產隨機種子體。",
@@ -262,7 +295,7 @@ export const codexNotes: Record<string, CodexNote> = {
     papers: ["2026-hydraulic-tomography"],
   },
   spawner: {
-    best: "孵化蒙地卡羅湧群與克利金潛伏者，可同時準備包圍與伏擊。",
+    best: "孵化蒙地卡羅湧群、克利金潛伏者與分水體，可同時準備包圍與伏擊。",
     fails: "必須先有變異圖節點，並蓋在相關場內。場失守後就不能在該處重建。",
     theory: { name: "系集", holds: "成員夠多，彼此的差異也反映真正的不確定。", breaks: "成員太少或太相似，就會低估風險。",
       text: "用一群不同的模式代表不確定性，再看結果有多分散。這群模式稱為系集。" },
@@ -285,7 +318,7 @@ export const codexUltimates: Record<string, CodexNote> = {
     fails: "施放在斷層上，延後比例由 70% 降為 40%。聖殿若在期間被毀，延後的傷害會全額結算。",
     theory: { name: "延遲達西定律（Lagging Darcy’s Law）", holds: "流量與水力梯度的延遲時間，都能由試驗反推。", breaks: "只有一口井的短期資料時，延遲很難和井筒儲水、延遲排水分開。",
       text: "流量與水力梯度可以有先後。流量延遲較大時，洩降可能出現類似波動的反應；梯度延遲較大時，則接近延遲排水。" },
-    game: "延後的是戰鬥傷害。遊戲水位沒有流量延遲，也沒有梯度延遲。",
+    game: "延後的是戰鬥傷害。標準模式的水位沒有流量延遲，也沒有梯度延遲。",
     papers: ["lin-yeh-2017", "2022-12-30"],
   },
   numerics: {
@@ -293,7 +326,7 @@ export const codexUltimates: Record<string, CodexNote> = {
     fails: "結束後，曾受加速的攻城車要重新編譯 4 秒，期間不能開火。目標區內沒有建築時，效果大減。",
     theory: { name: "全隱式耦合求解", holds: "水壓與變形彼此影響很強，值得放在同一步求解。", breaks: "時間步長太大時計算仍然穩定，沉陷隨時間的變化卻會失準。",
       text: "把水壓與地層變形放進同一組方程式，每個時間步一起求解。計算較慢，但能處理彼此影響很強的問題。" },
-    game: "目標區建築每秒損失 22 點結構。遊戲沒有讀寫水位，也沒有計算壓密。",
+    game: "目標區建築每秒損失 22 點結構。王牌沒有讀寫水位，也沒有計算壓密。",
     papers: ["2025-12-5"],
   },
   agents: {
@@ -347,6 +380,13 @@ export const codexPapers: Record<string, string> = {
   "tidal-tomography": "由各井潮汐訊號的衰減與遲到，推估沿海含水層滲透性的空間變化。",
 };
 
+/** Papers outside the archive that the game names as the model of a unit. Citation, DOI and the plain sentence come from the game; titles as registered at Crossref. */
+export const codexSources: Record<string, { title: string; venue: string }> = {
+  "10.1029/2022WR034293": { title: "Poroelastic Response to Karst Conduit Pressurization: A Finite Element Modeling Exercise Toward the Use of Tiltmeters in Karst Aquifer Monitoring Applications", venue: "Water Resources Research" },
+  "10.1029/2023WR035278": { title: "Contaminant Transport Modeling and Source Attribution With Attention-Based Graph Neural Network", venue: "Water Resources Research" },
+  "10.1016/j.advwatres.2024.104622": { title: "Bifurcating paths: The relation between preferential pathways, channel splitting, under sampled regions, and tortuosity on the Darcy scale", venue: "Advances in Water Resources" },
+};
+
 export const codexSchools = {
   analyticals: {
     en: "The Analyticals",
@@ -384,21 +424,21 @@ export const codexChapters: Record<string, ChapterNote> = {
     question: "水位一直掉，是抽得太多，還是補得太少？",
     turn: "三座鑽塔的管線朝下，老周三年來一直把水灌回含水層。林澈拆掉第一座塔，水位反而崩落，接著得守住原本要拆的塔。老周送過三次通報，沒有一次送到林澈手上。",
     lesson: "地下水位是收支的結果。只看水位下降就認定超抽，會漏掉補注這一側。下結論前，抽水與補注都要查。",
-    game: "這一關的崩落由關卡腳本改寫水位與補注率。平常對局中，每口井的補注率都是固定值。",
+    game: "這一關的崩落由關卡腳本改寫水位與補注率。標準模式的對局中，每口井的補注率都是固定值。",
     paper: "2024-02-23",
   },
   shield: {
     question: "圖上寫著均質，地下就真的均質嗎？",
     turn: "一踏上斷層，護盾只剩七成。無署名訊號報出走廊下陷的時間，林澈當成雜訊沒有轉告，補給車因此陷住。議長同時要求放棄四號站，那裡存著三年的斷層讀數。",
     lesson: "斷層核心可能阻水，兩側的破碎帶卻可能導水。把它當成均質地層，算出的洩降就會偏離現地。",
-    game: "遊戲的斷層只影響解析解派的護盾與王牌，不改變水流。下陷是暫時減速區，沒有計算黏土壓密。",
+    game: "標準模式的斷層只影響解析解派的護盾與王牌，不改變水流。下陷是暫時減速區，沒有計算黏土壓密。",
     paper: "2025-06-10",
   },
   unmapped: {
     question: "停止抽水之後，水位會立刻回升嗎？",
     turn: "七號井重新打開並試抽。停抽之後，水位仍繼續下降，過了一段時間才止跌。林澈把它記為延遲理論。壓差同時沿斷層傳開，驚醒湧群，全員只能撤回西岸。",
     lesson: "離抽水井較遠的觀測井，停抽後水位本來就可能續降一段時間，傳統理論也能解釋。延遲理論要處理的，是扣除這種擴散效應後仍然對不上的時間差。",
-    game: "這段延遲由關卡腳本演出。平常對局一停抽，水位就立刻改變方向，沒有延遲項。",
+    game: "這段延遲由關卡腳本演出。標準模式的對局一停抽，水位就立刻改變方向，沒有延遲項。",
     paper: "lin-yeh-2017",
   },
   confidence: {
@@ -419,7 +459,7 @@ export const codexChapters: Record<string, ChapterNote> = {
     question: "含水層真的回得到穩態嗎？",
     turn: "主井向外推出三波壓差，地面沿斷層接連下陷。延遲達西共鳴核接住衝擊，四派停火並輪流回灌。灰霧說出真名沈知微。公告圖補上斷層與七號井，假設欄寫著「未達穩態」，由林澈簽名負責。",
     lesson: "抽水、補注與氣候一直在變，穩態多半是方便計算的近似。模式的假設要寫明，也要有人負責更新。",
-    game: "共鳴核延後的是衝擊與戰鬥傷害。遊戲沒有求解延遲達西水頭，也沒有不可逆壓密。",
+    game: "共鳴核延後的是衝擊與戰鬥傷害。戰役採用標準模式，沒有求解延遲達西水頭，也沒有不可逆壓密。",
     paper: "2025-12-5",
   },
 };

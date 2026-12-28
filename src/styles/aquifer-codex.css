@@ -157,7 +157,7 @@ html:has(.codex-page) { scroll-padding-top: 0; }
 .cx .cx-row-title { margin: clamp(3rem, 6vw, 5rem) 0 1.4rem; font-size: 1.9rem; line-height: 1.4; }
 
 /* Units: the crew first, the machine underneath it on approach */
-.cx-units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cx-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .cx-unit { perspective: 1100px; outline-offset: 6px; }
 .cx-unit__body { --cut: 26px; position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 3.9; background: #03090d; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--out); }
 .cx-unit__body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -329,6 +329,8 @@ html:has(.codex-page) { scroll-padding-top: 0; }
 .cx-theory > p { color: #dfe8ec; }
 .cx .cx-theory__game { margin-top: 1rem; padding: .9rem 1.1rem; background: rgb(184 219 227 / .07); color: var(--soft); font-size: .96rem; line-height: 1.75; }
 .cx-theory__game b { display: block; color: var(--ink); font-weight: 600; }
+.cx .cx-skill { margin-top: 1.4rem; }
+.cx-papers small b { margin-right: .6em; padding: .05em .5em; border: 1px solid rgb(var(--tint) / .6); color: rgb(var(--tint)); font-weight: 600; }
 .cx-papers li + li { margin-top: .7rem; }
 .cx-papers a, .cx .cx-ref { display: grid; grid-template-columns: auto 1fr; gap: .1rem 1.2rem; padding: 1rem 1.2rem; transition: background-color .25s; }
 .cx-papers a:hover, .cx .cx-ref:hover { --rim: var(--ice); background: rgb(184 219 227 / .07); }
@@ -476,6 +478,17 @@ text.cx-record__line { stroke: none; fill: #ff9f80; }
 .cx .cx-end h2 { margin-bottom: 1.8rem; font: 900 clamp(2.4rem, 4.8vw, 4.6rem)/1.3 var(--ming); }
 .cx .cx-credit { margin-top: 3rem; max-width: 52em; color: var(--dim); font-size: .88rem; line-height: 1.8; }
 
+/* Four cards in a row leave each of them narrow. */
+@media (min-width: 1101px) and (max-width: 1500px) {
+  .cx-units { gap: 12px; }
+  .cx .cx-unit__machine img { inset: 9% auto auto -15%; width: 130%; max-width: none; height: auto; aspect-ratio: 5 / 4; mask: linear-gradient(transparent, #000 16% 66%, transparent 97%); }
+  .cx-unit__body { --cut: 18px; aspect-ratio: 3 / 5; }
+  .cx-unit__face { height: 72%; mask: linear-gradient(#000 70%, transparent); }
+  .cx-unit__text { padding: 1rem; }
+  .cx-unit__text strong { font-size: 1.3rem; }
+  .cx-unit__text > span { font-size: .88rem; min-height: 6.6em; }
+}
+
 @media (max-width: 1100px) {
   .cx-preface { grid-template-columns: minmax(0, 1fr); }
   .cx-contrast { max-width: none; }
@@ -490,7 +503,7 @@ text.cx-record__line { stroke: none; fill: #ff9f80; }
   .cx-stage__copy { width: min(52%, 28rem); }
   .cx-motto blockquote { font-size: 1.15rem; }
   .cx-stages img { translate: 6% 0; }
-  .cx-buildings { grid-template-columns: repeat(2, 1fr); }
+  .cx-units, .cx-buildings { grid-template-columns: repeat(2, 1fr); }
   .cx-chapter__open, .cx-chapter:nth-child(even) .cx-chapter__open, .cx-seal__body, .cx-chapter__head { grid-template-columns: minmax(0, 1fr); }
   .cx-chapter:nth-child(even) .cx-map { order: 0; }
   .cx-lesson { grid-area: auto; position: static; }
@@ -510,13 +523,6 @@ text.cx-record__line { stroke: none; fill: #ff9f80; }
   .cx-file__see > .cx-views, .cx-file__see > .cx-small { order: -1; }
   .cx-views { margin-top: 1.8rem; }
   .cx-file__read > *, .cx-file__see > :not(.cx-scan):not(.cx-film), .cx-file__see figcaption, .cx .cx-house { margin-inline: 1.3rem; }
-  .cx-units { gap: 12px; }
-  .cx .cx-unit__machine img { inset: 9% auto auto -15%; width: 130%; max-width: none; height: auto; aspect-ratio: 5 / 4; mask: linear-gradient(transparent, #000 16% 66%, transparent 97%); }
-  .cx-unit__body { --cut: 18px; aspect-ratio: 3 / 5; }
-  .cx-unit__face { height: 72%; mask: linear-gradient(#000 70%, transparent); }
-  .cx-unit__text { padding: 1rem; }
-  .cx-unit__text strong { font-size: 1.3rem; }
-  .cx-unit__text > span { font-size: .88rem; min-height: 6.6em; }
 }
 @media (max-width: 740px) {
   .cx { --m: 20px; }

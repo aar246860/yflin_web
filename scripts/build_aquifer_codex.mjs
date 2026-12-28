@@ -32,8 +32,8 @@ const { MAP_W, MAP_H, Terrain } = await load("src/engine/constants.ts");
 // ---- units, buildings, ultimates ----------------------------------------------------------------
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
 const units = Object.values(data.UNITS).map((u) => ({
-  ...pick(u, ["id", "faction", "name", "role", "armor", "hp", "shield", "speed", "sight", "data", "compute", "buildTime", "bandwidth", "blurb", "counter", "detect", "siege", "implicit", "calibration", "kriging", "siphon", "batch", "splashTaken", "wall"]),
-  weapon: pick(u.weapon, ["damage", "type", "range", "cooldown", "delivery", "shieldBonus"]),
+  ...pick(u, ["id", "faction", "name", "role", "armor", "hp", "shield", "speed", "sight", "data", "compute", "buildTime", "bandwidth", "blurb", "detect", "siege", "implicit", "calibration", "kriging", "siphon", "batch", "splashTaken", "wall", "skill", "research"]),
+  weapon: pick(u.weapon, ["damage", "type", "range", "cooldown", "delivery", "chain", "shieldBonus"]),
   radius: u.radius,
 }));
 const buildings = Object.values(data.BUILDINGS).map((b) => ({
@@ -41,10 +41,12 @@ const buildings = Object.values(data.BUILDINGS).map((b) => ({
   produces: b.produces, requires: b.requires,
 }));
 const ultimates = Object.fromEntries(Object.entries(data.ULTIMATES).map(([f, u]) => [f, pick(u, ["name", "short", "building", "cooldown", "compute", "charge", "radius", "text"])]));
-const rules = pick(data, ["SHIELD", "CFL", "OOD", "DISTILL", "VARIANCE", "NOISE", "CORRELATION", "ENKF", "DARCY", "THM", "SQUAD", "CHARGE", "AQUIFER", "SUBSIDENCE"]);
+const rules = pick(data, ["SHIELD", "CFL", "OOD", "DISTILL", "VARIANCE", "NOISE", "CORRELATION", "ENKF", "DARCY", "THM", "SQUAD", "CHARGE", "AQUIFER", "SUBSIDENCE", "REFLECT", "AIRBORNE", "KARST", "GRAPH", "TIDE", "BRAID"]);
 
 // ---- lines and recordings -----------------------------------------------------------------------
 const plain = (t) => t.replaceAll("|", "");
+/** The moods that the page quotes. Every character in the generated file goes into the fonts, so the others stay out. */
+const SHOWN = ["ready", "attack", "annoyed"];
 const lines = {};
 let recordings = 0;
 for (const [faction, ranks] of Object.entries(SCRIPTS)) {
@@ -55,7 +57,7 @@ for (const [faction, ranks] of Object.entries(SCRIPTS)) {
   const voice = (id) => (files.has(`${id}.mp3`) ? { voice: `${faction}/${id}.mp3` } : {});
   lines[faction] = { launch: { text: plain(LAUNCH[faction]), ...voice("launch") } };
   for (const [rank, parts] of Object.entries(ranks)) {
-    lines[faction][rank] = Object.fromEntries(Object.entries(parts).map(([part, texts]) => [part, texts.map((t, i) => ({ text: plain(t), ...voice(`${rank}-${part}-${i + 1}`) }))]));
+    lines[faction][rank] = Object.fromEntries(Object.entries(parts).filter(([part]) => SHOWN.includes(part)).map(([part, texts]) => [part, texts.map((t, i) => ({ text: plain(t), ...voice(`${rank}-${part}-${i + 1}`) }))]));
   }
 }
 

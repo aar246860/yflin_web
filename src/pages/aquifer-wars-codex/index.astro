@@ -21,11 +21,11 @@ const papers = publications as unknown as PublicationRecordLike[];
 const paper = (id: string) => {
   const p = papers.find((x) => x.id === id || getPublicationFeature(x)?.id === id);
   if (!p) throw new Error(`Codex: no publication "${id}"`);
-  return { note: id, href: `${base}publications/${getPublicationFeature(p)?.id ?? p.id}/`, title: p.title.en.replace(/``/g, "“").replace(/''/g, "”"), venue: getPublicationVenue(p), year: p.year };
+  return { note: id, href: `${base}publications/${getPublicationFeature(p)?.id ?? p.id}/`, title: p.title.en.replace(/``/g, "“").replace(/''/g, "”"), venue: getPublicationVenue(p), year: p.year, doi: p.doi };
 };
 const face = (family: string, file: string, weight: string) => `@font-face{font-family:"${family}";src:url("${media}fonts/${file}.woff2") format("woff2");font-weight:${weight};font-display:swap}`;
 const fonts = face("Codex Ming", "codex-ming", "400 700") + face("Codex Ming", "codex-ming-title", "800 900") + face("Codex TC", "codex-tc", "400 700") + face("Codex Digits", "codex-digits", "300 800");
-const description = "《AQUIFER WARS》四大派系、12 個單位、20 座建築與六關劇情的解密檔案，並連結背後的地下水研究。";
+const description = `《AQUIFER WARS》四大派系、${codex.units.length} 個單位、${codex.buildings.length} 座建築與六關劇情的解密檔案，並連結背後的地下水研究。`;
 const glyphs: Record<string, string> = {
   analyticals: "M2 4v18h20M4 5c1 9 5 13 17 14M4 12c2 5 7 7 17 8",
   numerics: "M2 21 8 4l7 9 8-7-4 15ZM2 21l13-8 4 8M8 4l15 2",
@@ -73,10 +73,11 @@ const schema = {
     <section class="cx-preface" aria-labelledby="cx-preface-t">
       <div data-cx-in><h2 id="cx-preface-t"><span>這裡的物理</span><span>是比喻。</span></h2><CodexContrast /></div>
       <div data-cx-in>
-        <p>《AQUIFER WARS》把四種真實的地下水計算方法改寫成四個陣營。瀏覽器版為了能即時對戰，做了大幅簡化：每口井只有一個 0 到 100 的水位，斷層與河川只套用固定的遊戲規則。</p>
-        <p>遊戲沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。每份檔案都會寫明理論本身怎麼說，以及遊戲簡化了什麼。</p>
+        <p>《AQUIFER WARS》把四種真實的地下水計算方法改寫成四個陣營。預設的標準模式為了能即時對戰，做了大幅簡化：每口井只有一個 0 到 100 的水位，斷層與河川只套用固定的遊戲規則。</p>
+        <p>標準模式沒有求解二維地下水流方程式，沒有計算黏土壓密，也沒有求解延遲達西定律。自由對戰與觀戰另有「真實 PDE 水文模式」，會逐格求解二維地下水流與黏土壓密。</p>
+        <p>本頁以標準模式為準，教學與戰役也採用標準模式。每份檔案都會寫明理論本身怎麼說，以及遊戲簡化了什麼。</p>
         <nav aria-label="本頁內容">
-          <a href="#codex"><img src={`${base}media/aquifer-wars/codex-cast-768.webp`} width="768" height="432" loading="lazy" decoding="async" alt="" /><span><strong>派系圖鑑</strong>4 派、12 單位、20 建築、4 王牌</span></a>
+          <a href="#codex"><img src={`${base}media/aquifer-wars/codex-cast-768.webp`} width="768" height="432" loading="lazy" decoding="async" alt="" /><span><strong>派系圖鑑</strong>4 派、{codex.units.length} 單位、{codex.buildings.length} 建築、4 王牌</span></a>
           <a href="#chronicle"><img src={`${media}film/chronicle.webp`} width="1920" height="1080" loading="lazy" decoding="async" alt="" /><span><strong>六關紀事</strong>劇情預設封印，可逐關解密</span></a>
         </nav>
       </div>
@@ -125,8 +126,8 @@ const schema = {
                 {f.units.map((u) => (
                   <a class="cx-unit" href={`#${u.id}`} data-cx-open={u.id} data-cx-tilt aria-haspopup="dialog">
                     <span class="cx-unit__body">
-                      <img class="cx-unit__face" src={`${media}bust/${u.id}.webp`} srcset={`${media}bust/${u.id}-480.webp 480w, ${media}bust/${u.id}.webp 928w`} sizes="(max-width: 740px) 92vw, 30vw" width="928" height="992" loading="lazy" decoding="async" alt="" />
-                      <span class="cx-unit__machine"><img src={`${media}plate/${u.id}.webp`} srcset={`${media}plate/${u.id}-640.webp 640w, ${media}plate/${u.id}.webp 1200w`} sizes="(max-width: 740px) 92vw, 38vw" width="1200" height="960" loading="lazy" decoding="async" alt="" /></span>
+                      <img class="cx-unit__face" src={`${media}bust/${u.id}.webp`} srcset={`${media}bust/${u.id}-480.webp 480w, ${media}bust/${u.id}.webp 928w`} sizes="(max-width: 740px) 92vw, (max-width: 1100px) 46vw, 24vw" width="928" height="992" loading="lazy" decoding="async" alt="" />
+                      <span class="cx-unit__machine"><img src={`${media}plate/${u.id}.webp`} srcset={`${media}plate/${u.id}-640.webp 640w, ${media}plate/${u.id}.webp 1200w`} sizes="(max-width: 740px) 92vw, (max-width: 1100px) 58vw, 31vw" width="1200" height="960" loading="lazy" decoding="async" alt="" /></span>
                       <span class="cx-unit__text"><small>{u.tags[0]}</small><strong>{u.name}</strong><span>{u.text}</span></span>
                     </span>
                   </a>
