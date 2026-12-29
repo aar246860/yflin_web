@@ -34,9 +34,17 @@ const texts = {
   trailer: { en: "Watch Trailer", zh: "觀看預告片" },
   tab: { en: "(opens in a new tab)", zh: "（在新分頁開啟）" },
   note: {
-    en: "Free to play in the browser, in English or Chinese, story campaign included. Playing takes a mouse and keyboard; AI battles can also be watched on a phone.",
-    zh: "開啟瀏覽器即可免費遊玩，介面與劇情戰役都有中文與英文。遊玩需要滑鼠與鍵盤；AI 對戰也可用手機觀看。",
+    en: "Free to play in the browser, in English or Chinese, story campaign included. The strategy game takes a mouse and keyboard. Corridor Brawl also works by touch, and AI battles can be watched on a phone.",
+    zh: "開啟瀏覽器即可免費遊玩，介面與劇情戰役都有中文與英文。即時戰略需要滑鼠與鍵盤；主廊亂鬥可用觸控操作，AI 對戰也可用手機觀看。",
   },
+  brawlKicker: { en: "New mode · 3 against 3", zh: "新模式 · 3 對 3" },
+  brawl: { en: "Corridor Brawl", zh: "主廊亂鬥" },
+  brawlLede: {
+    en: "Pick a hero, team up with two computer allies, and push along a single corridor to bring down the enemy towers and base. Recharge wells rise on a timer and restore health. Fight too long in one spot and the ground compacts, slowing everyone on it. A match takes about 5 to 8 minutes.",
+    zh: "選一名英雄，和兩名電腦隊友並肩作戰，沿著一條主廊推倒對方的塔與主堡。補注井定時湧水，踩進去可恢復生命；同一處打得太久，地層會壓密下陷，拖慢腳步。一局約 5 到 8 分鐘。",
+  },
+  brawlHeroes: { en: "Ten heroes, one of them unlocked by finishing the story campaign.", zh: "十名英雄可選，其中一名在通關劇情戰役後開放。" },
+  brawlOpen: { en: "Enter the corridor", zh: "進入主廊" },
   pause: { en: "Pause background film", zh: "暫停背景影片" },
   resume: { en: "Play background film", zh: "播放背景影片" },
   schools: { en: "Four schools, one aquifer", zh: "四派解法，一座含水層" },
@@ -139,6 +147,16 @@ const films = [
     </div>
   </div>
 
+  <a class="aw-codex aw-codex--flip" href={`${game}&corridor`} target="_blank" rel="noopener noreferrer">
+      <img src={`${media}corridor-1280.webp`} srcset={`${media}corridor-768.webp 768w, ${media}corridor-1280.webp 1280w`} sizes="(max-width: 740px) 91vw, 62vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
+      <span class="aw-codex__text">
+        <span class="aw-kicker">{t.brawlKicker}</span>
+        <strong>{t.brawl}</strong>
+        <span class="aw-codex__say">{t.brawlLede}</span>
+        <span class="aw-codex__say">{t.brawlHeroes}</span>
+        <span class="aw-button aw-button--solid"><span>{t.brawlOpen}<span class="visually-hidden">{t.tab}</span></span></span>
+      </span>
+  </a>
   <a class="aw-codex" href={codex}>
       <img src={`${media}codex-cast-1280.webp`} srcset={`${media}codex-cast-768.webp 768w, ${media}codex-cast-1280.webp 1280w`} sizes="(max-width: 740px) 91vw, 62vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
       <span class="aw-codex__text">

@@ -84,6 +84,12 @@
 /* Way into /aquifer-wars-codex/ */
 .aw .aw-codex { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(300px, 26vw, 380px); margin: 0 var(--aw-margin) clamp(2rem, 4vw, 3rem); border: 1px solid #c2e1e738; border-radius: var(--radius); background: #03090d; color: var(--aw-ink); text-decoration: none; }
 .aw-codex img { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 64%; height: 100%; object-fit: cover; object-position: 50% 40%; mask: linear-gradient(90deg, transparent, #000 34%); }
+/* The second banner stands the other way round, so that the two do not look alike. */
+@media (min-width: 741px) {
+  .aw .aw-codex--flip { justify-content: flex-end; }
+  .aw-codex--flip img { inset: 0 auto 0 0; object-position: 50% 50%; mask: linear-gradient(270deg, transparent, #000 34%); }
+  .aw-codex--flip .aw-codex__text { padding-right: clamp(1.4rem, 3vw, 2.8rem); padding-left: 0; }
+}
 .aw-codex__text { display: grid; justify-items: start; gap: .7rem; width: min(47%, 31rem); padding: clamp(1.4rem, 3vw, 2.8rem); padding-right: 0; }
 .aw-codex strong { font: 420 var(--step-5)/1.1 var(--aw-serif); letter-spacing: -.03em; }
 .aw-codex strong:lang(zh-Hant) { font-weight: 700; line-height: 1.3; letter-spacing: 0; }
