@@ -983,7 +983,8 @@
    "damageFactor": 1,
    "outOfCombat": 6,
    "regen": 4,
-   "faultFactor": 0.7
+   "faultFactor": 0.7,
+   "faultLeak": 0.1
   },
   "CFL": {
    "max": 100,
@@ -1987,7 +1988,7 @@
      "lines": [
       {
        "who": "lin",
-       "text": "護盾剩七成。充不回去。"
+       "text": "護盾在流失。到七成才停。"
       },
       {
        "who": "eos",

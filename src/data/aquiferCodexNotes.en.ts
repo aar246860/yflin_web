@@ -15,10 +15,10 @@ export const codexNotesEn: Record<keyof typeof codexNotes, CodexText> = {
   },
   theis: {
     best: "Made for a straight fight away from faults. The beam hits instantly at 4.5 tiles, behind 60 points of shield.",
-    fails: "On a fault zone the shield cap falls to 70% and recharging stops. A ram in siege mode reaches 9.5 tiles, so a frontal approach takes the first hit.",
+    fails: "On a fault zone the shield leaks down to 70%, and it fills up again only off the fault. A ram in siege mode reaches 9.5 tiles, so a frontal approach takes the first hit.",
     theory: { name: "Theis well function", holds: "A confined aquifer that is homogeneous, isotropic, of uniform thickness, and infinite in extent; a fully penetrating well pumped at a constant rate.", breaks: "Once drawdown reaches a fault, a river, or the edge of the formation, the measured curve departs from the Theis solution.",
       text: "The Theis (1935) solution describes how drawdown around a well pumped at a constant rate changes with time and distance. Matching measured drawdown to the type curve yields transmissivity and storativity." },
-    game: "The beam hits instantly for 14 damage every 1.1 s. On a fault zone the shield cap drops from 60 to 42: the homogeneous assumption no longer holds there.",
+    game: "The beam hits instantly for 14 damage every 1.1 s. On a fault zone the shield leaks from 60 down to 42: the homogeneous assumption no longer holds there.",
   },
   mirror: {
     best: "Cuts a line of march with a boundary wall 3 tiles wide with 240 durability, for 8 s. The wall sends 40% of the damage it takes back to whoever fired.",
@@ -269,7 +269,7 @@ export const codexNotesEn: Record<keyof typeof codexNotes, CodexText> = {
 export const codexUltimatesEn: Record<keyof typeof codexUltimates, CodexText> = {
   analyticals: {
     best: "Cast it early, where you expect to be hit. The more damage is deferred, the stronger the wave at the end, up to 120 points.",
-    fails: "Cast on a fault, it defers 40% instead of 70%. If the Sanctum is destroyed meanwhile, all the deferred damage lands at once.",
+    fails: "For units standing on a fault, it defers 40% instead of 70%. If the Sanctum is destroyed meanwhile, all the deferred damage lands at once.",
     theory: { name: "Lagging Darcy’s law", holds: "The lag times of both flux and hydraulic gradient can be estimated from a test.", breaks: "With short data from a single well, lagging is hard to tell apart from wellbore storage and delayed drainage.",
       text: "Flux and hydraulic gradient can follow one another. When the flux lag is larger, drawdown may respond almost like a wave; when the gradient lag is larger, the response is close to delayed drainage." },
     game: "In the field, 70% of the damage to friendly units is stored first. After 5 s, half of the store becomes the wave, the units take 35%, and the rest dissipates.",
@@ -335,7 +335,7 @@ export const codexSchoolsEn: Record<keyof typeof codexSchools, SchoolNote> = {
   analyticals: {
     method: "Theis drawdown curves",
     lede: "State the assumptions, then derive the formula. While they hold, one curve gives the drawdown everywhere.",
-    trait: "Shields recharge by themselves; on a fault zone, only 70% of them is left.",
+    trait: "Shields recharge by themselves; on a fault zone, they leak down to 70%.",
     texture: "Background curves: Theis drawdown at several distances, against the logarithm of time.",
   },
   numerics: {
@@ -369,9 +369,9 @@ export const codexChaptersEn: Record<keyof typeof codexChapters, Omit<ChapterNot
   shield: {
     title: "The 70% Shield",
     question: "The map says homogeneous. Is the ground really homogeneous?",
-    turn: "One step onto the fault, and only 70% of the shield is left. An unsigned signal announces when the corridor will give way; Lin Che takes it for noise and does not pass it on, and the supply truck is caught. Meanwhile, the Speaker demands that Station 4 be abandoned, with three years of fault readings inside.",
+    turn: "One step onto the fault, and the shield starts to leak. It stops at 70%. An unsigned signal announces when the corridor will give way; Lin Che takes it for noise and does not pass it on, and the supply truck is caught. Meanwhile, the Speaker demands that Station 4 be abandoned, with three years of fault readings inside.",
     lesson: "A fault core may block flow while the damage zones on either side conduct it. Treat the fault as homogeneous ground, and the computed drawdown departs from the field.",
-    game: "On the fault zone, the shield cap of the Analyticals falls to 70%. For 8 s after the corridor gives way, troops on the sunken ground move at 60% of their speed.",
+    game: "On the fault zone, the shields of the Analyticals leak down to 70%. For 8 s after the corridor gives way, troops on the sunken ground move at 60% of their speed.",
   },
   unmapped: {
     title: "Uncharted Ground",
@@ -448,7 +448,7 @@ export const codexStory: Record<string, string> = {
   "又是一張均質的圖。我九年前也照一張施工。": "Another homogeneous map. Built from one of those myself, nine years back.",
   "校正站 1": "Post 1", "校正站 2": "Post 2", "校正站 3": "Post 3", "四號站": "Station 4",
   "第一名尖兵踏上斷層": "The first vanguard steps onto the fault",
-  "護盾剩七成。充不回去。": "Shield at seventy percent. It won’t recharge.",
+  "護盾在流失。到七成才停。": "Shield leaking. It stops at seventy percent.",
   "圖上是均質的，連護盾也要懷疑圖嗎？": "The map says homogeneous. Must even your shield doubt the map?",
   "反轉。走廊中段下陷，鏡頭移到陷住的補給車": "The turn. The middle of the corridor gives way; the camera moves to the trapped supply truck",
   "補給車陷住了。": "The supply truck is stuck.",
