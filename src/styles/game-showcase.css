@@ -84,6 +84,8 @@
 /* Way into /aquifer-wars-codex/ */
 .aw .aw-codex { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(300px, 26vw, 380px); margin: 0 var(--aw-margin) clamp(2rem, 4vw, 3rem); border: 1px solid #c2e1e738; border-radius: var(--radius); background: #03090d; color: var(--aw-ink); text-decoration: none; }
 .aw-codex img { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 64%; height: 100%; object-fit: cover; object-position: 50% 40%; mask: linear-gradient(90deg, transparent, #000 34%); }
+/* The light ends at the lower edge of this picture. */
+.aw-codex--low img { object-position: 50% 100%; }
 /* The second banner stands the other way round, so that the two do not look alike. */
 @media (min-width: 741px) {
   .aw .aw-codex--flip { justify-content: flex-end; }
