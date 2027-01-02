@@ -48,7 +48,18 @@ const texts = {
     zh: "每章約 2 到 6 分鐘，前面做過的事會影響最後能走哪個結局。不必先通關主戰役，現在就能開始。",
   },
   arcOpen: { en: "Start the campaign", zh: "開始新戰役" },
-  brawlKicker: { en: "New mode · 3 against 3", zh: "新模式 · 3 對 3" },
+  modesKicker: { en: "New in skirmish · Up to four sides", zh: "對戰新玩法 · 最多四方交戰" },
+  modes: { en: "Ceasefire, Turbo, and a Basin for Four", zh: "停火、超頻與四人盆地" },
+  modesLede: {
+    en: "In a ceasefire match, a hydraulic barrier divides the field for 5 or 8 minutes, so each side can build up first. Turbo opens the stage 2 upgrade from the start and speeds up construction, training, and ultimates.",
+    zh: "停火對戰會升起水力屏障，把戰場隔開 5 或 8 分鐘，讓各方先備齊兵力。超頻對戰從開局就能升階，施工、訓練與王牌冷卻都加快。",
+  },
+  modesBasin: {
+    en: "The Four-Quadrant Basin has room for four. Fight 2v2 beside a computer ally, or play a free-for-all until one side is left. Ceasefire and Turbo work there too.",
+    zh: "四象限盆地可容納四方。你能和電腦隊友打 2 對 2，也能四派混戰，直到剩下最後一方。停火與超頻在這裡同樣適用。",
+  },
+  modesOpen: { en: "Try the basin", zh: "前往四人盆地" },
+  brawlKicker: { en: "Hero mode · 3 against 3", zh: "英雄模式 · 3 對 3" },
   brawl: { en: "Corridor Brawl", zh: "主廊亂鬥" },
   brawlLede: {
     en: "Pick a hero, team up with two computer allies, and push along a single corridor to bring down the enemy towers and base. Recharge wells rise on a timer and restore health. Fight too long in one spot and the ground compacts, slowing everyone on it. A match takes about 5 to 8 minutes.",
@@ -168,7 +179,17 @@ const films = [
         <span class="aw-button aw-button--solid"><span>{t.arcOpen}<span class="visually-hidden">{t.tab}</span></span></span>
       </span>
   </a>
-  <a class="aw-codex aw-codex--flip" href={`${game}&corridor`} target="_blank" rel="noopener noreferrer">
+  <a class="aw-codex aw-codex--flip" href={`${game}&faction=analytical&format=ffa`} target="_blank" rel="noopener noreferrer">
+      <img src={`${media}basin-1280.webp`} srcset={`${media}basin-768.webp 768w, ${media}basin-1280.webp 1280w`} sizes="(max-width: 740px) 91vw, 62vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
+      <span class="aw-codex__text">
+        <span class="aw-kicker">{t.modesKicker}</span>
+        <strong>{t.modes}</strong>
+        <span class="aw-codex__say">{t.modesLede}</span>
+        <span class="aw-codex__say">{t.modesBasin}</span>
+        <span class="aw-button aw-button--solid"><span>{t.modesOpen}<span class="visually-hidden">{t.tab}</span></span></span>
+      </span>
+  </a>
+  <a class="aw-codex" href={`${game}&corridor`} target="_blank" rel="noopener noreferrer">
       <img src={`${media}corridor-1280.webp`} srcset={`${media}corridor-768.webp 768w, ${media}corridor-1280.webp 1280w`} sizes="(max-width: 740px) 91vw, 62vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
       <span class="aw-codex__text">
         <span class="aw-kicker">{t.brawlKicker}</span>
@@ -178,7 +199,7 @@ const films = [
         <span class="aw-button aw-button--solid"><span>{t.brawlOpen}<span class="visually-hidden">{t.tab}</span></span></span>
       </span>
   </a>
-  <a class="aw-codex" href={codex}>
+  <a class="aw-codex aw-codex--flip" href={codex}>
       <img src={`${media}codex-cast-1280.webp`} srcset={`${media}codex-cast-768.webp 768w, ${media}codex-cast-1280.webp 1280w`} sizes="(max-width: 740px) 91vw, 62vw" width="1280" height="720" loading="lazy" decoding="async" alt="" />
       <span class="aw-codex__text">
         <span class="aw-kicker">{t.codexKicker}</span>

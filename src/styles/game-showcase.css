@@ -93,7 +93,7 @@
   .aw-codex--flip .aw-codex__text { padding-right: clamp(1.4rem, 3vw, 2.8rem); padding-left: 0; }
 }
 .aw-codex__text { display: grid; justify-items: start; gap: .7rem; width: min(47%, 31rem); padding: clamp(1.4rem, 3vw, 2.8rem); padding-right: 0; }
-.aw-codex strong { font: 420 var(--step-5)/1.1 var(--aw-serif); letter-spacing: -.03em; }
+.aw-codex strong { font: 420 var(--step-5)/1.1 var(--aw-serif); letter-spacing: -.03em; text-wrap: balance; }
 .aw-codex strong:lang(zh-Hant) { font-weight: 700; line-height: 1.3; letter-spacing: 0; }
 .aw-codex__say { color: #dbe5ea; font: 400 var(--step-0)/1.7 var(--aw-sans); text-wrap: pretty; }
 .aw-codex .aw-button { margin-top: .5rem; }
